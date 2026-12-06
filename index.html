@@ -420,10 +420,10 @@ d.innerHTML=`<h2 id='d2t' tabindex='-1'>Visão anonimizada para supervisão</h2>
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.id==='sv'){opener2=b;return sup(+b.dataset.i)}
 if(b.id==='sc'){const t=$('#sx').value+'\n\nPARECER DO SUPERVISOR\n'+$('#sp').value,m=x=>{$('#d2m').textContent=x;say(x)};try{navigator.clipboard.writeText(t).then(()=>m('Texto copiado.'),()=>m('Não foi possível copiar.'))}catch(x){m('Não foi possível copiar.')}return}
-if(b.id==='bx'){LS.s('rp-bk',Date.now());const L=LS.g('rp-reg',[]);$('#bo').value=JSON.stringify({versao:1,gerado:new Date().toISOString(),registros:L,escalas_cadastradas:LS.g('rp-custom',{}),materiais:MAT()},null,1);bmsg('Backup gerado com '+L.length+' registro(s). Toque em Copiar conteúdo e guarde em local seguro.');return}
+if(b.id==='bx'){LS.s('rp-bk',Date.now());const L=LS.g('rp-reg',[]);$('#bo').value=JSON.stringify(montarBackup(),null,1);bmsg('Backup completo gerado: '+L.length+' registro(s) de escalas, mais questionários, contratos, materiais e configurações. Toque em Copiar conteúdo e guarde em local seguro.');return}
 if(b.id==='bc'){const L=LS.g('rp-reg',[]),rows=L.map(r=>{const s=SER(r.s,r.r.split('').map(Number));return [csvq(r.n),r.a,csvq(r.w),csvq(SC[r.s]?SC[r.s].n:r.s),dt(r),csvq(s?s.map(y=>y[0]+'='+fm(y[1])).join(' / '):''),csvq(r.r.split('').join(','))].join(';')});$('#bo').value=['paciente;idade;whatsapp;escala;data;escore;respostas_por_item'].concat(rows).join('\n');bmsg('Planilha gerada com '+L.length+' linha(s). Copie e cole em uma planilha.');return}
 if(b.id==='bcp'){try{navigator.clipboard.writeText($('#bo').value).then(()=>bmsg('Conteúdo copiado.'),()=>bmsg('Não foi possível copiar.'))}catch(x){bmsg('Não foi possível copiar.')}return}
-if(b.id==='brs'){try{const j=JSON.parse($('#br').value);if(!Array.isArray(j.registros))throw 0;let L=LS.g('rp-reg',[]),n=0,c=0;const EC=j.escalas_cadastradas||{};
+if(b.id==='brs'){try{const j=JSON.parse($('#br').value);if(j&&j.dados&&typeof j.dados==='object'&&!Array.isArray(j.dados)){aplicarBackup(j);bmsg('Backup completo restaurado: registros, questionários, contratos, materiais e configurações voltaram. A página será recarregada para concluir.');setTimeout(()=>{try{location.reload()}catch(x){}},1500);return}if(!Array.isArray(j.registros))throw 0;let L=LS.g('rp-reg',[]),n=0,c=0;const EC=j.escalas_cadastradas||{};
 Object.keys(EC).forEach(k=>{const d=EC[k];if(d&&d.sigla&&!SC[k]&&['tipo_opcoes_json','itens','regras_corte_json','alertas_criticos_json','subescalas_json'].every(x=>Array.isArray(d[x]))&&/^[A-Za-z0-9]+$/.test(d.sigla)){regCustom(d);c++}});LS.s('rp-custom',CU);try{const mm=MAT();(j.materiais||[]).forEach(x=>{if(x&&x.t&&x.x&&!mm.some(y=>y.t===x.t&&y.x===x.x))mm.push(x)});LS.s('rp-mat',mm)}catch(e){}
 j.registros.forEach(r=>{if(r&&SC[r.s]&&/^\d+$/.test(r.r||'')&&(SC[r.s].i.length||90)===r.r.length&&!L.some(x=>x.t===r.t&&x.s===r.s)){L.push(r);n++}});LS.s('rp-reg',L);lista();cat();bmsg(n+' registro(s) e '+c+' escala(s) cadastrada(s) restaurados. Itens já existentes foram mantidos.')}catch(x){bmsg('Backup inválido. Cole o JSON completo gerado por esta página.')}}});
 
@@ -703,7 +703,7 @@ box.innerHTML=`<p role="status">${a?'<b>Sua sessão expirou.</b> Entre de novo c
 <div class="qnav"><button type="submit" id="auth-in">Entrar</button><button type="button" id="auth-sql" class="sec">Copiar SQL do login</button></div></form>
 <div id="auth-st" role="status" aria-live="polite"></div>
 <p><small>Nota honesta: a proteção de verdade vem das regras (políticas) do Supabase que o SQL acima cria — só o seu e-mail logado lê as respostas. Enquanto as regras antigas da chave do profissional existirem, essa chave continua sendo uma porta de leitura; o próprio SQL traz, no final e comentado, o passo opcional para fechar essa porta depois que você confirmar que o login funciona. O PIN do painel continua existindo como trava local deste aparelho, separado do login.</small></p>`;
-const f=$('#fauth');if(f)f.onsubmit=async e=>{e.preventDefault();const em=$('#auth-email').value.trim(),pw=$('#auth-pass').value,er=$('#auth-er'),st=$('#auth-st');if(!em||!pw){er.textContent='Informe o e-mail e a senha.';say('Informe o e-mail e a senha.');return}const btn=$('#auth-in');btn.disabled=true;if(st)st.textContent='Entrando… aguarde.';say('Entrando. Aguarde.');try{const na=await authLogin(em,pw);LS.s('rp-login-obr',1);renderAuth();say('Login feito. Você está logado como '+na.email+'. A exigência de login foi ativada neste navegador: ao sair, o painel volta a pedir login. Buscando respostas.');try{puxar(false);puxarQM();if(typeof puxarAssin==='function')puxarAssin()}catch(x){}}catch(x){if(er)er.textContent=x.message||'Não foi possível entrar.';say((x&&x.message)||'Não foi possível entrar.');if(st)st.textContent=''}finally{const b2=$('#auth-in');if(b2)b2.disabled=false}}}
+const f=$('#fauth');if(f)f.onsubmit=async e=>{e.preventDefault();const em=$('#auth-email').value.trim(),pw=$('#auth-pass').value,er=$('#auth-er'),st=$('#auth-st');if(!em||!pw){er.textContent='Informe o e-mail e a senha.';say('Informe o e-mail e a senha.');return}const btn=$('#auth-in');btn.disabled=true;if(st)st.textContent='Entrando… aguarde.';say('Entrando. Aguarde.');try{const na=await authLogin(em,pw);LS.s('rp-login-obr',1);renderAuth();say('Login feito. Você está logado como '+na.email+'. A exigência de login foi ativada neste navegador: ao sair, o painel volta a pedir login. Buscando respostas.');try{puxar(false);puxarQM();if(typeof puxarAssin==='function')puxarAssin();salvarBackupNuvem(true)}catch(x){}}catch(x){if(er)er.textContent=x.message||'Não foi possível entrar.';say((x&&x.message)||'Não foi possível entrar.');if(st)st.textContent=''}finally{const b2=$('#auth-in');if(b2)b2.disabled=false}}}
 const emitir=t=>{const L=LS.g('rp-emitidos',[]);L.push(t);LS.s('rp-emitidos',L.slice(-2000))};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
 if(b.id==='auth-sql'){try{await navigator.clipboard.writeText(SQL_LOGIN);const st=$('#auth-st');if(st)st.textContent='SQL do login copiado. Cole no SQL Editor do Supabase e execute (Run).';say('SQL do login copiado. Cole no SQL Editor do Supabase e execute.')}catch(x){const st=$('#auth-st');if(st)st.textContent='Não foi possível copiar automaticamente.';say('Não foi possível copiar.')}return}
@@ -1514,7 +1514,13 @@ return `<section aria-labelledby='cfgx'><h2 id='cfgx'>Configurações ampliadas<
 <label for='lgpd-out'>Resultado da exportação</label><textarea id='lgpd-out' rows='5' readonly></textarea><div id='lgpd-st' role='status'></div></fieldset>
 <fieldset><legend>Backup</legend><p id='bk-info'></p>
 <label for='bk-dias'>Lembrar de fazer backup a cada (dias)</label><input id='bk-dias' type='number' min='1' max='60' value='${C.bkdias||7}'>
-<button type='button' id='bk-now'>Fazer backup agora</button></fieldset>
+<button type='button' id='bk-now'>Fazer backup agora</button>
+<h3>Backup automático na nuvem</h3>
+<p>Com o backup automático ligado e você logado, o sistema salva sozinho uma cópia dos seus dados na nuvem — pacientes e prontuário (registros de escalas), questionários e respostas, contratos e assinaturas recebidas, escalas cadastradas, materiais e configurações — sempre que algo muda e quando você abre o painel. A cópia fica na sua conta do Supabase, protegida pelo seu login: só o seu e-mail logado consegue ler ou restaurar. Senha, PIN e chaves não entram no backup.</p>
+<div id='bkn-st' role='status' aria-live='polite'></div>
+<label class='opt'><input id='bkn-auto' type='checkbox'${C.bknuvem===0?'':' checked'}><span>Backup automático na nuvem (salvar sozinho quando algo mudar)</span></label>
+<div class='qnav'><button type='button' id='bkn-now'>Salvar backup na nuvem agora</button><button type='button' id='bkn-restore' class='sec'>Restaurar backup da nuvem</button><button type='button' id='bkn-sql' class='sec'>Copiar SQL do backup</button></div>
+<p><small>Primeira vez: toque em <b>Copiar SQL do backup</b>, cole no SQL Editor do Supabase e execute (Run) — isso cria a tabela de backup, que só o seu e-mail logado acessa. Depois, entre com seu login nesta aba e toque em <b>Salvar backup na nuvem agora</b> para conferir. Para recuperar tudo em outro aparelho ou navegador: entre com o mesmo login e toque em <b>Restaurar backup da nuvem</b>. A restauração substitui os dados deste aparelho pelos da nuvem — se tiver algo aqui que não está na nuvem, faça antes um backup em arquivo em Pacientes e Prontuário, em Backup e exportação.</small></p></fieldset>
 <fieldset><legend>Relatórios</legend>
 <label class='opt'><input id='rp-quali' type='checkbox'${C.quali===0?'':' checked'}><span>Incluir síntese qualitativa interpretativa nos relatórios</span></label>
 <label for='rp-rodape'>Rodapé dos relatórios</label><input id='rp-rodape' type='text' value="${esc(C.rodape||'')}">
@@ -1549,8 +1555,8 @@ const sec=document.createElement('section');sec.innerHTML=`<h3>Respostas de mate
 /* Escalas: fichas completas ao final */
 const fich=document.createElement('section');fich.innerHTML=`<h3>Instrumentos restritos ou licenciados (somente ficha, sem itens)</h3>${fichasHTML('')}`;$('#pn0').appendChild(fich);
 /* Banner de modo + backup + pendências */
-const av=$('#cfgaviso');if(av){const cl=CL(),nuvem=!!(cl.url&&cl.key&&(cl.pro||authValido())),bk=LS.g('rp-bk',0),dias=bk?Math.floor((Date.now()-bk)/864e5):null,lim=CFG2().bkdias||7,pend=(LS.g('rp-pend',[]).length||0)+(LS.g('rp-pendq',[]).length||0),avAuth=authValido();
-av.innerHTML=`<div class='modo-nuvem' role='status'><b>Retorno das respostas:</b> ${nuvem?'nuvem ativa — chegam sozinhas ao seu painel.':'modo WhatsApp/código — configure a nuvem em Configurações para receber automaticamente.'}${pend?` Há ${pend} envio(s) pendente(s) de conexão.`:''}<br><b>Login:</b> ${avAuth?('você está logado como '+esc(avAuth.email||'')+'.'+(LS.g('rp-login-obr',0)?' A exigência de login está ativa neste navegador: ao sair, o painel volta a pedir login.':'')): 'você não está logado — entre na aba Configurações, seção "Login do painel". No primeiro login, a exigência de login é ativada neste navegador; até lá, vale o período de migração com a chave do profissional.'}</div>`+((dias===null||dias>=lim)?`<div class='alert' role='alert'>Backup: ${dias===null?'você ainda não fez backup neste navegador':('último backup há '+dias+' dia(s)')} — faça um backup em Pacientes e Prontuário → Backup e exportação.</div>`:'')}
+const av=$('#cfgaviso');if(av){const cl=CL(),nuvem=!!(cl.url&&cl.key&&(cl.pro||authValido())),bk=Math.max(LS.g('rp-bk',0),LS.g('rp-bknuvem',0)),dias=bk?Math.floor((Date.now()-bk)/864e5):null,lim=CFG2().bkdias||7,pend=(LS.g('rp-pend',[]).length||0)+(LS.g('rp-pendq',[]).length||0),avAuth=authValido();
+av.innerHTML=`<div class='modo-nuvem' role='status'><b>Retorno das respostas:</b> ${nuvem?'nuvem ativa — chegam sozinhas ao seu painel.':'modo WhatsApp/código — configure a nuvem em Configurações para receber automaticamente.'}${pend?` Há ${pend} envio(s) pendente(s) de conexão.`:''}<br><b>Login:</b> ${avAuth?('você está logado como '+esc(avAuth.email||'')+'.'+(LS.g('rp-login-obr',0)?' A exigência de login está ativa neste navegador: ao sair, o painel volta a pedir login.':'')): 'você não está logado — entre na aba Configurações, seção "Login do painel". No primeiro login, a exigência de login é ativada neste navegador; até lá, vale o período de migração com a chave do profissional.'}</div>`+((dias===null||dias>=lim)?`<div class='alert' role='alert'>Backup: ${dias===null?'você ainda não fez backup neste navegador':('último backup há '+dias+' dia(s)')} — com o login feito, o backup automático na nuvem cuida disso (Configurações, seção Backup); sem login, faça um backup em Pacientes e Prontuário → Backup e exportação.</div>`:'')}
 /* Ingestão: arrastar-e-soltar, progresso, prévia, questionário a partir de texto */
 const pn3=$('#pn3');if(pn3&&!$('#dz')){const dz=document.createElement('div');dz.id='dz';dz.className='dropzone';dz.setAttribute('role','note');dz.innerHTML='<b>Arraste e solte arquivos aqui</b> (PDF, DOCX, ODT, TXT, MD, CSV) ou use o seletor abaixo. Depois confira a prévia do texto e escolha: escala, questionário ou material.<progress id="up-prog" max="100" value="0" hidden style="width:100%"></progress><p id="up-st" role="status"></p>';const lbl=pn3.querySelector('label[for="if"]');lbl.parentNode.insertBefore(dz,lbl);
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
@@ -1787,6 +1793,93 @@ $('#fgate').onsubmit=async e=>{e.preventDefault();const em=$('#g-email').value.t
 const go=$('#gate-off');if(go)go.onclick=()=>{LS.s('rp-login-obr',0);say('Exigência de login desativada neste navegador. Abrindo o painel.');panel()};
 const ge=$('#g-email');if(ge)ge.focus()}
 const _panelGate=panel;panel=function(){if(LS.g('rp-login-obr',0)&&!authValido()){if(window.__gateTry){loginGate();return}window.__gateTry=1;app.innerHTML=`<header><h1>Painel do Psicólogo</h1></header><main><p role='status'>Verificando sua sessão de login…</p></main>`;ensureAuth().then(a=>{window.__gateTry=0;if(a&&authValido())panel();else loginGate()}).catch(()=>{window.__gateTry=0;loginGate()});return}_panelGate()};
+
+/* ===== BACKUP AUTOMÁTICO NA NUVEM (tabela backups, só com login) =====
+   Salva sozinho uma cópia dos dados do painel na nuvem (Supabase), protegida pelo
+   login: as políticas da tabela backups só aceitam o e-mail do profissional logado.
+   Entra no backup: registros de escalas/prontuário, escalas cadastradas, materiais,
+   questionários e respostas, respostas de materiais, rascunhos de contratos,
+   contratos assinados recebidos, tokens emitidos e configurações.
+   NÃO entra: senha e sessão de login (rp-auth), PIN (rp-pin), chaves da nuvem
+   (rp-cloud) e filas de envio pendente deste aparelho (rp-pend/rp-pendq).
+   Gatilhos: qualquer gravação de uma chave de dados agenda um salvamento em 15 s;
+   ao abrir o painel logado, confere e salva se algo mudou; e há os botões manuais
+   em Configurações → Backup. Se os dados não mudaram (mesma assinatura), não envia. */
+const BK_KEYS=['rp-reg','rp-custom','rp-mat','rp-quest','rp-qresp','rp-matresp','rp-ctrdrafts','rp-assinados','rp-emitidos','rp-prof','rp-cfg','rp-cfg2','rp-ui','rp-areas-off','rp-hid'];
+function montarBackup(){const dados={};BK_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null){try{dados[k]=JSON.parse(v)}catch(e){}}});
+const L=Array.isArray(dados['rp-reg'])?dados['rp-reg']:[];
+return {versao:2,gerado:new Date().toISOString(),registros:L,escalas_cadastradas:dados['rp-custom']||{},materiais:Array.isArray(dados['rp-mat'])?dados['rp-mat']:[],dados}}
+function aplicarBackup(j){const d=(j&&j.dados&&typeof j.dados==='object'&&!Array.isArray(j.dados))?j.dados:null;if(!d)return false;BK_KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(d,k)){if(d[k]===null||d[k]===undefined)LS.r(k);else LS.s(k,d[k])}});return true}
+function hashBackup(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)+'-'+s.length}
+const SQL_BACKUP=`-- ============================================================
+-- BACKUP AUTOMÁTICO NA NUVEM — execute UMA VEZ no SQL Editor
+-- Cria a tabela de backup do painel. Só o seu e-mail, logado,
+-- consegue salvar, ler, atualizar e apagar o backup.
+-- Pacientes e visitantes não têm acesso a esta tabela.
+-- ============================================================
+create table if not exists public.backups (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique,
+  dados jsonb not null,
+  atualizado_em timestamptz not null default now()
+);
+alter table public.backups enable row level security;
+drop policy if exists "backup le" on public.backups;
+create policy "backup le" on public.backups
+  for select to authenticated
+  using ((auth.jwt() ->> 'email') = '${AUTH_EMAIL_PADRAO}');
+drop policy if exists "backup cria" on public.backups;
+create policy "backup cria" on public.backups
+  for insert to authenticated
+  with check ((auth.jwt() ->> 'email') = '${AUTH_EMAIL_PADRAO}');
+drop policy if exists "backup atualiza" on public.backups;
+create policy "backup atualiza" on public.backups
+  for update to authenticated
+  using ((auth.jwt() ->> 'email') = '${AUTH_EMAIL_PADRAO}')
+  with check ((auth.jwt() ->> 'email') = '${AUTH_EMAIL_PADRAO}');
+drop policy if exists "backup exclui" on public.backups;
+create policy "backup exclui" on public.backups
+  for delete to authenticated
+  using ((auth.jwt() ->> 'email') = '${AUTH_EMAIL_PADRAO}');`;
+const bknSt=t=>{const o=$('#bkn-st');if(o)o.textContent=t};
+function bknInfo(){const t=LS.g('rp-bknuvem',0);if(!authValido())return 'Você não está logado: o backup automático na nuvem só funciona com o login feito (nesta aba, seção "Login do painel"). Sem login, use o backup em arquivo em Pacientes e Prontuário.';if(CFG2().bknuvem===0)return 'Backup automático desligado por você. Você ainda pode salvar manualmente no botão "Salvar backup na nuvem agora".'+(t?(' Último backup na nuvem: '+new Date(t).toLocaleString('pt-BR')+'.'):'');return 'Backup automático ligado.'+(t?(' Último backup na nuvem: '+new Date(t).toLocaleString('pt-BR')+'.'):' Ainda não há backup na nuvem feito neste aparelho: ele é salvo sozinho ao abrir o painel e quando algo muda.')}
+let bknTimer=null,bknSalvando=false;
+function agendarBackupNuvem(){if(CFG2().bknuvem===0)return;if(bknTimer)clearTimeout(bknTimer);bknTimer=setTimeout(()=>{bknTimer=null;salvarBackupNuvem(true)},15000)}
+async function salvarBackupNuvem(auto){if(bknSalvando)return false;const c=CL();if(!c.url||!c.key)return false;const a=await ensureAuth();if(!a||!a.access_token){if(!auto){bknSt('Entre com seu login (nesta aba, seção "Login do painel") para salvar o backup na nuvem.');say('Entre com seu login para salvar o backup na nuvem.')}return false}
+const payload=montarBackup(),h=hashBackup(JSON.stringify(payload.dados));
+if(auto&&LS.g('rp-bknuvem-hash','')===h)return true;
+bknSalvando=true;if(!auto){bknSt('Salvando backup na nuvem… aguarde.');say('Salvando backup na nuvem. Aguarde.')}
+try{const r=await fetch(c.url.replace(/\/$/,'')+'/rest/v1/backups?on_conflict=email',{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+a.access_token,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({email:a.email||AUTH_EMAIL_PADRAO,dados:payload,atualizado_em:new Date().toISOString()})});
+if(!r.ok){let det='';try{det=await r.text()}catch(e){}
+if(r.status===404||/42P01|PGRST205/.test(det)){const m='A tabela de backup ainda não existe na nuvem. Toque em "Copiar SQL do backup", cole no SQL Editor do Supabase e execute (Run); depois tente de novo.';if(!auto){bknSt(m);say(m)}return false}
+if(!auto){bknSt('Não foi possível salvar o backup na nuvem (código '+r.status+'). Confira a internet e tente de novo.');say('Não foi possível salvar o backup na nuvem.')}return false}
+const agora=Date.now();LS.s('rp-bknuvem',agora);LS.s('rp-bk',agora);LS.s('rp-bknuvem-hash',h);
+const m='Backup salvo na nuvem agora, com '+(payload.registros||[]).length+' registro(s) de escalas e todos os demais dados (questionários, contratos, materiais e configurações).';
+bknSt(m);if(!auto)say(m);const bi=$('#bk-info');if(bi)bi.textContent='Último backup: '+new Date(agora).toLocaleString('pt-BR')+' (agora, na nuvem).';return true}
+catch(e){if(!auto){bknSt('Não foi possível falar com a nuvem. Confira a internet e tente de novo.');say('Não foi possível falar com a nuvem.')}return false}
+finally{bknSalvando=false}}
+async function restaurarBackupNuvem(){const c=CL();if(!c.url||!c.key){bknSt('Configure a nuvem primeiro, nesta aba.');say('Configure a nuvem primeiro.');return}const a=await ensureAuth();if(!a||!a.access_token){bknSt('Entre com seu login (nesta aba, seção "Login do painel") para restaurar o backup da nuvem.');say('Entre com seu login para restaurar o backup.');return}
+bknSt('Buscando o backup na nuvem… aguarde.');say('Buscando o backup na nuvem. Aguarde.');
+try{const r=await fetch(c.url.replace(/\/$/,'')+'/rest/v1/backups?select=dados,atualizado_em&order=atualizado_em.desc&limit=1',{headers:{apikey:c.key,Authorization:'Bearer '+a.access_token}});
+if(!r.ok){let det='';try{det=await r.text()}catch(e){}if(r.status===404||/42P01|PGRST205/.test(det)){bknSt('A tabela de backup ainda não existe na nuvem. Toque em "Copiar SQL do backup", cole no SQL Editor do Supabase e execute (Run).');say('A tabela de backup ainda não existe na nuvem. Execute o SQL do backup no Supabase.')}else{bknSt('Não foi possível buscar o backup na nuvem (código '+r.status+').');say('Não foi possível buscar o backup na nuvem.')}return}
+const rows=await r.json();if(!rows.length||!rows[0].dados){bknSt('Ainda não há backup salvo na nuvem para a sua conta.');say('Ainda não há backup salvo na nuvem.');return}
+const bk=rows[0],quando=bk.atualizado_em?new Date(bk.atualizado_em).toLocaleString('pt-BR'):'data desconhecida';
+if(!await confirma('Restaurar o backup da nuvem?','Backup de '+quando+'. Ele substitui os dados atuais deste aparelho: registros, questionários, contratos, materiais e configurações voltam ao estado desse backup.','Restaurar backup')){bknSt('Restauração cancelada. Nada foi alterado.');say('Restauração cancelada. Nada foi alterado.');return}
+if(!aplicarBackup(bk.dados)){bknSt('O backup encontrado na nuvem está incompleto e não pôde ser aplicado.');say('O backup da nuvem está incompleto.');return}
+const agora=Date.now();LS.s('rp-bknuvem',agora);LS.s('rp-bk',agora);if(bk.dados&&bk.dados.dados)LS.s('rp-bknuvem-hash',hashBackup(JSON.stringify(bk.dados.dados)));
+bknSt('Backup da nuvem restaurado (backup de '+quando+'). A página será recarregada para concluir.');say('Backup restaurado. A página será recarregada.');
+setTimeout(()=>{try{location.reload()}catch(x){}},1500)}
+catch(e){bknSt('Não foi possível falar com a nuvem. Confira a internet e tente de novo.');say('Não foi possível falar com a nuvem.')}}
+function wireBackupNuvem(){if(!$('#bkn-st'))return;bknSt(bknInfo());
+const au=$('#bkn-auto');if(au)au.onchange=()=>{LS.s('rp-cfg2',{...CFG2(),bknuvem:au.checked?1:0});if(au.checked){bknSt('Backup automático ligado. Salvando agora…');salvarBackupNuvem(false)}else{bknSt('Backup automático desligado. Você ainda pode salvar manualmente no botão "Salvar backup na nuvem agora".');say('Backup automático na nuvem desligado.')}};
+const bn=$('#bkn-now');if(bn)bn.onclick=()=>salvarBackupNuvem(false);
+const br=$('#bkn-restore');if(br)br.onclick=()=>restaurarBackupNuvem();
+const bs=$('#bkn-sql');if(bs)bs.onclick=async()=>{try{await navigator.clipboard.writeText(SQL_BACKUP);bknSt('SQL do backup copiado. Cole no SQL Editor do Supabase e execute (Run). Depois toque em "Salvar backup na nuvem agora".');say('SQL do backup copiado. Cole no SQL Editor do Supabase e execute.')}catch(x){bknSt('Não foi possível copiar automaticamente.');say('Não foi possível copiar.')}}}
+const _wireBk=wireConfig;wireConfig=function(){_wireBk();try{wireBackupNuvem()}catch(e){}};
+const _enhBk=enhance;enhance=function(){_enhBk();try{if(authValido()&&CFG2().bknuvem!==0){agendarBackupNuvem();if(!window.__bkpoll){window.__bkpoll=setInterval(()=>{if(!bknTimer)salvarBackupNuvem(true)},300000)}}}catch(e){}};
+/* Gatilho automático: toda gravação ou remoção de uma chave de dados agenda o backup */
+const _LSsBk=LS.s;LS.s=function(k,v){_LSsBk(k,v);if(BK_KEYS.indexOf(k)>=0)agendarBackupNuvem()};
+const _LSrBk=LS.r;LS.r=function(k){_LSrBk(k);if(BK_KEYS.indexOf(k)>=0)agendarBackupNuvem()};
 
 /* ===== ROTA ===== */
 function route(){const h=location.hash.slice(1).split('-');let cfg=null;if(/^c[0-9a-z]{60,}$/.test(h[h.length-1]))cfg=cfgDec(h.pop());CLOUDCFG=cfg;if(h[0]==='bat'&&h.length>=5&&/^\d{10,15}$/.test(h[h.length-1])&&h.slice(2,-1).every(x=>SC[x]))bpatient(h.slice(2,-1),h[1],h[h.length-1]);else if(SC[h[0]]&&h[1]&&/^\d{10,15}$/.test(h[2]||''))patient(h[0],h[1],h[2]);else panel()}
