@@ -181,7 +181,7 @@ function relat(r){const S=SC[r.s],a=r.r.split('').map(Number),c=calc(r.s,a),lz=l
 return `<article class="card"><h2 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h2><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p></article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Última atualização do site: 07/12/2026 — hipóteses de trabalho e análise qualitativa na área de pacientes';
+const VERSAO_SITE='Última atualização do site: 07/12/2026 — correção da evolução nas escalas de bem-estar (WHO-5, SWLS, ORS, Katz, Lawton e CSI-4)';
 const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','Configurações'];
 function panel(){
 app.innerHTML=`<header><h1>Painel do Psicólogo</h1><p>Escalas, prontuário e acompanhamento. Versão 2026.11.26.</p><p>${VERSAO_SITE}</p></header><main><nav aria-label="Seções do painel"><div role="tablist">${TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-controls="pn${i}" aria-selected="${i===0}">${t}</button>`).join('')}</div></nav>
@@ -325,7 +325,8 @@ if(id==='smi'){const m=smiMed(a),d=Object.entries(m).filter(([k])=>!SMI_ADAP.inc
 if(id==='cesd')return[['Escore total',sum(a.map((x,i)=>[3,7,11,15].includes(i)?3-x:x)),60]];if(id==='oasis')return[['Escore total',sum(a),20]];
 if(id==='snap4')return[['Desatenção',sum(a.slice(0,9)),27],['Hiperatividade e impulsividade',sum(a.slice(9)),27]];
 if(id==='audit')return[['Escore total',t,40]];
-const M={phq9:27,gad7:21,gses:40,pcl5:80,iesr:88,ocir:72,isi:28,apgar:10,bsmas:30};return M[id]?[['Escore total',t,M[id]]]:null}
+if(id==='who5')return[['Escore total',t*4,100]];
+const M={phq9:27,gad7:21,gses:40,pcl5:80,iesr:88,ocir:72,isi:28,apgar:10,bsmas:30,swls:35,ors:40,katz:6,lawton:8,csi4:21};return M[id]?[['Escore total',t,M[id]]]:null}
 function dlg(){let d=$('#dg2');if(!d){d=document.createElement('dialog');d.id='dg2';d.setAttribute('aria-labelledby','d2t');document.body.appendChild(d);const p=document.createElement('div');p.id='prt';document.body.appendChild(p);d.addEventListener('close',()=>{if(opener2)opener2.focus()})}return d}
 function grupo(i){const L=LS.g('rp-reg',[]),r=L[i];return r?L.filter(x=>x.n===r.n&&x.w===r.w).sort((a,b)=>a.d<b.d?-1:1):[]}
 function chart(R,S,names,mx){const W=300,H=140,X=i=>R.length>1?20+i*(W-30)/(R.length-1):W/2,Y=v=>H-15-(v/mx)*(H-30);
@@ -429,7 +430,7 @@ if(!conv)limitacoes.push('Não há convergência clara entre os instrumentos nas
 if(!H.length){const ult=T.map(t=>{let res='';try{res=resumoCalc(t.id,t.R[t.R.length-1].r.split('').map(Number))}catch(e){}return t.nome+' em '+dt(t.R[t.R.length-1])+': '+(res||'sem resumo')}).join('; ');H.push({titulo:'Sem escores elevados nas aplicações registradas',texto:'Nenhum instrumento mostrou escore elevado na última aplicação e não houve mudança expressiva entre aplicações. Isso não descarta dificuldades clínicas: escalas de rastreio captam apenas parte do quadro.',evidencias:[ult],alternativa:'O paciente pode ter dificuldades que as escalas não captam, ou estar em um momento melhor do que o habitual.',confianca:'baixa',investigar:['O que trouxe o paciente desta vez?','Há dificuldades no dia a dia que não apareceram nas escalas?','O que mudou desde a última sessão?']})}
 H.sort((a,b)=>(/Alerta crítico/.test(a.titulo)?0:1)-(/Alerta crítico/.test(b.titulo)?0:1));
 const maxHip=(fontes<2||!conv)?1:4;
-const hipoteses=H.slice(0,maxHip);
+const hipoteses=H.filter(h=>/Alerta crítico/.test(h.titulo)).concat(H.filter(h=>!/Alerta crítico/.test(h.titulo)).slice(0,maxHip)).slice(0,4);
 const partes=[];
 if(convP)partes.push(instP.size+' instrumentos diferentes apontam no sentido de piora');
 else if(pioras.length>=2)partes.push('séries de um mesmo instrumento apontam no sentido de piora');
@@ -446,7 +447,7 @@ return{resumo,hipoteses,limitacoes}}
 function evo(i,btn){opener2=btn;const G=grupo(i);if(!G.length)return;const p=G[0],ids=[...new Set(G.map(x=>x.s))],d=dlg();
 let h=`<h2 id='d2t' tabindex='-1'>Evolução: ${esc(p.n)}</h2><section aria-label='Sumário executivo'><p>${G.length} aplicações de ${ids.length} instrumento(s), de ${dt(G[0])} a ${dt(G[G.length-1])}.</p></section>`;
 ids.forEach(id=>{const R=G.filter(x=>x.s===id),S=R.map(x=>SER(id,x.r.split('').map(Number)));if(!S[0])return;
-const names=S[0].map(x=>x[0]),mx=S[0][0][2],alto=ALTO.includes(id);
+const names=S[0].map(x=>x[0]),mx=S[0][0][2],alto=ALTO.includes(id)||BEM_ALTO.includes(id);
 h+=`<section aria-labelledby='e-${id}'><h3 id='e-${id}'>${SC[id].n}: ${R.length} aplicaç${R.length>1?'ões':'ão'}</h3>`;
 if(R.length>1){names.forEach((nm,j)=>{const f=S[0][j][1],l=S[S.length-1][j][1],dl=l-f,pc=f?Math.round(dl/f*100):null,mel=(alto||S[0][j][3]===1)?dl>0:dl<0;
 h+=`<p>${esc(nm)}: de ${fm(f)} para ${fm(l)}${pc===null?'':' (variação de '+(pc>0?'+':'')+pc+'%)'}. ${(pc!==null&&Math.abs(pc)<10)||dl===0?'Estável.':mel?'Sentido de melhora.':'Sentido de piora.'}</p>`});h+=chart(R,S,names,mx)}
