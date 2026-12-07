@@ -181,7 +181,7 @@ function relat(r){const S=SC[r.s],a=r.r.split('').map(Number),c=calc(r.s,a),lz=l
 return `<article class="card"><h2 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h2><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p></article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Última atualização do site: 07/12/2026 — materiais enviados aparecem na aba Psicoeducação';
+const VERSAO_SITE='Última atualização do site: 07/12/2026 — relatório qualitativo, WhatsApp direto e Configurações reorganizada';
 const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','Configurações'];
 function panel(){
 app.innerHTML=`<header><h1>Painel do Psicólogo</h1><p>Escalas, prontuário e acompanhamento. Versão 2026.11.26.</p><p>${VERSAO_SITE}</p></header><main><nav aria-label="Seções do painel"><div role="tablist">${TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-controls="pn${i}" aria-selected="${i===0}">${t}</button>`).join('')}</div></nav>
@@ -214,6 +214,8 @@ if(!window.__d){window.__d=1;document.addEventListener('click',e=>{const b=e.tar
 if(b.getAttribute('role')==='tab')return tab(b);
 if(b.dataset.g)return gen(b.dataset.g);
 if(b.id==='cp')return cpy($('#mm').value);
+if(b.id==='wa'){const m=$('#mm');if(m)waOpen(m.value);return}
+if(b.id==='dw')return devol(+b.dataset.i);
 if(b.id==='ib')return impAll();
 if(b.dataset.v!==undefined)return view(+b.dataset.v);
 if(b.id==='pr')return window.print();
@@ -222,6 +224,8 @@ if(b.id==='dl')return del(b)})}}
 function tab(b){document.querySelectorAll('[role=tab]').forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);$('#'+t.getAttribute('aria-controls')).hidden=!on});say('Aba '+b.textContent+' aberta')}
 function cpy(t){const done=()=>say('Mensagem copiada.');try{navigator.clipboard.writeText(t).then(done,()=>fb(t))}catch(e){fb(t)}}
 function fb(t){const m=$('#mm');if(m){m.focus();m.select();try{document.execCommand('copy');say('Mensagem copiada.')}catch(e){say('Não foi possível copiar automaticamente. A mensagem está selecionada: use Copiar do sistema.')}}}
+const MSG_PRONTA='Mensagem pronta. Toque em "Abrir no WhatsApp e escolher o contato".';
+function waOpen(t){window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
 function gen(id){const S=SC[id],o=$('#out'),c=LS.g('rp-cfg',{});let tel=(c.t||'').replace(/\D/g,'');
 const bad=m=>{o.innerHTML=`<div class="alert" role="alert">${m}</div>`;say(m)};
 if(CU[id])return bad('Escala cadastrada neste aparelho: use Aplicar em sessão. O envio remoto exige incorporar o JSON da escala ao código da página.');
@@ -230,15 +234,18 @@ if(tel.length<10){bad('Informe o seu WhatsApp com DDD nas configurações.');tab
 if(tel.length<=11)tel='55'+tel;
 const tok=Math.random().toString(36).slice(2,8),link=(emitir(tok),(c.u||BASEURL())+'#'+id+'-'+tok+'-'+tel+(cfgCod()?'-'+cfgCod():'')),min=Math.max(2,Math.round(S.i.length/4));
 const msg=`Olá! Segue o link para responder à escala ${S.n} (${S.t}). Leva cerca de ${min} minutos, pode ser feita no celular e não precisa de cadastro:\n${link}\nAo terminar, toque em Concluir e Enviar${cfgCod()?'':' e depois em Enviar pelo WhatsApp'}. Suas respostas são sigilosas.`;
-o.innerHTML=`<div class="card"><h3>Mensagem pronta: ${S.n}</h3><p>${cfgCod()?'Este link envia as respostas direto para o seu painel.':'Atenção: este link NÃO tem envio automático (a nuvem não está configurada neste navegador). Configure em Configurações e gere o link de novo.'}</p><label for="mm">Mensagem</label><textarea id="mm" readonly rows="8">${esc(msg)}</textarea><button id="cp">Copiar mensagem</button><a class="btn sec" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Abrir no WhatsApp</a></div>`;
-cpy(msg)}
+o.innerHTML=`<div class="card"><h3>Mensagem pronta: ${S.n}</h3><p>${cfgCod()?'Este link envia as respostas direto para o seu painel.':'Atenção: este link NÃO tem envio automático (a nuvem não está configurada neste navegador). Configure em Configurações e gere o link de novo.'}</p><label for="mm">Mensagem</label><textarea id="mm" readonly rows="8">${esc(msg)}</textarea><button id="wa">Abrir no WhatsApp e escolher o contato</button><button id="cp" class="sec">Copiar mensagem</button></div>`;
+say(MSG_PRONTA)}
 function imp(){const m=$('#ms'),t=$('#im').value.match(/RP:([A-Za-z0-9+\/=]+)/);let r;
 try{r=JSON.parse(decodeURIComponent(escape(atob(t[1]))));if(!SC[r.s]||!/^\d+$/.test(r.r)||(SC[r.s].i.length||90)!==r.r.length)throw 0}catch(e){m.innerHTML='<div class="alert">Código não reconhecido. Cole a mensagem completa, incluindo o trecho que começa com RP:.</div>';say('Código não reconhecido');return}
 const L=LS.g('rp-reg',[]).filter(x=>!(x.t===r.t&&x.s===r.s));L.push(r);LS.s('rp-reg',L);$('#im').value='';
 m.textContent=`Resultado de ${r.n} importado (${SC[r.s].n}).`;say(m.textContent);lista()}
 function lista(){const L=LS.g('rp-reg',[]),g={};L.forEach((r,i)=>{(g[r.n+'|'+r.w]=g[r.n+'|'+r.w]||[]).push([r,i])});
 $('#pls').innerHTML=bkAviso(L.length)+Object.keys(g).sort().map(k=>{const p=g[k][0][0];return `<div class="card"><h4>${esc(p.n)}, ${esc(p.a)} anos</h4><ul>${g[k].map(([r,i])=>`<li><button class="sec" data-v="${i}">${SC[r.s].n}, ${new Date(r.d).toLocaleDateString('pt-BR')}: ver relatório</button><button class="sec" data-xr="${i}">Excluir resposta: ${SC[r.s].n}, ${new Date(r.d).toLocaleDateString('pt-BR')}</button></li>`).join('')}</ul><button class='sec' data-e='${g[k][0][1]}'>Evolução e relatório de ${esc(p.n)}</button><button class='sec' data-xp='${g[k][0][1]}'>Excluir cadastro de ${esc(p.n)}</button></div>`}).join('')||'<p>Nenhum resultado importado ainda.</p>'}
-function view(i){const r=LS.g('rp-reg',[])[i];if(!r)return;$('#rv').innerHTML=relat(r)+`<div class="np"><button id="pr">Imprimir ou salvar em PDF</button><button id="dl" class="sec" data-i="${i}">Excluir este registro</button><button id="xv" class="sec">Fechar relatório</button></div>`;$('#rt').focus()}
+function view(i){const r=LS.g('rp-reg',[])[i];if(!r)return;$('#rv').innerHTML=relat(r)+`<div class="np"><button id="pr">Imprimir ou salvar em PDF</button><button id="dw" class="sec" data-i="${i}">Enviar devolutiva por WhatsApp</button><button id="dl" class="sec" data-i="${i}">Excluir este registro</button><button id="xv" class="sec">Fechar relatório</button></div>`;$('#rt').focus()}
+function devol(i){const r=LS.g('rp-reg',[])[i];if(!r)return;const a=r.r.split('').map(Number),lz=laudo(r.s,a,calc(r.s,a)),edu=lz.edu?plain(lz.edu):'';
+const msg=`Olá, ${r.n}! Segue a devolutiva da sua aplicação da escala ${SC[r.s].n} (${SC[r.s].t}), de ${new Date(r.d).toLocaleDateString('pt-BR')}:\n\n${edu}`;
+waOpen(msg);say('Abrindo o WhatsApp com a devolutiva. Escolha o contato para enviar.')}
 function del(b){if(!b.dataset.c){b.dataset.c=1;b.textContent='Toque de novo para confirmar a exclusão';say('Toque de novo para confirmar a exclusão');return}
 const L=LS.g('rp-reg',[]);L.splice(+b.dataset.i,1);LS.s('rp-reg',L);$('#rv').innerHTML='';lista();say('Registro excluído')}
 
@@ -310,12 +317,25 @@ CU[d.sigla.toLowerCase()]=d;LS.s('rp-custom',CU);regCustom(d);cat();proxima(anti
 if(b.id==='icp'){const{d}=lerRev();try{navigator.clipboard.writeText(JSON.stringify(d,null,1)).then(()=>imsg('JSON copiado.'),()=>imsg('Não foi possível copiar.'))}catch(x){imsg('Não foi possível copiar.')}return}
 if(b.dataset.s){let t=(LS.g('rp-cfg',{}).t||'').replace(/\D/g,'');if(t.length<10){say('Informe o seu WhatsApp nas configurações da Aba Escalas.');return}if(t.length<=11)t='55'+t;location.hash='#'+b.dataset.s+'-'+Math.random().toString(36).slice(2,8)+'-'+t}});
 const MAT=()=>LS.g('rp-mat',[]),escA=x=>esc(x).replace(/'/g,'&#39;');
-function listaMat(){const M=MAT(),best={};M.forEach((m,i)=>{const k=normTit(m.t),j=best[k];if(j===undefined||(m.x||'').length>=(M[j].x||'').length)best[k]=i});const vis=Object.values(best).sort((a,b)=>a-b),h=vis.map(i=>{const m=M[i];return `<li class='card'><h4>${esc(m.t)}</h4><p>${esc(m.x.slice(0,160))}${m.x.length>160?'...':''}</p><button class='sec' data-mv='${i}' aria-label='Ver o material ${escA(m.t)}'>Ver</button><button class='sec' data-mc='${i}' aria-label='Copiar o material ${escA(m.t)}'>Copiar</button><button class='sec' data-mw='${i}' aria-label='Enviar por WhatsApp o material ${escA(m.t)}'>Enviar por WhatsApp</button><button class='sec' data-mx='${i}' aria-label='Excluir o material ${escA(m.t)}'>Excluir</button></li>`}).join('')||'<li>Nenhum material salvo ainda.</li>';const o=$('#mats');if(o)o.innerHTML=h;const o2=$('#mats-psi');if(o2)o2.innerHTML=h}
+function listaMat(){const M=MAT(),best={};M.forEach((m,i)=>{const k=normTit(m.t),j=best[k];if(j===undefined||(m.x||'').length>=(M[j].x||'').length)best[k]=i});const vis=Object.values(best).sort((a,b)=>a-b),h=vis.map(i=>{const m=M[i];return `<li class='card'><h4>${esc(m.t)}</h4><p>${esc(m.x.slice(0,160))}${m.x.length>160?'...':''}</p><button class='sec' data-mv='${i}' aria-label='Ver o material ${escA(m.t)}'>Ver</button><button class='sec' data-mc='${i}' aria-label='Copiar o material ${escA(m.t)}'>Copiar</button><button data-mlivre='${i}' aria-label='Gerar link para paciente do material ${escA(m.t)}'>Gerar link para paciente</button><button class='sec' data-mw='${i}' aria-label='Enviar por WhatsApp o material ${escA(m.t)}'>Enviar por WhatsApp</button><button class='sec' data-mx='${i}' aria-label='Excluir o material ${escA(m.t)}'>Excluir</button></li>`}).join('')||'<li>Nenhum material salvo ainda.</li>';const o=$('#mats');if(o)o.innerHTML=h;const o2=$('#mats-psi');if(o2)o2.innerHTML=h}
 const mst=t=>{const o=$('#mst');if(o)o.textContent=t;say(t)};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.mv!==undefined){const m=MAT()[+b.dataset.mv];if(!m)return;const d=dlg();opener2=b;d.innerHTML=`<h2 id='d2t' tabindex='-1'>${esc(m.t)}</h2><div style='white-space:pre-wrap'>${esc(m.x)}</div><div class='np'><button id='d2x' class='sec'>Fechar</button></div>`;d.showModal();$('#d2t').focus();return}
 if(b.dataset.mc!==undefined){const m=MAT()[+b.dataset.mc];if(m)try{navigator.clipboard.writeText(m.t+'\n\n'+m.x).then(()=>mst('Material copiado.'),()=>mst('Não foi possível copiar.'))}catch(x){mst('Não foi possível copiar.')}return}
-if(b.dataset.mw!==undefined){const m=MAT()[+b.dataset.mw];if(m)window.open('https://wa.me/?text='+encodeURIComponent(m.t+'\n\n'+m.x),'_blank');return}
+if(b.dataset.mw!==undefined){const m=MAT()[+b.dataset.mw];if(!m)return;const full=m.t+'\n\n'+m.x;
+if(full.length>1200){const curto=m.t+'\n\n'+m.x.slice(0,600)+'\n\n[...] O texto completo foi copiado: cole na conversa para enviar o material inteiro.';
+window.open('https://wa.me/?text='+encodeURIComponent(curto),'_blank');
+const falhou=()=>mst('Abrindo o WhatsApp, mas não foi possível copiar o texto completo automaticamente. Toque em Ver no material, copie o texto e cole na conversa.');
+try{const p=navigator.clipboard.writeText(full);if(p&&p.then)p.then(()=>mst('Abrindo o WhatsApp. O texto completo foi copiado; cole na conversa.'),falhou);else falhou()}catch(x){falhou()}}
+else window.open('https://wa.me/?text='+encodeURIComponent(full),'_blank');return}
+if(b.dataset.mlivre!==undefined){const m=MAT()[+b.dataset.mlivre];if(!m)return;const tel=telProf();if(!tel){mst('Informe o seu WhatsApp nas configurações da Aba Escalas.');return}
+const tok=Math.random().toString(36).slice(2,8);emitir(tok);const c=LS.g('rp-cfg',{});
+const link=(c.u||BASEURL())+'#m-livre-'+tok+'-'+tel+'-'+b64e({t:m.t,x:m.x})+(cfgCod()?'-'+cfgCod():'');
+const tpl=CFG2().msgMat||'Olá! Segue um material para você ler e, se quiser, responder ao exercício: {titulo}\n{link}';
+const msg=tpl.replace('{titulo}',m.t).replace('{link}',link);
+let out=document.getElementById('mlivre-out');if(!out){out=document.createElement('div');out.id='mlivre-out'}
+const sec=b.closest('section');if(sec&&out.parentNode!==sec)sec.appendChild(out);
+out.innerHTML=`<div class='card'><h3>Mensagem pronta: ${esc(m.t)}</h3><p>Material de texto livre: o paciente abre o link e lê o texto completo no celular. Este material não tem exercício para responder.</p><label for='mlm'>Mensagem</label><textarea id='mlm' readonly rows='6'>${esc(msg)}</textarea><button data-wa='mlm'>Abrir no WhatsApp e escolher o contato</button> <button data-copy='mlm' class='sec'>Copiar mensagem</button></div>`;say(MSG_PRONTA);return}
 if(b.dataset.mx!==undefined){const M=MAT(),m=M[+b.dataset.mx];if(!m)return;if(!await confirma('Excluir este material?','Material: '+m.t+'.','Excluir material'))return;M.splice(+b.dataset.mx,1);LS.s('rp-mat',M);logDel('material');listaMat();mst('Material excluído.')}});
 
 /* ===== EVOLUÇÃO E RELATÓRIO ===== */
@@ -354,42 +374,371 @@ series.push({nome:y[0],f,l,dl,pc,vals:S.map(s=>s[j][1]),melhor:(alto||S[0][j][3]
 return{id,nome,R,S,ultimoTexto,alertas,series}})}
 function formaTraj(vals,melhor){if(!vals||vals.length<3)return '';const u=vals.map(v=>melhor?v:-v),d=[];for(let k=0;k<u.length-1;k++){const x=u[k+1]-u[k];if(x!==0)d.push(x>0?1:-1)}if(!d.length)return 'Os escores se mantiveram iguais em todas as aplicações.';const todos=d.every(v=>v===d[0]),prim=d[0],ult=d[d.length-1],net=u[u.length-1]-u[0];if(todos)return prim>0?'Houve melhora progressiva ao longo das aplicações.':'Houve piora progressiva ao longo das aplicações.';if(prim>0&&ult<0)return net>0?'Houve melhora seguida de retorno parcial.':net===0?'Houve melhora seguida de retorno ao nível inicial.':'Houve melhora seguida de retorno, terminando abaixo do nível inicial.';if(prim<0&&ult>0)return net>0?'Houve piora seguida de recuperação, terminando acima do nível inicial.':net===0?'Houve piora seguida de recuperação até o nível inicial.':'Houve piora seguida de recuperação parcial.';return 'Houve oscilação, com altos e baixos entre as aplicações.'}
 function itensMudaram(id,R){const a0=R[0].r.split('').map(Number),aL=R[R.length-1].r.split('').map(Number),it=SC[id].i||[];if(!it.length||a0.length!==aL.length)return null;const deltas=a0.map((v,k)=>({k,d:aL[k]-v})).filter(x=>x.d!==0&&it[x.k]).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)),est=a0.filter((v,k)=>aL[k]===v).length;let t;if(deltas.length){const top=deltas.slice(0,3).map(x=>'“'+it[x.k]+'” passou de '+a0[x.k]+' para '+aL[x.k]).join('; ');t='Itens que mais mudaram entre a primeira e a última aplicação: '+top+'. Dos '+a0.length+' itens, '+est+' '+(est===1?'manteve':'mantiveram')+' exatamente a mesma resposta.'}else t='Nenhum item mudou de resposta entre a primeira e a última aplicação. Dos '+a0.length+' itens, todos mantiveram a mesma resposta.';return t}
-function analiseQuali(G){
-const T=tendencias(G),H=[],X=[];
-H.push(`<section aria-labelledby='aq-t'><h3 id='aq-t'>Análise qualitativa dos dados</h3>`);
-X.push('ANÁLISE QUALITATIVA DOS DADOS','');
-H.push('<h4>Resumo por escala</h4>');X.push('Resumo por escala');
-T.forEach(t=>{const u=t.R[t.R.length-1],fr=t.nome+' — última aplicação em '+dt(u)+': '+t.ultimoTexto;X.push(fr);H.push('<p>'+esc(fr)+'</p>')});
-H.push('<h4>Evolução</h4>');X.push('','Evolução');
-let tem2=false;
-T.forEach(t=>{
-if(t.R.length>1){tem2=true;
-t.series.forEach(s=>{const tr=formaTraj(s.vals,s.melhor),fr=t.nome+' ('+s.nome+'): de '+fm(s.f)+' ('+dt(t.R[0])+') para '+fm(s.l)+' ('+dt(t.R[t.R.length-1])+')'+(s.pc===null?'':' (variação de '+(s.pc>0?'+':'')+s.pc+'%)')+'. '+(s.dir==='estável'?'Estável.':'Sentido de '+s.dir+'.')+(tr?' '+tr:'');X.push(fr);H.push('<p>'+esc(fr)+'</p>')})}
-else{const fr=t.nome+': uma única aplicação, em '+dt(t.R[0])+'. Sem comparação temporal.';X.push(fr);H.push('<p>'+esc(fr)+'</p>')}});
-H.push('<h4>Convergências e divergências</h4>');X.push('','Convergências e divergências');
-const pioras=[],melhoras=[];
-T.forEach(t=>t.series.forEach(s=>{if(s.dir==='piora')pioras.push({t,s});else if(s.dir==='melhora')melhoras.push({t,s})}));
-const cit=x=>x.t.nome+' ('+x.s.nome+', de '+fm(x.s.f)+' em '+dt(x.t.R[0])+' para '+fm(x.s.l)+' em '+dt(x.t.R[x.t.R.length-1])+')';
-const nInstP=new Set(pioras.map(x=>x.t.id)).size,nInstM=new Set(melhoras.map(x=>x.t.id)).size;
-let fr;
-if(nInstP>=2&&!melhoras.length)fr='Convergência entre instrumentos no sentido de piora: '+pioras.map(cit).join('; ')+' apontam na mesma direção.';
-else if(nInstM>=2&&!pioras.length)fr='Convergência entre instrumentos no sentido de melhora: '+melhoras.map(cit).join('; ')+' apontam na mesma direção.';
-else if(pioras.length>=2&&!melhoras.length)fr='Séries de um mesmo instrumento apontam no sentido de piora: '+pioras.map(cit).join('; ')+'. Isso não é convergência entre instrumentos.';
-else if(melhoras.length>=2&&!pioras.length)fr='Séries de um mesmo instrumento apontam no sentido de melhora: '+melhoras.map(cit).join('; ')+'. Isso não é convergência entre instrumentos.';
-else if(pioras.length&&melhoras.length)fr='Divergência: '+pioras.map(cit).join('; ')+' aponta(m) no sentido de piora, enquanto '+melhoras.map(cit).join('; ')+' aponta(m) no sentido de melhora. Investigar na entrevista o que explica sentidos diferentes entre os instrumentos.';
-else fr='Não há convergência clara entre os instrumentos nas aplicações registradas.';
-X.push(fr);H.push('<p>'+esc(fr)+'</p>');
-H.push('<h4>Itens e alertas críticos</h4>');X.push('','Itens e alertas críticos');
-const al=T.reduce((a,t)=>a.concat(t.alertas),[]);
-if(al.length){X.push.apply(X,al.map(a=>'- '+a));H.push('<ul>'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>')}
-else{const fr2='Nenhum alerta crítico registrado nestas aplicações.';X.push(fr2);H.push('<p>'+esc(fr2)+'</p>')}
-T.forEach(t=>{if(t.R.length<2)return;const im=itensMudaram(t.id,t.R);if(!im)return;const fr=t.nome+': '+im;X.push(fr);H.push('<p>'+esc(fr)+'</p>')});
-H.push('<h4>O que não está nos dados</h4>');X.push('','O que não está nos dados');
-let fr3='Esta análise usa apenas os escores das escalas aplicadas. Ela não tem entrevista, história clínica nem registros de pensamentos (RPD), e os escores são de rastreio e acompanhamento: não fecham diagnóstico nem substituem teste psicológico. O que investigar: a queixa que motivou a busca por ajuda, o contexto de vida atual, eventos recentes, sintomas que estas escalas não captam e fatores de proteção.';
-if(tem2)fr3+=' '+REV_;
-X.push(fr3);H.push('<p>'+esc(fr3)+'</p>');
-H.push(`<div class='np'><button id='aqc' class='sec'>Copiar análise</button><button id='aqp' class='sec'>Imprimir análise</button></div><p id='aqm' role='status'></p></section>`);
-return{html:H.join(''),texto:X.join('\n')}}
+/* ===== RELATÓRIO QUALITATIVO ===== */
+const RQ_NOME={phq9:'sintomas depressivos',gad7:'ansiedade',who5:'bem-estar autorrelatado',dass21:'sintomas de depressão, ansiedade e estresse',isi:'insônia',audit:'uso de álcool',apgar:'funcionalidade familiar',pcl5:'sintomas de estresse pós-traumático',iesr:'impacto do evento estressante',cesd:'sintomas depressivos',oasis:'ansiedade',snap4:'sintomas de desatenção e hiperatividade',asrs:'sintomas de TDAH',ear:'autoestima',pss10:'estresse percebido',gses:'autoeficácia',tipi:'traços de personalidade',bfi44:'traços de personalidade',pid5bf:'traços de personalidade',erq:'regulação emocional',bsmas:'uso de redes sociais',smi:'modos esquemáticos',srq20:'sofrimento mental comum',swls:'satisfação com a vida',katz:'independência nas atividades básicas',lawton:'independência nas atividades instrumentais',csi4:'satisfação com o relacionamento',ors:'resultado percebido',bemat:'desgaste',ocir:'sintomas obsessivo-compulsivos',ysq:'esquemas iniciais desadaptativos'};
+const RQ_DE={phq9:'dos sintomas depressivos',gad7:'da ansiedade',who5:'do bem-estar',dass21:'dos sintomas de depressão, ansiedade e estresse',isi:'da insônia',audit:'do uso de álcool',apgar:'da funcionalidade familiar',pcl5:'dos sintomas de estresse pós-traumático',iesr:'do impacto do evento estressante',cesd:'dos sintomas depressivos',oasis:'da ansiedade',snap4:'dos sintomas de desatenção e hiperatividade',asrs:'dos sintomas de TDAH',ear:'da autoestima',pss10:'do estresse percebido',gses:'da autoeficácia',tipi:'dos traços de personalidade',bfi44:'dos traços de personalidade',pid5bf:'dos traços de personalidade',erq:'da regulação emocional',bsmas:'do uso de redes sociais',smi:'dos modos esquemáticos',srq20:'do sofrimento mental comum',swls:'da satisfação com a vida',katz:'da independência nas atividades básicas',lawton:'da independência nas atividades instrumentais',csi4:'da satisfação com o relacionamento',ors:'do resultado percebido',bemat:'do desgaste',ocir:'dos sintomas obsessivo-compulsivos',ysq:'dos esquemas iniciais desadaptativos'};
+const RQ_AREA={phq9:'Depressão',gad7:'Ansiedade',who5:'Bem-estar',dass21:'Depressão, ansiedade e estresse',isi:'Sono',audit:'Álcool',apgar:'Família',pcl5:'Estresse pós-traumático',iesr:'Impacto do evento',cesd:'Depressão',oasis:'Ansiedade',snap4:'Desatenção e hiperatividade',asrs:'TDAH',ear:'Autoestima',pss10:'Estresse',gses:'Autoeficácia',tipi:'Personalidade',bfi44:'Personalidade',pid5bf:'Personalidade',erq:'Regulação emocional',bsmas:'Redes sociais',smi:'Modos esquemáticos',srq20:'Saúde mental',swls:'Satisfação com a vida',katz:'Atividades básicas',lawton:'Atividades instrumentais',csi4:'Relacionamento',ors:'Resultado',bemat:'Desgaste',ocir:'Sintomas obsessivo-compulsivos',ysq:'Esquemas'};
+const RQ_DOM={phq9:[['Núcleo anedônico e de humor rebaixado',[0,1]],['Sono, energia e apetite',[2,3,4]],['Autodesvalorização e culpa',[5]],['Concentração',[6]],['Lentificação ou agitação',[7]],['Pensamentos de morte ou autoagressão',[8]]],gad7:[['Preocupação difícil de controlar',[1,2]],['Nervosismo, tensão e dificuldade para relaxar',[0,3]],['Inquietação',[4]],['Irritabilidade',[5]],['Medo de que algo terrível aconteça',[6]]],dass21:[['Depressão',[2,4,9,12,15,16,20]],['Ansiedade',[1,3,6,8,14,18,19]],['Estresse',[0,5,7,10,11,13,17]]],iesr:[['Intrusão',[0,1,2,5,8,13,15,19]],['Evitação',[4,6,7,10,11,12,16,21]],['Hiperativação',[3,9,14,17,18,20]]],ocir:[['Acumulação',[0,6,12]],['Verificação',[1,7,13]],['Ordem',[2,8,14]],['Neutralização',[3,9,15]],['Lavagem',[4,10,16]],['Obsessão',[5,11,17]]],cesd:[['Afeto depressivo',[2,5,8,9,13,16,17]],['Afeto positivo',[3,7,11,15]],['Sintomas somáticos e lentificação',[0,1,4,6,10,12,19]],['Relações interpessoais',[14,18]]],snap4:[['Desatenção',[0,1,2,3,4,5,6,7,8]],['Hiperatividade e impulsividade',[9,10,11,12,13,14,15,16,17]]],pcl5:[['Intrusão',[0,1,2,3,4]],['Evitação',[5,6]],['Humor e cognição negativos',[7,8,9,10,11,12,13]],['Hiperativação e reatividade',[14,15,16,17,18,19]]]};
+const RQ_INV={ear:{idx:[2,4,7,8,9],min:1,max:4},cesd:{idx:[3,7,11,15],min:0,max:3},pss10:{idx:[3,4,6,7],min:0,max:4}};
+const RQ_SEM_ITENS=['smi','ysq','bfi44','tipi','ors'];
+const rqCap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const rqMin=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
+function rqPluralFaixa(f){
+  const pl={grave:'graves',leve:'leves',moderada:'moderadas',moderado:'moderados','mínima':'mínimas','mínimo':'mínimos',elevado:'elevados',elevada:'elevadas',reduzido:'reduzidos',reduzida:'reduzidas',baixo:'baixos',baixa:'baixas',bom:'bons',boa:'boas',alto:'altos',alta:'altas',severo:'severos',severa:'severas',extremo:'extremos',extrema:'extremas'};
+  return f.replace(/(\S+)$/,w=>pl[w]||w);
+}
+function rqFaixa(id,a){
+  try{
+    if(id==='phq9'){const t=sum(a),i=ix_(t,[4,9,14,19,27]);return{faixa:['mínima','leve','moderada','moderadamente grave','grave'][i],idx:i,n:5,melhor:false}}
+    if(id==='gad7'){const t=sum(a),i=ix_(t,[4,9,14,21]);return{faixa:['mínima','leve','moderada','grave'][i],idx:i,n:4,melhor:false}}
+    if(id==='who5'){const t=sum(a)*4;return{faixa:t<50?'bem-estar reduzido':'bem-estar bom',adj:t<50?'reduzido':'bom',num:t<50?'abaixo de 50':'igual ou acima de 50',idx:t<50?0:1,n:2,melhor:true}}
+    if(id==='isi'){const t=sum(a),i=ix_(t,[7,14,21,28]);return{faixa:['sem significância clínica','abaixo do limiar','moderada','grave'][i],idx:i,n:4,melhor:false}}
+    if(id==='srq20'){const t=sum(a);return{faixa:t>=8?'rastreio positivo':'abaixo do ponto de corte',idx:t>=8?1:0,n:2,melhor:false}}
+    if(id==='swls'){const t=sum(a),ordem=['extremamente insatisfeito','insatisfeito','levemente insatisfeito','neutro','levemente satisfeito','satisfeito','extremamente satisfeito'],f=t<=9?ordem[0]:t<=14?ordem[1]:t<=19?ordem[2]:t===20?ordem[3]:t<=25?ordem[4]:t<=30?ordem[5]:ordem[6],adj={'extremamente insatisfeito':'muito baixa','insatisfeito':'baixa','levemente insatisfeito':'um pouco baixa','neutro':'neutra','levemente satisfeito':'um pouco alta','satisfeito':'alta','extremamente satisfeito':'muito alta'}[f];return{faixa:f,adj:adj,idx:ordem.indexOf(f),n:7,melhor:true}}
+    if(id==='katz'){const t=sum(a);return{faixa:t===6?'independência em todas as atividades':t>=4?'dependência leve':'dependência importante',adj:t===6?'independente':t>=4?'com dependência em poucas atividades':'com dependência em várias atividades',idx:t===6?2:t>=4?1:0,n:3,melhor:true}}
+    if(id==='lawton'){const t=sum(a);return{faixa:t===8?'independência instrumental plena':'dependência instrumental',adj:t===8?'independente':'com dependência',idx:t===8?1:0,n:2,melhor:true}}
+    if(id==='audit'){const t=sum(a),z=t<=7?0:t<=15?1:t<=19?2:3;return{faixa:['baixo risco','uso de risco','uso nocivo','possível dependência'][z],idx:z,n:4,melhor:false}}
+    if(id==='apgar'){const t=sum(a),i=t>=7?0:t>=4?1:2;return{faixa:['boa funcionalidade familiar','moderada disfunção familiar','elevada disfunção familiar'][i],adj:['boa','com disfunção moderada','com disfunção elevada'][i],idx:2-i,n:3,melhor:true}}
+    if(id==='oasis'){const t=sum(a);return{faixa:t>=8?'acima do ponto de corte':'abaixo do ponto de corte',idx:t>=8?1:0,n:2,melhor:false}}
+    if(id==='cesd'){const t=sum(a.map((x,i)=>[3,7,11,15].includes(i)?3-x:x));return{faixa:t>=16?'sintomas depressivos clinicamente relevantes':'abaixo do ponto de corte',idx:t>=16?1:0,n:2,melhor:false}}
+    if(id==='iesr'){const t=sum(a);return{faixa:t>=33?'indicativo de TEPT provável':t>=24?'preocupação clínica':'abaixo do ponto de corte',idx:t>=33?2:t>=24?1:0,n:3,melhor:false}}
+    if(id==='pcl5'){const t=sum(a);return{faixa:t>=31?'na faixa ou acima do corte provisório':'abaixo do corte provisório',idx:t>=31?1:0,n:2,melhor:false}}
+    if(id==='ocir'){const t=sum(a);return{faixa:t>=21?'igual ou acima do ponto de corte':'abaixo do ponto de corte',idx:t>=21?1:0,n:2,melhor:false}}
+    if(id==='asrs'){const A=[0,1,2].filter(i=>a[i]>=2).length+[3,4,5].filter(i=>a[i]>=3).length;return{faixa:A>=4?'rastreio positivo':'rastreio negativo',idx:A>=4?1:0,n:2,melhor:false}}
+    if(id==='bsmas'){const k=a.filter(x=>x>=3).length;return{faixa:k>=4?'critério de uso problemático atendido':'critério de uso problemático não atendido',idx:k>=4?1:0,n:2,melhor:false}}
+    if(id==='bemat'){const t=sum(a);return{faixa:t>=18?'desgaste elevado':t>=13?'desgaste moderado':'desgaste baixo',idx:t>=18?2:t>=13?1:0,n:3,melhor:false}}
+    if(CU[id]){const d=CU[id],vs=d.tipo_opcoes_json.map(o=>o.valor),lo=Math.min.apply(null,vs),hi=Math.max.apply(null,vs),t=sum(a.map((x,i)=>d.itens[i].inverter_pontuacao?lo+hi-x:x)),r=d.regras_corte_json.find(x=>t>=x.min&&t<=x.max);if(r)return{faixa:r.nivel,idx:d.regras_corte_json.indexOf(r),n:d.regras_corte_json.length,melhor:null}}
+  }catch(e){}
+  return{faixa:null,idx:null,n:null,melhor:null};
+}
+function rqFaixaSerie(id,nome,v){
+  try{if(id==='dass21'){const c=DC[nome];if(!c)return null;const i=ix_(v,c.c);let f=DN[i].toLowerCase();if(nome==='Estresse')f=f.replace(/a$/,'o');return{faixa:f,idx:i,n:5,melhor:false}}}catch(e){}
+  return null;
+}
+function rqResLimpo(id,a){
+  try{const L=laudo(id,a);if(!L||!L.res)return null;if(/^Resultado de /.test(L.res)||/^Escore total /.test(L.res))return null;const r=L.res.replace(/\s*\([^)]*\)/g,'').replace(/\s+,/g,',').replace(/\s{2,}/g,' ').trim();return r||null}catch(e){return null}
+}
+function rqRotulo(id,k,v){
+  const S=SC[id];if(!S)return null;const oi=S.oi?S.oi[k]:S.o;if(!oi||!oi.length)return null;const lab=oi[v-(S.min||0)];if(lab===undefined||lab===null)return null;return String(lab);
+}
+function rqItens(id,a){
+  if(RQ_SEM_ITENS.indexOf(id)>=0)return[];
+  const it=SC[id].i||[];if(!it.length)return[];
+  const inv=RQ_INV[id];
+  const scored=a.map((v,k)=>{if(inv&&inv.idx.indexOf(k)>=0)return inv.min+inv.max-v;return v});
+  const mx=Math.max.apply(null,scored);
+  if(mx===null||mx===undefined||isNaN(mx)||mx<=0)return[];
+  const lim=mx>=3?mx-1:mx,out=[];
+  scored.forEach((sv,k)=>{if(sv>=lim&&it[k]){const lab=rqRotulo(id,k,a[k]);if(lab===null||/^\d+$/.test(lab))return;out.push({k:k,sv:sv,raw:a[k],texto:it[k],freq:lab})}});
+  out.sort((x,y)=>y.sv-x.sv||x.k-y.k);
+  return out.slice(0,8);
+}
+function rqItensTexto(id,tops){
+  const fmt=x=>'\u201c'+rqMin(x.texto)+'\u201d ('+rqMin(x.freq)+')';
+  const doms=RQ_DOM[id];
+  if(doms){
+    const partes=[];
+    doms.forEach(d=>{const xs=tops.filter(x=>d[1].indexOf(x.k)>=0);if(xs.length)partes.push(d[0]+': '+xs.map(fmt).join('; '))});
+    const fora=tops.filter(x=>!doms.some(d=>d[1].indexOf(x.k)>=0));
+    if(fora.length)partes.push('Outros itens: '+fora.map(fmt).join('; '));
+    if(partes.length)return partes.join('. ');
+  }
+  const porFreq={};tops.forEach(x=>{(porFreq[x.freq]=porFreq[x.freq]||[]).push(x)});
+  return Object.keys(porFreq).map(f=>porFreq[f].map(x=>'\u201c'+rqMin(x.texto)+'\u201d').join('; ')+' ('+rqMin(f)+')').join('; ');
+}
+function rqTec(id,a){
+  try{
+    const c=(()=>{try{return calc(id,a)}catch(e){return null}})();
+    const L=laudo(id,a,c);if(!L||!L.tec)return{significado:'',condutas:[]};
+    const html=L.tec;
+    const paras=[...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m=>m[1].replace(/<[^>]+>/g,'').trim()).filter(Boolean);
+    const itens=[...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m=>m[1].replace(/<[^>]+>/g,'').trim()).filter(Boolean);
+    const sig=paras.map(p=>p.replace(/^Escore [^.]*\.\s*/,'').trim()).filter(p=>p&&p!==REV_&&!/^Sintomas mais frequentes/.test(p)&&!/^Cinco maiores médias/.test(p)&&!/^Frequência \d/.test(p)&&!/^Limitações:/.test(p)&&p.indexOf('Síntese qualitativa (gerada a partir do padrão')<0&&p.indexOf('Hipóteses de trabalho (hipóteses, não conclusões)')<0&&p.indexOf('Itens/alertas críticos já sinalizados pelo sistema:')<0&&p.indexOf('Nenhum alerta crítico automático foi disparado por este instrumento.')<0);
+    const con=itens.filter(x=>x&&x!==REV_&&!/^Reaplicar/.test(x));
+    return{significado:sig.join(' '),condutas:con};
+  }catch(e){return{significado:'',condutas:[]}}
+}
+function rqCalcSig(id,a){
+  try{
+    const c=calc(id,a);if(!c||!c.h)return[];
+    const txt=plain(c.h),parts=[];
+    txt.split('\n').forEach(l=>{l.split('. ').forEach((x,i,arr)=>{x=x.trim();if(!x)return;if(i<arr.length-1)x+='.';parts.push(x)})});
+    return parts.filter(x=>!/Escore total|Classificação:|Faixas?:|invertid|sem valor diagnóstico|não substitui|Confira itens|Central de Ingestão|Item 17|Parte [AB]\b|Média geral|Critério politético|Abaixo de 50|Bem-estar autorrelatado| \| |^Subescalas/.test(x)).slice(0,2);
+  }catch(e){return[]}
+}
+function rqDias(a,b){return Math.round((new Date(b.d)-new Date(a.d))/864e5)}
+function rqEvolucao(t){
+  const id=t.id,R=t.R;
+  if(R.length<2){
+    const fL=rqFaixa(id,R[R.length-1].r.split('').map(Number));
+    if(t.series.length>1)return{dir:'sem',grau:'',resumo:'uma única aplicação'};
+    return{dir:'sem',grau:'',resumo:'uma única aplicação; faixa '+(fL.faixa||'sem faixa interpretativa cadastrada')};
+  }
+  const a0=R[0].r.split('').map(Number),aL=R[R.length-1].r.split('').map(Number);
+  if(t.series.length>1){
+    const partes=t.series.map(s=>{
+      const fs0=rqFaixaSerie(id,s.nome,s.f),fsL=rqFaixaSerie(id,s.nome,s.l);
+      if(fs0&&fsL&&fs0.faixa!==fsL.faixa)return s.nome+': de '+fs0.faixa+' para '+fsL.faixa+' — '+(fsL.idx>fs0.idx?'piora':'melhora')+' importante';
+      if(s.dir==='estável')return s.nome+': estabilidade';
+      return s.nome+': mudança no sentido de '+s.dir;
+    });
+    const dirs=new Set(t.series.map(s=>s.dir).filter(d=>d!=='estável'));
+    const mudouFaixa=t.series.some(s=>{const x=rqFaixaSerie(id,s.nome,s.f),y=rqFaixaSerie(id,s.nome,s.l);return x&&y&&x.faixa!==y.faixa});
+    return{dir:dirs.size>1?'mista':dirs.size===1?[...dirs][0]:'estável',grau:mudouFaixa?'importante':(dirs.size?'leve':''),resumo:partes.join('; ')};
+  }
+  const s=t.series[0]||{dir:'estável'};
+  const f0=rqFaixa(id,a0),fL=rqFaixa(id,aL);
+  if(f0.faixa&&fL.faixa&&f0.faixa!==fL.faixa){
+    const nF=(f0.idx!==null&&fL.idx!==null)?Math.abs(fL.idx-f0.idx):null;
+    const d=s.dir!=='estável'?s.dir:((fL.idx>f0.idx)===(fL.melhor===true)?'melhora':'piora');
+    const faixaTxt=nF===1?'uma faixa':nF?nF+' faixas':'faixa';
+    return{dir:d,grau:'importante',resumo:'mudança de '+faixaTxt+' — '+d+' importante ('+f0.faixa+' para '+fL.faixa+')'};
+  }
+  if(f0.faixa&&fL.faixa){
+    if(s.dir==='estável')return{dir:'estável',grau:'',resumo:'na mesma faixa ('+fL.faixa+'), com estabilidade'};
+    return{dir:s.dir,grau:'leve',resumo:'na mesma faixa ('+fL.faixa+'), com mudança leve a moderada no sentido de '+s.dir};
+  }
+  if(s.dir==='estável')return{dir:'estável',grau:'',resumo:'estabilidade entre as aplicações'};
+  return{dir:s.dir,grau:'',resumo:'mudança no sentido de '+s.dir+' entre as aplicações'};
+}
+function rqSufixo(ev){
+  if(ev.dir==='melhora')return ev.grau==='importante'?', em melhora importante':ev.grau==='leve'?', com mudança leve a moderada no sentido de melhora':', com mudança no sentido de melhora';
+  if(ev.dir==='piora')return ev.grau==='importante'?', em piora importante':ev.grau==='leve'?', com mudança leve a moderada no sentido de piora':', com mudança no sentido de piora';
+  if(ev.dir==='estável')return', estável';
+  if(ev.dir==='mista')return', com sentidos diferentes entre as subescalas';
+  return'';
+}
+function rqClausula(t,ev){
+  const id=t.id,last=t.R[t.R.length-1],aL=last.r.split('').map(Number);
+  const fL=rqFaixa(id,aL),nome=RQ_NOME[id]||t.nome,suf=rqSufixo(ev);
+  const bem=BEM_ALTO.indexOf(id)>=0||ALTO.indexOf(id)>=0;
+  if(t.series.length>1){
+    const partes=t.series.map(s=>{
+      const fs=rqFaixaSerie(id,s.nome,s.l);
+      return fs?s.nome.toLowerCase()+' '+fs.faixa:s.nome.toLowerCase()+' '+fm(s.l);
+    }).join('; ');
+    return nome+' ('+partes+')'+suf;
+  }
+  if(bem&&fL.faixa&&(fL.adj||fL.faixa))return nome+' está '+(fL.adj||fL.faixa)+' na aplicação mais recente'+suf;
+  if(!fL.faixa)return nome+' (sem faixa interpretativa cadastrada)'+suf;
+  return nome+' '+(nome.charAt(nome.length-1)==='s'&&!/s$/.test(fL.faixa)?rqPluralFaixa(fL.faixa):fL.faixa)+suf;
+}
+function rqNomes(list,vSing,vPlur){
+  const ns=list.map(t=>t.nome);
+  if(ns.length===1)return ns[0]+' '+vSing;
+  return ns.join(' e ')+' '+vPlur;
+}
+function rqAlertaCurto(txt){
+  const m=txt.match(/item \d+ do [A-Za-z0-9-]+/i);
+  if(m)return m[0];
+  return null;
+}
+function rqAlertas(T){
+  const atuais=[],antigos=[];
+  T.forEach(t=>{
+    let porApp=[];
+    try{porApp=t.R.map(x=>({d:dt(x),list:calc(t.id,x.r.split('').map(Number)).al.slice()}))}catch(e){porApp=[]}
+    if(!porApp.length)return;
+    const ult=porApp[porApp.length-1];
+    ult.list.forEach(a=>{const novo=!porApp.slice(0,-1).some(p=>p.list.indexOf(a)>=0);atuais.push({escala:t.nome,id:t.id,data:ult.d,txt:a,novo:novo})});
+    const txtAtuais=new Set(ult.list);
+    porApp.slice(0,-1).forEach(p=>p.list.forEach(a=>{if(!txtAtuais.has(a)&&!antigos.some(o=>o.txt===a))antigos.push({escala:t.nome,id:t.id,data:p.d,txt:a})}));
+  });
+  return{atuais:atuais,antigos:antigos};
+}
+function relatorioQuali(G){
+  const T=tendencias(G),p=G[0],H=[],X=[];
+  const d0=dt(G[0]),dL=dt(G[G.length-1]);
+  const evs={};T.forEach(t=>evs[t.id]=rqEvolucao(t));
+  const al=rqAlertas(T);
+  const peso=t=>{
+    const aL=t.R[t.R.length-1].r.split('').map(Number),f=rqFaixa(t.id,aL),ev=evs[t.id];
+    let sev=0.3;
+    if(f.faixa&&f.idx!==null&&f.n>1)sev=f.melhor?1-f.idx/(f.n-1):f.idx/(f.n-1);
+    else if(f.faixa)sev=0.5;
+    if(al.atuais.some(a=>a.id===t.id))sev+=0.6;
+    if(ev.dir==='piora')sev+=0.1;if(ev.dir==='melhora')sev-=0.1;
+    return sev;
+  };
+  const Tord=T.slice().sort((a,b)=>peso(b)-peso(a));
+  const inst=Tord.map(t=>t.nome+' ('+t.R.length+(t.R.length===1?' vez':' vezes')+')').join(', ');
+  const cab='Relatório qualitativo — '+p.n+(p.a?(', '+p.a+' anos'):'')+'. Período: '+d0+' a '+dL+'. Instrumentos: '+inst+'.';
+  H.push(`<section aria-labelledby='aq-t'><h3 id='aq-t'>Relatório qualitativo</h3><p>${esc(cab)}</p>`);
+  X.push('RELATÓRIO QUALITATIVO',cab,'');
+  let n=0;
+  n++;
+  const clausulas=Tord.map(t=>rqClausula(t,evs[t.id]));
+  const pioraTs=Tord.filter(t=>evs[t.id].dir==='piora'),melhoraTs=Tord.filter(t=>evs[t.id].dir==='melhora');
+  let lg='Os dados mostram '+clausulas.join('; ')+'.';
+  if(pioraTs.length&&melhoraTs.length){
+    const pn=rqNomes(pioraTs,'piora','pioram'),mn=rqNomes(melhoraTs,'melhora','melhoram');
+    if(pioraTs.length===1&&melhoraTs.length===1&&pioraTs[0].R.length>1){
+      const dias=rqDias(pioraTs[0].R[0],pioraTs[0].R[pioraTs[0].R.length-1]);
+      lg+=' '+pn+' de forma importante em '+dias+(dias===1?' dia':' dias')+', enquanto '+mn+' no mesmo período — os dois instrumentos medem coisas diferentes, e os dois resultados podem ser verdadeiros ao mesmo tempo.';
+    }else lg+=' Os sentidos são diferentes: '+pn+', enquanto '+mn+'. Os instrumentos medem dimensões diferentes, e os dois resultados podem ser verdadeiros ao mesmo tempo.';
+  }
+  if(al.atuais.length){
+    const a0=al.atuais[0],curto=rqAlertaCurto(a0.txt);
+    if(curto)lg+=' O ponto que mais exige atenção imediata é o '+curto+(a0.novo?', que passou a ser endossado na última aplicação':'')+'.';
+    else lg+=' O ponto que mais exige atenção imediata é o alerta de '+a0.escala+(a0.novo?', registrado pela primeira vez na última aplicação':' (presente também em aplicações anteriores)')+'.';
+  }
+  H.push('<h4>'+n+'. Leitura geral</h4><p>'+esc(lg)+'</p>');X.push('',n+'. Leitura geral',lg);
+  Tord.forEach(t=>{
+    n++;
+    const id=t.id,R=t.R,last=R[R.length-1],aL=last.r.split('').map(Number),a0=R[0].r.split('').map(Number);
+    const area=RQ_AREA[id]||t.nome,titulo=n+'. '+area+' — '+t.nome;
+    H.push('<h4>'+esc(titulo)+'</h4>');X.push('',titulo);
+    try{
+      const fL=rqFaixa(id,aL),f0=rqFaixa(id,a0),ev=evs[id];
+      const S=SER(id,aL),vL=S?S[0][1]:null,mxL=S?S[0][2]:null;
+      const S0=SER(id,a0),v0=S0?S0[0][1]:null;
+      const lead=rqResLimpo(id,aL);
+      const faixaDisp=f=>f.faixa+(f.num&&f.num!==f.faixa?', '+f.num:'');
+      let p1='';
+      if(t.series.length>1){
+        if(lead)p1+=lead+'. ';
+        const ultTxt=t.series.map((s,j)=>{
+          const Sv=SER(id,aL),v=Sv?Sv[j][1]:null,mx=Sv?Sv[j][2]:null;
+          const fs=rqFaixaSerie(id,s.nome,v);
+          return s.nome+' '+fm(v)+' de '+mx+(fs?' ('+fs.faixa+')':'');
+        }).join('; ');
+        p1+='Na última aplicação ('+dt(last)+'): '+ultTxt+'. '+rqCap(ev.resumo)+'.';
+      }else if(R.length<2){
+        if(lead)p1+=lead+'. ';
+        if(fL.faixa)p1+='Uma única aplicação ('+dt(last)+'): faixa '+faixaDisp(fL)+' ('+fm(vL)+' de '+mxL+').';
+        else p1+='Uma única aplicação ('+dt(last)+'): escore total '+fm(vL)+' de '+mxL+' (sem faixa interpretativa cadastrada).';
+        p1+=' Sem segunda aplicação, não dá para dizer se está piorando ou melhorando.';
+      }else{
+        if(lead)p1+=lead+'. ';
+        const dias=rqDias(R[0],last);
+        if(fL.faixa){
+          p1+='Na última aplicação ('+dt(last)+'), faixa '+faixaDisp(fL)+' ('+fm(vL)+' de '+mxL+'). ';
+          p1+=(dias===1?'Um dia antes':dias===0?'Na mesma data':'Há '+dias+' dias')+', faixa '+faixaDisp(f0)+' ('+fm(v0)+' de '+mxL+'). ';
+        }else{
+          p1+='Na última aplicação ('+dt(last)+'): escore total '+fm(vL)+' de '+mxL+'. ';
+        }
+        p1+=rqCap(ev.resumo)+'.';
+      }
+      if(p1){H.push('<p>'+esc(p1)+'</p>');X.push(p1)}
+      const tec=LZ[id]?rqTec(id,aL):{significado:rqCalcSig(id,aL).join(' '),condutas:[]};
+      if(tec.significado){H.push('<p>'+esc(tec.significado)+'</p>');X.push(tec.significado)}
+      const tops=rqItens(id,aL);
+      let p2='';
+      if(!tops.length)p2='Nenhum item com frequência alta na última aplicação.';
+      else{
+        p2=((BEM_ALTO.indexOf(id)>=0||ALTO.indexOf(id)>=0)?'O que está mais presente: ':'O que mais pesa: ')+rqItensTexto(id,tops)+'.';
+        const itN=(SC[id].i||[]).length;
+        if(itN>=4&&tops.length>=Math.ceil(itN*0.75))p2+=' '+((BEM_ALTO.indexOf(id)>=0||ALTO.indexOf(id)>=0)?'Recursos presentes em quase todos os itens.':'Quadro disseminado: quase todos os sintomas estão presentes com frequência alta.');
+      }
+      H.push('<p>'+esc(p2)+'</p>');X.push(p2);
+      if(tec.condutas.length){
+        H.push('<p>O que sugere para o trabalho:</p><ul>'+tec.condutas.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>');
+        X.push('O que sugere para o trabalho:');tec.condutas.forEach(c=>X.push('- '+c));
+      }
+    }catch(e){
+      const fb=t.nome+': não foi possível gerar a leitura desta escala.';
+      H.push('<p>'+esc(fb)+'</p>');X.push(fb);
+    }
+  });
+  n++;
+  const titEvo=n+'. Evolução no tempo (resumo)';
+  H.push('<h4>'+esc(titEvo)+'</h4>');X.push('',titEvo);
+  Tord.forEach(t=>{const linha=t.nome+': '+evs[t.id].resumo+'.';H.push('<p>'+esc(linha)+'</p>');X.push(linha)});
+  n++;
+  const titPeso=n+'. O que pesa mais no quadro atual';
+  H.push('<h4>'+esc(titPeso)+'</h4>');X.push('',titPeso);
+  const ordem=Tord;
+  const dom=ordem[0];
+  const fDom=rqFaixa(dom.id,dom.R[dom.R.length-1].r.split('').map(Number));
+  const topsDom=rqItens(dom.id,dom.R[dom.R.length-1].r.split('').map(Number));
+  const itNdom=(SC[dom.id].i||[]).length;
+  const diss=itNdom>=4&&topsDom.length>=Math.ceil(itNdom*0.75);
+  const alertDom=al.atuais.find(a=>a.id===dom.id);
+  const curtoDom=alertDom?rqAlertaCurto(alertDom.txt):null;
+  const bemDom=BEM_ALTO.indexOf(dom.id)>=0||ALTO.indexOf(dom.id)>=0;
+  let faixaDomTxt=fDom.faixa?(bemDom?(fDom.adj||fDom.faixa):('faixa '+fDom.faixa)):'sem faixa interpretativa cadastrada';
+  if(!fDom.faixa&&dom.series.length>1)faixaDomTxt=dom.series.map(s=>{const fs=rqFaixaSerie(dom.id,s.nome,s.l);return fs?s.nome.toLowerCase()+' '+fs.faixa:s.nome.toLowerCase()+' '+fm(s.l)}).join('; ');
+  let s4='No quadro atual, o peso maior está em '+(RQ_NOME[dom.id]||dom.nome)+' ('+faixaDomTxt+(diss?(bemDom?'; recursos presentes em quase todos os itens':'; quadro disseminado'):'')+(curtoDom?'; com '+curtoDom+' endossado':'')+').';
+  ordem.slice(1).forEach(t=>{
+    const f=rqFaixa(t.id,t.R[t.R.length-1].r.split('').map(Number));
+    const bem=BEM_ALTO.indexOf(t.id)>=0||ALTO.indexOf(t.id)>=0;
+    if(bem&&f.faixa&&f.melhor&&f.idx!==null&&f.n>1&&f.idx/(f.n-1)>=0.5){
+      const tops=rqItens(t.id,t.R[t.R.length-1].r.split('').map(Number));
+      s4+=' Como ponto de apoio, '+(RQ_NOME[t.id]||t.nome)+' está '+(f.adj||f.faixa)+' na aplicação mais recente'+(tops.length?' ('+tops.slice(0,3).map(x=>rqMin(x.texto)).join('; ')+')':'')+'.';
+      return;
+    }
+    if(bem&&f.faixa){s4+=' Também pesa: '+(RQ_NOME[t.id]||t.nome)+' '+(f.adj||f.faixa)+'.';return}
+    s4+=' '+rqCap((RQ_NOME[t.id]||t.nome)+' '+(f.faixa||'sem faixa interpretativa cadastrada'))+' reforça o quadro.';
+  });
+  H.push('<p>'+esc(s4)+'</p>');X.push(s4);
+  n++;
+  const titAl=n+'. Alertas e o que investigar';
+  H.push('<h4>'+esc(titAl)+'</h4>');X.push('',titAl);
+  if(al.atuais.length){
+    const items=al.atuais.map(a=>{
+      let txt=a.txt;
+      if(/suicid|autoagress|se machucar|morrer|morte/i.test(txt)&&!/188/.test(txt))txt+=' Paciente orientado a contatar o CVV (188).';
+      return a.escala+' ('+a.data+'): '+txt;
+    });
+    H.push('<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');items.forEach(x=>X.push('- '+x));
+  }else{H.push('<p>Nenhum alerta crítico registrado nestas aplicações.</p>');X.push('Nenhum alerta crítico registrado nestas aplicações.')}
+  al.antigos.forEach(o=>{
+    let s2=o.txt.replace(/^ALERTA CRÍTICO:\s*/i,'').split(';')[0].split('. ')[0].trim();
+    const m=s2.match(/^([^:]+):\s*(.+)$/);
+    const curto=m?m[2]+' ('+m[1]+')':s2;
+    const linha='O alerta de '+rqMin(curto)+' é de '+o.data+' e já não vale para o momento atual (descreve o momento anterior, não o atual).';
+    H.push('<p>'+esc(linha)+'</p>');X.push(linha);
+  });
+  const inv=[];
+  if(T.some(t=>t.R.length>1))inv.push('O que mudou entre '+d0+' e '+dL+'.');
+  inv.push('A queixa que motivou a busca por ajuda.');
+  inv.push('O contexto de vida atual e eventos recentes.');
+  T.filter(t=>t.R.length<2).forEach(t=>inv.push('Duração e prejuízo no dia a dia ('+(RQ_NOME[t.id]||t.nome)+').'));
+  inv.push('Fatores de proteção.');
+  H.push('<p>Investigar na entrevista:</p><ul>'+inv.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');
+  X.push('Investigar na entrevista:');inv.forEach(x=>X.push('- '+x));
+  n++;
+  const titConv=n+'. Convergências e divergências';
+  H.push('<h4>'+esc(titConv)+'</h4>');X.push('',titConv);
+  const pioraN=new Set(pioraTs.map(t=>t.id)).size,melhoraN=new Set(melhoraTs.map(t=>t.id)).size;
+  let conv;
+  if(pioraTs.length&&melhoraTs.length){
+    const pn=rqNomes(pioraTs,'aponta','apontam'),mn=rqNomes(melhoraTs,'aponta','apontam');
+    const motivo=al.atuais.some(a=>a.id===dom.id)?'sintomas e risco':'gravidade';
+    const melhoraRec=melhoraTs.some(t=>BEM_ALTO.indexOf(t.id)>=0||ALTO.indexOf(t.id)>=0)?'os recursos que estão presentes':'a mudança no sentido de melhora';
+    conv='Os instrumentos não concordam — e isso não é erro: '+pn+' no sentido de piora, enquanto '+mn+' no sentido de melhora. Os instrumentos medem dimensões diferentes, e os dois resultados podem ser verdadeiros ao mesmo tempo. Na decisão clínica, o que pesa mais é '+(RQ_NOME[dom.id]||dom.nome)+' ('+motivo+'); '+rqNomes(melhoraTs,'mostra','mostram')+' '+melhoraRec+'.';
+  }else if(pioraN>=2&&!melhoraTs.length)conv='Convergência entre instrumentos no sentido de piora: '+rqNomes(pioraTs,'aponta','apontam')+' na mesma direção.';
+  else if(melhoraN>=2&&!pioraTs.length)conv='Convergência entre instrumentos no sentido de melhora: '+rqNomes(melhoraTs,'aponta','apontam')+' na mesma direção.';
+  else if(pioraTs.length>=2)conv='Séries de um mesmo instrumento apontam no sentido de piora: '+rqNomes(pioraTs,'aponta','apontam')+'. Isso não é convergência entre instrumentos.';
+  else if(melhoraTs.length>=2)conv='Séries de um mesmo instrumento apontam no sentido de melhora: '+rqNomes(melhoraTs,'aponta','apontam')+'. Isso não é convergência entre instrumentos.';
+  else if(pioraTs.length===1&&T.length>1)conv='Um único instrumento aponta no sentido de piora ('+pioraTs[0].nome+'). Sem outro instrumento no mesmo sentido, não há como verificar convergência.';
+  else if(melhoraTs.length===1&&T.length>1)conv='Um único instrumento aponta no sentido de melhora ('+melhoraTs[0].nome+'). Sem outro instrumento no mesmo sentido, não há como verificar convergência.';
+  else conv='Não há convergência clara entre os instrumentos nas aplicações registradas.';
+  H.push('<p>'+esc(conv)+'</p>');X.push(conv);
+  n++;
+  const titLim=n+'. O que este relatório não diz';
+  H.push('<h4>'+esc(titLim)+'</h4>');X.push('',titLim);
+  let fr7='Este relatório usa apenas os escores das escalas aplicadas. Não tem entrevista, história clínica nem registros de pensamentos (RPD). Os escores são de rastreio e acompanhamento: não fecham diagnóstico nem substituem teste psicológico.';
+  if(T.some(t=>t.R.length>1))fr7+=' '+REV_;
+  H.push('<p>'+esc(fr7)+'</p>');X.push(fr7);
+  n++;
+  const titNum=n+'. Dados numéricos (para conferência)';
+  H.push('<h4>'+esc(titNum)+'</h4>');X.push('',titNum);
+  Tord.forEach(t=>{
+    const linhas=t.R.map(x=>{
+      const a=x.r.split('').map(Number),Sv=SER(t.id,a);
+      if(!Sv)return dt(x)+' — sem escore calculado';
+      if(t.series.length>1)return dt(x)+' — '+t.series.map((s,j)=>s.nome+' '+fm(Sv[j][1])+' de '+Sv[j][2]+(rqFaixaSerie(t.id,s.nome,Sv[j][1])?' ('+rqFaixaSerie(t.id,s.nome,Sv[j][1]).faixa+')':'')).join('; ');
+      const f=rqFaixa(t.id,a);
+      return dt(x)+' — '+fm(Sv[0][1])+' de '+Sv[0][2]+' ('+(f.faixa?(f.num||f.faixa):'sem faixa interpretativa cadastrada')+')';
+    });
+    const linha=t.nome+': '+linhas.join('; ')+'.';
+    H.push('<p>'+esc(linha)+'</p>');X.push(linha);
+  });
+  H.push(`<div class='np'><button id='aqc' class='sec'>Copiar relatório</button><button id='aqp' class='sec'>Imprimir relatório</button></div><p id='aqm' role='status'></p></section>`);
+  return{html:H.join(''),texto:X.join('\n')};
+}
+
 function hipLocal(G){
 const T=tendencias(G),total=G.length,fontes=T.length;
 const pioras=[],melhoras=[];
@@ -402,8 +751,9 @@ T.forEach(t=>{
 if(t.R.length<2)return;
 t.series.forEach(s=>{
 if(s.dir==='estável')return;
-H.push({titulo:(s.dir==='melhora'?'Melhora':'Piora')+' em '+s.nome+' ('+t.nome+')',
-texto:'Entre a primeira e a última aplicação, '+s.nome+' ('+t.nome+') variou de '+fm(s.f)+' para '+fm(s.l)+(s.pc===null?'':' (variação de '+(s.pc>0?'+':'')+s.pc+'%)')+', o que pode sugerir '+s.dir+' no que essa subescala mede.',
+const f0h=rqFaixa(t.id,t.R[0].r.split('').map(Number)),fLh=rqFaixa(t.id,t.R[t.R.length-1].r.split('').map(Number)),fs0h=rqFaixaSerie(t.id,s.nome,s.f),fsLh=rqFaixaSerie(t.id,s.nome,s.l),faixaTxtH=(f0h.faixa&&fLh.faixa&&f0h.faixa!==fLh.faixa)?(' (de faixa '+f0h.faixa+' para '+fLh.faixa+')'):((fs0h&&fsLh&&fs0h.faixa!==fsLh.faixa)?(' (de faixa '+fs0h.faixa+' para '+fsLh.faixa+')'):''),impH=!!faixaTxtH,grauH=impH?' importante':((f0h.faixa&&fLh.faixa)||(fs0h&&fsLh)?' leve a moderada':''),domH=s.nome==='Escore total'?(RQ_DE[t.id]||('em '+t.nome)):('em '+s.nome.toLowerCase());
+H.push({titulo:(s.dir==='melhora'?'Melhora':'Piora')+grauH+' '+domH+' ('+t.nome+')',
+texto:(s.dir==='melhora'?'Melhora':'Piora')+grauH+' '+domH+' entre a primeira e a última aplicação'+faixaTxtH+', o que pode sugerir '+s.dir+' no que essa escala mede.',
 evidencias:[citApp(t,t.R[0]),citApp(t,t.R[t.R.length-1])],
 alternativa:'A variação pode refletir erro de medida, mudança no contexto da aplicação ou fatores do momento, e não uma mudança clínica consolidada.',
 confianca:conv?'moderada':'baixa',
@@ -434,17 +784,18 @@ const limitacoes=['Esta análise não tem entrevista, história clínica nem reg
 if(total<2)limitacoes.push('Apenas uma aplicação registrada no total: não há comparação temporal.');
 if(fontes<2)limitacoes.push('Apenas uma fonte de dados (um instrumento): não há como verificar convergência entre instrumentos.');
 if(!conv)limitacoes.push('Não há convergência clara entre os instrumentos nas aplicações registradas.');
-if(!H.length){const ult=T.map(t=>{let res='';try{res=resumoCalc(t.id,t.R[t.R.length-1].r.split('').map(Number))}catch(e){}return t.nome+' em '+dt(t.R[t.R.length-1])+': '+(res||'sem resumo')}).join('; ');H.push({titulo:'Sem escores elevados nas aplicações registradas',texto:'Nenhum instrumento mostrou escore elevado na última aplicação e não houve mudança expressiva entre aplicações. Isso não descarta dificuldades clínicas: escalas de rastreio captam apenas parte do quadro.',evidencias:[ult],alternativa:'O paciente pode ter dificuldades que as escalas não captam, ou estar em um momento melhor do que o habitual.',confianca:'baixa',investigar:['O que trouxe o paciente desta vez?','Há dificuldades no dia a dia que não apareceram nas escalas?','O que mudou desde a última sessão?']})}
-H.sort((a,b)=>(/Alerta crítico/.test(a.titulo)?0:1)-(/Alerta crítico/.test(b.titulo)?0:1));
+if(!H.length){const ult=T.map(t=>{let res='';try{res=resumoCalc(t.id,t.R[t.R.length-1].r.split('').map(Number))}catch(e){}return t.nome+' em '+dt(t.R[t.R.length-1])+': '+(res||'sem resumo')}).join('; ');H.push({titulo:'Sem sinais elevados nas aplicações registradas',texto:'Nenhum instrumento mostrou sinal elevado na última aplicação e não houve mudança expressiva entre aplicações. Isso não descarta dificuldades clínicas: escalas de rastreio captam apenas parte do quadro.',evidencias:[ult],alternativa:'O paciente pode ter dificuldades que as escalas não captam, ou estar em um momento melhor do que o habitual.',confianca:'baixa',investigar:['O que trouxe o paciente desta vez?','Há dificuldades no dia a dia que não apareceram nas escalas?','O que mudou desde a última sessão?']})}
+const alAgor=new Set();T.forEach(t=>{try{if(calc(t.id,t.R[t.R.length-1].r.split('').map(Number)).al.length)alAgor.add(t.nome)}catch(e){}});
+H.sort((a,b)=>{const k=h=>/Alerta crítico/.test(h.titulo)?0:[...alAgor].some(n=>h.titulo.indexOf('('+n+')')>=0)?1:2;return k(a)-k(b)});
 const maxHip=(fontes<2||!conv)?1:4;
 const hipoteses=H.filter(h=>/Alerta crítico/.test(h.titulo)).concat(H.filter(h=>!/Alerta crítico/.test(h.titulo)).slice(0,maxHip)).slice(0,4);
 const partes=[];
 if(convP)partes.push(instP.size+' instrumentos diferentes apontam no sentido de piora');
 else if(pioras.length>=2)partes.push('séries de um mesmo instrumento apontam no sentido de piora');
-else if(pioras.length===1)partes.push('uma série aponta no sentido de piora');
+else if(pioras.length===1)partes.push(pioras[0].t.nome+' aponta no sentido de piora');
 if(convM)partes.push(instM.size+' instrumentos diferentes apontam no sentido de melhora');
 else if(melhoras.length>=2)partes.push('séries de um mesmo instrumento apontam no sentido de melhora');
-else if(melhoras.length===1)partes.push('uma série aponta no sentido de melhora');
+else if(melhoras.length===1)partes.push(melhoras[0].t.nome+' aponta no sentido de melhora');
 const nAl=T.reduce((a,t)=>a+t.alertas.length,0);
 if(nAl)partes.push('há '+nAl+' alerta(s) crítico(s) registrado(s)');
 let resumo=partes.length?('Neste conjunto de dados, '+partes.join('; ')+'. '):'Os dados disponíveis não mostram uma direção clara de mudança entre as aplicações. ';
@@ -460,11 +811,12 @@ if(R.length>1){names.forEach((nm,j)=>{const f=S[0][j][1],l=S[S.length-1][j][1],d
 h+=`<p>${esc(nm)}: de ${fm(f)} para ${fm(l)}${pc===null?'':' (variação de '+(pc>0?'+':'')+pc+'%)'}. ${(pc!==null&&Math.abs(pc)<10)||dl===0?'Estável.':mel?'Sentido de melhora.':'Sentido de piora.'}</p>`});h+=chart(R,S,names,mx)}
 else h+='<p>Uma única aplicação: sem comparação temporal.</p>';
 h+=`<table><caption>Histórico de ${SC[id].n}</caption><tr><th scope='col'>Data</th>${names.map(n=>`<th scope='col'>${esc(n)}</th>`).join('')}</tr>`+R.map((x,k)=>`<tr><th scope='row'>${dt(x)}</th>${S[k].map((y,j)=>`<td>${fm(y[1])}${k?' ('+(y[1]-S[k-1][j][1]>0?'+':'')+fm(y[1]-S[k-1][j][1])+')':''}</td>`).join('')}</tr>`).join('')+'</table></section>'});
-let aq=null;try{aq=analiseQuali(G)}catch(e){aq=null}if(aq){AQTXT=aq.texto;h+=aq.html}else{AQTXT='';h+=`<section aria-labelledby='aq-t'><h3 id='aq-t'>Análise qualitativa dos dados</h3><p>Não foi possível gerar a análise automática para este paciente.</p></section>`}h+=`<p><small>A variação percentual compara a primeira e a última aplicação e não considera erro de medida nem mudança clinicamente significativa. Interprete junto à clínica.</small></p><section id='hip'></section><button id='ih' class='sec' data-i='${i}'>Gerar hipóteses de trabalho (rascunho com IA)</button><button id='sv' class='sec' data-i='${i}'>Visão anonimizada para supervisão</button><button id='rb' data-i='${i}'>Montar relatório psicológico</button><button id='d2x' class='sec'>Fechar</button>`;
+let aq=null;try{aq=relatorioQuali(G)}catch(e){aq=null}if(aq){AQTXT=aq.texto;h+=aq.html}else{AQTXT='';h+=`<section aria-labelledby='aq-t'><h3 id='aq-t'>Relatório qualitativo</h3><p>Não foi possível gerar o relatório automático para este paciente.</p></section>`}h+=`<p><small>A variação percentual compara a primeira e a última aplicação e não considera erro de medida nem mudança clinicamente significativa. Interprete junto à clínica.</small></p><section id='hip'></section><button id='ih' class='sec' data-i='${i}'>Gerar hipóteses de trabalho (rascunho com IA)</button><button id='sv' class='sec' data-i='${i}'>Visão anonimizada para supervisão</button><button id='rb' data-i='${i}'>Montar relatório psicológico</button><button id='d2x' class='sec'>Fechar</button>`;
 d.innerHTML=h;d.showModal();$('#d2t').focus()}
 function rel(i){const G=grupo(i),p=G[0],d=dlg(),ids=[...new Set(G.map(x=>x.s))];
 const proc=G.map(x=>`- ${SC[x.s].n} (${SC[x.s].t}), aplicada em ${dt(x)}`).join('\n'),res=G.map(x=>{const s=SER(x.s,x.r.split('').map(Number));return `- ${SC[x.s].n} em ${dt(x)}: `+(s?s.map(y=>y[0]+' '+fm(y[1])+' de '+y[2]).join('; '):'ver relatório individual')}).join('\n');
-const F=[['1. Identificação',`Nome: ${p.n}\nIdade: ${p.a} anos\nData de emissão: ${new Date().toLocaleDateString('pt-BR')}`],['2. Descrição da demanda',''],['3. Procedimento (instrumentos utilizados)',proc+'\nInstrumentos de autorrelato aplicados para rastreio e acompanhamento; não substituem entrevista clínica.'],['4. Análise',`Resultados:\n${res}\n\n(Redija aqui a análise técnica integrando resultados, entrevista e observação clínica.)`],...(HV.i===i&&HV.t?[['Hipóteses de trabalho (rascunho validado pelo psicólogo; não constitui diagnóstico)',HV.t]]:[]),['5. Conclusão',''],['Referências dos instrumentos',ids.map(x=>'- '+(REF[x]||SC[x].n)).join('\n')],['Profissional','Nome:\nCRP:\nLocal e data:']];
+let _aq4='';try{const _aq=relatorioQuali(G);if(_aq)_aq4=_aq.texto}catch(e){}
+const F=[['1. Identificação',`Nome: ${p.n}\nIdade: ${p.a} anos\nData de emissão: ${new Date().toLocaleDateString('pt-BR')}`],['2. Descrição da demanda',''],['3. Procedimento (instrumentos utilizados)',proc+'\nInstrumentos de autorrelato aplicados para rastreio e acompanhamento; não substituem entrevista clínica.'],['4. Análise',`Resultados:\n${res}\n\n`+(_aq4||'(Redija aqui a análise técnica integrando resultados, entrevista e observação clínica.)')],...(HV.i===i&&HV.t?[['Hipóteses de trabalho (rascunho validado pelo psicólogo; não constitui diagnóstico)',HV.t]]:[]),['5. Conclusão',''],['Referências dos instrumentos',ids.map(x=>'- '+(REF[x]||SC[x].n)).join('\n')],['Profissional','Nome:\nCRP:\nLocal e data:']];
 d.innerHTML=`<h2 id='d2t' tabindex='-1'>Relatório psicológico (rascunho editável)</h2><section aria-label='Sumário executivo'><p>Estrutura baseada na Resolução CFP nº 06/2019. Preencha a demanda, a análise e a conclusão. Cada campo é editável; apague o que não for usar.</p></section>`+F.map((f,k)=>`<label for='rf${k}'>${f[0]}</label><textarea id='rf${k}' rows='${f[1].split('\n').length+2}' data-l='${f[0]}'>${esc(f[1])}</textarea>`).join('')+`<div class='np'><button id='rc'>Copiar texto</button><button id='rp' class='sec'>Imprimir ou salvar em PDF</button><button id='d2x' class='sec'>Fechar</button></div><p id='d2m' role='status'></p>`;$('#d2t').focus()}
 const txtR=()=>['RELATÓRIO PSICOLÓGICO'].concat([...$('#dg2').querySelectorAll('textarea')].map(x=>x.dataset.l+'\n'+x.value.trim())).join('\n\n')+'\n\nEstrutura baseada na Resolução CFP nº 06/2019. Documento sujeito à revisão e assinatura do psicólogo responsável.';
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=t=>{const o=$('#d2m');if(o)o.textContent=t;say(t)};
@@ -511,7 +863,7 @@ if(b.dataset.bp){document.querySelectorAll('.bcx').forEach(c=>{c.checked=b.datas
 if(b.id==='btg'){const ids=[...document.querySelectorAll('.bcx:checked')].map(c=>c.value),o=$('#out'),c=LS.g('rp-cfg',{});let tel=(c.t||'').replace(/\D/g,'');const bad=m=>{o.innerHTML=`<div class='alert' role='alert'>${m}</div>`;say(m)};
 if(ids.length<2)return bad('Marque pelo menos duas escalas.');if(tel.length<10)return bad('Informe o seu WhatsApp com DDD nas configurações.');if(tel.length<=11)tel='55'+tel;
 const tk=Math.random().toString(36).slice(2,8),link=(emitir(tk),(c.u||BASEURL())+'#bat-'+tk+'-'+ids.join('-')+'-'+tel+(cfgCod()?'-'+cfgCod():'')),min=Math.max(3,Math.round(ids.reduce((s,x)=>s+SC[x].i.length,0)/4)),msg=`Olá! Segue o link para responder a ${ids.length} escalas em sequência (${ids.map(x=>SC[x].n).join(', ')}). Leva cerca de ${min} minutos, pode ser feito no celular e não precisa de cadastro:\n${link}\nAo terminar, toque em Concluir e Enviar${cfgCod()?'':' e depois em Enviar pelo WhatsApp'}. Suas respostas são sigilosas.`;
-o.innerHTML=`<div class='card'><h3>Mensagem pronta: bateria</h3><p>${cfgCod()?'Este link envia as respostas direto para o seu painel.':'Atenção: este link NÃO tem envio automático (a nuvem não está configurada neste navegador). Configure em Configurações e gere o link de novo.'}</p><label for='mm'>Mensagem</label><textarea id='mm' readonly rows='8'>${esc(msg)}</textarea><button id='cp'>Copiar mensagem</button><a class='btn sec' href='https://wa.me/?text=${encodeURIComponent(msg)}' target='_blank' rel='noopener'>Abrir no WhatsApp</a></div>`;cpy(msg)}});
+o.innerHTML=`<div class='card'><h3>Mensagem pronta: bateria</h3><p>${cfgCod()?'Este link envia as respostas direto para o seu painel.':'Atenção: este link NÃO tem envio automático (a nuvem não está configurada neste navegador). Configure em Configurações e gere o link de novo.'}</p><label for='mm'>Mensagem</label><textarea id='mm' readonly rows='8'>${esc(msg)}</textarea><button id='wa'>Abrir no WhatsApp e escolher o contato</button><button id='cp' class='sec'>Copiar mensagem</button></div>`;say(MSG_PRONTA)}});
 
 /* ===== HIPÓTESES COM IA (RASCUNHO) ===== */
 let HV={},HVL=[];
@@ -532,8 +884,8 @@ catch(e){try{renderHip(hipLocal(G),'local',dados)}catch(e2){c.innerHTML=`<div cl
 finally{btn.removeAttribute('aria-busy')}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.id==='ih')return hip(+b.dataset.i,b);
-if(b.id==='aqc'){const m=$('#aqm');const ok=()=>{if(m)m.textContent='Análise copiada.';say('Análise copiada.')};const fail=()=>{if(m)m.textContent='Não foi possível copiar. Use Imprimir análise.';say('Não foi possível copiar.')};try{navigator.clipboard.writeText(AQTXT).then(ok,fail)}catch(x){fail()}return}
-if(b.id==='aqp'){$('#prt').textContent=AQTXT;try{window.print()}catch(x){say('A impressão não está disponível aqui. Use Copiar análise.')}return}
+if(b.id==='aqc'){const m=$('#aqm');const ok=()=>{if(m)m.textContent='Relatório copiado.';say('Relatório copiado.')};const fail=()=>{if(m)m.textContent='Não foi possível copiar. Use Imprimir relatório.';say('Não foi possível copiar.')};try{navigator.clipboard.writeText(AQTXT).then(ok,fail)}catch(x){fail()}return}
+if(b.id==='aqp'){$('#prt').textContent=AQTXT;try{window.print()}catch(x){say('A impressão não está disponível aqui. Use Copiar relatório.')}return}
 if(b.dataset.hx!==undefined){const a=$('#hp'+b.dataset.hx);if(a)a.remove();say('Hipótese excluída');const n=document.querySelector('#hh');if(n)n.focus();return}
 if(b.id==='hs'){const o=[...document.querySelectorAll('.hvx:checked')].map(c=>{const k=c.id.slice(2);return '- '+$('#hp'+k).querySelector('h4').textContent.replace(/^\d+\.\s*/,'')+': '+$('#ht'+k).value.trim()});const m=$('#hm');
 if(!o.length){m.textContent='Nenhuma hipótese foi marcada como validada.';say(m.textContent);return}
@@ -936,8 +1288,15 @@ const msgErro=(nome,e)=>{const m=e&&e.message;return nome+': '+(m==='scan'?'este
 const escA2=x=>esc(x).replace(/'/g,'&#39;');
 function listaDocs(){const o=$('#docs');if(!o)return;o.innerHTML=DOCS.map((d,i)=>`<li class='card'><p><b>${esc(d.nome)}</b> (${d.t.length} caracteres)${esc(d.aviso||'')}</p><button type='button' class='sec' data-dv='${i}' aria-label='Ver o texto de ${escA2(d.nome)} no campo'>Ver o texto no campo</button><button type='button' class='sec' data-dr='${i}' aria-label='Remover ${escA2(d.nome)} da lista'>Remover</button></li>`).join('')||'<li>Nenhum documento carregado.</li>'}
 document.addEventListener('change',async e=>{if(e.target.id!=='if')return;const fs=[...e.target.files];if(!fs.length)return;let ok=0;const erros=[];
-for(const f of fs){try{const r=await lerArquivo(f);if(!r.t||r.t.trim().length<5)throw new Error('vazio');DOCS.push({nome:f.name,t:r.t,aviso:r.aviso});ok++}catch(x){erros.push(msgErro(f.name,x))}}
-listaDocs();if(ok===1&&DOCS.length===1)$('#ig').value=DOCS[0].t;imsg((ok?ok+' documento(s) carregado(s). ':'')+(erros.length?'Problemas: '+erros.join(' '):'Escolha agora como inserir: como escala ou teste, ou como material de psicoeducação.'));try{e.target.value=''}catch(x){}});
+const prog=$('#up-prog'),stEl=$('#up-st'),tinhaDocs=DOCS.length;
+if(prog){prog.hidden=false;prog.max=fs.length;prog.value=0}
+if(stEl)stEl.textContent='Lendo '+fs.length+' arquivo(s)…';
+for(let i=0;i<fs.length;i++){const f=fs[i];try{const r=await lerArquivo(f);if(!r.t||r.t.trim().length<5)throw new Error('vazio');DOCS.push({nome:f.name,t:r.t,aviso:r.aviso});ok++}catch(x){erros.push(msgErro(f.name,x))}
+if(prog)prog.value=i+1;if(stEl)stEl.textContent='Lendo '+(i+1)+' de '+fs.length+' arquivo(s)…'}
+listaDocs();if(ok&&!tinhaDocs)$('#ig').value=DOCS[DOCS.length-ok].t;
+const fim=(ok?ok+' documento(s) carregado(s). ':'')+(erros.length?'Problemas: '+erros.join(' '):'Escolha agora como inserir: como escala ou teste, ou como material de psicoeducação.');
+if(stEl)stEl.textContent=fim;if(prog)prog.hidden=true;
+imsg(fim);try{e.target.value=''}catch(x){}});
 const nomeSemExt=n=>n.replace(/\.[^.]+$/,'');
 function proxima(msg){if(FILAESC.length){const x=FILAESC.shift();FILAINFO='Escala '+(TOTALFILA-FILAESC.length)+' de '+TOTALFILA+' ('+x.n+')';rev(x.d);imsg(msg+' Próxima: '+FILAINFO+'.')}else{FILAINFO='';$('#rvw').innerHTML='';imsg(msg)}}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
@@ -1477,7 +1836,13 @@ $('#pc').onclick=()=>{try{navigator.clipboard.writeText(msg).then(()=>{$('#pm').
 
 /* ===== FLUXO DO PACIENTE: MATERIAL DE PSICOEDUCAÇÃO ===== */
 const MATREAD={geral:'Leia com calma. Este material é psicoeducativo: ajuda a entender o tema e a praticar no seu ritmo. Ele não substitui as sessões nem faz diagnóstico. Se tiver exercícios, você poderá respondê-los aqui mesmo, uma pergunta por vez, e as respostas irão direto ao seu psicólogo.'};
-function mPatient(){const parts=parseHashX(),mk=parts[1],tok=parts[2],tel=parts[3];const G=GEN[mk];if(!G){app.innerHTML='<main><p role="alert">Material não encontrado. Peça um novo link ao seu psicólogo.</p></main>';return}
+function mPatient(){const parts=parseHashX(),mk=parts[1];
+if(mk==='livre'){const tokL=parts[2],telL=parts[3];let defL=null;try{defL=b64d(parts.slice(4).join('-'))}catch(e){}
+if(!defL||!defL.t){app.innerHTML='<main><p role="alert">Material não encontrado. Peça um novo link ao seu psicólogo.</p></main>';return}
+const sesL=(()=>{let d=telProf();return d&&d===telL})();
+app.innerHTML=`<header><h1>${esc(defL.t)}</h1>${sesL?`<p class='np'><a href='#'>Voltar ao painel</a></p>`:''}</header><main><h2 id='mt' tabindex='-1'>Material para você</h2><p>Leia com calma. Este material é psicoeducativo: ajuda a entender o tema e a praticar no seu ritmo. Ele não substitui as sessões nem faz diagnóstico.</p><div style='white-space:pre-wrap'>${esc(defL.x||'')}</div><div class='qnav'><button id='mpl'>Imprimir / Salvar em PDF</button></div></main>`;
+$('#mt').focus();$('#mpl').onclick=()=>printTxt(defL.t+'\n\n'+(defL.x||''));return}
+const tok=parts[2],tel=parts[3];const G=GEN[mk];if(!G){app.innerHTML='<main><p role="alert">Material não encontrado. Peça um novo link ao seu psicólogo.</p></main>';return}
 const key='rp-mm-'+tok;let st=LS.g(key,{p:0,k:0,a:[],n:'',w:''});const sv=()=>LS.s(key,st);
 const ses=(()=>{let d=telProf();return d&&d===tel})();
 const head=`<header><h1>${esc(G.n)}</h1>${ses?`<p class='np'><a href='#'>Voltar ao painel</a></p>`:''}</header>`;
@@ -1568,7 +1933,7 @@ const def={id:q.id,titulo:q.titulo,desc:q.desc,perguntas:q.perguntas};
 const link=(c.u||BASEURL())+'#q-'+tok+'-'+tel+'-'+b64e(def)+(cfgCod()?'-'+cfgCod():'');
 const tpl=CFG2().msgQuest||'Olá! Segue o link para responder ao questionário {titulo}. Pode ser feito no celular e não precisa de cadastro:\n{link}\nSuas respostas são sigilosas.';
 const msg=tpl.replace('{titulo}',q.titulo).replace('{link}',link);
-out.innerHTML=`<div class='card'><h3>Mensagem pronta: ${esc(q.titulo)}</h3><p>${cfgCod()?'Este link envia as respostas direto para o seu painel (nuvem ativa).':'Atenção: sem nuvem configurada, o paciente precisará tocar em "Enviar pelo WhatsApp" ao final.'}</p><label for='qmm'>Mensagem</label><textarea id='qmm' readonly rows='7'>${esc(msg)}</textarea><button data-copy='qmm'>Copiar mensagem</button> <a class='btn sec' href='https://wa.me/?text=${encodeURIComponent(msg)}' target='_blank' rel='noopener'>Abrir no WhatsApp</a></div>`}
+out.innerHTML=`<div class='card'><h3>Mensagem pronta: ${esc(q.titulo)}</h3><p>${cfgCod()?'Este link envia as respostas direto para o seu painel (nuvem ativa).':'Atenção: sem nuvem configurada, o paciente precisará tocar em "Enviar pelo WhatsApp" ao final.'}</p><label for='qmm'>Mensagem</label><textarea id='qmm' readonly rows='7'>${esc(msg)}</textarea><button data-wa='qmm'>Abrir no WhatsApp e escolher o contato</button> <button data-copy='qmm' class='sec'>Copiar mensagem</button></div>`;say(MSG_PRONTA)}
 function ctrPanelHTML(){return `<h2>Contratos e Documentos</h2>
 <p>Modelos originais e editáveis. Preencha os campos, gere o texto, revise no campo final e salve o rascunho neste aparelho, copie, imprima ou baixe o arquivo.</p>
 <p>Como usar na primeira sessão: entregue primeiro a <strong>Leitura para o paciente — Termo de esclarecimento</strong> (linguagem simples: o que é a terapia, sigilo e seus limites, comprometimento e como encerrar), depois colha a assinatura no <strong>Consentimento informado para psicoterapia</strong> e no contrato do caso (adulto, online, casais ou criança/adolescente). Os quatro contratos já trazem as cláusulas de comprometimento e regularidade, de ausência de garantia de resultados e as referências às normas do CFP.</p>
@@ -1691,7 +2056,7 @@ const pn3=$('#pn3');if(pn3&&!$('#dz')){const dz=document.createElement('div');dz
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
 dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');const inp=$('#if');if(!inp||!e.dataTransfer.files.length)return;const dt=new DataTransfer();[...e.dataTransfer.files].forEach(f=>dt.items.add(f));inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}));$('#up-st').textContent='Lendo '+e.dataTransfer.files.length+' arquivo(s)…'});
 const note=document.createElement('p');note.innerHTML='O texto extraído aparece no campo <b>Texto</b> abaixo como <b>prévia editável</b> — confira antes de inserir. PDF escaneado (imagem) não tem texto: faça OCR (Google Drive/Adobe Scan) ou cole o texto. O leitor de PDF agora é carregado sob demanda (arquivo mais leve); na primeira leitura de PDF é preciso internet.';const igl=pn3.querySelector('label[for="ig"]');igl.parentNode.insertBefore(note,igl);
-const qb=document.createElement('button');qb.id='iqst';qb.className='sec';qb.textContent='Criar QUESTIONÁRIO a partir do texto acima';qb.onclick=()=>{const txt=$('#ig').value.trim();if(txt.length<5){imsg('Cole ou carregue um texto primeiro.');return}const qs=parseLista(txt);if(!qs.length){imsg('Não encontrei perguntas no texto. Veja o formato na aba Questionários.');return}const L=QUESTS();const nq={id:qid(),titulo:'Questionário importado '+new Date().toLocaleDateString('pt-BR'),desc:'',perguntas:qs};L.push(nq);saveQuests(L);imsg('Questionário criado com '+qs.length+' pergunta(s). Abra a aba Questionários para revisar, editar e gerar o link.');say('Questionário criado.')};const fs=pn3.querySelector('fieldset');if(fs)fs.appendChild(qb)}
+const qb=document.createElement('button');qb.id='iqst';qb.className='sec';qb.textContent='Criar QUESTIONÁRIO a partir do texto acima';qb.onclick=()=>{const txt=$('#ig').value.trim();if(txt.length<5){imsg('Cole ou carregue um texto primeiro.');return}const qs=parseLista(txt);if(!qs.length){imsg('Não encontrei perguntas no texto. Veja o formato na aba Questionários.');return}const L=QUESTS();const nq={id:qid(),titulo:'Questionário importado '+new Date().toLocaleDateString('pt-BR'),desc:'',perguntas:qs};L.push(nq);saveQuests(L);renderQuests();imsg('Questionário criado com '+qs.length+' pergunta(s). Abra a aba Questionários para revisar, editar e gerar o link.');say('Questionário criado.')};const fs=pn3.querySelector('fieldset');if(fs)fs.appendChild(qb)}
 /* Configurações ampliadas */
 const pn4=$('#pn4');if(pn4&&!$('#cfgx')){const div=document.createElement('div');div.innerHTML=configExtraHTML();pn4.appendChild(div);wireConfig()}
 EDITQ={id:null,titulo:'',desc:'',perguntas:[]};renderBuilder();renderQuests();renderCtrFields();renderReab();
@@ -1732,7 +2097,8 @@ if(b.dataset.mlink){const k=b.dataset.mlink,tel=telProf(),out=$('#mout');if(!tel
 const tok=Math.random().toString(36).slice(2,8);emitir(tok);const c=LS.g('rp-cfg',{});const link=(c.u||BASEURL())+'#m-'+k+'-'+tok+'-'+tel+(cfgCod()?'-'+cfgCod():'');
 const tpl=CFG2().msgMat||'Olá! Segue um material para você ler e, se quiser, responder ao exercício: {titulo}\n{link}';
 const msg=tpl.replace('{titulo}',GEN[k].n).replace('{link}',link);
-out.innerHTML=`<div class='card'><h3>Mensagem pronta: ${esc(GEN[k].n)}</h3><p>${cfgCod()?'As respostas voltam direto ao seu painel (nuvem ativa).':'Sem nuvem: o paciente enviará o resultado pelo WhatsApp ao final.'}</p><label for='mmm'>Mensagem</label><textarea id='mmm' readonly rows='6'>${esc(msg)}</textarea><button data-copy='mmm'>Copiar mensagem</button> <a class='btn sec' href='https://wa.me/?text=${encodeURIComponent(msg)}' target='_blank' rel='noopener'>Abrir no WhatsApp</a></div>`;return}
+out.innerHTML=`<div class='card'><h3>Mensagem pronta: ${esc(GEN[k].n)}</h3><p>${cfgCod()?'As respostas voltam direto ao seu painel (nuvem ativa).':'Sem nuvem: o paciente enviará o resultado pelo WhatsApp ao final.'}</p><label for='mmm'>Mensagem</label><textarea id='mmm' readonly rows='6'>${esc(msg)}</textarea><button data-wa='mmm'>Abrir no WhatsApp e escolher o contato</button> <button data-copy='mmm' class='sec'>Copiar mensagem</button></div>`;say(MSG_PRONTA);return}
+if(b.dataset.wa){const t=$('#'+b.dataset.wa);if(t)waOpen(t.value);return}
 if(b.dataset.copy){const t=$('#'+b.dataset.copy);if(t){try{navigator.clipboard.writeText(t.value).then(()=>say('Mensagem copiada.'),()=>say('Não foi possível copiar.'))}catch(x){say('Não foi possível copiar.')}}return}
 if(b.id==='m-impb'){const m=$('#m-imp').value.match(/RM:([A-Za-z0-9+/=]+)/);if(!m){say('Código RM: não encontrado.');return}try{const p=b64d(m[1]);const L=LS.g('rp-matresp',[]);L.push({t:'imp'+Date.now(),mat:p.mat,titulo:p.titulo,n:'(importado via WhatsApp)',a:'',w:'',d:new Date().toISOString(),respostas:p.itens});LS.s('rp-matresp',L);$('#m-imp').value='';renderMatResp();say('Resposta de material importada.')}catch(x){say('Código inválido.')}return}
 if(b.dataset.mrdel!==undefined){const L=LS.g('rp-matresp',[]);L.splice(+b.dataset.mrdel,1);LS.s('rp-matresp',L);renderMatResp();return}
@@ -1871,7 +2237,7 @@ const tok=Math.random().toString(36).slice(2,8);emitir(tok);
 const c=LS.g('rp-cfg',{});const def={titulo:CTR[k].n,texto};
 const link=(c.u||BASEURL())+'#a-'+tok+'-'+tel+'-'+b64e(def)+(cfgCod()?'-'+cfgCod():'');
 const msg=`Olá! Segue o link para você ler e assinar o documento "${CTR[k].n}":\n${link}\nÉ só abrir no celular, ler com calma, marcar "Li e concordo" e digitar seu nome completo para assinar. Não precisa de cadastro.`;
-out.innerHTML=`<div class='card'><h3>Mensagem pronta: assinatura de ${esc(CTR[k].n)}</h3><p>${cfgCod()?'A assinatura volta direto para o seu painel, na lista "Contratos assinados recebidos" abaixo (nuvem ativa).':'Atenção: sem nuvem configurada neste navegador, ao assinar o paciente precisará tocar em "Enviar pelo WhatsApp" e você importa o código RA: aqui na aba Contratos.'}</p><label for='smm'>Mensagem</label><textarea id='smm' readonly rows='7'>${esc(msg)}</textarea><button data-copy='smm'>Copiar mensagem</button> <a class='btn sec' href='https://wa.me/?text=${encodeURIComponent(msg)}' target='_blank' rel='noopener'>Abrir no WhatsApp</a></div>`;say('Link de assinatura gerado.')}
+out.innerHTML=`<div class='card'><h3>Mensagem pronta: assinatura de ${esc(CTR[k].n)}</h3><p>${cfgCod()?'A assinatura volta direto para o seu painel, na lista "Contratos assinados recebidos" abaixo (nuvem ativa).':'Atenção: sem nuvem configurada neste navegador, ao assinar o paciente precisará tocar em "Enviar pelo WhatsApp" e você importa o código RA: aqui na aba Contratos.'}</p><label for='smm'>Mensagem</label><textarea id='smm' readonly rows='7'>${esc(msg)}</textarea><button data-wa='smm'>Abrir no WhatsApp e escolher o contato</button> <button data-copy='smm' class='sec'>Copiar mensagem</button></div>`;say('Link de assinatura gerado. Toque em "Abrir no WhatsApp e escolher o contato".')}
 async function puxarAssin(){const c=CL();if(!c.url||!c.key||(!c.pro&&!authValido()))return 0;try{const{rows,H}=await getRowsProf(c,'?importado=eq.false&escala=eq.assin&select=*&order=criado_em');if(!H)return 0;const em=LS.g('rp-emitidos',[]);let n=0;const ok=[];
 for(const w of rows){if(!em.includes(w.token))continue;try{const p=b64d(w.respostas);const L=ASSIN();if(!L.some(x=>x.t===w.token)){L.push({t:w.token,titulo:p.titulo||'Documento',n:w.nome||p.nome||'',d:w.concluido_em,texto:p.texto||''});LS.s('rp-assinados',L)}ok.push(w.id);n++}catch(e){}}
 if(ok.length)await patchImportado(c,H,ok);
@@ -2010,6 +2376,138 @@ const _enhBk=enhance;enhance=function(){_enhBk();try{if(authValido()&&CFG2().bkn
 /* Gatilho automático: toda gravação ou remoção de uma chave de dados agenda o backup */
 const _LSsBk=LS.s;LS.s=function(k,v){_LSsBk(k,v);if(BK_KEYS.indexOf(k)>=0)agendarBackupNuvem()};
 const _LSrBk=LS.r;LS.r=function(k){_LSrBk(k);if(BK_KEYS.indexOf(k)>=0)agendarBackupNuvem()};
+
+/* ===== REORGANIZAÇÃO 2026.12.07: abas acessíveis + Configurações reorganizada =====
+   Camada final, só de apresentação/navegação: não muda nenhum cálculo, envio ou
+   armazenamento. (1) Abas na ordem de uso, com setas do teclado (padrão WAI-ARIA),
+   roving tabindex e foco levado ao título do painel ao trocar de aba; os painéis
+   novos ganham aria-labelledby. (2) Configurações: lista "Ir para" no topo, cada
+   seção com id e título navegável (h3, mantendo a legend), ordem por frequência,
+   "Assistente da nuvem" unido a "Sincronização em nuvem", salvamento automático
+   ao sair do campo nas seções ampliadas e botão de salvar também no topo. */
+const styleReorg=document.createElement('style');styleReorg.textContent=
+'[role=tablist]{flex-wrap:wrap;overflow-x:visible}'
++'[role=tab]{min-height:48px}'
++'[role=tab][aria-selected="true"]{font-weight:800;text-decoration:underline;text-underline-offset:5px;border-bottom-width:5px;box-shadow:inset 0 -3px 0 var(--pri)}'
++'select{font:inherit;color:inherit;min-height:48px;padding:10px;border:2px solid var(--bd);border-radius:8px;background:var(--bg);box-sizing:border-box;max-width:100%}'
++'fieldset.cfg-sec{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:18px;margin:20px 0}'
++'fieldset.cfg-sec>legend{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}'
++'.cfg-h{font-size:1.35rem;line-height:1.3;margin:.1em 0 .5em}'
++'.cfg-h:focus-visible{outline:4px solid #ffb000;outline-offset:2px}'
++'.irpara{border:2px solid var(--bd);border-radius:14px;padding:14px 18px;margin:16px 0;background:var(--card)}'
++'.irpara h3{font-size:1.2rem;margin:.1em 0 .4em}'
++'.irpara ul{display:flex;flex-wrap:wrap;gap:8px;margin:0}'
++'.irpara a{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;border:2px solid var(--pri);border-radius:10px;color:var(--pri);font-weight:700;text-decoration:none;background:var(--bg)}'
++'.irpara a:focus-visible{outline:4px solid #ffb000;outline-offset:2px}'
++'.cfg-savebar{margin:16px 0}'
++'[role=tabpanel]>h2:focus-visible{outline:4px solid #ffb000;outline-offset:2px}';
+document.head.appendChild(styleReorg);
+
+/* Troca de aba: mantém o comportamento original e acrescenta roving tabindex
+   e foco no título do painel (exceto quando a troca vem das setas do teclado,
+   caso em que o foco fica na própria aba, como manda o padrão de abas). */
+const _tabReorg=tab;tab=function(b){_tabReorg(b);
+document.querySelectorAll('[role=tab]').forEach(t=>{t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1});
+if(window.__tabStay){window.__tabStay=false;b.focus();return}
+const p=document.getElementById(b.getAttribute('aria-controls'));
+if(p){const h=p.querySelector('h2');if(h){if(!h.id)h.id=p.id+'-h';h.setAttribute('tabindex','-1');h.focus()}}};
+if(!window.__tabKeys){window.__tabKeys=1;
+document.addEventListener('keydown',e=>{
+const t=e.target;if(!t||!t.getAttribute||t.getAttribute('role')!=='tab')return;
+const tabs=[...document.querySelectorAll('[role=tab]')];const i=tabs.indexOf(t);if(i<0)return;
+let n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+else if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+else if(e.key==='Home')n=tabs[0];
+else if(e.key==='End')n=tabs[tabs.length-1];
+if(n){e.preventDefault();window.__tabStay=true;tab(n)}})}
+
+/* Salvamento automático das seções ampliadas ao sair do campo (change),
+   reaproveitando o botão/salvamento que já existe. */
+if(!window.__cfgAuto){window.__cfgAuto=1;
+document.addEventListener('change',e=>{const el=e.target;if(!el||!el.id)return;
+const ids=['pf-nome','pf-crp','pf-end','pf-tel','pf-email','bk-dias','rp-quali','rp-rodape','rp-ass','msg-q','msg-m','cfg-ump'];
+if(ids.indexOf(el.id)>=0||(el.hasAttribute&&el.hasAttribute('data-area'))){const s=document.querySelector('#cfgx-save');if(s)s.click()}})}
+
+function reorgTabs(){
+const tl=document.querySelector('[role=tablist]');if(!tl)return;
+const ordem=['tab0','tab2','tab1','tab-qst','tab-ctr','tab3','tab-sim','tab-sono','tab-neuro','tab4'];
+const mapa={};tl.querySelectorAll('[role=tab]').forEach(t=>{mapa[t.id]=t});
+ordem.forEach(id=>{if(mapa[id])tl.appendChild(mapa[id])});
+if(mapa['tab-sim'])mapa['tab-sim'].textContent='Simulações (treino)';
+[['pn-sim','tab-sim'],['pn-qst','tab-qst'],['pn-ctr','tab-ctr'],['pn-sono','tab-sono'],['pn-neuro','tab-neuro']].forEach(function(par){
+const p=document.getElementById(par[0]);if(p)p.setAttribute('aria-labelledby',par[1])});
+document.querySelectorAll('[role=tabpanel]').forEach(p=>{const h=p.querySelector('h2');
+if(h){if(!h.id)h.id=p.id+'-h';h.setAttribute('tabindex','-1')}});
+const simH=document.querySelector('#pn-sim h2');if(simH)simH.textContent='Simulações (treino)';
+document.querySelectorAll('[role=tab]').forEach(t=>{t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1})}
+
+function reorgConfig(){
+const pn4=document.getElementById('pn4');if(!pn4||pn4.dataset.reorg)return;
+const porLegenda=function(txt){const fs=[...pn4.querySelectorAll('fieldset')];
+return fs.find(f=>{const l=f.querySelector('legend');return l&&l.textContent.trim().indexOf(txt)===0})||null};
+const fsEnvio=porLegenda('Configurações de envio'),fsLogin=porLegenda('Login do painel'),
+fsSync=porLegenda('Sincronização em nuvem'),fsAssist=porLegenda('Assistente da nuvem'),
+fsBackup=porLegenda('Backup'),fsPerfil=porLegenda('Perfil profissional'),
+fsRel=porLegenda('Relatórios'),fsMsg=porLegenda('Mensagens de WhatsApp'),
+fsVisao=porLegenda('Visão do paciente'),fsSeg=porLegenda('Segurança e privacidade'),
+fsTema=porLegenda('Tema'),fsTam=porLegenda('Tamanho do texto');
+if(!fsEnvio||!fsSync)return;
+/* Unir o assistente (guia) com os campos da nuvem, numa seção só: guia em cima, campos embaixo. */
+if(fsAssist){
+const legS=fsSync.querySelector('legend');if(legS)legS.textContent='Nuvem (Supabase)';
+const ref=legS?legS.nextSibling:fsSync.firstChild;
+const hGuia=document.createElement('h4');hGuia.textContent='Passo a passo para ativar a nuvem';
+fsSync.insertBefore(hGuia,ref);
+[...fsAssist.childNodes].forEach(n=>{if(n.nodeType===1&&n.tagName==='LEGEND')return;
+if(n.nodeType===1&&n.tagName==='P'){
+if(n.textContent.indexOf('Os campos da nuvem')>=0)n.textContent='Os campos da nuvem (URL, chaves) e o botão "Testar conexão" ficam logo abaixo, nesta mesma seção.';
+else if(n.textContent.indexOf('Login (recomendado)')>=0)n.innerHTML='<b>Login (recomendado):</b> na seção "Login do painel" desta aba, você cria sua conta uma única vez (usuário no Supabase + SQL do login) e passa a entrar com e-mail e senha. A chave do profissional acima continua funcionando como alternativa enquanto você testa o login.'}
+fsSync.insertBefore(n,ref)});
+const hCampos=document.createElement('h4');hCampos.textContent='Campos da nuvem';
+fsSync.insertBefore(hCampos,ref);
+fsAssist.remove()}
+/* Ids, títulos navegáveis e ordem por frequência de uso. */
+const secoes=[
+[fsEnvio,'cfg-envio','Configurações de envio'],
+[fsLogin,'cfg-login','Login do painel'],
+[fsSync,'cfg-nuvem','Nuvem (Supabase)'],
+[fsBackup,'cfg-backup','Backup'],
+[fsPerfil,'cfg-perfil','Perfil profissional'],
+[fsRel,'cfg-relatorios','Relatórios'],
+[fsMsg,'cfg-mensagens','Mensagens de WhatsApp'],
+[fsVisao,'cfg-visao','Visão do paciente e catálogo'],
+[fsSeg,'cfg-seguranca','Segurança e privacidade'],
+[fsTema,'cfg-tema','Tema'],
+[fsTam,'cfg-texto','Tamanho do texto']];
+secoes.forEach(function(s){const fs=s[0];if(!fs)return;fs.id=s[1];fs.classList.add('cfg-sec');
+if(!fs.querySelector('h3.cfg-h')){const h=document.createElement('h3');h.className='cfg-h';h.id=s[1]+'-h';h.setAttribute('tabindex','-1');h.textContent=s[2];
+const leg=fs.querySelector('legend');if(leg)leg.after(h);else fs.prepend(h)}});
+/* Lista "Ir para" e salvar no topo. */
+const h2=pn4.querySelector('h2'),vp=h2?h2.nextElementSibling:null;
+const nav=document.createElement('nav');nav.className='irpara';nav.setAttribute('aria-label','Ir para uma seção de Configurações');
+nav.innerHTML='<h3>Ir para</h3><ul>'+secoes.filter(s=>s[0]).map(s=>'<li><a href="#'+s[1]+'" data-cfggo="'+s[1]+'">'+s[2]+'</a></li>').join('')+'</ul>';
+const saveTop=document.createElement('div');saveTop.className='cfg-savebar';
+saveTop.innerHTML='<button type="button" id="cfgx-save-top">Salvar configurações ampliadas</button>'
++'<p>As seções de envio e da nuvem salvam sozinhas enquanto você digita. Nas demais seções ampliadas, as alterações salvam automaticamente ao sair do campo; se preferir, toque em Salvar.</p>'
++'<div id="cfgx-st-top" role="status" aria-live="polite"></div>';
+if(vp){vp.after(nav);nav.after(saveTop)}else{pn4.prepend(saveTop);pn4.prepend(nav)}
+nav.addEventListener('click',e=>{const a=e.target.closest('a[data-cfggo]');if(!a)return;e.preventDefault();
+const fs=document.getElementById(a.dataset.cfggo);if(!fs)return;const h=fs.querySelector('h3.cfg-h');
+if(h){h.focus();h.scrollIntoView()}else{fs.scrollIntoView()}});
+saveTop.querySelector('#cfgx-save-top').onclick=function(){const s=document.querySelector('#cfgx-save');if(s)s.click();
+const st=document.querySelector('#cfgx-st-top');if(st)st.textContent='Configurações salvas.'};
+/* Reordenar: modo da nuvem em cima, seções na nova ordem, salvar no fim. */
+const cfgSec=pn4.querySelector('section[aria-labelledby="cfgx"]');
+const modo=cfgSec?cfgSec.querySelector('.modo-nuvem'):null;
+const btnSave=document.querySelector('#cfgx-save'),stSave=document.querySelector('#cfgx-st');
+const saveBar=document.createElement('div');saveBar.className='cfg-savebar';
+if(btnSave)saveBar.appendChild(btnSave);if(stSave)saveBar.appendChild(stSave);
+if(modo)pn4.appendChild(modo);
+secoes.forEach(s=>{if(s[0])pn4.appendChild(s[0])});
+pn4.appendChild(saveBar);
+if(cfgSec){const wrap=cfgSec.parentElement;cfgSec.remove();if(wrap&&wrap!==pn4&&!wrap.children.length)wrap.remove()}
+pn4.dataset.reorg='1'}
+const _enhReorg=enhance;enhance=function(){_enhReorg();try{reorgTabs()}catch(e){}try{reorgConfig()}catch(e){}};
 
 /* ===== ROTA ===== */
 function route(){const h=location.hash.slice(1).split('-');let cfg=null;if(/^c[0-9a-z]{60,}$/.test(h[h.length-1]))cfg=cfgDec(h.pop());CLOUDCFG=cfg;if(h[0]==='bat'&&h.length>=5&&/^\d{10,15}$/.test(h[h.length-1])&&h.slice(2,-1).every(x=>SC[x]))bpatient(h.slice(2,-1),h[1],h[h.length-1]);else if(SC[h[0]]&&h[1]&&/^\d{10,15}$/.test(h[2]||''))patient(h[0],h[1],h[2]);else panel()}
