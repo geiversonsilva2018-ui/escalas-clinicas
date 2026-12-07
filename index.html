@@ -1824,6 +1824,7 @@ create table if not exists public.backups (
   atualizado_em timestamptz not null default now()
 );
 alter table public.backups enable row level security;
+grant select, insert, update, delete on public.backups to authenticated;
 drop policy if exists "backup le" on public.backups;
 create policy "backup le" on public.backups
   for select to authenticated
