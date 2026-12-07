@@ -332,17 +332,20 @@ function chart(R,S,names,mx){const W=300,H=140,X=i=>R.length>1?20+i*(W-30)/(R.le
 return `<svg viewBox='0 0 ${W} ${H}' width='100%' aria-hidden='true' focusable='false'><line x1='20' y1='${H-15}' x2='${W-5}' y2='${H-15}' stroke='currentColor' opacity='.5'/><line x1='20' y1='10' x2='20' y2='${H-15}' stroke='currentColor' opacity='.5'/>`+names.map((n,j)=>`<polyline fill='none' stroke='${['var(--pri)','currentColor','#b45309'][j%3]}' stroke-width='2.5' ${j?"stroke-dasharray='6 4'":''} points='${S.map((s,k)=>X(k).toFixed(1)+','+Y(s[j][1]).toFixed(1)).join(' ')}'/>`).join('')+`</svg><p><small>Gráfico apenas ilustrativo: os valores estão na tabela abaixo.</small></p>`}
 /* ===== ANÁLISE QUALITATIVA E HIPÓTESES LOCAIS ===== */
 let AQTXT='';
+const BEM_ALTO=['who5','swls','ors','katz','lawton','csi4'];
 function resumoCalc(id,a){const linhas=plain(calc(id,a).h).split('\n').filter(Boolean);return linhas.find(l=>/Escore total/i.test(l))||linhas.filter(l=>/\d/.test(l)).slice(0,3).join(' ')||linhas[0]||''}
 function tendencias(G){
 const ids=[...new Set(G.map(x=>x.s))];
-return ids.map(id=>{const R=G.filter(x=>x.s===id),alto=ALTO.includes(id),nome=SC[id].n;
+return ids.map(id=>{const R=G.filter(x=>x.s===id),alto=ALTO.includes(id)||BEM_ALTO.includes(id),nome=SC[id].n;
 const ultima=R[R.length-1],ultimoTexto=resumoCalc(id,ultima.r.split('').map(Number));
 const alertas=[];
 R.forEach(x=>{calc(id,x.r.split('').map(Number)).al.forEach(a=>{const s=nome+' ('+dt(x)+'): '+a;if(!alertas.includes(s))alertas.push(s)})});
 const S=R.map(x=>SER(id,x.r.split('').map(Number))),series=[];
 if(S[0])S[0].forEach((y,j)=>{const f=S[0][j][1],l=S[S.length-1][j][1],dl=l-f,pc=f?Math.round(dl/f*100):null,mel=(alto||S[0][j][3]===1)?dl>0:dl<0;
-series.push({nome:y[0],f,l,dl,pc,dir:(pc!==null&&Math.abs(pc)<10)||dl===0?'estável':mel?'melhora':'piora'})});
+series.push({nome:y[0],f,l,dl,pc,vals:S.map(s=>s[j][1]),melhor:(alto||S[0][j][3]===1),dir:(pc!==null&&Math.abs(pc)<10)||dl===0?'estável':mel?'melhora':'piora'})});
 return{id,nome,R,S,ultimoTexto,alertas,series}})}
+function formaTraj(vals,melhor){if(!vals||vals.length<3)return '';const u=vals.map(v=>melhor?v:-v),d=[];for(let k=0;k<u.length-1;k++){const x=u[k+1]-u[k];if(x!==0)d.push(x>0?1:-1)}if(!d.length)return 'Os escores se mantiveram iguais em todas as aplicações.';const todos=d.every(v=>v===d[0]),prim=d[0],ult=d[d.length-1],net=u[u.length-1]-u[0];if(todos)return prim>0?'Houve melhora progressiva ao longo das aplicações.':'Houve piora progressiva ao longo das aplicações.';if(prim>0&&ult<0)return net>0?'Houve melhora seguida de retorno parcial.':net===0?'Houve melhora seguida de retorno ao nível inicial.':'Houve melhora seguida de retorno, terminando abaixo do nível inicial.';if(prim<0&&ult>0)return net>0?'Houve piora seguida de recuperação, terminando acima do nível inicial.':net===0?'Houve piora seguida de recuperação até o nível inicial.':'Houve piora seguida de recuperação parcial.';return 'Houve oscilação, com altos e baixos entre as aplicações.'}
+function itensMudaram(id,R){const a0=R[0].r.split('').map(Number),aL=R[R.length-1].r.split('').map(Number),it=SC[id].i||[];if(!it.length||a0.length!==aL.length)return null;const deltas=a0.map((v,k)=>({k,d:aL[k]-v})).filter(x=>x.d!==0&&it[x.k]).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)),est=a0.filter((v,k)=>aL[k]===v).length;let t;if(deltas.length){const top=deltas.slice(0,3).map(x=>'“'+it[x.k]+'” passou de '+a0[x.k]+' para '+aL[x.k]).join('; ');t='Itens que mais mudaram entre a primeira e a última aplicação: '+top+'. Dos '+a0.length+' itens, '+est+' '+(est===1?'manteve':'mantiveram')+' exatamente a mesma resposta.'}else t='Nenhum item mudou de resposta entre a primeira e a última aplicação. Dos '+a0.length+' itens, todos mantiveram a mesma resposta.';return t}
 function analiseQuali(G){
 const T=tendencias(G),H=[],X=[];
 H.push(`<section aria-labelledby='aq-t'><h3 id='aq-t'>Análise qualitativa dos dados</h3>`);
@@ -353,7 +356,7 @@ H.push('<h4>Evolução</h4>');X.push('','Evolução');
 let tem2=false;
 T.forEach(t=>{
 if(t.R.length>1){tem2=true;
-t.series.forEach(s=>{const fr=t.nome+' ('+s.nome+'): de '+fm(s.f)+' ('+dt(t.R[0])+') para '+fm(s.l)+' ('+dt(t.R[t.R.length-1])+')'+(s.pc===null?'':' (variação de '+(s.pc>0?'+':'')+s.pc+'%)')+'. '+(s.dir==='estável'?'Estável.':'Sentido de '+s.dir+'.');X.push(fr);H.push('<p>'+esc(fr)+'</p>')})}
+t.series.forEach(s=>{const tr=formaTraj(s.vals,s.melhor),fr=t.nome+' ('+s.nome+'): de '+fm(s.f)+' ('+dt(t.R[0])+') para '+fm(s.l)+' ('+dt(t.R[t.R.length-1])+')'+(s.pc===null?'':' (variação de '+(s.pc>0?'+':'')+s.pc+'%)')+'. '+(s.dir==='estável'?'Estável.':'Sentido de '+s.dir+'.')+(tr?' '+tr:'');X.push(fr);H.push('<p>'+esc(fr)+'</p>')})}
 else{const fr=t.nome+': uma única aplicação, em '+dt(t.R[0])+'. Sem comparação temporal.';X.push(fr);H.push('<p>'+esc(fr)+'</p>')}});
 H.push('<h4>Convergências e divergências</h4>');X.push('','Convergências e divergências');
 const pioras=[],melhoras=[];
@@ -372,11 +375,12 @@ H.push('<h4>Itens e alertas críticos</h4>');X.push('','Itens e alertas crítico
 const al=T.reduce((a,t)=>a.concat(t.alertas),[]);
 if(al.length){X.push.apply(X,al.map(a=>'- '+a));H.push('<ul>'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>')}
 else{const fr2='Nenhum alerta crítico registrado nestas aplicações.';X.push(fr2);H.push('<p>'+esc(fr2)+'</p>')}
+T.forEach(t=>{if(t.R.length<2)return;const im=itensMudaram(t.id,t.R);if(!im)return;const fr=t.nome+': '+im;X.push(fr);H.push('<p>'+esc(fr)+'</p>')});
 H.push('<h4>O que não está nos dados</h4>');X.push('','O que não está nos dados');
 let fr3='Esta análise usa apenas os escores das escalas aplicadas. Ela não tem entrevista, história clínica nem registros de pensamentos (RPD), e os escores são de rastreio e acompanhamento: não fecham diagnóstico nem substituem teste psicológico. O que investigar: a queixa que motivou a busca por ajuda, o contexto de vida atual, eventos recentes, sintomas que estas escalas não captam e fatores de proteção.';
 if(tem2)fr3+=' '+REV_;
 X.push(fr3);H.push('<p>'+esc(fr3)+'</p>');
-H.push(`<div class='np'><button id='aqc' class='sec'>Copiar análise</button><button id='aqp' class='sec'>Imprimir análise</button></div></section>`);
+H.push(`<div class='np'><button id='aqc' class='sec'>Copiar análise</button><button id='aqp' class='sec'>Imprimir análise</button></div><p id='aqm' role='status'></p></section>`);
 return{html:H.join(''),texto:X.join('\n')}}
 function hipLocal(G){
 const T=tendencias(G),total=G.length,fontes=T.length;
@@ -422,6 +426,8 @@ const limitacoes=['Esta análise não tem entrevista, história clínica nem reg
 if(total<2)limitacoes.push('Apenas uma aplicação registrada no total: não há comparação temporal.');
 if(fontes<2)limitacoes.push('Apenas uma fonte de dados (um instrumento): não há como verificar convergência entre instrumentos.');
 if(!conv)limitacoes.push('Não há convergência clara entre os instrumentos nas aplicações registradas.');
+if(!H.length){const ult=T.map(t=>{let res='';try{res=resumoCalc(t.id,t.R[t.R.length-1].r.split('').map(Number))}catch(e){}return t.nome+' em '+dt(t.R[t.R.length-1])+': '+(res||'sem resumo')}).join('; ');H.push({titulo:'Sem escores elevados nas aplicações registradas',texto:'Nenhum instrumento mostrou escore elevado na última aplicação e não houve mudança expressiva entre aplicações. Isso não descarta dificuldades clínicas: escalas de rastreio captam apenas parte do quadro.',evidencias:[ult],alternativa:'O paciente pode ter dificuldades que as escalas não captam, ou estar em um momento melhor do que o habitual.',confianca:'baixa',investigar:['O que trouxe o paciente desta vez?','Há dificuldades no dia a dia que não apareceram nas escalas?','O que mudou desde a última sessão?']})}
+H.sort((a,b)=>(/Alerta crítico/.test(a.titulo)?0:1)-(/Alerta crítico/.test(b.titulo)?0:1));
 const maxHip=(fontes<2||!conv)?1:4;
 const hipoteses=H.slice(0,maxHip);
 const partes=[];
@@ -446,7 +452,7 @@ if(R.length>1){names.forEach((nm,j)=>{const f=S[0][j][1],l=S[S.length-1][j][1],d
 h+=`<p>${esc(nm)}: de ${fm(f)} para ${fm(l)}${pc===null?'':' (variação de '+(pc>0?'+':'')+pc+'%)'}. ${(pc!==null&&Math.abs(pc)<10)||dl===0?'Estável.':mel?'Sentido de melhora.':'Sentido de piora.'}</p>`});h+=chart(R,S,names,mx)}
 else h+='<p>Uma única aplicação: sem comparação temporal.</p>';
 h+=`<table><caption>Histórico de ${SC[id].n}</caption><tr><th scope='col'>Data</th>${names.map(n=>`<th scope='col'>${esc(n)}</th>`).join('')}</tr>`+R.map((x,k)=>`<tr><th scope='row'>${dt(x)}</th>${S[k].map((y,j)=>`<td>${fm(y[1])}${k?' ('+(y[1]-S[k-1][j][1]>0?'+':'')+fm(y[1]-S[k-1][j][1])+')':''}</td>`).join('')}</tr>`).join('')+'</table></section>'});
-const aq=analiseQuali(G);AQTXT=aq.texto;h+=aq.html+`<p><small>A variação percentual compara a primeira e a última aplicação e não considera erro de medida nem mudança clinicamente significativa. Interprete junto à clínica.</small></p><section id='hip'></section><button id='ih' class='sec' data-i='${i}'>Gerar hipóteses de trabalho (rascunho com IA)</button><button id='sv' class='sec' data-i='${i}'>Visão anonimizada para supervisão</button><button id='rb' data-i='${i}'>Montar relatório psicológico</button><button id='d2x' class='sec'>Fechar</button>`;
+let aq=null;try{aq=analiseQuali(G)}catch(e){aq=null}if(aq){AQTXT=aq.texto;h+=aq.html}else{AQTXT='';h+=`<section aria-labelledby='aq-t'><h3 id='aq-t'>Análise qualitativa dos dados</h3><p>Não foi possível gerar a análise automática para este paciente.</p></section>`}h+=`<p><small>A variação percentual compara a primeira e a última aplicação e não considera erro de medida nem mudança clinicamente significativa. Interprete junto à clínica.</small></p><section id='hip'></section><button id='ih' class='sec' data-i='${i}'>Gerar hipóteses de trabalho (rascunho com IA)</button><button id='sv' class='sec' data-i='${i}'>Visão anonimizada para supervisão</button><button id='rb' data-i='${i}'>Montar relatório psicológico</button><button id='d2x' class='sec'>Fechar</button>`;
 d.innerHTML=h;d.showModal();$('#d2t').focus()}
 function rel(i){const G=grupo(i),p=G[0],d=dlg(),ids=[...new Set(G.map(x=>x.s))];
 const proc=G.map(x=>`- ${SC[x.s].n} (${SC[x.s].t}), aplicada em ${dt(x)}`).join('\n'),res=G.map(x=>{const s=SER(x.s,x.r.split('').map(Number));return `- ${SC[x.s].n} em ${dt(x)}: `+(s?s.map(y=>y[0]+' '+fm(y[1])+' de '+y[2]).join('; '):'ver relatório individual')}).join('\n');
@@ -518,7 +524,7 @@ catch(e){try{renderHip(hipLocal(G),'local',dados)}catch(e2){c.innerHTML=`<div cl
 finally{btn.removeAttribute('aria-busy')}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.id==='ih')return hip(+b.dataset.i,b);
-if(b.id==='aqc'){try{navigator.clipboard.writeText(AQTXT).then(()=>say('Análise copiada.'),()=>say('Não foi possível copiar.'))}catch(x){say('Não foi possível copiar.')}return}
+if(b.id==='aqc'){const m=$('#aqm');const ok=()=>{if(m)m.textContent='Análise copiada.';say('Análise copiada.')};const fail=()=>{if(m)m.textContent='Não foi possível copiar. Use Imprimir análise.';say('Não foi possível copiar.')};try{navigator.clipboard.writeText(AQTXT).then(ok,fail)}catch(x){fail()}return}
 if(b.id==='aqp'){$('#prt').textContent=AQTXT;try{window.print()}catch(x){say('A impressão não está disponível aqui. Use Copiar análise.')}return}
 if(b.dataset.hx!==undefined){const a=$('#hp'+b.dataset.hx);if(a)a.remove();say('Hipótese excluída');const n=document.querySelector('#hh');if(n)n.focus();return}
 if(b.id==='hs'){const o=[...document.querySelectorAll('.hvx:checked')].map(c=>{const k=c.id.slice(2);return '- '+$('#hp'+k).querySelector('h4').textContent.replace(/^\d+\.\s*/,'')+': '+$('#ht'+k).value.trim()});const m=$('#hm');
