@@ -181,7 +181,7 @@ function relat(r){const S=SC[r.s],a=r.r.split('').map(Number),c=calc(r.s,a),lz=l
 return `<article class="card"><h2 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h2><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p></article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Última atualização do site: 06/12/2026 — backup automático na nuvem';
+const VERSAO_SITE='Última atualização do site: 07/12/2026 — hipóteses de trabalho e análise qualitativa na área de pacientes';
 const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','Configurações'];
 function panel(){
 app.innerHTML=`<header><h1>Painel do Psicólogo</h1><p>Escalas, prontuário e acompanhamento. Versão 2026.11.26.</p><p>${VERSAO_SITE}</p></header><main><nav aria-label="Seções do painel"><div role="tablist">${TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-controls="pn${i}" aria-selected="${i===0}">${t}</button>`).join('')}</div></nav>
@@ -330,6 +330,113 @@ function dlg(){let d=$('#dg2');if(!d){d=document.createElement('dialog');d.id='d
 function grupo(i){const L=LS.g('rp-reg',[]),r=L[i];return r?L.filter(x=>x.n===r.n&&x.w===r.w).sort((a,b)=>a.d<b.d?-1:1):[]}
 function chart(R,S,names,mx){const W=300,H=140,X=i=>R.length>1?20+i*(W-30)/(R.length-1):W/2,Y=v=>H-15-(v/mx)*(H-30);
 return `<svg viewBox='0 0 ${W} ${H}' width='100%' aria-hidden='true' focusable='false'><line x1='20' y1='${H-15}' x2='${W-5}' y2='${H-15}' stroke='currentColor' opacity='.5'/><line x1='20' y1='10' x2='20' y2='${H-15}' stroke='currentColor' opacity='.5'/>`+names.map((n,j)=>`<polyline fill='none' stroke='${['var(--pri)','currentColor','#b45309'][j%3]}' stroke-width='2.5' ${j?"stroke-dasharray='6 4'":''} points='${S.map((s,k)=>X(k).toFixed(1)+','+Y(s[j][1]).toFixed(1)).join(' ')}'/>`).join('')+`</svg><p><small>Gráfico apenas ilustrativo: os valores estão na tabela abaixo.</small></p>`}
+/* ===== ANÁLISE QUALITATIVA E HIPÓTESES LOCAIS ===== */
+let AQTXT='';
+function resumoCalc(id,a){const linhas=plain(calc(id,a).h).split('\n').filter(Boolean);return linhas.find(l=>/Escore total/i.test(l))||linhas.filter(l=>/\d/.test(l)).slice(0,3).join(' ')||linhas[0]||''}
+function tendencias(G){
+const ids=[...new Set(G.map(x=>x.s))];
+return ids.map(id=>{const R=G.filter(x=>x.s===id),alto=ALTO.includes(id),nome=SC[id].n;
+const ultima=R[R.length-1],ultimoTexto=resumoCalc(id,ultima.r.split('').map(Number));
+const alertas=[];
+R.forEach(x=>{calc(id,x.r.split('').map(Number)).al.forEach(a=>{const s=nome+' ('+dt(x)+'): '+a;if(!alertas.includes(s))alertas.push(s)})});
+const S=R.map(x=>SER(id,x.r.split('').map(Number))),series=[];
+if(S[0])S[0].forEach((y,j)=>{const f=S[0][j][1],l=S[S.length-1][j][1],dl=l-f,pc=f?Math.round(dl/f*100):null,mel=(alto||S[0][j][3]===1)?dl>0:dl<0;
+series.push({nome:y[0],f,l,dl,pc,dir:(pc!==null&&Math.abs(pc)<10)||dl===0?'estável':mel?'melhora':'piora'})});
+return{id,nome,R,S,ultimoTexto,alertas,series}})}
+function analiseQuali(G){
+const T=tendencias(G),H=[],X=[];
+H.push(`<section aria-labelledby='aq-t'><h3 id='aq-t'>Análise qualitativa dos dados</h3>`);
+X.push('ANÁLISE QUALITATIVA DOS DADOS','');
+H.push('<h4>Resumo por escala</h4>');X.push('Resumo por escala');
+T.forEach(t=>{const u=t.R[t.R.length-1],fr=t.nome+' — última aplicação em '+dt(u)+': '+t.ultimoTexto;X.push(fr);H.push('<p>'+esc(fr)+'</p>')});
+H.push('<h4>Evolução</h4>');X.push('','Evolução');
+let tem2=false;
+T.forEach(t=>{
+if(t.R.length>1){tem2=true;
+t.series.forEach(s=>{const fr=t.nome+' ('+s.nome+'): de '+fm(s.f)+' ('+dt(t.R[0])+') para '+fm(s.l)+' ('+dt(t.R[t.R.length-1])+')'+(s.pc===null?'':' (variação de '+(s.pc>0?'+':'')+s.pc+'%)')+'. '+(s.dir==='estável'?'Estável.':'Sentido de '+s.dir+'.');X.push(fr);H.push('<p>'+esc(fr)+'</p>')})}
+else{const fr=t.nome+': uma única aplicação, em '+dt(t.R[0])+'. Sem comparação temporal.';X.push(fr);H.push('<p>'+esc(fr)+'</p>')}});
+H.push('<h4>Convergências e divergências</h4>');X.push('','Convergências e divergências');
+const pioras=[],melhoras=[];
+T.forEach(t=>t.series.forEach(s=>{if(s.dir==='piora')pioras.push({t,s});else if(s.dir==='melhora')melhoras.push({t,s})}));
+const cit=x=>x.t.nome+' ('+x.s.nome+', de '+fm(x.s.f)+' em '+dt(x.t.R[0])+' para '+fm(x.s.l)+' em '+dt(x.t.R[x.t.R.length-1])+')';
+const nInstP=new Set(pioras.map(x=>x.t.id)).size,nInstM=new Set(melhoras.map(x=>x.t.id)).size;
+let fr;
+if(nInstP>=2&&!melhoras.length)fr='Convergência entre instrumentos no sentido de piora: '+pioras.map(cit).join('; ')+' apontam na mesma direção.';
+else if(nInstM>=2&&!pioras.length)fr='Convergência entre instrumentos no sentido de melhora: '+melhoras.map(cit).join('; ')+' apontam na mesma direção.';
+else if(pioras.length>=2&&!melhoras.length)fr='Séries de um mesmo instrumento apontam no sentido de piora: '+pioras.map(cit).join('; ')+'. Isso não é convergência entre instrumentos.';
+else if(melhoras.length>=2&&!pioras.length)fr='Séries de um mesmo instrumento apontam no sentido de melhora: '+melhoras.map(cit).join('; ')+'. Isso não é convergência entre instrumentos.';
+else if(pioras.length&&melhoras.length)fr='Divergência: '+pioras.map(cit).join('; ')+' aponta(m) no sentido de piora, enquanto '+melhoras.map(cit).join('; ')+' aponta(m) no sentido de melhora. Investigar na entrevista o que explica sentidos diferentes entre os instrumentos.';
+else fr='Não há convergência clara entre os instrumentos nas aplicações registradas.';
+X.push(fr);H.push('<p>'+esc(fr)+'</p>');
+H.push('<h4>Itens e alertas críticos</h4>');X.push('','Itens e alertas críticos');
+const al=T.reduce((a,t)=>a.concat(t.alertas),[]);
+if(al.length){X.push.apply(X,al.map(a=>'- '+a));H.push('<ul>'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>')}
+else{const fr2='Nenhum alerta crítico registrado nestas aplicações.';X.push(fr2);H.push('<p>'+esc(fr2)+'</p>')}
+H.push('<h4>O que não está nos dados</h4>');X.push('','O que não está nos dados');
+let fr3='Esta análise usa apenas os escores das escalas aplicadas. Ela não tem entrevista, história clínica nem registros de pensamentos (RPD), e os escores são de rastreio e acompanhamento: não fecham diagnóstico nem substituem teste psicológico. O que investigar: a queixa que motivou a busca por ajuda, o contexto de vida atual, eventos recentes, sintomas que estas escalas não captam e fatores de proteção.';
+if(tem2)fr3+=' '+REV_;
+X.push(fr3);H.push('<p>'+esc(fr3)+'</p>');
+H.push(`<div class='np'><button id='aqc' class='sec'>Copiar análise</button><button id='aqp' class='sec'>Imprimir análise</button></div></section>`);
+return{html:H.join(''),texto:X.join('\n')}}
+function hipLocal(G){
+const T=tendencias(G),total=G.length,fontes=T.length;
+const pioras=[],melhoras=[];
+T.forEach(t=>t.series.forEach(s=>{if(s.dir==='piora')pioras.push({t,s});else if(s.dir==='melhora')melhoras.push({t,s})}));
+const instP=new Set(pioras.map(x=>x.t.id)),instM=new Set(melhoras.map(x=>x.t.id));
+const convP=instP.size>=2,convM=instM.size>=2,conv=convP||convM;
+const citApp=(t,x)=>t.nome+' em '+dt(x)+': '+resumoCalc(t.id,x.r.split('').map(Number));
+const H=[];
+T.forEach(t=>{
+if(t.R.length<2)return;
+t.series.forEach(s=>{
+if(s.dir==='estável')return;
+H.push({titulo:(s.dir==='melhora'?'Melhora':'Piora')+' em '+s.nome+' ('+t.nome+')',
+texto:'Entre a primeira e a última aplicação, '+s.nome+' ('+t.nome+') variou de '+fm(s.f)+' para '+fm(s.l)+(s.pc===null?'':' (variação de '+(s.pc>0?'+':'')+s.pc+'%)')+', o que pode sugerir '+s.dir+' no que essa subescala mede.',
+evidencias:[citApp(t,t.R[0]),citApp(t,t.R[t.R.length-1])],
+alternativa:'A variação pode refletir erro de medida, mudança no contexto da aplicação ou fatores do momento, e não uma mudança clínica consolidada.',
+confianca:conv?'moderada':'baixa',
+investigar:['A mudança percebida aparece também fora das escalas, no dia a dia?','O que mudou no período entre as aplicações?']})})});
+if(conv){
+const sentido=convP?'piora':'melhora',L=convP?pioras:melhoras;
+H.push({titulo:'Convergência entre instrumentos no sentido de '+sentido,
+texto:'Dois ou mais instrumentos apontam no mesmo sentido de '+sentido+', o que pode sugerir uma tendência consistente nos dados, a investigar na entrevista.',
+evidencias:L.map(x=>x.t.nome+' ('+x.s.nome+'): de '+fm(x.s.f)+' em '+dt(x.t.R[0])+' para '+fm(x.s.l)+' em '+dt(x.t.R[x.t.R.length-1])+').'),
+alternativa:'Os instrumentos podem estar captando o mesmo fator do momento (por exemplo, uma semana difícil) em vez de uma mudança consolidada.',
+confianca:'moderada',
+investigar:['Os sinais de '+sentido+' aparecem em outros contextos além das escalas?','Há eventos recentes que expliquem a tendência?']})}
+T.forEach(t=>t.alertas.forEach(a=>{
+H.push({titulo:'Alerta crítico registrado ('+t.nome+')',
+texto:'Foi registrado um alerta crítico: '+a+'. Isso pode sugerir um quadro que precisa ser avaliado na entrevista, com investigação do risco e dos fatores de proteção.',
+evidencias:[a],
+alternativa:'O alerta pode refletir um momento pontual ou uma resposta isolada; só a entrevista confirma a gravidade.',
+confianca:'moderada',
+investigar:['O alerta se confirma na entrevista?','Que medidas de segurança ou encaminhamento são necessárias?']})}));
+if(pioras.length&&melhoras.length){
+H.push({titulo:'Divergência entre instrumentos',
+texto:'Alguns instrumentos apontam piora enquanto outros apontam melhora, o que pode sugerir que dimensões diferentes estão se movendo em sentidos opostos, ou que um dos instrumentos captou um fator do momento.',
+evidencias:pioras.concat(melhoras).map(x=>x.t.nome+' ('+x.s.nome+'): de '+fm(x.s.f)+' em '+dt(x.t.R[0])+' para '+fm(x.s.l)+' em '+dt(x.t.R[x.t.R.length-1])+'), sentido de '+x.s.dir+'.'),
+alternativa:'A divergência pode refletir erro de medida ou contextos de aplicação diferentes.',
+confianca:'baixa',
+investigar:['Qual dimensão pesa mais na queixa atual do paciente?','Os instrumentos foram aplicados em momentos comparáveis?']})}
+const limitacoes=['Esta análise não tem entrevista, história clínica nem registros de pensamentos (RPD).','Os escores são de rastreio e acompanhamento; não fecham diagnóstico nem substituem teste psicológico.'];
+if(total<2)limitacoes.push('Apenas uma aplicação registrada no total: não há comparação temporal.');
+if(fontes<2)limitacoes.push('Apenas uma fonte de dados (um instrumento): não há como verificar convergência entre instrumentos.');
+if(!conv)limitacoes.push('Não há convergência clara entre os instrumentos nas aplicações registradas.');
+const maxHip=(fontes<2||!conv)?1:4;
+const hipoteses=H.slice(0,maxHip);
+const partes=[];
+if(convP)partes.push(instP.size+' instrumentos diferentes apontam no sentido de piora');
+else if(pioras.length>=2)partes.push('séries de um mesmo instrumento apontam no sentido de piora');
+else if(pioras.length===1)partes.push('uma série aponta no sentido de piora');
+if(convM)partes.push(instM.size+' instrumentos diferentes apontam no sentido de melhora');
+else if(melhoras.length>=2)partes.push('séries de um mesmo instrumento apontam no sentido de melhora');
+else if(melhoras.length===1)partes.push('uma série aponta no sentido de melhora');
+const nAl=T.reduce((a,t)=>a+t.alertas.length,0);
+if(nAl)partes.push('há '+nAl+' alerta(s) crítico(s) registrado(s)');
+let resumo=partes.length?('Neste conjunto de dados, '+partes.join('; ')+'. '):'Os dados disponíveis não mostram uma direção clara de mudança entre as aplicações. ';
+resumo+='Tudo o que segue são hipóteses a investigar, não conclusões.';
+if(total<2)resumo+=' Com uma única aplicação, não há comparação temporal.';
+return{resumo,hipoteses,limitacoes}}
 function evo(i,btn){opener2=btn;const G=grupo(i);if(!G.length)return;const p=G[0],ids=[...new Set(G.map(x=>x.s))],d=dlg();
 let h=`<h2 id='d2t' tabindex='-1'>Evolução: ${esc(p.n)}</h2><section aria-label='Sumário executivo'><p>${G.length} aplicações de ${ids.length} instrumento(s), de ${dt(G[0])} a ${dt(G[G.length-1])}.</p></section>`;
 ids.forEach(id=>{const R=G.filter(x=>x.s===id),S=R.map(x=>SER(id,x.r.split('').map(Number)));if(!S[0])return;
@@ -339,7 +446,7 @@ if(R.length>1){names.forEach((nm,j)=>{const f=S[0][j][1],l=S[S.length-1][j][1],d
 h+=`<p>${esc(nm)}: de ${fm(f)} para ${fm(l)}${pc===null?'':' (variação de '+(pc>0?'+':'')+pc+'%)'}. ${(pc!==null&&Math.abs(pc)<10)||dl===0?'Estável.':mel?'Sentido de melhora.':'Sentido de piora.'}</p>`});h+=chart(R,S,names,mx)}
 else h+='<p>Uma única aplicação: sem comparação temporal.</p>';
 h+=`<table><caption>Histórico de ${SC[id].n}</caption><tr><th scope='col'>Data</th>${names.map(n=>`<th scope='col'>${esc(n)}</th>`).join('')}</tr>`+R.map((x,k)=>`<tr><th scope='row'>${dt(x)}</th>${S[k].map((y,j)=>`<td>${fm(y[1])}${k?' ('+(y[1]-S[k-1][j][1]>0?'+':'')+fm(y[1]-S[k-1][j][1])+')':''}</td>`).join('')}</tr>`).join('')+'</table></section>'});
-h+=`<p><small>A variação percentual compara a primeira e a última aplicação e não considera erro de medida nem mudança clinicamente significativa. Interprete junto à clínica.</small></p><section id='hip'></section><button id='ih' class='sec' data-i='${i}'>Gerar hipóteses de trabalho (rascunho com IA)</button><button id='sv' class='sec' data-i='${i}'>Visão anonimizada para supervisão</button><button id='rb' data-i='${i}'>Montar relatório psicológico</button><button id='d2x' class='sec'>Fechar</button>`;
+const aq=analiseQuali(G);AQTXT=aq.texto;h+=aq.html+`<p><small>A variação percentual compara a primeira e a última aplicação e não considera erro de medida nem mudança clinicamente significativa. Interprete junto à clínica.</small></p><section id='hip'></section><button id='ih' class='sec' data-i='${i}'>Gerar hipóteses de trabalho (rascunho com IA)</button><button id='sv' class='sec' data-i='${i}'>Visão anonimizada para supervisão</button><button id='rb' data-i='${i}'>Montar relatório psicológico</button><button id='d2x' class='sec'>Fechar</button>`;
 d.innerHTML=h;d.showModal();$('#d2t').focus()}
 function rel(i){const G=grupo(i),p=G[0],d=dlg(),ids=[...new Set(G.map(x=>x.s))];
 const proc=G.map(x=>`- ${SC[x.s].n} (${SC[x.s].t}), aplicada em ${dt(x)}`).join('\n'),res=G.map(x=>{const s=SER(x.s,x.r.split('').map(Number));return `- ${SC[x.s].n} em ${dt(x)}: `+(s?s.map(y=>y[0]+' '+fm(y[1])+' de '+y[2]).join('; '):'ver relatório individual')}).join('\n');
@@ -396,18 +503,23 @@ o.innerHTML=`<div class='card'><h3>Mensagem pronta: bateria</h3><p>${cfgCod()?'E
 let HV={},HVL=[];
 const plain=h=>h.replace(/<\/(tr|p|li|caption|h3)>/g,'\n').replace(/<\/t[hd]>/g,' | ').replace(/<[^>]+>/g,'').replace(/\n\s*\n/g,'\n').trim();
 const PH=`Você é um assistente de apoio a um psicólogo clínico que trabalha com Terapia Cognitivo-Comportamental e Terapia do Esquema. Receberá resultados de escalas de autorrelato de um paciente (sem nome nem contato). Gere HIPÓTESES DE TRABALHO PRELIMINARES para o psicólogo investigar, nunca diagnósticos. Responda SOMENTE com um objeto JSON com os campos: resumo (até 3 frases), hipoteses (lista de até 4 objetos com titulo, texto, evidencias, alternativa, confianca, investigar), limitacoes (lista de textos). Regras: use apenas os dados fornecidos; em evidencias, copie literalmente trechos dos dados (escala, data, escore ou classificação); não invente história de vida, eventos, crenças, sintomas ou comportamentos que não constem nos dados; não afirme nem nomeie transtornos como conclusão; use linguagem condicional; confianca deve ser baixa ou moderada, nunca alta; alternativa é uma explicação concorrente plausível; investigar é uma lista de perguntas clínicas para a entrevista; se houver menos de duas fontes de dados ou nenhuma convergência entre instrumentos, diga isso em limitacoes e gere no máximo uma hipótese; aponte divergências entre instrumentos; registre em limitacoes que esta análise não tem entrevista, história clínica nem registros de pensamentos (RPD). Dados:\n\n`;
+function renderHip(j,origem,dados){const c=$('#hip');HVL=(j.hipoteses||[]).slice(0,4);
+const tit=origem==='local'?'Hipóteses de trabalho: rascunho montado a partir dos dados':'Hipóteses de trabalho: rascunho da IA';
+const al=origem==='local'?'Isto não é diagnóstico. São hipóteses a investigar, geradas apenas a partir dos escores, sem entrevista, história clínica ou RPD. Este rascunho foi montado a partir dos dados, sem IA externa. Revise, edite ou exclua cada hipótese.':'Isto não é diagnóstico. São hipóteses a investigar, geradas apenas a partir dos escores, sem entrevista, história clínica ou RPD. A IA pode errar: confira cada evidência nos dados. Revise, edite ou exclua cada hipótese.';
+const det=origem==='local'?'Dados usados para montar o rascunho (sem nome e sem contato)':'Dados enviados à IA (sem nome e sem contato)';
+c.innerHTML=`<h3 id='hh' tabindex='-1'>${tit}</h3><div class='alert' role='note'>${al}</div><p>${esc(j.resumo||'')}</p>`+HVL.map((h,k)=>`<article class='card' id='hp${k}'><h4>${k+1}. ${esc(h.titulo||'Hipótese')}</h4><label for='ht${k}'>Texto (editável)</label><textarea id='ht${k}' rows='6'></textarea><p><b>Evidências citadas:</b></p><ul>${(h.evidencias||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p><b>Confiança:</b> ${esc(h.confianca||'baixa')}.</p><p><b>A investigar:</b> ${esc([].concat(h.investigar||[]).join(' | '))}</p><label class='opt' for='hv${k}'><input type='checkbox' id='hv${k}' class='hvx' aria-label='Validei a hipótese ${k+1}' title='Validei a hipótese ${k+1}'><span aria-hidden='true'>Validei esta hipótese</span></label><button class='sec' data-hx='${k}'>Excluir a hipótese ${k+1}</button></article>`).join('')+`<h4>Limitações</h4><ul>${[].concat(j.limitacoes||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><details><summary>${det}</summary><pre style='white-space:pre-wrap'>${esc(dados)}</pre></details><button id='hs'>Enviar hipóteses validadas ao relatório</button><p id='hm' role='status'></p>`;
+HVL.forEach((h,k)=>{$('#ht'+k).value=(h.texto||'')+(h.alternativa?'\n\nExplicação alternativa: '+h.alternativa:'')});$('#hh').focus();say('Rascunho gerado. Revise cada hipótese.')}
 async function hip(i,btn){const G=grupo(i),c=$('#hip');if(!G.length)return;
 let sm=null;try{sm=window.claude&&await window.claude.use('sample')}catch(e){}
-if(!sm){c.innerHTML=`<div class='alert' role='alert'>O recurso de IA não está disponível nesta página.</div>`;return}
-btn.setAttribute('aria-busy','true');c.textContent='Gerando rascunho. Aguarde.';say('Gerando rascunho de hipóteses. Aguarde.');
 const dados=`Idade: ${G[0].a} anos.\n\n`+G.map(x=>{const r=calc(x.s,x.r.split('').map(Number));return '## '+SC[x.s].n+' em '+dt(x)+'\n'+plain(r.h)+(r.al.length?'\nALERTAS: '+r.al.join(' '):'')}).join('\n\n');
-try{const j=await sm.json(PH+dados);HVL=(j.hipoteses||[]).slice(0,4);
-c.innerHTML=`<h3 id='hh' tabindex='-1'>Hipóteses de trabalho: rascunho da IA</h3><div class='alert' role='note'>Isto não é diagnóstico. São hipóteses a investigar, geradas apenas a partir dos escores, sem entrevista, história clínica ou RPD. A IA pode errar: confira cada evidência nos dados. Revise, edite ou exclua cada hipótese.</div><p>${esc(j.resumo||'')}</p>`+HVL.map((h,k)=>`<article class='card' id='hp${k}'><h4>${k+1}. ${esc(h.titulo||'Hipótese')}</h4><label for='ht${k}'>Texto (editável)</label><textarea id='ht${k}' rows='6'></textarea><p><b>Evidências citadas:</b></p><ul>${(h.evidencias||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p><b>Confiança:</b> ${esc(h.confianca||'baixa')}.</p><p><b>A investigar:</b> ${esc([].concat(h.investigar||[]).join(' | '))}</p><label class='opt' for='hv${k}'><input type='checkbox' id='hv${k}' class='hvx' aria-label='Validei a hipótese ${k+1}' title='Validei a hipótese ${k+1}'><span aria-hidden='true'>Validei esta hipótese</span></label><button class='sec' data-hx='${k}'>Excluir a hipótese ${k+1}</button></article>`).join('')+`<h4>Limitações</h4><ul>${[].concat(j.limitacoes||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><details><summary>Dados enviados à IA (sem nome e sem contato)</summary><pre style='white-space:pre-wrap'>${esc(dados)}</pre></details><button id='hs'>Enviar hipóteses validadas ao relatório</button><p id='hm' role='status'></p>`;
-HVL.forEach((h,k)=>{$('#ht'+k).value=(h.texto||'')+(h.alternativa?'\n\nExplicação alternativa: '+h.alternativa:'')});$('#hh').focus();say('Rascunho gerado. Revise cada hipótese.')}
-catch(e){c.innerHTML=`<div class='alert' role='alert'>Falha ao gerar o rascunho: ${esc((e&&e.message)||'tente novamente')}.</div>`;say('Falha ao gerar o rascunho.')}
+btn.setAttribute('aria-busy','true');c.textContent='Gerando rascunho. Aguarde.';say('Gerando rascunho de hipóteses. Aguarde.');
+try{if(!sm)renderHip(hipLocal(G),'local',dados);else{const j=await sm.json(PH+dados);renderHip(j,'ia',dados)}}
+catch(e){try{renderHip(hipLocal(G),'local',dados)}catch(e2){c.innerHTML=`<div class='alert' role='alert'>Falha ao gerar o rascunho: ${esc((e&&e.message)||'tente novamente')}.</div>`;say('Falha ao gerar o rascunho.')}}
 finally{btn.removeAttribute('aria-busy')}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.id==='ih')return hip(+b.dataset.i,b);
+if(b.id==='aqc'){try{navigator.clipboard.writeText(AQTXT).then(()=>say('Análise copiada.'),()=>say('Não foi possível copiar.'))}catch(x){say('Não foi possível copiar.')}return}
+if(b.id==='aqp'){$('#prt').textContent=AQTXT;try{window.print()}catch(x){say('A impressão não está disponível aqui. Use Copiar análise.')}return}
 if(b.dataset.hx!==undefined){const a=$('#hp'+b.dataset.hx);if(a)a.remove();say('Hipótese excluída');const n=document.querySelector('#hh');if(n)n.focus();return}
 if(b.id==='hs'){const o=[...document.querySelectorAll('.hvx:checked')].map(c=>{const k=c.id.slice(2);return '- '+$('#hp'+k).querySelector('h4').textContent.replace(/^\d+\.\s*/,'')+': '+$('#ht'+k).value.trim()});const m=$('#hm');
 if(!o.length){m.textContent='Nenhuma hipótese foi marcada como validada.';say(m.textContent);return}
