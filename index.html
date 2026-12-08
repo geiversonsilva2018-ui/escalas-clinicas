@@ -218,10 +218,16 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p></article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
+const VERSAO_SITE='v28 — Botão do WhatsApp agora abre por link direto (dispara o aplicativo e mantém o painel aberto); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba), Recentes e Favoritos (salvos neste aparelho e no backup da nuvem); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
 const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','Configurações'];
 function panel(){
-app.innerHTML=`<header><h1 tabindex="-1">Painel do Psicólogo</h1><p>Escalas, prontuário e acompanhamento. Versão 08/12/2026.</p><p>${VERSAO_SITE}</p></header><main><nav aria-label="Seções do painel"><div role="tablist">${TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-controls="pn${i}" aria-selected="${i===0}">${t}</button>`).join('')}</div></nav>
+app.innerHTML=`<header><h1 tabindex="-1">Painel do Psicólogo</h1><p>Escalas, prontuário e acompanhamento. Versão 08/12/2026.</p><p>${VERSAO_SITE}</p></header><main><section aria-labelledby='gb-h'><h2 id='gb-h'>Busca global</h2>
+<div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
+<div id='gbres' role='status' aria-live='polite'></div>
+<div id='gbout'></div>
+<section aria-labelledby='grec-h'><h3 id='grec-h' tabindex='-1'>Recentes</h3><ul id='grec'></ul></section>
+<section aria-labelledby='gfav-h'><h3 id='gfav-h' tabindex='-1'>Favoritos</h3><ul id='gfav'></ul></section>
+</section><nav aria-label="Seções do painel"><div role="tablist">${TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-controls="pn${i}" aria-selected="${i===0}">${t}</button>`).join('')}</div></nav>
 <section role="tabpanel" id="pn0" aria-labelledby="tab0"><h2>Escalas</h2>
 <div id="cfgaviso"></div>
 <div role="group" aria-label="Filtrar por categoria clínica" class="chips" id="chips"></div><div id="filtro" role="status"></div><label for="bq">Buscar escala por nome ou sigla</label><input id="bq" type="search"><ul id="cat"></ul><div id="bt"></div><div id="out"></div></section>
@@ -247,10 +253,12 @@ app.innerHTML=`<header><h1 tabindex="-1">Painel do Psicólogo</h1><p>Escalas, pr
 const c=LS.g('rp-cfg',{});c.u=corrigeUrl(c.u);$('#cu').value=c.u||BASEURL();$('#ct').value=c.t||'';
 const sv=()=>LS.s('rp-cfg',{u:$('#cu').value.trim(),t:$('#ct').value.trim()});$('#cu').oninput=()=>{sv();checaUrl()};$('#ct').oninput=sv;/* Frente 6 (O-A10): confirmar ao sair do campo (change), não a cada tecla. */$('#cu').onchange=()=>say('Endereço salvo.');$('#ct').onchange=()=>say('Configurações de envio salvas.');sv();checaUrl();
 $('#cu-fix').onclick=()=>{$('#cu').value=BASEURL();sv();checaUrl();say('Endereço atualizado para o endereço atual desta página.')};
-$('#bq').oninput=()=>cat();renderChips();cat();lista();bat();aplicaCfgUI();iniciaNuvem();listaMat();listaDocs();
+$('#bq').oninput=()=>cat();renderChips();cat();lista();bat();aplicaCfgUI();iniciaNuvem();listaMat();listaDocs();const _gbq=$('#gbq');if(_gbq)_gbq.addEventListener('input',()=>gbRender());const _gbl=$('#gblimpar');if(_gbl)_gbl.onclick=()=>{const q=$('#gbq');if(q){q.value='';gbRender();q.focus()}say('Busca limpa.')};gbRenderRecFav();
 if(!window.__d){window.__d=1;document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.getAttribute('role')==='tab')return tab(b);
-if(b.dataset.g){tab($('#tab0'));return gen(b.dataset.g)}
+if(b.dataset.gb!==undefined)return gbAbrir(b.dataset.gb,b);
+if(b.dataset.gbfav!==undefined){const _r=gbResolver(b.dataset.gbfav);if(_r)gbAlternarFav(_r.area,_r.id,_r.titulo);return}
+if(b.dataset.g){gbRegistrar('Escalas','esc:'+b.dataset.g,SC[b.dataset.g]?nomeC(b.dataset.g):b.dataset.g);tab($('#tab0'));return gen(b.dataset.g)}
 if(b.id==='cp')return cpy($('#mm').value);
 if(b.id==='wa'){const m=$('#mm');if(m&&!waOpen(m.value))say('O WhatsApp não abriu (pop-up bloqueado). Use Copiar mensagem.');return}
 if(b.id==='dw')return devol(+b.dataset.i);
@@ -263,7 +271,7 @@ function tab(b){document.querySelectorAll('[role=tab]').forEach(t=>{const on=t==
 function cpy(t){const done=()=>say('Mensagem copiada.');try{navigator.clipboard.writeText(t).then(done,()=>fb(t))}catch(e){fb(t)}}
 function fb(t){const m=$('#mm');if(m){m.focus();m.select();try{document.execCommand('copy');say('Mensagem copiada.')}catch(e){say('Não foi possível copiar automaticamente. A mensagem está selecionada: use Copiar do sistema.')}}}
 const MSG_PRONTA='Mensagem pronta. Toque em "Abrir no WhatsApp e escolher o contato".';
-function waOpen(t){return window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+function waOpen(t){const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return true}
 function gen(id){const S=SC[id],o=$('#out'),c=LS.g('rp-cfg',{});let tel=(c.t||'').replace(/\D/g,'');
 const bad=m=>{o.innerHTML=`<div class="alert" role="alert">${m}</div>`;say(m)};
 if(!S)return bad('Escala não encontrada.');
@@ -316,7 +324,7 @@ d.dataset.t=n;d.setAttribute('aria-labelledby','dt');d.innerHTML=`<h2 id="dt" ta
 d.showModal();const msel=$('#mcat-sel');if(msel)msel.onchange=()=>{const o=MATCAT_OV();if(msel.value===MATCAT[k])delete o[k];else o[k]=msel.value;LS.s('rp-matcat',o);const st=$('#mcat-st');if(st)st.textContent='Categoria alterada para '+msel.value+'.';say('Categoria alterada para '+msel.value+'.');renderMChips();matCat()};$('#dt').focus();if(k==='roda')rodaUp()}
 const sumG=()=>{const d=$('#dg');return d.dataset.t+'\n'+[...d.querySelectorAll('[data-l]')].filter(x=>x.value.trim()).map(x=>x.dataset.l+': '+x.value+(x.type==='range'?pct(x.max):'')).join('\n')+[...d.querySelectorAll('#dr li')].map(x=>'\n'+x.textContent).join('')};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.tool)return openT(b.dataset.tool,b);
+if(b.dataset.tool){gbRegistrar('Psicoeducação','mat:'+b.dataset.tool,gbMatTitulo(b.dataset.tool));return openT(b.dataset.tool,b)}
 if(b.id==='dgx')return $('#dg').close();
 if(b.id==='gc'){try{navigator.clipboard.writeText(sumG()).then(()=>say2('Resumo copiado.'),()=>say2('Não foi possível copiar.'))}catch(x){say2('Não foi possível copiar.')}return}
 if(b.id==='gw'){if(!waOpen(sumG()))say2('O WhatsApp não abriu (pop-up bloqueado). Use Copiar resumo.');return}
@@ -360,7 +368,7 @@ if(antiga&&!novaEscVence(d,antiga)){proxima('Já existia a escala '+d.sigla+'; m
 if(antiga)Object.keys(CU).forEach(x=>{if(CU[x]&&normSig(CU[x].sigla)===nk)delete CU[x]});
 CU[d.sigla.toLowerCase()]=d;LS.s('rp-custom',CU);regCustom(d);cat();proxima(antiga?('Já existia a escala '+d.sigla+'; mantive a versão com '+d.itens.length+' itens. Escala '+d.sigla+' salva neste aparelho. Use Aplicar em sessão na Aba Escalas.'):('Escala '+d.sigla+' salva neste aparelho. Use Aplicar em sessão na Aba Escalas.'));return}
 if(b.id==='icp'){const{d}=lerRev();try{navigator.clipboard.writeText(JSON.stringify(d,null,1)).then(()=>imsg('JSON copiado.'),()=>imsg('Não foi possível copiar.'))}catch(x){imsg('Não foi possível copiar.')}return}
-if(b.dataset.s){let t=(LS.g('rp-cfg',{}).t||'').replace(/\D/g,'');if(t.length<10){say('Informe o seu WhatsApp nas configurações da Aba Escalas.');return}if(t.length<=11)t='55'+t;const tok=Math.random().toString(36).slice(2,8);emitir(tok);/* Frente 6 (O-A11): anunciar antes de trocar de tela. */say('Abrindo a aplicação em sessão: '+(SC[b.dataset.s]?SC[b.dataset.s].n:b.dataset.s)+'.');location.hash='#'+b.dataset.s+'-'+tok+'-'+t}});
+if(b.dataset.s){gbRegistrar('Escalas','esc:'+b.dataset.s,SC[b.dataset.s]?nomeC(b.dataset.s):b.dataset.s);let t=(LS.g('rp-cfg',{}).t||'').replace(/\D/g,'');if(t.length<10){say('Informe o seu WhatsApp nas configurações da Aba Escalas.');return}if(t.length<=11)t='55'+t;const tok=Math.random().toString(36).slice(2,8);emitir(tok);/* Frente 6 (O-A11): anunciar antes de trocar de tela. */say('Abrindo a aplicação em sessão: '+(SC[b.dataset.s]?SC[b.dataset.s].n:b.dataset.s)+'.');location.hash='#'+b.dataset.s+'-'+tok+'-'+t}});
 const MAT=()=>LS.g('rp-mat',[]),escA=x=>esc(x).replace(/'/g,'&#39;');
 const MATCAT_OV=()=>LS.g('rp-matcat',{});const catDe=k=>MATCAT_OV()[k]||MATCAT[k]||'';
 function listaMat(){const M=MAT(),best={};M.forEach((m,i)=>{const k=normTit(m.t),j=best[k];if(j===undefined||(m.x||'').length>=(M[j].x||'').length)best[k]=i});const vis=Object.values(best).sort((a,b)=>a-b),h=vis.map(i=>{const m=M[i];return `<li class='card'><h4>${esc(m.t)}</h4><p>${esc(m.x.slice(0,160))}${m.x.length>160?'...':''}</p><button class='sec' data-mv='${i}' aria-label='Ver o material ${escA(m.t)}'>Ver</button><button class='sec' data-mc='${i}' aria-label='Copiar o material ${escA(m.t)}'>Copiar</button><button data-mlivre='${i}' aria-label='Gerar link para paciente do material ${escA(m.t)}'>Gerar link para paciente</button><button class='sec' data-mw='${i}' aria-label='Enviar por WhatsApp o material ${escA(m.t)}'>Enviar por WhatsApp</button><button class='sec' data-mx='${i}' aria-label='Excluir o material ${escA(m.t)}'>Excluir</button></li>`}).join('')||'<li>Nenhum material salvo ainda.</li>';const o=$('#mats');if(o)o.innerHTML=h;const o2=$('#mats-psi');if(o2)o2.innerHTML=h}
@@ -1183,6 +1191,132 @@ const fl=$('#filtro');if(fl){const partes=[];if(CAT!==0)partes.push('categoria '
 $('#cat').innerHTML=ks.map(k=>{const S=SC[k],n=S.i.length||90,nm=nomeC(k),desc=META[k]?META[k][2]:(CU[k]?'Escala cadastrada por você.':''),descC=desc.length>180?desc.slice(0,177).replace(/\s+\S*$/,'')+'…':desc;return `<li><article class='card' role='group' aria-label='${escA(nm+', '+n+' perguntas, cerca de '+minutos(k)+' minutos'+(descC?'. '+descC:''))}'><h3 id='h-${k}'>${nm}</h3><p><span class='tag'>${S.n}</span> <span class='tag'>${n} perguntas</span> <span class='tag'>cerca de ${minutos(k)} min</span></p><p>${desc}</p><details><summary>Referência</summary><p><small>${esc(REF[k]||'')}${NEWS.includes(k)?' Redação em português a conferir com a versão validada.':''}</small></p></details><button data-g="${k}" aria-label="Gerar link de WhatsApp para ${nm}">Gerar link para paciente</button><button data-s="${k}" class="sec" aria-label="Aplicar em sessão: ${nm}">Aplicar em sessão</button>${CU[k]?`<button class='sec' data-ce='${k}' aria-label='Excluir a escala ${nm}'>Excluir escala</button>`:OC().includes(k)?`<button class='sec' data-oc='${k}' aria-label='Mostrar ${nm} no catálogo'>Mostrar no catálogo</button>`:`<button class='sec' data-oc='${k}' aria-label='Ocultar ${nm} do catálogo'>Ocultar do catálogo</button>`}</article></li>`}).join('')+(OC().length?`<li><button class='sec' data-sh='1'>${MOSTRA?'Esconder de novo':'Mostrar'} escalas ocultas (${OC().length})</button></li>`:'')||`<li>Nenhuma escala nesta seleção.${CAT?' Cadastre escalas desta categoria na aba Ingestão.':''}</li>`;
 if(!quiet)say((msg?msg+' ':'')+ks.length+' escalas encontradas')}
 
+/* ===== BUSCA GLOBAL, RECENTES E FAVORITOS (v27) ===== */
+/* Identidade de um item: area+id. Escalas esc:<chave SC>; Psicoeducação
+   mat:<chave GEN>; Questionários tpl:<índice QTPL> ou q:<id do questionário>;
+   Reabilitação reab:<domínio>|<índice>; Contratos ctr:<chave CTR>. */
+const GB_AREAS=['Escalas','Psicoeducação','Questionários','Reabilitação','Contratos'];
+const gbNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,'');
+const GB_MATROTULO={rpd:'RPD de 7 colunas',dist:'Distorções cognitivas (12 cartões)',ev:'Exame de evidências',roda:'Roda da Vida (10 áreas)',torta:'Técnica da Torta',mx:'Matriz de custos e benefícios',ag:'Agenda de ativação comportamental'};
+function gbMatTitulo(k){const n=NOVOSGEN.find(x=>x[0]===k);if(n)return n[1];if(GB_MATROTULO[k])return GB_MATROTULO[k];return MATNOME(k)||k}
+function gbIndex(){
+  const idx=[];
+  Object.keys(SC).forEach(k=>{const S=SC[k];idx.push({area:'Escalas',id:'esc:'+k,titulo:nomeC(k),detalhe:(S.i.length||90)+' perguntas',texto:gbNorm(S.n+' '+S.t+' '+nomeC(k)+' '+(META[k]?META[k][0]+' '+META[k][2]:'')+' '+S.i.join(' ')+' '+catsDe(k).join(' '))})});
+  mkeys().forEach(k=>{const G=GEN[k];idx.push({area:'Psicoeducação',id:'mat:'+k,titulo:gbMatTitulo(k),detalhe:(catDe(k)?catDe(k)+' · ':'')+matTipo(k),texto:gbNorm(gbMatTitulo(k)+' '+(G?G.n+' ':'')+catDe(k)+' '+matTipo(k)+' '+(MATREAD[k]||'')+' '+(G&&G.f?G.f.map(f=>f[0]).join(' '):''))})});
+  QTPL.forEach((t,i)=>{idx.push({area:'Questionários',id:'tpl:'+i,titulo:t.titulo,detalhe:'Modelo pronto · '+t.perguntas.length+' perguntas',texto:gbNorm(t.titulo+' '+(t.desc||'')+' '+t.perguntas.map(p=>p[0]).join(' '))})});
+  QUESTS().forEach(q=>{idx.push({area:'Questionários',id:'q:'+q.id,titulo:q.titulo,detalhe:'Seu questionário · '+q.perguntas.length+' perguntas',texto:gbNorm(q.titulo+' '+(q.desc||'')+' '+q.perguntas.map(p=>p.texto||'').join(' '))})});
+  Object.keys(REAB).forEach(d=>{REAB[d].forEach((e,i)=>{idx.push({area:'Reabilitação',id:'reab:'+d+'|'+i,titulo:e[1],detalhe:d+' · '+e[0]+' · nível '+e[4],texto:gbNorm(e[1]+' '+e[2]+' '+e[3]+' '+(e[5]||'')+' '+d+' '+e[0])})})});
+  Object.entries(CTR).forEach(([k,v])=>{idx.push({area:'Contratos',id:'ctr:'+k,titulo:v.n,detalhe:'Modelo de contrato',texto:gbNorm(v.n+' '+v.corpo)})});
+  return idx;
+}
+function gbBuscar(q){
+  const termos=gbNorm(q).split(/\s+/).filter(Boolean);
+  if(!termos.length)return[];
+  return gbIndex().filter(it=>termos.every(t=>it.texto.includes(t)));
+}
+const gbRecLer=()=>LS.g('rp-recentes',[]);
+const gbFavLer=()=>LS.g('rp-favoritos',[]);
+function gbResolver(v){
+  const p=String(v||'').indexOf('|');if(p<0)return null;
+  const area=v.slice(0,p),id=v.slice(p+1);
+  const ach=gbIndex().find(x=>x.area===area&&x.id===id);
+  if(ach)return ach;
+  const deListas=gbRecLer().concat(gbFavLer()).find(x=>x.area===area&&x.id===id);
+  if(deListas)return{area,id,titulo:deListas.titulo,detalhe:''};
+  return{area,id,titulo:id,detalhe:''};
+}
+function gbRegistrar(area,id,titulo){
+  if(!titulo)return;
+  const L=gbRecLer().filter(x=>!(x.area===area&&x.id===id));
+  L.unshift({area,id,titulo,ts:Date.now()});
+  LS.s('rp-recentes',L.slice(0,10));
+  gbRenderRecFav();
+}
+function gbAlternarFav(area,id,titulo){
+  const L=gbFavLer(),ix=L.findIndex(x=>x.area===area&&x.id===id);
+  const eraFav=ix>=0;
+  if(eraFav)L.splice(ix,1);else L.push({area,id,titulo});
+  LS.s('rp-favoritos',L);
+  gbRenderRecFav();gbRender();
+  say((eraFav?'Removido dos favoritos: ':'Adicionado aos favoritos: ')+titulo);
+  const alvo=document.querySelector('#gbout [data-gbfav="'+area+'|'+id+'"]');
+  if(alvo){alvo.focus();return}
+  const h=$('#gfav-h');if(h)h.focus();
+}
+function gbItemHTML(x,comFav){
+  const fav=comFav?gbFavLer().some(f=>f.area===x.area&&f.id===x.id):false;
+  return `<li><button data-gb='${escA(x.area+'|'+x.id)}' aria-label='${escA(x.titulo+', em '+x.area+(x.detalhe?'. '+x.detalhe:''))}'>${esc(x.titulo)}</button> <span>(${esc(x.area)}${x.detalhe?' — '+esc(x.detalhe):''})</span>${comFav?` <button type='button' class='sec' data-gbfav='${escA(x.area+'|'+x.id)}' aria-pressed='${fav}' aria-label='${fav?'Remover dos favoritos: ':'Adicionar aos favoritos: '}${escA(x.titulo)}'>${fav?'Favorito':'Favoritar'}</button>`:''}</li>`;
+}
+function gbRender(){
+  const inp=$('#gbq'),out=$('#gbout'),res=$('#gbres');
+  if(!inp||!out)return;
+  const q=inp.value.trim();
+  if(q.length<2){out.innerHTML='';if(res)res.textContent=q?'Digite ao menos 2 letras para buscar.':'';return}
+  const ach=gbBuscar(q);
+  const grupos=GB_AREAS.map(a=>({a,its:ach.filter(x=>x.area===a)})).filter(g=>g.its.length);
+  out.innerHTML=grupos.map(g=>`<h4>${g.a} (${g.its.length})</h4><ul>`+g.its.map(it=>gbItemHTML(it,true)).join('')+'</ul>').join('')||'<p>Nenhum resultado para "'+esc(q)+'". Tente outra palavra.</p>';
+  if(res)res.textContent=ach.length?ach.length+' resultado(s) em '+grupos.length+' área(s).':'Nenhum resultado encontrado.';
+}
+function gbRenderRecFav(){
+  const r=$('#grec'),f=$('#gfav');
+  if(!r||!f)return;
+  const L=gbRecLer();
+  r.innerHTML=L.length?L.map(x=>gbItemHTML(x,false)).join(''):'<li>Nenhum item recente ainda. Os itens que você abrir pela busca aparecem aqui.</li>';
+  const F=gbFavLer();
+  f.innerHTML=F.length?F.map(x=>`<li><button data-gb='${escA(x.area+'|'+x.id)}' aria-label='${escA(x.titulo+', em '+x.area)}'>${esc(x.titulo)}</button> <span>(${esc(x.area)})</span> <button type='button' class='sec' data-gbfav='${escA(x.area+'|'+x.id)}' aria-pressed='true' aria-label='Remover dos favoritos: ${escA(x.titulo)}'>Remover dos favoritos</button></li>`).join(''):'<li>Nenhum favorito ainda. Na busca, toque em Favoritar no item que você mais usa.</li>';
+}
+function gbAbrir(v,btn){
+  const r=gbResolver(v);if(!r)return;
+  gbRegistrar(r.area,r.id,r.titulo);
+  if(r.area==='Escalas'){
+    const k=r.id.slice(4);tab($('#tab0'));CAT=0;renderChips();
+    const bq=$('#bq');if(bq)bq.value='';
+    if(OC().includes(k)&&!MOSTRA)MOSTRA=true;
+    cat(null,true);
+    const b=document.querySelector('[data-g="'+k+'"]');
+    if(b){b.focus();say('Escala '+r.titulo+'. Use Gerar link para paciente ou Aplicar em sessão.')}
+    else say('Escala '+r.titulo+' não encontrada no catálogo.');
+    return;
+  }
+  if(r.area==='Psicoeducação'){
+    const k=r.id.slice(4);tab($('#tab1'));MCAT=0;renderMChips();
+    const mbq=$('#mbq');if(mbq)mbq.value='';matCat();
+    const b=document.querySelector('#mlist [data-tool="'+k+'"]');
+    if(b){b.focus();say('Material '+r.titulo+', em Psicoeducação. Toque para abrir.')}
+    else say('Material '+r.titulo+' não encontrado.');
+    return;
+  }
+  if(r.area==='Questionários'){
+    tab($('#tab-qst'));
+    if(r.id.indexOf('tpl:')===0){
+      const i=+r.id.slice(4),det=$('#q-tpls-det');if(det)det.open=true;
+      const b=document.querySelector('[data-qtpl="'+i+'"]');
+      if(b){b.focus();say('Modelo '+r.titulo+'. Toque para carregar no editor.')}
+      else say('Modelo '+r.titulo+' não encontrado.');
+      return;
+    }
+    const ix=QUESTS().findIndex(x=>x.id===r.id.slice(2));
+    if(ix>=0){const b=document.querySelector('[data-qedit="'+ix+'"]');if(b){b.focus();say('Questionário '+r.titulo+'. Toque em Editar ou Gerar link.')}else say('Questionário '+r.titulo+' não encontrado.')}
+    else say('Questionário '+r.titulo+' não encontrado.');
+    return;
+  }
+  if(r.area==='Reabilitação'){
+    const resto=r.id.slice(5),sep=resto.lastIndexOf('|'),d=resto.slice(0,sep),i=+resto.slice(sep+1);
+    tab($('#tab-neuro'));
+    const sel=$('#reab-sel');if(sel){sel.value=d;renderReab()}
+    const h=document.querySelectorAll('#reab-out article h4')[i];
+    if(h){h.focus();say('Exercício '+r.titulo+', '+d+'.')}
+    else say('Exercício '+r.titulo+' não encontrado.');
+    return;
+  }
+  if(r.area==='Contratos'){
+    const k=r.id.slice(4);tab($('#tab-ctr'));
+    const sel=$('#ctr-sel');if(sel){sel.value=k;renderCtrFields()}
+    const g=$('#ctr-gen');if(g){g.focus();say('Contrato '+r.titulo+'. Preencha os campos e toque em Gerar texto.')}
+    else say('Contrato '+r.titulo+' não encontrado.');
+    return;
+  }
+}
 /* ===== APARÊNCIA E CONFIGURAÇÕES ===== */
 const UI=()=>LS.g('rp-ui',{tema:'',fonte:1});
 function aplicaUI(){const u=UI(),h=document.documentElement;if(u.tema)h.dataset.tema=u.tema;h.style.setProperty('--esc',String(u.fonte||1))}
@@ -2283,7 +2417,7 @@ function questPanelHTML(){return `<h2>Questionários</h2>
 <p>Há ${QTPL.length} modelos prontos abaixo de 'Meus questionários'.</p>
 <section aria-labelledby='qh1'><h3 id='qh1' tabindex='-1'>Meus questionários</h3><div id='q-list'></div>
 <button id='q-novo'>Criar questionário em branco</button>
-<details><summary>Modelos prontos (${QTPL.length})</summary><div id='q-tpls'></div></details></section>
+<details id='q-tpls-det'><summary id='q-tpls-sum'>Modelos prontos (${QTPL.length})</summary><div id='q-tpls'></div></details></section>
 <section aria-labelledby='qh2'><h3 id='qh2' tabindex='-1'>Respostas recebidas</h3>
 <label for='q-imp'>Importar resultado recebido pelo WhatsApp (contém RQ:)</label><textarea id='q-imp' rows='3'></textarea><button id='q-impb' class='sec'>Importar resposta</button>
 <div id='q-resp'></div></section>
@@ -2313,7 +2447,7 @@ Você tomou a medicação hoje?
 <button id='q-parse'>Montar questionário da lista</button></details></section>`}
 function renderQuests(){migrarQResp();const L=QUESTS(),o=$('#q-list');if(!o)return;
 o.innerHTML=L.length?L.map((q,i)=>`<article class='card'><h4>${esc(q.titulo)}</h4><p>${q.perguntas.length} pergunta(s). Respostas recebidas: ${QRESP().filter(r=>r.q===q.id).length}</p><div class='qnav'><button class='sec' data-qedit='${i}' aria-label='Editar ${escA(q.titulo)}'>Editar</button><button class='sec' data-qdupl='${i}' aria-label='Duplicar ${escA(q.titulo)}'>Duplicar</button><button data-qlink='${i}' aria-label='Gerar link para paciente: ${escA(q.titulo)}'>Gerar link para paciente</button><button class='sec' data-qexcl='${i}' aria-label='Excluir ${escA(q.titulo)}'>Excluir</button></div></article>`).join(''):'<p>Nenhum questionário criado ainda.</p>';
-$('#q-tpls').innerHTML=QTPL.map((t,i)=>`<button class='sec' data-qtpl='${i}'>Usar modelo: ${esc(t.titulo)}</button>`).join(' ');
+$('#q-tpls').innerHTML=QTPL.map((t,i)=>`<button class='sec' data-qtpl='${i}'>Usar modelo: ${esc(t.titulo)}</button>`).join(' ');const _qts=$('#q-tpls-sum');if(_qts)_qts.textContent='Modelos prontos ('+QTPL.length+')';
 const R=QRESP();$('#q-resp').innerHTML=R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} <small>${new Date(r.d).toLocaleString('pt-BR')}</small></summary><ul>${(r.respostas||[]).map(x=>respItemHTML(x)).join('')}</ul><div class='qnav'><button class='sec' data-dlq='${i}' aria-label='Baixar .doc da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .doc</button><button class='sec' data-dlq2='${i}' aria-label='Baixar .txt da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .txt</button><button class='sec' data-qrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Excluir resposta</button></div></details></article>`).join(''):'<p>Nenhuma resposta recebida ainda.</p>'}
 function genQLink(i){const q=QUESTS()[i],c=LS.g('rp-cfg',{});let tel=telProf();const out=$('#q-out');
 if(!tel){out.innerHTML=`<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações.</div>`;return}
@@ -2376,7 +2510,7 @@ function neuroPanelHTML(){return `<h2>Neuropsicologia</h2>
 <div class='qnav'><button id='ficha-print' aria-label='Imprimir ficha de sessão com rastreio cognitivo'>Imprimir ficha de sessão</button></div>
 <h3>Fichas de instrumentos restritos/licenciados</h3>${fichasHTML('Neuropsicologia')}${fichasHTML('TDAH')}${fichasHTML('Habilidades Sociais')}`}
 function renderReab(anunciar){const d=$('#reab-sel').value,o=$('#reab-out');if(!o)return;
-o.innerHTML=REAB[d].map((e,i)=>`<article class='card'><h4>${esc(e[1])} <span class='tag'>${esc(e[0])}</span> <span class='tag'>Nível ${e[4]}</span></h4><p>${esc(e[2])}</p><p><small>Material: ${esc(e[3])}</small></p>${e[5]?`<p><small>Como aplicar: ${esc(e[5])} · Canal: ${esc(e[6])}</small></p>`:''}<button class='sec' data-reab='${d}|${i}' aria-label='Imprimir exercício: ${escA(e[1])} (${escA(e[0])}, nível ${e[4]})'>Imprimir exercício</button></article>`).join('');
+o.innerHTML=REAB[d].map((e,i)=>`<article class='card'><h4 tabindex='-1'>${esc(e[1])} <span class='tag'>${esc(e[0])}</span> <span class='tag'>Nível ${e[4]}</span></h4><p>${esc(e[2])}</p><p><small>Material: ${esc(e[3])}</small></p>${e[5]?`<p><small>Como aplicar: ${esc(e[5])} · Canal: ${esc(e[6])}</small></p>`:''}<button class='sec' data-reab='${d}|${i}' aria-label='Imprimir exercício: ${escA(e[1])} (${escA(e[0])}, nível ${e[4]})'>Imprimir exercício</button></article>`).join('');
 /* Frente 6 (O-A8): anunciar o domínio carregado e quantos exercícios apareceram. */
 if(anunciar)say('Domínio '+d+': '+REAB[d].length+' exercícios.')}
 function renderRotsess(anunciar){const f=$('#rotsess-func'),x=$('#rotsess-faixa'),o=$('#rotsess-out');if(!f||!x||!o)return;
@@ -2531,7 +2665,7 @@ $('#sim-again').onclick=()=>{const ss=$('#sim-sel');if(ss)ss.focus();$('#sim-out
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
 if(b.id==='sim-manual')return simStart(false);
 if(b.id==='sim-rand')return simStart(true);
-if(b.dataset.mlink){const k=b.dataset.mlink,tel=telProf(),out=$('#mout');if(!tel){out.innerHTML=`<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações.</div>`;return}
+if(b.dataset.mlink){const k=b.dataset.mlink;gbRegistrar('Psicoeducação','mat:'+k,gbMatTitulo(k));const tel=telProf(),out=$('#mout');if(!tel){out.innerHTML=`<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações.</div>`;return}
 const tok=Math.random().toString(36).slice(2,8);emitir(tok);const c=LS.g('rp-cfg',{});const link=(c.u||BASEURL())+'#m-'+k+'-'+tok+'-'+tel+(cfgCod()?'-'+cfgCod():'');
 const tpl=CFG2().msgMat||'Olá! Segue um material para você ler e, se quiser, responder ao exercício: {titulo}\n{link}';
 const msg=tpl.replace('{titulo}',GEN[k].n).replace('{link}',link);
@@ -2540,11 +2674,11 @@ if(b.dataset.wa){const t=$('#'+b.dataset.wa);if(t&&!waOpen(t.value))say('O Whats
 if(b.dataset.copy){const t=$('#'+b.dataset.copy);if(t){try{navigator.clipboard.writeText(t.value).then(()=>say('Mensagem copiada.'),()=>say('Não foi possível copiar.'))}catch(x){say('Não foi possível copiar.')}}return}
 if(b.id==='m-impb'){const m=$('#m-imp').value.match(/RM:([A-Za-z0-9+/=]+)/);if(!m){say('Código RM: não encontrado.');return}try{const p=b64d(m[1]);if(!p||typeof p!=='object'||typeof p.mat!=='string'||!p.mat||!Array.isArray(p.itens))throw 0;let hh=0;for(const ch of m[1])hh=(hh*31+ch.charCodeAt(0))>>>0;const tid='imp'+hh.toString(36);const L=LS.g('rp-matresp',[]);if(L.some(x=>x.t===tid)){say('Esta resposta já foi importada antes.');return}L.push({t:tid,mat:p.mat,titulo:p.titulo,n:(typeof p.n==='string'&&p.n.trim())?p.n.trim():'(importado via WhatsApp)',a:'',w:(typeof p.w==='string')?p.w:'',d:new Date().toISOString(),respostas:p.itens});LS.s('rp-matresp',L);$('#m-imp').value='';renderMatResp();say('Resposta de material importada.')}catch(x){say('Código inválido.')}return}
 if(b.dataset.mrdel!==undefined){const L=LS.g('rp-matresp',[]);L.splice(+b.dataset.mrdel,1);LS.s('rp-matresp',L);renderMatResp();return}
-if(b.dataset.reab){const[d,i]=b.dataset.reab.split('|');const ex=REAB[d][+i];printTxt(ex[1]+' ('+d+' — '+ex[0]+', nível '+ex[4]+')\n\n'+ex[2]+'\n\nMaterial: '+ex[3]+(ex[5]?'\nComo aplicar: '+ex[5]+'\nCanal: '+ex[6]:'')+'\n\nNome: ______________________  Data: __________\nObservações do profissional:\n\n\n');return}
+if(b.dataset.reab){const[d,i]=b.dataset.reab.split('|');const ex=REAB[d][+i];if(ex)gbRegistrar('Reabilitação','reab:'+d+'|'+i,ex[1]);printTxt(ex[1]+' ('+d+' — '+ex[0]+', nível '+ex[4]+')\n\n'+ex[2]+'\n\nMaterial: '+ex[3]+(ex[5]?'\nComo aplicar: '+ex[5]+'\nCanal: '+ex[6]:'')+'\n\nNome: ______________________  Data: __________\nObservações do profissional:\n\n\n');return}
 if(b.id==='rotsess-print'){printTxt(rotsessTxt());return}
 if(b.id==='ficha-print'){printTxt(fichaTxt());return}
 if(b.id==='q-novo'){EDITQ={id:null,titulo:'',desc:'',perguntas:[]};$('#qb-tit').value='';$('#qb-desc').value='';renderBuilder();$('#q-st').textContent='Questionário em branco no editor.';$('#qb-tit').focus();return}
-if(b.dataset.qtpl!==undefined){EDITQ=questFromTpl(QTPL[+b.dataset.qtpl]);$('#qb-tit').value=EDITQ.titulo;$('#qb-desc').value=EDITQ.desc;renderBuilder();$('#q-st').textContent='Modelo carregado no editor. Edite à vontade e toque em Salvar.';$('#qb-tit').focus();return}
+if(b.dataset.qtpl!==undefined){gbRegistrar('Questionários','tpl:'+b.dataset.qtpl,QTPL[+b.dataset.qtpl].titulo);EDITQ=questFromTpl(QTPL[+b.dataset.qtpl]);$('#qb-tit').value=EDITQ.titulo;$('#qb-desc').value=EDITQ.desc;renderBuilder();$('#q-st').textContent='Modelo carregado no editor. Edite à vontade e toque em Salvar.';$('#qb-tit').focus();return}
 if(b.id==='q-parse'){const qs=parseLista($('#q-paste').value);if(!qs.length){$('#q-st').textContent='Não encontrei perguntas. Confira o formato.';return}EDITQ={id:null,titulo:'',desc:'',perguntas:qs};$('#qb-tit').value='';$('#qb-desc').value='';renderBuilder();$('#q-st').textContent=qs.length+' pergunta(s) montadas no editor. Dê um título e salve.';$('#qb-tit').focus();return}
 if(b.id==='q-add'){coletarBuilder();EDITQ.perguntas.push({texto:'',tipo:'texto',opcoes:[],req:true});renderBuilder();const campos=document.querySelectorAll('[data-qrow] [data-qf="texto"]'),ult=campos[campos.length-1];if(ult)ult.focus();return}
 if(b.dataset.qup!==undefined||b.dataset.qdown!==undefined||b.dataset.qdup!==undefined||b.dataset.qdel!==undefined){coletarBuilder();const i=+(b.dataset.qup??b.dataset.qdown??b.dataset.qdup??b.dataset.qdel);
@@ -2557,17 +2691,17 @@ renderBuilder();refocoQ(alvo,'#qh3');if(msg){$('#q-st').textContent=msg;say(msg)
 if(b.id==='q-save'||b.id==='q-save-top'){salvarQuest();return}
 if(b.id==='q-preview'){coletarBuilder();PREVK=0;renderPrev();return}
 if(b.dataset.prev!==undefined){const d=+b.dataset.prev,n=EDITQ&&EDITQ.perguntas.length?EDITQ.perguntas.length:0;PREVK=Math.min(Math.max(PREVK+d,0),Math.max(n-1,0));renderPrev();return}
-if(b.dataset.qedit!==undefined){const q=QUESTS()[+b.dataset.qedit];EDITQ=JSON.parse(JSON.stringify(q));$('#qb-tit').value=EDITQ.titulo;$('#qb-desc').value=EDITQ.desc;renderBuilder();$('#q-st').textContent='Editando "'+q.titulo+'".';$('#qb-tit').focus();return}
+if(b.dataset.qedit!==undefined){const q=QUESTS()[+b.dataset.qedit];if(q)gbRegistrar('Questionários','q:'+q.id,q.titulo);EDITQ=JSON.parse(JSON.stringify(q));$('#qb-tit').value=EDITQ.titulo;$('#qb-desc').value=EDITQ.desc;renderBuilder();$('#q-st').textContent='Editando "'+q.titulo+'".';$('#qb-tit').focus();return}
 if(b.dataset.qdupl!==undefined){const L=QUESTS();const cp=JSON.parse(JSON.stringify(L[+b.dataset.qdupl]));cp.id=qid();cp.titulo+=' (cópia)';L.push(cp);saveQuests(L);renderQuests();refocoQ('[data-qedit="'+(L.length-1)+'"]','#qh1');$('#q-st').textContent='Questionário duplicado.';say('Questionário duplicado.');return}
 if(b.dataset.qexcl!==undefined){const L=QUESTS();const q=L[+b.dataset.qexcl];if(!q)return;if(!await confirma('Excluir este questionário?','Questionário: '+q.titulo+'. As respostas já recebidas dele continuam salvas.','Excluir questionário')){$('#q-st').textContent='Exclusão cancelada.';return}L.splice(+b.dataset.qexcl,1);saveQuests(L);renderQuests();refocoQ(null,'#qh1');$('#q-st').textContent='Questionário excluído.';say('Questionário excluído.');return}
-if(b.dataset.qlink!==undefined)return genQLink(+b.dataset.qlink);
+if(b.dataset.qlink!==undefined){const _ql=QUESTS()[+b.dataset.qlink];if(_ql)gbRegistrar('Questionários','q:'+_ql.id,_ql.titulo);return genQLink(+b.dataset.qlink)}
 if(b.id==='q-impb'){const m=$('#q-imp').value.match(/RQ:([A-Za-z0-9+/=]+)/);if(!m){say('Código RQ: não encontrado.');return}try{const p=b64d(m[1]);if(!p||typeof p!=='object'||typeof p.qid!=='string'||!p.qid||!Array.isArray(p.itens))throw 0;let hh=0;for(const ch of m[1])hh=(hh*31+ch.charCodeAt(0))>>>0;const tid='imp'+hh.toString(36);const L=QRESP();if(L.some(x=>x.t===tid)){say('Esta resposta já foi importada antes.');return}L.push({t:tid,q:p.qid||'',titulo:p.titulo||'Questionário',n:(typeof p.n==='string'&&p.n.trim())?p.n.trim():'(importado via WhatsApp)',a:'',w:(typeof p.w==='string')?p.w:'',d:new Date().toISOString(),respostas:p.itens});LS.s('rp-qresp',L);$('#q-imp').value='';renderQuests();say('Resposta importada.')}catch(x){say('Código inválido.')}return}
 if(b.dataset.qrdel!==undefined){const L=QRESP();const r=L[+b.dataset.qrdel];if(!r)return;if(!await confirma('Excluir esta resposta?','Resposta de '+(r.n||'paciente não identificado')+' ao questionário '+(r.titulo||'')+', de '+new Date(r.d).toLocaleString('pt-BR')+'.','Excluir resposta')){$('#q-st').textContent='Exclusão cancelada.';return}L.splice(+b.dataset.qrdel,1);LS.s('rp-qresp',L);renderQuests();refocoQ(null,'#qh2');$('#q-st').textContent='Resposta excluída.';say('Resposta excluída.');return}
 if(b.dataset.dlq!==undefined||b.dataset.dlq2!==undefined){const r=QRESP()[+(b.dataset.dlq??b.dataset.dlq2)];const corpo=(r.respostas||[]).map(x=>`<p><b>${esc(x.p)}</b>: ${esc(Array.isArray(x.r)?x.r.join(' | '):x.r)}</p>`).join('');
 const titulo='Respostas — '+r.titulo+' — '+r.n;const data=new Date(r.d).toISOString().slice(0,10);
 if(b.dataset.dlq!==undefined)dlArq(limpaNome(r.n)+'-'+limpaNome(r.titulo)+'-'+data+'.doc',docHTML(titulo,`<p>Paciente: ${esc(r.n||'')}</p>`+corpo),'application/msword');
 else dlArq(limpaNome(r.n)+'-'+limpaNome(r.titulo)+'-'+data+'.txt',(PROF().nome?PROF().nome+' — CRP '+PROF().crp+'\n':'')+titulo+'\n\n'+(r.respostas||[]).map(x=>x.p+': '+(Array.isArray(x.r)?x.r.join(' | '):x.r)).join('\n'));return}
-if(b.id==='ctr-gen'){const{k,vals}=ctrVals();LS.s('rp-ctr-'+k,vals);$('#ctr-out').value=ctrFill(CTR[k].corpo,vals);$('#ctr-st').textContent='Texto gerado. Revise antes de usar.';return}
+if(b.id==='ctr-gen'){const{k,vals}=ctrVals();gbRegistrar('Contratos','ctr:'+k,CTR[k]?CTR[k].n:k);LS.s('rp-ctr-'+k,vals);$('#ctr-out').value=ctrFill(CTR[k].corpo,vals);$('#ctr-st').textContent='Texto gerado. Revise antes de usar.';return}
 if(b.id==='ctr-save'){const{k,vals}=ctrVals();const texto=$('#ctr-out').value||ctrFill(CTR[k].corpo,vals);const L=LS.g('rp-ctrdrafts',[]);L.push({tipo:k,nome:vals.paciente||vals.responsavel||CTR[k].n,data:Date.now(),vals,texto});LS.s('rp-ctrdrafts',L);renderCtrFields();$('#ctr-st').textContent='Rascunho salvo neste aparelho.';return}
 if(b.id==='ctr-copy'){try{navigator.clipboard.writeText($('#ctr-out').value).then(()=>say('Texto copiado.'),()=>say('Não foi possível copiar.'))}catch(x){say('Não foi possível copiar.')}return}
 if(b.id==='ctr-print'){printTxt($('#ctr-out').value);return}
@@ -2969,7 +3103,7 @@ const _panelGate=panel;panel=function(){if(LS.g('rp-login-obr',0)&&!authValido()
    Gatilhos: qualquer gravação de uma chave de dados agenda um salvamento em 15 s;
    ao abrir o painel logado, confere e salva se algo mudou; e há os botões manuais
    em Configurações → Backup. Se os dados não mudaram (mesma assinatura), não envia. */
-const BK_KEYS=['rp-reg','rp-custom','rp-mat','rp-quest','rp-qresp','rp-matresp','rp-matcat','rp-ctrdrafts','rp-assinados','rp-emitidos','rp-prof','rp-cfg','rp-cfg2','rp-ui','rp-areas-off','rp-hid','rp-login-obr'];
+const BK_KEYS=['rp-reg','rp-custom','rp-mat','rp-quest','rp-qresp','rp-matresp','rp-matcat','rp-ctrdrafts','rp-assinados','rp-emitidos','rp-prof','rp-cfg','rp-cfg2','rp-ui','rp-areas-off','rp-hid','rp-login-obr','rp-recentes','rp-favoritos'];
 function montarBackup(){const dados={};BK_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null){try{dados[k]=JSON.parse(v)}catch(e){}}});
 const L=Array.isArray(dados['rp-reg'])?dados['rp-reg']:[];
 return {versao:2,gerado:new Date().toISOString(),registros:L,escalas_cadastradas:dados['rp-custom']||{},materiais:Array.isArray(dados['rp-mat'])?dados['rp-mat']:[],dados}}
