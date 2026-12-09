@@ -54,6 +54,7 @@ html{font-size:calc(100%*var(--esc,1))}
 .tag{display:inline-block;margin:0;padding:2px 10px;border:1px solid var(--bd);border-radius:999px;font-size:.9em}
 small{font-size:.9em}
 summary{min-height:48px;display:flex;align-items:center;gap:8px;padding:8px 4px;cursor:pointer}summary::before{content:'▸';flex:none}details[open] summary::before{content:'▾'}summary::-webkit-details-marker{display:none}
+.sec-toggle{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-height:48px;padding:8px 4px;margin:0;cursor:pointer;background:none;border:0;text-align:left;font:inherit;color:inherit}.sec-toggle::before{content:'▸';flex:none}.sec-toggle[aria-expanded='true']::before{content:'▾'}
 article h3{margin:.2em 0}
 label.opt{display:flex;align-items:center;gap:12px;min-height:56px;margin:8px 0;padding:8px 12px;border:2px solid var(--bd);border-radius:10px;cursor:pointer;font-weight:500}
 label.opt span{flex:1}
@@ -218,13 +219,13 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p></article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
+const VERSAO_SITE='v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){const a=document.activeElement;FOCO_ABA=(a&&a!==document.body&&document.contains(a))?a:null}
-  else if(FOCO_ABA){const el=FOCO_ABA;FOCO_ABA=null;if(document.contains(el)){try{el.focus()}catch(e){}}}
+  else if(FOCO_ABA){const el=FOCO_ABA;FOCO_ABA=null;if(document.contains(el)){try{secAbrirEl(el);el.focus()}catch(e){}}}
 });
 const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','Configurações'];
 function panel(){
@@ -336,7 +337,7 @@ const bad=m=>{o.innerHTML=`<div class="alert" role="alert">${m}</div>`;say(m)};
 if(!S)return bad('Escala não encontrada.');
 if(CU[id])return bad('Escala cadastrada neste aparelho: use Aplicar em sessão. O envio remoto exige incorporar o JSON da escala ao código da página.');
 if(!S.i.length)return bad('YSQ-S3: os 90 itens não estão incluídos por serem protegidos por direitos autorais. Cole-os na constante YSQ_ITEMS do código (instruções no próprio arquivo) e reabra o painel.');
-if(tel.length<10){bad('Informe o seu WhatsApp com DDD nas configurações.');tab($('#tab4'));$('#ct').focus();return}
+if(tel.length<10){bad('Informe o seu WhatsApp com DDD nas configurações.');tab($('#tab4'));secAbrirEl($('#ct'));$('#ct').focus();return}
 if(tel.length<=11)tel='55'+tel;
 const tok=Math.random().toString(36).slice(2,8),link=(emitir(tok),(c.u||BASEURL())+'#'+id+'-'+tok+'-'+tel+(cfgCod()?'-'+cfgCod():'')),min=Math.max(2,Math.round(S.i.length/4));
 const msg=`Olá! Segue o link para responder à escala ${S.n} (${S.t}). Leva cerca de ${min} minutos, pode ser feita no celular e não precisa de cadastro:\n${link}\nAo terminar, toque em Concluir e Enviar${cfgCod()?'':' e depois em Enviar pelo WhatsApp'}. Suas respostas são sigilosas.`;
@@ -1060,7 +1061,7 @@ function urlAviso(){const inp=$('#cu'),salvo=inp?(inp.value||'').trim():(LS.g('r
    alerta não muda, então o role="alert" sozinho não anunciaria de novo).
    Ao digitar, o alerta anuncia sozinho a mudança de texto — não chamar say()
    aqui para não anunciar duas vezes a cada tecla. */
-function checaUrl(forcar){const av=$('#cu-aviso'),fx=$('#cu-fix');if(!av||!fx)return '';const msg=urlAviso();if(msg){av.textContent=msg;av.hidden=false;fx.hidden=false;if(forcar)say(msg,true)}else{av.textContent='';av.hidden=true;fx.hidden=true}return msg}
+function checaUrl(forcar){const av=$('#cu-aviso'),fx=$('#cu-fix');if(!av||!fx)return '';const msg=urlAviso();if(msg){av.textContent=msg;av.hidden=false;fx.hidden=false;secAbrirEl(av);if(forcar)say(msg,true)}else{av.textContent='';av.hidden=true;fx.hidden=true}return msg}
 let MOSTRA=false;const OC=()=>LS.g('rp-hid',[]);
 const logDel=a=>{const L=LS.g('rp-log',[]);L.push({d:new Date().toISOString(),a});LS.s('rp-log',L.slice(-200))};
 const bkAviso=n=>{if(!n)return '';const t=LS.g('rp-bk',0),d=t?Math.floor((Date.now()-t)/864e5):null;return `<p role='status'>${d===null?'Você ainda não fez backup. Faça agora em Backup e exportação.':'Último backup: há '+d+' dia(s).'+(d>=7?' Faça um novo backup.':'')}</p>`};
@@ -1338,12 +1339,12 @@ function gbAbrir(v,btn){
     if(r.id.indexOf('tpl:')===0){
       const i=+r.id.slice(4),det=$('#q-tpls-det');if(det)det.open=true;
       const b=document.querySelector('[data-qtpl="'+i+'"]');
-      if(b){b.focus();say('Modelo '+r.titulo+'. Toque para carregar no editor.')}
+      if(b){secAbrirEl(b);b.focus();say('Modelo '+r.titulo+'. Toque para carregar no editor.')}
       else say('Modelo '+r.titulo+' não encontrado.');
       return;
     }
     const ix=QUESTS().findIndex(x=>x.id===r.id.slice(2));
-    if(ix>=0){const b=document.querySelector('[data-qedit="'+ix+'"]');if(b){b.focus();say('Questionário '+r.titulo+'. Toque em Editar ou Gerar link.')}else say('Questionário '+r.titulo+' não encontrado.')}
+    if(ix>=0){const b=document.querySelector('[data-qedit="'+ix+'"]');if(b){secAbrirEl(b);b.focus();say('Questionário '+r.titulo+'. Toque em Editar ou Gerar link.')}else say('Questionário '+r.titulo+' não encontrado.')}
     else say('Questionário '+r.titulo+' não encontrado.');
     return;
   }
@@ -2569,7 +2570,10 @@ const j=JSON.stringify(EDITQ);if(j===QULTIMOSALVO)return;
 const L=QUESTS();if(EDITQ.id){const cur=L.find(x=>x.id===EDITQ.id);if(cur&&JSON.stringify(cur)===j){QULTIMOSALVO=j;return}}
 if(EDITQ.id){const ix=L.findIndex(x=>x.id===EDITQ.id);if(ix>=0)L[ix]=EDITQ}else{EDITQ.id=qid();L.push(EDITQ)}
 saveQuests(L);QULTIMOSALVO=JSON.stringify(EDITQ);renderQuests();$('#q-st').textContent='Salvo automaticamente.'}
-function refocoQ(sel,fallback){const el=(sel&&document.querySelector(sel))||(fallback&&document.querySelector(fallback));if(el)el.focus()}
+function refocoQ(sel,fallback){const el=(sel&&document.querySelector(sel))||(fallback&&document.querySelector(fallback));if(!el)return;secAbrirEl(el);el.focus()}
+function secSet(btn,open,anunciar){if(!btn)return false;btn.setAttribute('aria-expanded',open?'true':'false');const c=document.getElementById(btn.getAttribute('aria-controls'));if(c)c.hidden=!open;if(anunciar)say('Seção '+(btn.textContent||'').trim()+(open?' aberta.':' fechada.'));return open}
+function secAbrirEl(el){if(!el||!el.closest)return false;const s=el.closest('[data-sec]');if(!s)return false;const b=s.querySelector('[data-sectoggle]');if(!b||b.getAttribute('aria-expanded')==='true')return false;secSet(b,true,false);return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sectoggle]');if(!b)return;secSet(b,b.getAttribute('aria-expanded')!=='true',true)});
 function renderPrev(){const o=$('#q-prev');if(!o)return;if(!EDITQ||!EDITQ.perguntas.length){o.innerHTML='';return}
 const qs=EDITQ.perguntas;if(PREVK<0)PREVK=0;if(PREVK>=qs.length)PREVK=qs.length-1;
 const q=qs[PREVK],n=qs.length,escolha=(q.tipo==='simnao'||q.tipo==='escolha'||q.tipo==='multipla');let campo='';
@@ -2595,20 +2599,20 @@ function questPanelHTML(){return `<h2>Questionários</h2>
 <details><summary>Sobre questionários</summary><p>Use um modelo pronto ou monte a partir de uma lista colada. O paciente responde por link, uma pergunta por tela, de forma acessível — e as respostas voltam pela nuvem (quando configurada) ou por código no WhatsApp.</p></details>
 <nav class='irpara' aria-label='Ir para uma seção de Questionários'><h3>Ir para uma seção de Questionários</h3><ul><li><a href='#qh1' data-qgo='qh1'>Meus questionários</a></li><li><a href='#qh2' data-qgo='qh2'>Respostas recebidas</a></li><li><a href='#qh3' data-qgo='qh3'>Editor</a></li><li><a href='#qh4' data-qgo='qh4'>Montar colando uma lista</a></li></ul></nav>
 <p>Há ${QTPL.length} modelos prontos abaixo de 'Meus questionários'.</p>
-<section aria-labelledby='qh1'><h3 id='qh1' tabindex='-1'>Meus questionários</h3><div id='q-list'></div>
+<section aria-labelledby='qh1' data-sec><h3><button type='button' id='qh1' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-1'>Meus questionários</button></h3><div id='qsec-1' hidden><div id='q-list'></div>
 <button id='q-novo'>Criar questionário em branco</button>
-<details id='q-tpls-det'><summary id='q-tpls-sum'>Modelos prontos (${QTPL.length})</summary><div id='q-tpls'></div></details></section>
-<section aria-labelledby='qh2'><h3 id='qh2' tabindex='-1'>Respostas recebidas</h3>
+<details id='q-tpls-det'><summary id='q-tpls-sum'>Modelos prontos (${QTPL.length})</summary><div id='q-tpls'></div></details></div></section>
+<section aria-labelledby='qh2' data-sec><h3><button type='button' id='qh2' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-2'>Respostas recebidas</button></h3><div id='qsec-2' hidden>
 <label for='q-imp'>Importar resultado recebido pelo WhatsApp (contém RQ:)</label><textarea id='q-imp' rows='3'></textarea><button id='q-impb' class='sec'>Importar resposta</button>
-<div id='q-resp'></div></section>
-<section aria-labelledby='qh3'><h3 id='qh3' tabindex='-1'>Editor</h3>
+<div id='q-resp'></div></div></section>
+<section aria-labelledby='qh3' data-sec><h3><button type='button' id='qh3' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-3'>Editor</button></h3><div id='qsec-3' hidden>
 <button type='button' id='q-save-top'>Salvar questionário</button>
 <label for='qb-tit'>Título</label><input id='qb-tit' type='text'>
 <label for='qb-desc'>Descrição/instruções ao paciente</label><textarea id='qb-desc' rows='2'></textarea>
 <div id='q-rows'></div>
 <div class='qnav'><button type='button' id='q-add'>Adicionar pergunta</button><button type='button' id='q-preview' class='sec'>Pré-visualizar como o paciente vê</button><button type='button' id='q-save'>Salvar questionário</button></div>
-<div id='q-prev'></div><div id='q-st' role='status' aria-live='polite'></div><div id='q-out'></div></section>
-<section aria-labelledby='qh4'><h3 id='qh4' tabindex='-1'>Montar colando uma lista</h3>
+<div id='q-prev'></div><div id='q-st' role='status' aria-live='polite'></div><div id='q-out'></div></div></section>
+<section aria-labelledby='qh4' data-sec><h3><button type='button' id='qh4' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-4'>Montar colando uma lista</button></h3><div id='qsec-4' hidden>
 <details><summary>Ver formato, regras e campo para colar a lista</summary>
 <p>Formato simples, uma pergunta por vez:</p>
 <pre style='white-space:pre-wrap'>Como você dormiu esta noite?
@@ -2624,14 +2628,14 @@ Você tomou a medicação hoje?
 - Calma</pre>
 <p>Regras: pergunta em uma linha cria pergunta aberta; linhas começando com "- " viram opções de escolha; [simnao], [data], [likert min a max], [varias] e [texto] definem o tipo da pergunta seguinte.</p>
 <label for='q-paste'>Cole a lista aqui</label><textarea id='q-paste' rows='7'></textarea>
-<button id='q-parse'>Montar questionário da lista</button></details></section>`}
+<button id='q-parse'>Montar questionário da lista</button></details></div></section>`}
 function renderQuests(){migrarQResp();const L=QUESTS(),o=$('#q-list');if(!o)return;
 o.innerHTML=L.length?L.map((q,i)=>`<article class='card'><h4>${esc(q.titulo)}</h4><p>${q.perguntas.length} pergunta(s). Respostas recebidas: ${QRESP().filter(r=>r.q===q.id).length}</p><div class='qnav'><button class='sec' data-qedit='${i}' aria-label='Editar ${escA(q.titulo)}'>Editar</button><button class='sec' data-qdupl='${i}' aria-label='Duplicar ${escA(q.titulo)}'>Duplicar</button><button data-qlink='${i}' aria-label='Gerar link para paciente: ${escA(q.titulo)}'>Gerar link para paciente</button><button class='sec' data-qexcl='${i}' aria-label='Excluir ${escA(q.titulo)}'>Excluir</button></div></article>`).join(''):'<p>Nenhum questionário criado ainda.</p>';
 $('#q-tpls').innerHTML=QTPL.map((t,i)=>`<button class='sec' data-qtpl='${i}'>Usar modelo: ${esc(t.titulo)}</button>`).join(' ');const _qts=$('#q-tpls-sum');if(_qts)_qts.textContent='Modelos prontos ('+QTPL.length+')';
 const R=QRESP();$('#q-resp').innerHTML=R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} <small>${new Date(r.d).toLocaleString('pt-BR')}</small></summary><ul>${(r.respostas||[]).map(x=>respItemHTML(x)).join('')}</ul><div class='qnav'><button class='sec' data-dlq='${i}' aria-label='Baixar .doc da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .doc</button><button class='sec' data-dlq2='${i}' aria-label='Baixar .txt da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .txt</button><button class='sec' data-dlqpdf='${i}' aria-label='Baixar em PDF a resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar em PDF</button><button class='sec' data-qrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Excluir resposta</button></div></details></article>`).join(''):'<p>Nenhuma resposta recebida ainda.</p>'}
 function genQLink(i){const q=QUESTS()[i],c=LS.g('rp-cfg',{});let tel=telProf();const out=$('#q-out');
-if(!tel){out.innerHTML=`<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações.</div>`;return}
-if(!q){out.innerHTML=`<div class='alert' role='alert'>Questionário não encontrado.</div>`;return}
+if(!tel){secAbrirEl(out);out.innerHTML=`<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações.</div>`;return}
+if(!q){secAbrirEl(out);out.innerHTML=`<div class='alert' role='alert'>Questionário não encontrado.</div>`;return}
 const tok=Math.random().toString(36).slice(2,8);emitir(tok);
 const def={id:q.id,titulo:q.titulo,desc:q.desc,perguntas:q.perguntas};
 const link=(c.u||BASEURL())+'#q-'+tok+'-'+tel+'-'+b64e(def)+(cfgCod()?'-'+cfgCod():'');
@@ -2788,7 +2792,7 @@ ul1.id='mlist';
 ul1.querySelectorAll('[data-tool]').forEach(b=>{const k=b.dataset.tool,c=catDe(k);b.setAttribute('aria-label',MATNOME(k)+', '+matTipo(k)+(c?', '+c:''))});
 const mnav=document.createElement('nav');mnav.className='irpara';mnav.setAttribute('aria-label','Ir para uma seção de Psicoeducação');mnav.innerHTML='<h3>Ir para uma seção de Psicoeducação</h3><ul><li><a href="#m-todos-h" data-mgo="m-todos-h">Todos os materiais</a></li><li><a href="#mpsi-h" data-mgo="mpsi-h">Materiais que você enviou</a></li><li><a href="#mresp-h" data-mgo="mresp-h">Respostas de materiais recebidas</a></li></ul>';$('#pn1').insertBefore(mnav,ul1);
 mnav.addEventListener('click',e=>{const a=e.target.closest('a[data-mgo]');if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.mgo);if(!h)return;h.focus();h.scrollIntoView()});
-const qnav=document.querySelector('#pn-qst nav.irpara');if(qnav)qnav.addEventListener('click',e=>{const a=e.target.closest('a[data-qgo]');if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.qgo);if(!h)return;h.focus();h.scrollIntoView()});
+const qnav=document.querySelector('#pn-qst nav.irpara');if(qnav)qnav.addEventListener('click',e=>{const a=e.target.closest('a[data-qgo]');if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.qgo);if(!h)return;document.querySelectorAll('#pn-qst .sec-toggle').forEach(x=>{if(x!==h)secSet(x,false,false)});secAbrirEl(h);h.focus();h.scrollIntoView()});
 /* Q-P1-6: "Ir para" de Contratos — mesmo padrão data-mgo/data-qgo (preventDefault + foco + scrollIntoView). */
 const cnav=document.querySelector('#pn-ctr nav.irpara');if(cnav)cnav.addEventListener('click',e=>{const a=e.target.closest('a[data-ctrgo]');if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.ctrgo);if(!h)return;h.focus();h.scrollIntoView()});
 const hTodos=document.createElement('h3');hTodos.id='m-todos-h';hTodos.tabIndex=-1;hTodos.textContent='Todos os materiais';$('#pn1').insertBefore(hTodos,ul1);
@@ -2855,9 +2859,9 @@ if(b.dataset.mrdel!==undefined){const L=LS.g('rp-matresp',[]);L.splice(+b.datase
 if(b.dataset.reab){const[d,i]=b.dataset.reab.split('|');const ex=REAB[d][+i];if(ex)gbRegistrar('Reabilitação','reab:'+d+'|'+i,ex[1]);printTxt(ex[1]+' ('+d+' — '+ex[0]+', nível '+ex[4]+')\n\n'+ex[2]+'\n\nMaterial: '+ex[3]+(ex[5]?'\nComo aplicar: '+ex[5]+'\nCanal: '+ex[6]:'')+'\n\nNome: ______________________  Data: __________\nObservações do profissional:\n\n\n');return}
 if(b.id==='rotsess-print'){printTxt(rotsessTxt());return}
 if(b.id==='ficha-print'){printTxt(fichaTxt());return}
-if(b.id==='q-novo'){EDITQ={id:null,titulo:'',desc:'',perguntas:[]};$('#qb-tit').value='';$('#qb-desc').value='';renderBuilder();$('#q-st').textContent='Questionário em branco no editor.';$('#qb-tit').focus();return}
-if(b.dataset.qtpl!==undefined){gbRegistrar('Questionários','tpl:'+b.dataset.qtpl,QTPL[+b.dataset.qtpl].titulo);EDITQ=questFromTpl(QTPL[+b.dataset.qtpl]);$('#qb-tit').value=EDITQ.titulo;$('#qb-desc').value=EDITQ.desc;renderBuilder();$('#q-st').textContent='Modelo carregado no editor. Edite à vontade e toque em Salvar.';$('#qb-tit').focus();return}
-if(b.id==='q-parse'){const qs=parseLista($('#q-paste').value);if(!qs.length){$('#q-st').textContent='Não encontrei perguntas. Confira o formato.';return}EDITQ={id:null,titulo:'',desc:'',perguntas:qs};$('#qb-tit').value='';$('#qb-desc').value='';renderBuilder();$('#q-st').textContent=qs.length+' pergunta(s) montadas no editor. Dê um título e salve.';$('#qb-tit').focus();return}
+if(b.id==='q-novo'){EDITQ={id:null,titulo:'',desc:'',perguntas:[]};$('#qb-tit').value='';$('#qb-desc').value='';renderBuilder();$('#q-st').textContent='Questionário em branco no editor.';secAbrirEl($('#qb-tit'));$('#qb-tit').focus();return}
+if(b.dataset.qtpl!==undefined){gbRegistrar('Questionários','tpl:'+b.dataset.qtpl,QTPL[+b.dataset.qtpl].titulo);EDITQ=questFromTpl(QTPL[+b.dataset.qtpl]);$('#qb-tit').value=EDITQ.titulo;$('#qb-desc').value=EDITQ.desc;renderBuilder();$('#q-st').textContent='Modelo carregado no editor. Edite à vontade e toque em Salvar.';secAbrirEl($('#qb-tit'));$('#qb-tit').focus();return}
+if(b.id==='q-parse'){const qs=parseLista($('#q-paste').value);if(!qs.length){$('#q-st').textContent='Não encontrei perguntas. Confira o formato.';return}EDITQ={id:null,titulo:'',desc:'',perguntas:qs};$('#qb-tit').value='';$('#qb-desc').value='';renderBuilder();$('#q-st').textContent=qs.length+' pergunta(s) montadas no editor. Dê um título e salve.';secAbrirEl($('#qb-tit'));$('#qb-tit').focus();return}
 if(b.id==='q-add'){coletarBuilder();EDITQ.perguntas.push({texto:'',tipo:'texto',opcoes:[],req:true});renderBuilder();const campos=document.querySelectorAll('[data-qrow] [data-qf="texto"]'),ult=campos[campos.length-1];if(ult)ult.focus();return}
 if(b.dataset.qup!==undefined||b.dataset.qdown!==undefined||b.dataset.qdup!==undefined||b.dataset.qdel!==undefined){coletarBuilder();const i=+(b.dataset.qup??b.dataset.qdown??b.dataset.qdup??b.dataset.qdel);
 let alvo=null,msg='';
@@ -2869,7 +2873,7 @@ renderBuilder();refocoQ(alvo,'#qh3');if(msg){$('#q-st').textContent=msg;say(msg)
 if(b.id==='q-save'||b.id==='q-save-top'){salvarQuest();return}
 if(b.id==='q-preview'){coletarBuilder();PREVK=0;renderPrev();return}
 if(b.dataset.prev!==undefined){const d=+b.dataset.prev,n=EDITQ&&EDITQ.perguntas.length?EDITQ.perguntas.length:0;PREVK=Math.min(Math.max(PREVK+d,0),Math.max(n-1,0));renderPrev();return}
-if(b.dataset.qedit!==undefined){const q=QUESTS()[+b.dataset.qedit];if(q)gbRegistrar('Questionários','q:'+q.id,q.titulo);EDITQ=JSON.parse(JSON.stringify(q));$('#qb-tit').value=EDITQ.titulo;$('#qb-desc').value=EDITQ.desc;renderBuilder();$('#q-st').textContent='Editando "'+q.titulo+'".';$('#qb-tit').focus();return}
+if(b.dataset.qedit!==undefined){const q=QUESTS()[+b.dataset.qedit];if(q)gbRegistrar('Questionários','q:'+q.id,q.titulo);EDITQ=JSON.parse(JSON.stringify(q));$('#qb-tit').value=EDITQ.titulo;$('#qb-desc').value=EDITQ.desc;renderBuilder();$('#q-st').textContent='Editando "'+q.titulo+'".';secAbrirEl($('#qb-tit'));$('#qb-tit').focus();return}
 if(b.dataset.qdupl!==undefined){const L=QUESTS();const cp=JSON.parse(JSON.stringify(L[+b.dataset.qdupl]));cp.id=qid();cp.titulo+=' (cópia)';L.push(cp);saveQuests(L);renderQuests();refocoQ('[data-qedit="'+(L.length-1)+'"]','#qh1');$('#q-st').textContent='Questionário duplicado.';say('Questionário duplicado.');return}
 if(b.dataset.qexcl!==undefined){const L=QUESTS();const q=L[+b.dataset.qexcl];if(!q)return;if(!await confirma('Excluir este questionário?','Questionário: '+q.titulo+'. As respostas já recebidas dele continuam salvas.','Excluir questionário')){$('#q-st').textContent='Exclusão cancelada.';return}L.splice(+b.dataset.qexcl,1);saveQuests(L);renderQuests();refocoQ(null,'#qh1');$('#q-st').textContent='Questionário excluído.';say('Questionário excluído.');return}
 if(b.dataset.qlink!==undefined){const _ql=QUESTS()[+b.dataset.qlink];if(_ql)gbRegistrar('Questionários','q:'+_ql.id,_ql.titulo);return genQLink(+b.dataset.qlink)}
@@ -3479,11 +3483,15 @@ const secoes=[
 [fsSeg,'cfg-seguranca','Segurança e privacidade'],
 [fsTema,'cfg-tema','Tema'],
 [fsTam,'cfg-texto','Tamanho do texto']];
-secoes.forEach(function(s){const fs=s[0];if(!fs)return;fs.id=s[1];fs.classList.add('cfg-sec');
+secoes.forEach(function(s){const fs=s[0];if(!fs)return;fs.id=s[1];fs.classList.add('cfg-sec');fs.setAttribute('data-sec','1');
 let h=fs.querySelector('h3.cfg-h');
-if(!h){h=document.createElement('h3');h.className='cfg-h';h.id=s[1]+'-h';h.setAttribute('tabindex','-1');h.textContent=s[2];
+if(!h){h=document.createElement('h3');h.className='cfg-h';h.textContent=s[2];
 const leg=fs.querySelector('legend');if(leg)leg.after(h);else fs.prepend(h)}
-const leg2=fs.querySelector('legend');fs.setAttribute('aria-labelledby',h.id);if(leg2)leg2.remove()});
+const leg2=fs.querySelector('legend');if(leg2)leg2.remove();
+const bt=document.createElement('button');bt.type='button';bt.className='sec-toggle';bt.id=s[1]+'-h';bt.setAttribute('data-sectoggle','');bt.setAttribute('aria-expanded','false');bt.setAttribute('aria-controls','cfgb-'+s[1]);bt.textContent=h.textContent;h.textContent='';h.appendChild(bt);
+fs.setAttribute('aria-labelledby',bt.id);
+const body=document.createElement('div');body.id='cfgb-'+s[1];body.hidden=true;
+[...fs.childNodes].forEach(n=>{if(n!==h)body.appendChild(n)});fs.appendChild(body)});
 /* Lista "Ir para" e salvar no topo. */
 const h2=pn4.querySelector('h2'),vp=h2?h2.nextElementSibling:null;
 const nav=document.createElement('nav');nav.className='irpara';nav.setAttribute('aria-label','Ir para uma seção de Configurações');
@@ -3494,8 +3502,8 @@ saveTop.innerHTML='<button type="button" id="cfgx-save-top">Salvar configuraçõ
 +'<div id="cfgx-st-top" role="status" aria-live="polite"></div>';
 if(vp){vp.after(nav);nav.after(saveTop)}else{pn4.prepend(saveTop);pn4.prepend(nav)}
 nav.addEventListener('click',e=>{const a=e.target.closest('a[data-cfggo]');if(!a)return;e.preventDefault();
-const fs=document.getElementById(a.dataset.cfggo);if(!fs)return;const h=fs.querySelector('h3.cfg-h');
-if(h){h.focus();h.scrollIntoView()}else{fs.scrollIntoView()}});
+const fs=document.getElementById(a.dataset.cfggo);if(!fs)return;const h=document.getElementById(a.dataset.cfggo+'-h');
+if(h){document.querySelectorAll('#pn4 .sec-toggle').forEach(x=>{if(x!==h)secSet(x,false,false)});secAbrirEl(h);h.focus();h.scrollIntoView()}else{fs.scrollIntoView()}});
 saveTop.querySelector('#cfgx-save-top').onclick=function(){const s=document.querySelector('#cfgx-save');if(s)s.click();
 const st=document.querySelector('#cfgx-st-top');if(st)st.textContent='Configurações salvas.'};
 /* Reordenar: modo da nuvem em cima, seções na nova ordem, salvar no fim. */
@@ -3508,6 +3516,7 @@ if(modo)pn4.appendChild(modo);
 secoes.forEach(s=>{if(s[0])pn4.appendChild(s[0])});
 pn4.appendChild(saveBar);
 if(cfgSec){const wrap=cfgSec.parentElement;cfgSec.remove();if(wrap&&wrap!==pn4&&!wrap.children.length)wrap.remove()}
+checaUrl();
 pn4.dataset.reorg='1'}
 const _enhReorg=enhance;enhance=function(){_enhReorg();try{reorgTabs()}catch(e){}try{reorgConfig()}catch(e){}};
 
