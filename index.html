@@ -218,7 +218,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p></article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
+const VERSAO_SITE='v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;
@@ -265,7 +265,6 @@ if(b.getAttribute('role')==='tab')return tab(b);
 if(b.dataset.gb!==undefined)return gbAbrir(b.dataset.gb,b);
 if(b.dataset.gbfav!==undefined){const _r=gbResolver(b.dataset.gbfav);if(_r)gbAlternarFav(_r.area,_r.id,_r.titulo);return}
 if(b.dataset.g){gbRegistrar('Escalas','esc:'+b.dataset.g,SC[b.dataset.g]?nomeC(b.dataset.g):b.dataset.g);tab($('#tab0'));return gen(b.dataset.g)}
-if(b.id==='cp')return cpy($('#mm').value);
 if(b.id==='ib')return impAll();
 if(b.dataset.v!==undefined)return view(+b.dataset.v,b);
 if(b.id==='pr'){const r=LS.g('rp-reg',[])[+b.dataset.i];if(r&&SC[r.s])printTxt(plain(relat(r)));return}
@@ -302,14 +301,15 @@ function hstRestaurar(s,anterior){
       if(h)h.focus();else if(b)b.focus();
       say('Voltou para '+(b?b.textContent.trim():'o painel')+'.');
     }else if(s.tela==='cartao'){
+      /* v38 — o cartão de mensagem não existe mais; uma entrada antiga de histórico (aba v37) só volta para a aba, sem recriar o cartão. */
       const b=document.getElementById(s.tab)||document.getElementById('tab0');
       if(b)tab(b);
-      const c=s.sel?document.querySelector(s.sel):null;
-      if(c)c.innerHTML=s.html||'';
-      const gh=c?c.querySelector('h3,h4'):null;
-      if(gh)gh.focus();else if(b)b.focus();
-      say('Voltou para '+(s.titulo||'a mensagem pronta')+'.');
-    }else if(s.tela==='visao'){
+      const pn=b?document.getElementById(b.getAttribute('aria-controls')):null;
+      const h=pn?pn.querySelector('h2'):null;
+      if(h)h.focus();else if(b)b.focus();
+      say('Voltou para '+(b?b.textContent.trim():'o painel')+'.');
+    }
+    else if(s.tela==='visao'){
       const L=LS.g('rp-reg',[]);
       const b=document.getElementById('tab2');
       if(L[s.i]){if(b)tab(b);view(s.i);say('Voltou para o relatório.')}
@@ -329,9 +329,8 @@ function hstRestaurar(s,anterior){
 }
 function hstPop(e){const s=e&&e.state;if(!s||s.v!==35)return;const h=location.hash.slice(1);if(h&&!/^(app|qh[1-4]|m-todos-h|mpsi-h|mresp-h|cfg-[a-z]+(-h)?)$/.test(h))return;const anterior=__hstAtual;__hstAtual=s;setTimeout(()=>hstRestaurar(s,anterior),0)}
 function tab(b){const antes=hstAbaAtual();document.querySelectorAll('[role=tab]').forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);$('#'+t.getAttribute('aria-controls')).hidden=!on});if(b.getAttribute('aria-controls')==='pn4')checaUrl(true);if(!__hstRest&&b&&b.id&&b.id!==antes)hstPush({tela:'aba',tab:b.id});if(!__hstRest)say('Aba '+b.textContent+' aberta')}
-function cpy(t){const done=()=>say('Mensagem copiada.');try{navigator.clipboard.writeText(t).then(done,()=>fb(t))}catch(e){fb(t)}}
-function fb(t){const m=$('#mm');if(m){m.focus();m.select();try{document.execCommand('copy');say('Mensagem copiada.')}catch(e){say('Não foi possível copiar automaticamente. A mensagem está selecionada: use Copiar do sistema.')}}}
-const MSG_PRONTA='Mensagem pronta. Toque em "Abrir no WhatsApp e escolher o contato".';
+/* v38 — envio direto: abre o WhatsApp sem mostrar o cartão da mensagem. Cria um anchor real com o href whatsapp:// e dispara o clique dentro do mesmo gesto do toque (o mesmo mecanismo do botão da v36, confirmado no Chrome dele): a navegação acontece com a ativação do usuário e o painel fica intacto. */
+function waAbrir(msg){const a=document.createElement('a');a.href='whatsapp://send?text='+encodeURIComponent(msg);document.body.appendChild(a);a.click();a.remove()}
 function gen(id){const S=SC[id],o=$('#out'),c=LS.g('rp-cfg',{});let tel=(c.t||'').replace(/\D/g,'');
 const bad=m=>{o.innerHTML=`<div class="alert" role="alert">${m}</div>`;say(m)};
 if(!S)return bad('Escala não encontrada.');
@@ -341,10 +340,8 @@ if(tel.length<10){bad('Informe o seu WhatsApp com DDD nas configurações.');tab
 if(tel.length<=11)tel='55'+tel;
 const tok=Math.random().toString(36).slice(2,8),link=(emitir(tok),(c.u||BASEURL())+'#'+id+'-'+tok+'-'+tel+(cfgCod()?'-'+cfgCod():'')),min=Math.max(2,Math.round(S.i.length/4));
 const msg=`Olá! Segue o link para responder à escala ${S.n} (${S.t}). Leva cerca de ${min} minutos, pode ser feita no celular e não precisa de cadastro:\n${link}\nAo terminar, toque em Concluir e Enviar${cfgCod()?'':' e depois em Enviar pelo WhatsApp'}. Suas respostas são sigilosas.`;
-o.innerHTML=`<div class="card"><h3 tabindex="-1">Mensagem pronta: ${S.n}</h3><p>${cfgCod()?'Este link envia as respostas direto para o seu painel.':'Atenção: este link NÃO tem envio automático (a nuvem não está configurada neste navegador). Configure em Configurações e gere o link de novo.'}</p><label for="mm">Mensagem</label><textarea id="mm" readonly rows="8">${esc(msg)}</textarea><a class="btn" href="whatsapp://send?text=${encodeURIComponent(msg)}">Abrir no WhatsApp e escolher o contato</a><button id="cp" class="sec">Copiar mensagem</button></div>`;
-const avU=urlAviso();if(avU)o.insertAdjacentHTML('beforeend',`<div class="alert" role="alert">${esc(avU)}</div>`);
-hstPush({tela:'cartao',sel:'#out',html:o.innerHTML,titulo:'Mensagem pronta: '+S.n,tab:'tab0'});
-const gh=o.querySelector('h3');if(gh)gh.focus();say(MSG_PRONTA)}
+const avU=urlAviso();if(avU){o.innerHTML=`<div class="alert" role="alert">${esc(avU)}</div>`;say(avU);return}
+waAbrir(msg)}
 function rpValido(r){if(!r||typeof r!=='object')return false;const S=SC[r.s];if(!S)return false;if(!rValidoPara(r.s,r.r))return false;if(typeof r.n!=='string'||r.n.trim().length<3)return false;if(!( +r.a>=1&&+r.a<=120))return false;if(typeof r.w!=='string'||r.w.replace(/\D/g,'').length<10)return false;if(typeof r.d!=='string'||isNaN(Date.parse(r.d)))return false;return true}
 function imp(){const m=$('#ms'),t=$('#im').value.match(/RP:([A-Za-z0-9+\/=]+)/);let r;
 try{r=b64d(t[1]);if(!rpValido(r))throw 0}catch(e){m.innerHTML='<div class="alert">Código não reconhecido. Cole a mensagem completa, incluindo o trecho que começa com RP:.</div>';say('Código não reconhecido');return}
@@ -446,12 +443,9 @@ if(b.dataset.mc!==undefined){const m=MAT()[+b.dataset.mc];if(m)try{navigator.cli
 if(b.dataset.mlivre!==undefined){const m=MAT()[+b.dataset.mlivre];if(!m)return;const tel=telProf();if(!tel){mst('Informe o seu WhatsApp nas configurações da Aba Escalas.');return}
 const tok=Math.random().toString(36).slice(2,8);emitir(tok);const c=LS.g('rp-cfg',{});
 const link=(c.u||BASEURL())+'#m-livre-'+tok+'-'+tel+'-'+b64e({t:m.t,x:m.x})+(cfgCod()?'-'+cfgCod():'');
-const longo=link.length>2000;
 const tpl=CFG2().msgMat||'Olá! Segue um material para você ler e, se quiser, responder ao exercício: {titulo}\n{link}';
 const msg=tpl.replace('{titulo}',m.t).replace('{link}',link);
-let out=document.getElementById('mlivre-out');if(!out){out=document.createElement('div');out.id='mlivre-out'}
-const sec=b.closest('section');if(sec&&out.parentNode!==sec)sec.appendChild(out);
-out.innerHTML=`<div class='card'><h3 tabindex='-1'>Mensagem pronta: ${esc(m.t)}</h3><p>Material de texto livre: o paciente abre o link e lê o texto completo no celular. Este material não tem exercício para responder.</p>${longo?`<p class='alert' role='alert'>Atenção: este link tem ${link.length} caracteres e pode ser cortado em alguns aplicativos de mensagem ou navegadores. Se o paciente não conseguir abrir, envie o material pelo botão "Enviar por WhatsApp" do cartão do material.</p>`:''}<label for='mlm'>Mensagem</label><textarea id='mlm' readonly rows='6'>${esc(msg)}</textarea><a class="btn" href="whatsapp://send?text=${encodeURIComponent(msg)}">Abrir no WhatsApp e escolher o contato</a> <button data-copy='mlm' class='sec'>Copiar mensagem</button></div>`;hstPush({tela:'cartao',sel:'#mlivre-out',html:out.innerHTML,titulo:'Mensagem pronta: '+m.t,tab:hstAbaAtual()});const gh=out.querySelector('h3');if(gh)gh.focus();say(MSG_PRONTA+(longo?' Atenção: o link ficou muito longo, com '+link.length+' caracteres, e pode ser cortado em alguns aplicativos.':''));return}
+waAbrir(msg);return}
 if(b.dataset.mx!==undefined){const M=MAT(),m=M[+b.dataset.mx];if(!m)return;if(!await confirma('Excluir este material?','Material: '+m.t+'.','Excluir material'))return;M.splice(+b.dataset.mx,1);LS.s('rp-mat',M);logDel('material');listaMat();mst('Material excluído.')}});
 
 /* ===== EVOLUÇÃO E RELATÓRIO ===== */
@@ -946,7 +940,7 @@ if(total<2)resumo+=' Com uma única aplicação, não há comparação temporal.
 return{resumo,hipoteses,limitacoes}}
 function evo(i,btn){opener2=btn;const G=grupo(i);if(!G.length)return;const p=G[0],ids=[...new Set(G.map(x=>x.s))],d=dlg();
 let h=`<h2 id='d2t' tabindex='-1'>Evolução: ${esc(p.n)}</h2>`;
-let aq=null;try{aq=relatorioQuali(G)}catch(e){aq=null}if(aq){AQTXT=aq.texto;h+=aq.html}else{AQTXT='';h+=`<section aria-labelledby='aq-t'><h3 id='aq-t'>Relatório qualitativo</h3><p>Não foi possível gerar o relatório automático para este paciente.</p></section>`}
+let aq=null;try{aq=relatorioQuali(G)}catch(e){aq=null}if(aq){AQTXT=aq.texto;window.__aqNome=p.n;h+=aq.html}else{AQTXT='';h+=`<section aria-labelledby='aq-t'><h3 id='aq-t'>Relatório qualitativo</h3><p>Não foi possível gerar o relatório automático para este paciente.</p></section>`}
 let num=`<section aria-labelledby='dn-t'><h3 id='dn-t'>Dados numéricos (para conferência)</h3><section aria-label='Sumário executivo'><p>${G.length} aplicações de ${ids.length} instrumento(s), de ${dt(G[0])} a ${dt(G[G.length-1])}.</p></section>`;
 ids.forEach(id=>{const R=G.filter(x=>x.s===id),S=R.map(x=>SER(id,decR(id,x.r)));if(!S[0]){num+=`<section aria-labelledby='e-${id}'><h3 id='e-${id}'>${nomeEsc(id)}: ${R.length} aplicaç${R.length>1?'ões':'ão'}</h3><p>Sem escore de evolução calculado para esta escala (perfil de traços/dimensões, sem escore total único).</p></section>`;return;}
 const names=S[0].map(x=>x[0]),alto=ALTO.includes(id)||BEM_ALTO.includes(id);
@@ -1008,7 +1002,7 @@ if(b.dataset.bp){document.querySelectorAll('.bcx').forEach(c=>{c.checked=b.datas
 if(b.id==='btg'){const ids=[...document.querySelectorAll('.bcx:checked')].map(c=>c.value),o=$('#out'),c=LS.g('rp-cfg',{});let tel=(c.t||'').replace(/\D/g,'');const bad=m=>{o.innerHTML=`<div class='alert' role='alert'>${m}</div>`;say(m)};
 if(ids.length<2)return bad('Marque pelo menos duas escalas.');if(tel.length<10)return bad('Informe o seu WhatsApp com DDD nas configurações.');if(tel.length<=11)tel='55'+tel;
 const tk=Math.random().toString(36).slice(2,8),link=(emitir(tk),(c.u||BASEURL())+'#bat-'+tk+'-'+ids.join('-')+'-'+tel+(cfgCod()?'-'+cfgCod():'')),min=Math.max(3,Math.round(ids.reduce((s,x)=>s+SC[x].i.length,0)/4)),msg=`Olá! Segue o link para responder a ${ids.length} escalas em sequência (${ids.map(x=>SC[x].n).join(', ')}). Leva cerca de ${min} minutos, pode ser feito no celular e não precisa de cadastro:\n${link}\nAo terminar, toque em Concluir e Enviar${cfgCod()?'':' e depois em Enviar pelo WhatsApp'}. Suas respostas são sigilosas.`;
-o.innerHTML=`<div class='card'><h3 tabindex='-1'>Mensagem pronta: bateria</h3><p>${cfgCod()?'Este link envia as respostas direto para o seu painel.':'Atenção: este link NÃO tem envio automático (a nuvem não está configurada neste navegador). Configure em Configurações e gere o link de novo.'}</p><label for='mm'>Mensagem</label><textarea id='mm' readonly rows='8'>${esc(msg)}</textarea><a class="btn" href="whatsapp://send?text=${encodeURIComponent(msg)}">Abrir no WhatsApp e escolher o contato</a><button id='cp' class='sec'>Copiar mensagem</button></div>`;const gh=o.querySelector('h3');hstPush({tela:'cartao',sel:'#out',html:o.innerHTML,titulo:'Mensagem pronta: bateria',tab:'tab0'});if(gh)gh.focus();say(MSG_PRONTA)}});
+waAbrir(msg)}});
 
 /* ===== HIPÓTESES COM IA (RASCUNHO) ===== */
 let HV={},HVL=[];
@@ -1031,7 +1025,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 if(b.id==='ih')return hip(+b.dataset.i,b);
 if(b.id==='aqc'){const m=$('#aqm');const ok=()=>{if(m)m.textContent='Relatório copiado.';say('Relatório copiado.')};const fail=()=>{if(m)m.textContent='Não foi possível copiar. Use Imprimir relatório.';say('Não foi possível copiar.')};try{navigator.clipboard.writeText(AQTXT).then(ok,fail)}catch(x){fail()}return}
 if(b.id==='aqp'){$('#prt').textContent=AQTXT;try{window.print()}catch(x){say('A impressão não está disponível aqui. Use Copiar relatório.')}return}
-if(b.id==='aqpdf'){baixarPDF(AQTXT);return}
+if(b.id==='aqpdf'){const nome=limpaNome(window.__aqNome||'paciente')+'-evolucao-'+new Date().toISOString().slice(0,10);baixarPDF(nome+'.pdf',AQTXT);return}
 if(b.dataset.hx!==undefined){const a=$('#hp'+b.dataset.hx);if(a)a.remove();say('Hipótese excluída');const n=document.querySelector('#hh');if(n)n.focus();return}
 if(b.id==='hs'){const o=[...document.querySelectorAll('.hvx:checked')].map(c=>{const k=c.id.slice(2);return '- '+$('#hp'+k).querySelector('h4').textContent.replace(/^\d+\.\s*/,'')+': '+$('#ht'+k).value.trim()});const m=$('#hm');
 if(!o.length){m.textContent='Nenhuma hipótese foi marcada como validada.';say(m.textContent);return}
@@ -2276,7 +2270,138 @@ const CFG2=()=>Object.assign({bkdias:7,quali:1,rodape:'',assinatura:'',msgQuest:
 const AREASOFF=()=>LS.g('rp-areas-off',[]);
 const printTxt=t=>{let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}p.textContent=t;window.print()};
 /* v37 — Baixar em PDF: anuncia a instrução antes de abrir a janela de impressão (o atraso deixa o TalkBack falar antes do diálogo modal); o usuário escolhe "Salvar como PDF" na janela do sistema. */
-const baixarPDF=t=>{say('Vai abrir a janela de impressão — escolha Salvar como PDF para baixar o arquivo em PDF.');setTimeout(()=>{try{printTxt(t)}catch(x){say('A impressão não está disponível aqui.')}},900)};
+/* ===== GERADOR DE PDF EMBUTIDO (sem biblioteca externa) ===== */
+/* Larguras AFM (unidades por 1000 em) de Helvetica e Helvetica-Bold, por código WinAnsi 32..255 (extraídas dos arquivos AFM oficiais da Adobe). */
+const PDFW_H=[
+278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,
+556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,
+1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,
+667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,
+222,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,
+556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,278,
+556,278,222,556,333,1000,556,556,333,1000,667,333,1000,278,611,278,
+278,222,222,333,333,350,556,1000,333,1000,500,333,944,278,500,667,
+278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,
+400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,
+667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,
+722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,
+556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,
+556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500
+];
+const PDFW_HB=[
+278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,
+556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,
+975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,
+667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,
+278,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,
+611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,278,
+556,278,278,556,500,1000,556,556,333,1000,667,333,1000,278,611,278,
+278,278,278,500,500,350,556,1000,333,1000,556,333,944,278,500,667,
+278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,
+400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,
+722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,
+722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,
+556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,
+611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556
+];
+/* Caracteres fora do Latin-1 -> byte WinAnsi (código JS -> byte). */
+const PDF_SUB={8364:128,8218:130,402:131,8222:132,8230:133,8224:134,8225:135,710:136,8240:137,352:138,8249:139,338:140,381:142,8216:145,8217:146,8220:147,8221:148,8226:149,8211:150,8212:151,732:152,8482:153,353:154,8250:155,339:156,382:158,376:159,8722:45,8594:45,8592:60,8593:94,8595:118,10003:118,9656:62,8776:126};
+/* Caracteres que viram mais de um byte. */
+const PDF_MULTI={'\u2194':'<->','\u2264':'<=','\u2265':'>='};
+/* Converte texto JS para string de bytes WinAnsi (cada char = 1 byte). */
+function pdfCodifica(s){let o='';s=String(s==null?'':s);for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);if(c===9){o+='    ';continue}if(c<32)continue;if(c<=255){o+=String.fromCharCode(c);continue}const m=PDF_SUB[c];if(m!==undefined){o+=String.fromCharCode(m);continue}const x=PDF_MULTI[s[i]];if(x!==undefined){o+=x;continue}o+='?'}return o}
+/* Escapa caracteres especiais de string literal PDF. */
+function pdfEscapa(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+/* Largura em pontos de uma string já codificada. */
+function pdfLargura(cod,bold,size){const T=bold?PDFW_HB:PDFW_H;let w=0;for(let i=0;i<cod.length;i++){const b=cod.charCodeAt(i);w+=T[b>=32&&b<=255?b-32:0]}return w*size/1000}
+/* Quebra uma linha lógica em linhas físicas que cabem em maxW pontos. */
+function pdfQuebra(linha,bold,size,maxW){
+  const cod=pdfCodifica(linha).replace(/ {2,}/g,' ');
+  if(!cod)return[];
+  if(pdfLargura(cod,bold,size)<=maxW)return[cod];
+  const out=[];let cur='';
+  const partes=cod.split(' ');
+  for(const p of partes){
+    if(!p)continue;
+    const cand=cur?cur+' '+p:p;
+    if(pdfLargura(cand,bold,size)<=maxW){cur=cand;continue}
+    if(cur)out.push(cur);
+    if(pdfLargura(p,bold,size)<=maxW){cur=p;continue}
+    let resto=p;
+    while(resto){
+      let k=1;
+      while(k<resto.length&&pdfLargura(resto.slice(0,k+1),bold,size)<=maxW)k++;
+      out.push(resto.slice(0,k));resto=resto.slice(k);
+    }
+    cur='';
+  }
+  if(cur)out.push(cur);
+  return out;
+}
+/* Gera um PDF válido (A4, Helvetica/Helvetica-Bold, WinAnsi) a partir de texto simples. Devolve Uint8Array. */
+function pdfGerar(t){
+  const W=595.28,H=841.89,M=54,TOP=60,BOT=60,USAVEL_W=W-2*M,USAVEL_H=H-TOP-BOT;
+  const linhas=String(t==null?'':t).replace(/\r\n?/g,'\n').split('\n');
+  const blocos=[];let primeiro=true;
+  for(const ln of linhas){
+    if(!ln.trim()){blocos.push({gap:7});continue}
+    const ehNum=/^\d+\.\s/.test(ln);
+    const ehCaps=/[A-ZÀ-Ý]/.test(ln)&&ln===ln.toUpperCase()&&ln.length<=80;
+    if(primeiro&&ehCaps){blocos.push({txt:ln,bold:true,size:15,lead:20,antes:0,depois:8});primeiro=false;continue}
+    if(primeiro){blocos.push({txt:ln,bold:true,size:14,lead:19,antes:0,depois:8});primeiro=false;continue}
+    if(ehNum){blocos.push({txt:ln,bold:true,size:12,lead:16,antes:9,depois:2});continue}
+    if(ehCaps){blocos.push({txt:ln,bold:true,size:11,lead:15,antes:7,depois:2});continue}
+    blocos.push({txt:ln,bold:false,size:11,lead:15,antes:0,depois:0,indent:ln.indexOf('- ')===0?14:0});
+  }
+  const paginas=[[]];let base=TOP;
+  const novaPagina=()=>{paginas.push([]);base=TOP};
+  for(const b of blocos){
+    if(b.gap!==undefined){base+=b.gap;continue}
+    const antes=b.antes||0;
+    if(base+antes+b.lead>TOP+USAVEL_H){novaPagina()}
+    else base+=antes;
+    const fis=pdfQuebra(b.txt,b.bold,b.size,USAVEL_W-(b.indent||0));
+    for(const f of fis){
+      if(base>TOP+USAVEL_H){novaPagina()}
+      paginas[paginas.length-1].push({txt:f,bold:b.bold,size:b.size,base:base,indent:b.indent||0});
+      base+=b.lead;
+    }
+    base+=b.depois||0;
+  }
+  while(paginas.length>1&&paginas[paginas.length-1].length===0)paginas.pop();
+  const N=paginas.length;
+  const conteudos=[];let next=5;const kids=[];
+  for(let i=0;i<N;i++){
+    const pageObj=next++,contObj=next++;kids.push(pageObj);
+    let cs='';
+    for(const L of paginas[i]){
+      const x=(M+(L.indent||0)).toFixed(2),yy=(H-L.base).toFixed(2);
+      cs+='BT '+(L.bold?'/F2':'/F1')+' '+L.size+' Tf 1 0 0 1 '+x+' '+yy+' Tm ('+pdfEscapa(L.txt)+') Tj ET\n';
+    }
+    const rodape='Página '+(i+1)+' de '+N;
+    const rw=pdfLargura(pdfCodifica(rodape),false,9);
+    cs+='BT /F1 9 Tf 0.45 g 1 0 0 1 '+((W-rw)/2).toFixed(2)+' 36 Tm ('+rodape+') Tj ET\n';
+    conteudos.push({pageObj:pageObj,contObj:contObj,cs:cs});
+  }
+  let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';
+  const offsets=[0];
+  const addObj=(num,body)=>{offsets[num]=out.length;out+=num+' 0 obj\n'+body+'\nendobj\n'};
+  addObj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  addObj(2,'<< /Type /Pages /Kids ['+kids.map(k=>k+' 0 R').join(' ')+'] /Count '+N+' >>');
+  addObj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  addObj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  for(const c of conteudos){
+    addObj(c.pageObj,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+c.contObj+' 0 R >>');
+    addObj(c.contObj,'<< /Length '+c.cs.length+' >>\nstream\n'+c.cs+'endstream');
+  }
+  const xrefPos=out.length,total=next-1;
+  out+='xref\n0 '+(total+1)+'\n0000000000 65535 f \n';
+  for(let i=1;i<=total;i++)out+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+  out+='trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF';
+  return new Uint8Array(Array.from(out).map(ch=>ch.charCodeAt(0)&255));
+}
+/* Baixa o texto como PDF direto (download de arquivo, como o .doc) — sem janela de impressão. */
+const baixarPDF=(nome,t)=>{try{const b=pdfGerar(t);dlArq(nome,b,'application/pdf');say('Baixando o PDF.')}catch(x){say('Não foi possível gerar o PDF. Use Imprimir ou salvar em PDF.')}};
 const telProf=()=>{let t=(LS.g('rp-cfg',{}).t||'').replace(/\D/g,'');if(t.length<=11&&t.length>=10)t='55'+t;return t};
 
 /* ===== RELATÓRIO QUALITATIVO (todas as escalas) ===== */
@@ -2512,7 +2637,7 @@ const def={id:q.id,titulo:q.titulo,desc:q.desc,perguntas:q.perguntas};
 const link=(c.u||BASEURL())+'#q-'+tok+'-'+tel+'-'+b64e(def)+(cfgCod()?'-'+cfgCod():'');
 const tpl=CFG2().msgQuest||'Olá! Segue o link para responder ao questionário {titulo}. Pode ser feito no celular e não precisa de cadastro:\n{link}\nSuas respostas são sigilosas.';
 const msg=tpl.replace('{titulo}',q.titulo).replace('{link}',link);
-out.innerHTML=`<div class='card'><h4 tabindex='-1'>Mensagem pronta: ${esc(q.titulo)}</h4><p>${cfgCod()?'Este link envia as respostas direto para o seu painel (nuvem ativa).':'Atenção: sem nuvem configurada, o paciente precisará tocar em "Enviar pelo WhatsApp" ao final.'}</p><label for='qmm'>Mensagem</label><textarea id='qmm' readonly rows='7'>${esc(msg)}</textarea><a class="btn" href="whatsapp://send?text=${encodeURIComponent(msg)}">Abrir no WhatsApp e escolher o contato</a> <button data-copy='qmm' class='sec'>Copiar mensagem</button></div>`;hstPush({tela:'cartao',sel:'#q-out',html:out.innerHTML,titulo:'Mensagem pronta: '+q.titulo,tab:'tab-qst'});const gh=out.querySelector('h4');if(gh)gh.focus();say(MSG_PRONTA)}
+waAbrir(msg)}
 function ctrPanelHTML(){return `<h2>Contratos e Documentos</h2>
 <p>Modelos originais e editáveis. Preencha os campos, gere o texto, revise no campo final e salve o rascunho neste aparelho, copie, imprima ou baixe o arquivo.</p>
 <p>Como usar na primeira sessão: entregue primeiro a <strong>Leitura para o paciente — Termo de esclarecimento</strong> (linguagem simples: o que é a terapia, sigilo e seus limites, comprometimento e como encerrar), depois colha a assinatura no <strong>Consentimento informado para psicoterapia</strong> e no contrato do caso (adulto, online, casais ou criança/adolescente). Os quatro contratos já trazem as cláusulas de comprometimento e regularidade, de ausência de garantia de resultados e as referências às normas do CFP.</p>
@@ -2724,8 +2849,7 @@ if(b.dataset.mlink){const k=b.dataset.mlink;gbRegistrar('Psicoeducação','mat:'
 const tok=Math.random().toString(36).slice(2,8);emitir(tok);const c=LS.g('rp-cfg',{});const link=(c.u||BASEURL())+'#m-'+k+'-'+tok+'-'+tel+(cfgCod()?'-'+cfgCod():'');
 const tpl=CFG2().msgMat||'Olá! Segue um material para você ler e, se quiser, responder ao exercício: {titulo}\n{link}';
 const msg=tpl.replace('{titulo}',GEN[k].n).replace('{link}',link);
-out.innerHTML=`<div class='card'><h3 tabindex='-1'>Mensagem pronta: ${esc(GEN[k].n)}</h3><p>${cfgCod()?'As respostas voltam direto ao seu painel (nuvem ativa).':'Sem nuvem: o paciente enviará o resultado pelo WhatsApp ao final.'}</p><label for='mmm'>Mensagem</label><textarea id='mmm' readonly rows='6'>${esc(msg)}</textarea><a class="btn" href="whatsapp://send?text=${encodeURIComponent(msg)}">Abrir no WhatsApp e escolher o contato</a> <button data-copy='mmm' class='sec'>Copiar mensagem</button></div>`;hstPush({tela:'cartao',sel:'#mout',html:out.innerHTML,titulo:'Mensagem pronta: '+GEN[k].n,tab:hstAbaAtual()});const gh=out.querySelector('h3');if(gh)gh.focus();say(MSG_PRONTA);return}
-if(b.dataset.copy){const t=$('#'+b.dataset.copy);if(t){try{navigator.clipboard.writeText(t.value).then(()=>say('Mensagem copiada.'),()=>say('Não foi possível copiar.'))}catch(x){say('Não foi possível copiar.')}}return}
+waAbrir(msg);return}
 if(b.id==='m-impb'){const m=$('#m-imp').value.match(/RM:([A-Za-z0-9+/=]+)/);if(!m){say('Código RM: não encontrado.');return}try{const p=b64d(m[1]);if(!p||typeof p!=='object'||typeof p.mat!=='string'||!p.mat||!Array.isArray(p.itens))throw 0;let hh=0;for(const ch of m[1])hh=(hh*31+ch.charCodeAt(0))>>>0;const tid='imp'+hh.toString(36);const L=LS.g('rp-matresp',[]);if(L.some(x=>x.t===tid)){say('Esta resposta já foi importada antes.');return}L.push({t:tid,mat:p.mat,titulo:p.titulo,n:(typeof p.n==='string'&&p.n.trim())?p.n.trim():'(importado via WhatsApp)',a:'',w:(typeof p.w==='string')?p.w:'',d:new Date().toISOString(),respostas:p.itens});LS.s('rp-matresp',L);$('#m-imp').value='';renderMatResp();say('Resposta de material importada.')}catch(x){say('Código inválido.')}return}
 if(b.dataset.mrdel!==undefined){const L=LS.g('rp-matresp',[]);L.splice(+b.dataset.mrdel,1);LS.s('rp-matresp',L);renderMatResp();return}
 if(b.dataset.reab){const[d,i]=b.dataset.reab.split('|');const ex=REAB[d][+i];if(ex)gbRegistrar('Reabilitação','reab:'+d+'|'+i,ex[1]);printTxt(ex[1]+' ('+d+' — '+ex[0]+', nível '+ex[4]+')\n\n'+ex[2]+'\n\nMaterial: '+ex[3]+(ex[5]?'\nComo aplicar: '+ex[5]+'\nCanal: '+ex[6]:'')+'\n\nNome: ______________________  Data: __________\nObservações do profissional:\n\n\n');return}
@@ -2753,14 +2877,14 @@ if(b.id==='q-impb'){const m=$('#q-imp').value.match(/RQ:([A-Za-z0-9+/=]+)/);if(!
 if(b.dataset.qrdel!==undefined){const L=QRESP();const r=L[+b.dataset.qrdel];if(!r)return;if(!await confirma('Excluir esta resposta?','Resposta de '+(r.n||'paciente não identificado')+' ao questionário '+(r.titulo||'')+', de '+new Date(r.d).toLocaleString('pt-BR')+'.','Excluir resposta')){$('#q-st').textContent='Exclusão cancelada.';return}L.splice(+b.dataset.qrdel,1);LS.s('rp-qresp',L);renderQuests();refocoQ(null,'#qh2');$('#q-st').textContent='Resposta excluída.';say('Resposta excluída.');return}
 if(b.dataset.dlq!==undefined||b.dataset.dlq2!==undefined||b.dataset.dlqpdf!==undefined){const r=QRESP()[+(b.dataset.dlq??b.dataset.dlq2??b.dataset.dlqpdf)];const corpo=(r.respostas||[]).map(x=>`<p><b>${esc(x.p)}</b>: ${esc(Array.isArray(x.r)?x.r.join(' | '):x.r)}</p>`).join('');
 const titulo='Respostas — '+r.titulo+' — '+r.n;const data=new Date(r.d).toISOString().slice(0,10);
-if(b.dataset.dlqpdf!==undefined){baixarPDF((PROF().nome?PROF().nome+' — CRP '+PROF().crp+'\n':'')+titulo+'\n\n'+(r.respostas||[]).map(x=>x.p+': '+(Array.isArray(x.r)?x.r.join(' | '):x.r)).join('\n'));return}
+if(b.dataset.dlqpdf!==undefined){baixarPDF(limpaNome(r.n)+'-'+limpaNome(r.titulo)+'-'+data+'.pdf',(PROF().nome?PROF().nome+' — CRP '+PROF().crp+'\n':'')+titulo+'\n\n'+(r.respostas||[]).map(x=>x.p+': '+(Array.isArray(x.r)?x.r.join(' | '):x.r)).join('\n'));return}
 if(b.dataset.dlq!==undefined)dlArq(limpaNome(r.n)+'-'+limpaNome(r.titulo)+'-'+data+'.doc',docHTML(titulo,`<p>Paciente: ${esc(r.n||'')}</p>`+corpo),'application/msword');
 else dlArq(limpaNome(r.n)+'-'+limpaNome(r.titulo)+'-'+data+'.txt',(PROF().nome?PROF().nome+' — CRP '+PROF().crp+'\n':'')+titulo+'\n\n'+(r.respostas||[]).map(x=>x.p+': '+(Array.isArray(x.r)?x.r.join(' | '):x.r)).join('\n'));return}
 if(b.id==='ctr-gen'){const{k,vals}=ctrVals();gbRegistrar('Contratos','ctr:'+k,CTR[k]?CTR[k].n:k);LS.s('rp-ctr-'+k,vals);$('#ctr-out').value=ctrFill(CTR[k].corpo,vals);$('#ctr-st').textContent='Texto gerado. Revise antes de usar.';return}
 if(b.id==='ctr-save'){const{k,vals}=ctrVals();const texto=$('#ctr-out').value||ctrFill(CTR[k].corpo,vals);const L=LS.g('rp-ctrdrafts',[]);L.push({tipo:k,nome:vals.paciente||vals.responsavel||CTR[k].n,data:Date.now(),vals,texto});LS.s('rp-ctrdrafts',L);renderCtrFields();$('#ctr-st').textContent='Rascunho salvo neste aparelho.';return}
 if(b.id==='ctr-copy'){try{navigator.clipboard.writeText($('#ctr-out').value).then(()=>say('Texto copiado.'),()=>say('Não foi possível copiar.'))}catch(x){say('Não foi possível copiar.')}return}
 if(b.id==='ctr-print'){printTxt($('#ctr-out').value);return}
-if(b.id==='ctr-pdf'){baixarPDF($('#ctr-out').value);return}
+if(b.id==='ctr-pdf'){const{k:ck,vals:cv}=ctrVals();const ctitulo=CTR[ck].n;const cnome=limpaNome(cv.paciente||cv.responsavel||'documento')+'-'+limpaNome(ctitulo)+'-'+new Date().toISOString().slice(0,10);baixarPDF(cnome+'.pdf',$('#ctr-out').value);return}
 if(b.id==='ctr-doc'||b.id==='ctr-txt'){const{k,vals}=ctrVals();const titulo=CTR[k].n;const nome=limpaNome(vals.paciente||vals.responsavel||'documento')+'-'+limpaNome(titulo)+'-'+new Date().toISOString().slice(0,10);
 if(b.id==='ctr-doc')dlArq(nome+'.doc',docHTML(titulo,'<pre style="white-space:pre-wrap;font-family:inherit">'+esc($('#ctr-out').value)+'</pre>'),'application/msword');
 else dlArq(nome+'.txt',$('#ctr-out').value);return}
@@ -2772,7 +2896,7 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='ctr-sel')rend
 const _relatBtn=relat;relat=function(r){const h=_relatX(r);window.__lastRel={r,h};return h+`<div class='qnav np'><button data-dlrel='doc' aria-label='Baixar relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} (.doc)'>Baixar relatório (.doc)</button><button data-dlrel='txt' class='sec' aria-label='Baixar relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} (.txt)'>Baixar relatório (.txt)</button><button data-dlrel='pdf' class='sec' aria-label='Baixar relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} (.pdf)'>Baixar relatório (.pdf)</button></div>`};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.dlrel)return;const{ r,h}=window.__lastRel||{};if(!r)return;
 const txt=h.replace(/<[^>]+>/g,'\n').replace(/\n{3,}/g,'\n\n').trim();const data=new Date(r.d).toISOString().slice(0,10);const nome=limpaNome(r.n)+'-'+limpaNome(SC[r.s]?SC[r.s].n:r.s)+'-'+data;
-if(b.dataset.dlrel==='pdf'){baixarPDF(txt);return}
+if(b.dataset.dlrel==='pdf'){baixarPDF(nome+'.pdf',txt);return}
 if(b.dataset.dlrel==='doc')dlArq(nome+'.doc',docHTML('Relatório — '+(SC[r.s]?SC[r.s].n:r.s),h),'application/msword');else dlArq(nome+'.txt',txt)});
 
 
@@ -3089,7 +3213,7 @@ const tok=Math.random().toString(36).slice(2,8);emitir(tok);
 const c=LS.g('rp-cfg',{});const def={titulo:CTR[k].n,texto};
 const link=(c.u||BASEURL())+'#a-'+tok+'-'+tel+'-'+b64e(def)+(cfgCod()?'-'+cfgCod():'');
 const msg=`Olá! Segue o link para você ler e assinar o documento "${CTR[k].n}":\n${link}\nÉ só abrir no celular, ler com calma, marcar "Li e concordo" e digitar seu nome completo para assinar. Não precisa de cadastro.`;
-out.innerHTML=`<div class='card'><h3 tabindex='-1'>Mensagem pronta: assinatura de ${esc(CTR[k].n)}</h3><p>${cfgCod()?'A assinatura volta direto para o seu painel, na lista "Contratos assinados recebidos" abaixo (nuvem ativa).':'Atenção: sem nuvem configurada neste navegador, ao assinar o paciente precisará tocar em "Enviar pelo WhatsApp" e você importa o código RA: aqui na aba Contratos.'}</p><label for='smm'>Mensagem</label><textarea id='smm' readonly rows='7'>${esc(msg)}</textarea><a class="btn" href="whatsapp://send?text=${encodeURIComponent(msg)}">Abrir no WhatsApp e escolher o contato</a> <button data-copy='smm' class='sec'>Copiar mensagem</button></div>`;hstPush({tela:'cartao',sel:'#ctr-sign-out',html:out.innerHTML,titulo:'Mensagem pronta: assinatura de '+CTR[k].n,tab:'tab-ctr'});const gh=out.querySelector('h3');if(gh)gh.focus();say('Link de assinatura gerado. Toque em "Abrir no WhatsApp e escolher o contato".')}
+waAbrir(msg)}
 async function puxarAssin(manual){const c=CL();if(c.url&&c.key&&!c.pro&&!authValido()){const a=await ensureAuth();}if(!c.url||!c.key||(!c.pro&&!authValido()))return{n:0,presas:0};try{const{rows,H}=await getRowsProf(c,'?importado=eq.false&escala=eq.assin&select=*&order=criado_em');if(!H)return{n:0,presas:0};const em=LS.g('rp-emitidos',[]);let n=0,presas=0;const ok=[];
 for(const w of rows){if(!em.includes(w.token)){presas++;continue}try{const p=b64d(w.respostas);if(!p||typeof p!=='object'||!p.texto){continue}const L=ASSIN();if(!L.some(x=>x.t===w.token)){L.push({t:w.token,titulo:p.titulo||'Documento',n:w.nome||p.nome||'',d:w.concluido_em,texto:p.texto||''});LS.s('rp-assinados',L)}ok.push(w.id);n++}catch(e){}}
 if(ok.length)await patchImportado(c,H,ok);
@@ -3132,7 +3256,7 @@ if(b.id==='a-impb'){const m=$('#a-imp').value.match(/RA:([A-Za-z0-9+/=]+)/);if(!
 if(b.dataset.asver!==undefined){const d=$('#asv-'+b.dataset.asver);if(d){d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));b.textContent=d.hidden?'Ver documento':'Ocultar documento'}return}
 if(b.dataset.asdel!==undefined){const L=ASSIN();L.splice(+b.dataset.asdel,1);LS.s('rp-assinados',L);renderAssin();say('Registro de assinatura excluído deste aparelho.');return}
 if(b.dataset.asdoc!==undefined||b.dataset.astxt!==undefined||b.dataset.aspdf!==undefined){const a=ASSIN()[+(b.dataset.asdoc??b.dataset.astxt??b.dataset.aspdf)];if(!a)return;const titulo='Documento assinado — '+(a.titulo||'');const data=new Date(a.d).toISOString().slice(0,10);const nome=limpaNome(a.n||'paciente')+'-'+limpaNome(a.titulo||'documento')+'-assinado-'+data;
-if(b.dataset.aspdf!==undefined){baixarPDF((PROF().nome?PROF().nome+' — CRP '+PROF().crp+'\n':'')+assinTexto(a));return}
+if(b.dataset.aspdf!==undefined){baixarPDF(nome+'.pdf',(PROF().nome?PROF().nome+' — CRP '+PROF().crp+'\n':'')+assinTexto(a));return}
 if(b.dataset.asdoc!==undefined)dlArq(nome+'.doc',docHTML(titulo,'<pre style="white-space:pre-wrap;font-family:inherit">'+esc(assinTexto(a))+'</pre>'),'application/msword');
 else dlArq(nome+'.txt',(PROF().nome?PROF().nome+' — CRP '+PROF().crp+'\n':'')+assinTexto(a));return}});
 const _enhA=enhance;enhance=function(){_enhA();try{renderAssin();puxarAssin();if(!window.__apoll){window.__apoll=setInterval(()=>puxarAssin(),30000)}}catch(e){}};
