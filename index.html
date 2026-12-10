@@ -240,7 +240,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p></article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
+const VERSAO_SITE='v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;
@@ -261,7 +261,7 @@ app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário
 <section role="tabpanel" id="pn0" aria-labelledby="tab0"><h2>Escalas</h2>
 <div id="cfgaviso"></div>
 <div role="group" aria-label="Filtrar por categoria clínica" class="chips" id="chips"></div><div id="filtro" role="status"></div><label for="bq">Buscar escala por nome ou sigla</label><input id="bq" type="search"><ul id="cat"></ul><div id="bt"></div><div id="out"></div></section>
-<section role="tabpanel" id="pn1" aria-labelledby="tab1" hidden><h2>Psicoeducação (ferramentas de TCC)</h2><p>Use durante a sessão. Nada é salvo: ao fechar, o conteúdo é descartado. Copie ou envie o resumo antes de fechar.</p><ul>${[['rpd','RPD de 7 colunas'],['dist','Distorções cognitivas (12 cartões)'],['ev','Exame de evidências'],['roda','Roda da Vida (10 áreas)'],['torta','Técnica da Torta'],['mx','Matriz de custos e benefícios'],['ag','Agenda de ativação comportamental']].map(x=>`<li><button data-tool="${x[0]}">${x[1]}</button></li>`).join('')}</ul><dialog id="dg"></dialog></section>
+<section role="tabpanel" id="pn1" aria-labelledby="tab1" hidden><h2>Psicoeducação (ferramentas de TCC)</h2><p>Use durante a sessão. Nada é salvo: ao fechar, o conteúdo é descartado. Copie ou envie o resumo antes de fechar.</p><ul>${[['rpd','RPD de 7 colunas'],['dist','Distorções cognitivas (12 cartões)'],['ev','Exame de evidências'],['roda','Roda da Vida (10 áreas)'],['torta','Técnica da Torta'],['mx','Matriz de custos e benefícios'],['ag','Agenda de ativação comportamental']].map(x=>{const _k=x[0],_n=x[1],_G=GEN[_k],_res=[matTipo(_k),catDe(_k),_G?_G.f.length+' campos':''].filter(Boolean).join(' · ');return `<li class='card'><h3>${_n}</h3><p>${_res}</p><div class='qnav'><button data-tool="${_k}">${_n}</button></div></li>`}).join('')}</ul><dialog id="dg"></dialog></section>
 <section role="tabpanel" id="pn2" aria-labelledby="tab2" hidden><h2>Pacientes e Prontuário</h2>
 <section aria-labelledby="ph0"><h3 id="ph0">Respostas recebidas pela nuvem</h3><button id="cl-pull">Atualizar respostas recebidas</button><div id="cl-st2" role="status" aria-live="polite"></div></section><section aria-labelledby="ih-tit"><h3 id="ih-tit">Importar resultado recebido pelo WhatsApp (modo sem nuvem)</h3><label for="im">Cole aqui a mensagem enviada pelo paciente (contém RP:)</label><textarea id="im" rows="4"></textarea><button id="ib">Importar resultado</button><div id="ms" role="status"></div></section>
 <section aria-labelledby="ph"><h3 id="ph" tabindex="-1">Pacientes</h3><div role="search"><label for="pbq">Buscar paciente por nome ou WhatsApp</label><input id="pbq" type="search" autocomplete="off" placeholder="Ex.: Maria Silva ou 73991869059"><button type="button" id="pblimpar" class="sec">Limpar busca</button></div><div id="pls-cont" role="status" aria-live="polite"></div><div id="pls"></div></section><section id="rv"></section><section aria-labelledby="bh"><h3 id="bh">Backup e exportação</h3><p>Os dados ficam apenas neste navegador e podem ser perdidos se ele for limpo. Gere backups com frequência e guarde em local seguro e protegido: o conteúdo é sensível.</p><button id="bx">Gerar backup completo (JSON)</button><button id="bc" class="sec">Gerar planilha de respostas (CSV)</button><label for="bo">Conteúdo gerado</label><textarea id="bo" rows="6" readonly></textarea><button id="bcp" class="sec">Copiar conteúdo</button><label for="br">Restaurar: cole aqui o JSON de um backup</label><textarea id="br" rows="4"></textarea><button id="brs" class="sec">Restaurar backup</button><div id="bm" role="status"></div></section></section>
@@ -276,10 +276,10 @@ app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário
 <label for="if">Escolher arquivos (PDF, Word .docx ou .doc, .odt, .txt, .md, .csv; pode selecionar vários)</label><input id="if" type="file" multiple>
 <p id="if-ajuda">Se o seletor de arquivos não abrir (acontece dentro do aplicativo do Claude), cole o texto no campo ou abra a cópia hospedada no Chrome. PDF digitalizado (imagem) não tem texto para ler.</p>
 <button type="button" id="icb" class="sec">Colar da área de transferência</button>
-<section aria-labelledby="dh"><h3 id="dh">Documentos carregados</h3><ul id="docs"><li>Nenhum documento carregado.</li></ul><button type="button" id="idl" class="sec">Limpar a lista</button></section>
+<section aria-labelledby="dh"><h4 id="dh">Documentos carregados</h4><ul id="docs"><li>Nenhum documento carregado.</li></ul><button type="button" id="idl" class="sec">Limpar a lista</button></section>
 <label for="ig">Texto (cole aqui, ou confira e edite o texto do documento carregado)</label><textarea id="ig" rows="8"></textarea>
 <fieldset><legend>Como inserir?</legend><button id="ixl">Inserir como escala ou teste</button><button id="imt" class="sec">Inserir como material de psicoeducação</button><button id="idc" class="sec">Inserir como escala usando IA (opcional)</button></fieldset>
-<div id="im2" role="status"></div><section id="rvw"></section><section aria-labelledby="mh"><h3 id="mh">Materiais de psicoeducação salvos</h3><ul id="mats"></ul><div id="mst" role="status" aria-live="polite"></div></section></section></main>`;
+<div id="im2" role="status"></div><section id="rvw"></section><section aria-labelledby="mh"><h4 id="mh">Materiais de psicoeducação salvos</h4><ul id="mats"></ul><div id="mst" role="status" aria-live="polite"></div></section></section></main>`;
 const c=LS.g('rp-cfg',{});c.u=corrigeUrl(c.u);$('#cu').value=c.u||BASEURL();$('#ct').value=c.t||'';
 const sv=()=>LS.s('rp-cfg',{u:$('#cu').value.trim(),t:$('#ct').value.trim()});$('#cu').oninput=()=>{sv();checaUrl()};$('#ct').oninput=sv;/* Frente 6 (O-A10): confirmar ao sair do campo (change), não a cada tecla. */$('#cu').onchange=()=>say('Endereço salvo.');$('#ct').onchange=()=>say('Configurações de envio salvas.');sv();checaUrl();
 $('#cu-fix').onclick=()=>{$('#cu').value=BASEURL();sv();checaUrl();say('Endereço atualizado para o endereço atual desta página.')};
@@ -399,33 +399,49 @@ return todos}
 /* Um item da linha do tempo. A escala mostra escore/faixa (reusa o laudo
    existente, só leitura); questionário e material mostram as respostas;
    o contrato mostra a data da assinatura. */
-function itemLinhaTempo(it){const r=it.r,data=new Date(it.d).toLocaleDateString('pt-BR');
+function itemLinhaTempo(it,ctx){const r=it.r,data=new Date(it.d).toLocaleDateString('pt-BR');
 if(it.tipo==='escala'){if(ehLegado(r))return `<li><b>Escala</b> — ${nomeEsc(r.s)}, ${data}: registro legado — escala removida; respostas não interpretáveis <button class="sec" data-xr="${it.i}" aria-label="Excluir resposta de ${escA(r.n)} — ${escA(nomeEsc(r.s))}, ${data}">Excluir resposta: ${nomeEsc(r.s)}, ${data}</button></li>`;
 let faixa='';try{const a=decR(r.s,r.r);if(a){const lz=laudo(r.s,a,calc(r.s,a));if(lz&&lz.res)faixa=' — '+lz.res}}catch(e){}
 return `<li><b>Escala</b> — ${nomeEsc(r.s)}, ${data}${esc(faixa)} <button class="sec" data-v="${it.i}" aria-label="Ver relatório de ${escA(r.n)} — ${escA(nomeEsc(r.s))}, ${data}">${nomeEsc(r.s)}, ${data}: ver relatório</button> <button class="sec" data-xr="${it.i}" aria-label="Excluir resposta de ${escA(r.n)} — ${escA(nomeEsc(r.s))}, ${data}">Excluir resposta: ${nomeEsc(r.s)}, ${data}</button></li>`}
-if(it.tipo==='quest'){const rr=normQResp(r);return `<li><b>Questionário</b> — ${esc(rr.titulo||'Questionário')}, ${data}<ul>${(rr.respostas||[]).map(x=>respItemHTML(x)).join('')}</ul></li>`}
-if(it.tipo==='mat'){const rr=normMResp(r);return `<li><b>Material</b> — ${esc(rr.titulo||'Material')}${rr.mat==='livre'?' (material enviado)':''}, ${data}<ul>${(rr.respostas||[]).map(x=>respItemHTML(x)).join('')}</ul></li>`}
+if(it.tipo==='quest'){const rr=normQResp(r),n=(rr.respostas||[]).length;return `<li>${qrespDetailsHTML(it,ctx,`<b>Questionário</b> — ${esc(rr.titulo||'Questionário')}, ${data} — ${n} ${n===1?'pergunta respondida':'perguntas respondidas'}`)}</li>`}
+if(it.tipo==='mat'){const rr=normMResp(r);return `<li>${qrespDetailsHTML(it,ctx,`<b>Material</b> — ${esc(rr.titulo||'Material')}${rr.mat==='livre'?' (material enviado)':''}, ${data} — respondido`)}</li>`}
 return `<li><b>Contrato</b> — ${esc(r.titulo||'Documento')}, assinado em ${data}</li>`}
+/* Resumo de uma linha do cartão do paciente: contagens por tipo + última resposta. */
+function resumoPac(p){const c={escala:0,quest:0,mat:0,assin:0};p.itens.forEach(x=>{if(c[x.tipo]!==undefined)c[x.tipo]++});const partes=[];if(c.escala)partes.push(c.escala+(c.escala===1?' escala':' escalas'));if(c.quest)partes.push(c.quest+(c.quest===1?' questionário':' questionários'));if(c.mat)partes.push(c.mat+(c.mat===1?' material':' materiais'));if(c.assin)partes.push(c.assin+(c.assin===1?' contrato':' contratos'));let ult='';if(p.itens.length){const d=new Date(p.itens[p.itens.length-1].d);if(!isNaN(d))ult=d.toLocaleDateString('pt-BR')}return{partes:partes,ult:ult}}
+/* <details> preguiçoso de questionário/material: o resumo é uma linha só;
+   as respostas só entram no DOM na primeira abertura (ver o 'toggle' abaixo). */
+function qrespDetailsHTML(it,ctx,resumo){const pk=ctx&&ctx.pk?ctx.pk:'',qi=ctx&&ctx.qi!==undefined?ctx.qi:'';return `<details data-qlazy data-qk="${escA(pk)}" data-qi="${qi}"><summary>${resumo}</summary><ul data-qbody></ul></details>`}
 function lista(){const pls=$('#pls');if(!pls)return;const todos=pacientes();const q=(BUSCA_PAC||'').trim(),qn=normNome(q),qd=q.replace(/\D/g,'');
 const vis=q?todos.filter(p=>(qn&&normNome(p.nome).includes(qn))||(qd&&normTel(p.w).includes(qd))):todos;
 const cont=$('#pls-cont');if(cont)cont.textContent=q?(vis.length+(vis.length===1?' paciente encontrado.':' pacientes encontrados.')):'';
-const corpo=vis.map(p=>{const nIt=p.itens.length,primEsc=p.itens.find(x=>x.tipo==='escala'),wa=temTel(p.w)?` — WhatsApp ${fmtTel(p.w)}`:'';const rotulo=`${p.nome}${p.idade===''?'':', '+p.idade+' anos'}${wa}, ${nIt} ${nIt===1?'item':'itens'} na linha do tempo`;
-return `<div class="card" role="group" aria-label="${escA(rotulo)}"><h4 tabindex="-1">${esc(p.nome)}${p.idade===''?'':`, ${esc(p.idade)} anos`}${wa?` — WhatsApp ${esc(fmtTel(p.w))}`:''}</h4><p>${nIt} ${nIt===1?'item':'itens'} na linha do tempo.</p><h5>Linha do tempo</h5><ul>${p.itens.map(x=>itemLinhaTempo(x)).join('')}</ul>${primEsc!==undefined?`<button class='sec' data-e='${primEsc.i}'>Evolução e relatório de ${esc(p.nome)}</button><button class='sec' data-dc='${primEsc.i}'>Devolutiva consolidada de ${esc(p.nome)} por WhatsApp</button>`:''}<button class='sec' data-xpk='${escA(p.chave)}'>Excluir cadastro de ${esc(p.nome)}</button></div>`}).join('')||(q?'<p>Nenhum paciente encontrado para esta busca.</p>':'<p>Nenhum resultado importado ainda.</p>');pls.innerHTML=bkAviso(LS.g('rp-reg',[]).length)+corpo;
+const corpo=vis.map((p,k)=>{const nIt=p.itens.length,primEsc=p.itens.find(x=>x.tipo==='escala'),wa=temTel(p.w)?` — WhatsApp ${fmtTel(p.w)}`:'';const res=resumoPac(p);const resumoTxt=nIt?res.partes.join(', ')+(res.ult?`. Última resposta em ${res.ult}.`:''):'Nenhum item na linha do tempo.';const rotulo=`${p.nome}${p.idade===''?'':', '+p.idade+' anos'}${wa}, ${resumoTxt}`;
+const escIt=p.itens.map((x,qi)=>x.tipo==='escala'?itemLinhaTempo(x,{pk:p.chave,qi:qi}):'').join('');
+const testesHTML=nIt===0?'Nada ainda.':(escIt?`<ul>${escIt}</ul>`:'Nenhum teste ainda.');
+const qIt=p.itens.map((x,qi)=>{if(x.tipo!=='quest')return'';const rr=normQResp(x.r),n=(rr.respostas||[]).length;return qrespDetailsHTML(x,{pk:p.chave,qi:qi},`${esc(rr.titulo||'Questionário')} — ${new Date(x.d).toLocaleDateString('pt-BR')} — ${n} ${n===1?'pergunta respondida':'perguntas respondidas'}`)}).join('');
+const questsHTML=nIt===0?'Nada ainda.':(qIt||'Nenhum questionário ainda.');
+const relatHTML=nIt===0?'Nada ainda.':(primEsc!==undefined?`<p>Abre o relatório qualitativo e a devolutiva ao paciente no diálogo.</p><button class='sec' data-e='${primEsc.i}'>Abrir relatório de ${esc(p.nome)}</button>`:'Nenhum teste ainda.');
+const linhaHTML=nIt===0?'Nenhum item na linha do tempo.':`<ul>${p.itens.map((x,qi)=>itemLinhaTempo(x,{pk:p.chave,qi:qi})).join('')}</ul>`;
+const topoBtns=primEsc!==undefined?`<button class='sec' data-e='${primEsc.i}'>Evolução e relatório de ${esc(p.nome)}</button><button class='sec' data-dc='${primEsc.i}'>Devolutiva consolidada de ${esc(p.nome)} por WhatsApp</button>`:'';
+return `<div class="card" role="group" aria-label="${escA(rotulo)}"><h4 tabindex="-1">${esc(p.nome)}${p.idade===''?'':`, ${esc(p.idade)} anos`}${wa?` — WhatsApp ${esc(fmtTel(p.w))}`:''}</h4><p>${esc(resumoTxt)}</p><button type="button" class="sec-toggle" data-ficha="${escA(p.nome)}" aria-expanded="false" aria-controls="ficha-${k}">Ver ficha de ${esc(p.nome)}</button><div id="ficha-${k}" hidden>${topoBtns}<section data-sec><h5><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="ficha-${k}-testes">Ver testes</button></h5><div id="ficha-${k}-testes" hidden>${testesHTML}</div></section><section data-sec><h5><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="ficha-${k}-quests">Ver questionários</button></h5><div id="ficha-${k}-quests" hidden>${questsHTML}</div></section><section data-sec><h5><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="ficha-${k}-relat">Ver relatório</button></h5><div id="ficha-${k}-relat" hidden>${relatHTML}</div></section><section data-sec><h5><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="ficha-${k}-linha">Ver linha do tempo</button></h5><div id="ficha-${k}-linha" hidden>${linhaHTML}</div></section><button class='sec' data-xpk='${escA(p.chave)}'>Excluir cadastro de ${esc(p.nome)}</button></div></div>`}).join('')||(q?'<p>Nenhum paciente encontrado para esta busca.</p>':'<p>Nenhum resultado importado ainda.</p>');pls.innerHTML=bkAviso(LS.g('rp-reg',[]).length)+corpo;
 if(q)say(vis.length+(vis.length===1?' paciente encontrado.':' pacientes encontrados.'))}
 /* Foco após excluir (P-A4): o botão de origem é destruído pela re-renderização;
    focar o h4 do paciente (tabindex="-1"), o primeiro paciente restante, ou o h3#ph. */
 function focoPaciente(nome){const hs=[...document.querySelectorAll('#pls h4')];let h=nome?hs.find(x=>x.textContent.trim().startsWith(nome)):null;if(!h)h=hs[0];if(h){h.focus();return}const ph=$('#ph');if(ph)ph.focus()}
 let viewOpener=null,viewPaciente='';
 function view(i,btn){const r=LS.g('rp-reg',[])[i];if(!r)return;hstPush({tela:'visao',i:i});viewOpener=(btn&&document.contains(btn))?btn:document.activeElement;viewPaciente=r.n||'';if(!SC[r.s]){$('#rv').innerHTML=`<article class="card"><h3 id="rt" tabindex="-1">Relatório indisponível</h3><p>Esta resposta é da escala ${esc(r.s.toUpperCase())}, que não existe mais neste sistema. É um registro legado: as respostas não podem ser interpretadas. Você pode excluí-lo na lista de pacientes.</p></article><div class="np"><button id="xv2" class="sec" aria-label="Fechar relatório de ${escA(r.s.toUpperCase())} de ${escA(r.n||'')}">Fechar</button></div>`;$('#rt').focus();return}$('#rv').innerHTML=relat(r)+`<div class="np"><button id="pr" data-i="${i}" aria-label="Imprimir relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} ou salvar em PDF">Imprimir ou salvar em PDF</button>${(()=>{const u=devol(i);return u?`<a class="btn" href="whatsapp://send?text=${encodeURIComponent(u)}" aria-label="Enviar devolutiva de ${escA(nomeEsc(r.s))} de ${escA(r.n)} por WhatsApp">Enviar devolutiva por WhatsApp</a>`:''})()}<button id="dl" class="sec" data-i="${i}" aria-label="Excluir este registro de ${escA(nomeEsc(r.s))} de ${escA(r.n)}">Excluir este registro</button><button id="xv" class="sec" aria-label="Fechar relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)}">Fechar relatório</button></div>`;$('#rt').focus()}
-/* ===== DEVOLUTIVA AO PACIENTE (v42 — Frente B) =====
+/* ===== DEVOLUTIVA AO PACIENTE (v42 — Frente B; v44 — Frente 2) =====
    A devolutiva por escala é escrita em linguagem simples, em segunda pessoa,
    e nunca fecha diagnóstico: escalas de rastreio só orientam a conversa.
    Todo texto novo aqui foi criado para revisão do usuário antes de publicar.
    Regras: (1) nunca inventar faixas, cortes ou interpretações além dos dados
    — a faixa só aparece quando rqFaixa() a devolve; (2) os próximos passos são
-   ações concretas em linguagem de paciente, NUNCA cópia das condutas de tec
-   (escritas para o psicólogo); (3) quando houver alerta de risco, a mensagem
-   traz o CVV (188). */
+   ações concretas em linguagem de paciente, traduzidas das condutas do LZ
+   (NUNCA cópia literal das condutas de tec, escritas para o psicólogo) e
+   ancoradas nos itens mais altos; (3) quando houver alerta de risco, a
+   mensagem traz o CVV (188); (4) v44, regra da profundidade: cada parágrafo
+   cita um dado real da aplicação, o escore é a segunda frase da abertura, e
+   o aviso de não-diagnóstico aparece uma só vez por mensagem (em devol/B1,
+   devolEvolucao/B2 e devolConsolidada/B3), nunca repetido em cada escala. */
 const DEVOL_AVISO='Este resultado é um retrato do momento, não um diagnóstico: ele serve para orientar a nossa conversa e o cuidado que faz sentido para você.';
 /* Itens mais marcados, em linguagem de paciente: "você marcou '...' (quase todos os dias)". */
 function devolItens(id,a,n){
@@ -437,15 +453,196 @@ function devolItens(id,a,n){
 function devolPassos(passo1,passo2,passo3){
   return'Próximos passos para você:\n'+[passo1,passo2,passo3].filter(Boolean).map((p,i)=>(i+1)+'. '+p).join('\n');
 }
-function devolPHQ9(a){
+/* ===== v44 — Frente 2: INTERPRETAÇÃO MAIS PROFUNDA (regra da profundidade)
+   Cada parágrafo da devolutiva cita pelo menos um dado real da aplicação
+   (texto de item, escore, data, mudança entre aplicações ou combinação de
+   traços). O aviso "não é um diagnóstico" (DEVOL_AVISO) NÃO aparece mais
+   dentro do corpo de cada escala: ele é acrescentado uma só vez por
+   mensagem, em devol() (B1), devolEvolucao() (B2) e devolConsolidada()
+   (B3, na forma "Lembre-se: ..."). O escore é a segunda frase da abertura,
+   nunca a primeira. Profundidade aqui é composição: tudo o que segue usa
+   dados que o código já calcula (rqItens, itensMudaram, SER, rqFaixa,
+   rqTec, BF_COMB). */
+/* Período de recordação da escala, tirado do próprio preâmbulo (SC[id].pre)
+   — só para as três com função própria; nas genéricas, sem frase de tempo. */
+const DEVOL_PERIODO={phq9:'Nas últimas duas semanas, ',gad7:'Nas últimas duas semanas, ',dass21:'Na última semana, '};
+/* Histórico da mesma escala, mesmo paciente (nome+WhatsApp), sem legado,
+   por data — para a frase de mudança na abertura. Fora do painel (registro
+   avulso), devolve só o próprio registro. */
+function devolHist(r){
+  try{
+    const L=LS.g('rp-reg',[]);
+    const R=L.filter(x=>x.n===r.n&&x.w===r.w&&x.s===r.s&&!ehLegado(x)).sort((a,b)=>a.d<b.d?-1:1);
+    if(R.length)return R;
+  }catch(e){}
+  return[r];
+}
+/* Mudança entre a primeira e a última aplicação: {cl, dir, dias, d0}.
+   cl é a oração a juntar à frase do escore ("e subiu desde 27/11/2026
+   (há 9 dias), quando era 8"); dir é 'subiu' | 'caiu' | 'estavel' | 'mista'.
+   Sem segunda aplicação ou sem escore, devolve null. */
+function devolMudanca(id,R){
+  if(!R||R.length<2)return null;
+  const a0=decR(id,R[0].r),aL=decR(id,R[R.length-1].r);
+  if(!a0||!aL)return null;
+  const S0=SER(id,a0),SL=SER(id,aL);
+  if(!S0||!SL||!S0.length||!SL.length)return null;
+  const d0=dt(R[0]),dias=rqDias(R[0],R[R.length-1]);
+  const ha=dias>0?' (há '+dias+(dias===1?' dia':' dias')+')':'';
+  if(S0.length===1){
+    const v0=S0[0][1],vL=SL[0][1];
+    const f0=rqFaixa(id,a0),fL=rqFaixa(id,aL);
+    const dir=vL>v0?'subiu':vL<v0?'caiu':'estavel';
+    let cl;
+    if(dir==='estavel')cl='e se manteve igual desde '+d0+ha;
+    else{
+      cl='e '+dir+' desde '+d0+ha+', quando era '+fm(v0);
+      if(f0.faixa&&fL.faixa&&f0.faixa!==fL.faixa)cl+=' (de '+f0.faixa+' para '+fL.faixa+')';
+    }
+    return{cl:cl,dir:dir,dias:dias,d0:d0};
+  }
+  const partes=[];let dir='estavel';
+  S0.forEach((y,j)=>{
+    const f=y[1],l=SL[j][1],dl=l-f,nm=y[0].toLowerCase();
+    if(dl>0){partes.push(nm+' subiu de '+fm(f)+' para '+fm(l));if(dir==='estavel')dir='subiu';else if(dir==='caiu')dir='mista';}
+    else if(dl<0){partes.push(nm+' caiu de '+fm(f)+' para '+fm(l));if(dir==='estavel')dir='caiu';else if(dir==='subiu')dir='mista';}
+  });
+  const cl=partes.length?('e, desde '+d0+ha+', '+partes.join('; ')):('e os resultados se mantiveram parecidos com os de '+d0);
+  return{cl:cl,dir:dir,dias:dias,d0:d0};
+}
+/* (1) a experiência em palavras do paciente: os 2–3 itens mais marcados,
+   com a frequência. Sem itens altos, devolve ''. */
+function devolAberturaItens(id,a,bem){
+  const tops=rqItens(id,a);
+  if(!tops.length)return'';
+  const per=DEVOL_PERIODO[id]||'';
+  const q=x=>'“'+rqMin(x.texto)+'”';
+  const junta=l=>l.length===1?l[0]:l.slice(0,-1).join(', ')+' e '+l[l.length-1];
+  const verbo0=bem?'O que está mais presente para você é':'O que mais pesou para você foi';
+  const verbo=per?verbo0.charAt(0).toLowerCase()+verbo0.slice(1):verbo0;
+  const t0=tops[0],t1=tops[1],t2=tops[2];
+  if(t1&&t0.freq===t1.freq){
+    const run=[t0,t1];
+    if(t2&&t2.freq===t0.freq)run.push(t2);
+    let s=per+verbo+' '+junta(run.map(q))+' — '+(run.length===2?'os dois':'os três')+' em '+rqMin(t0.freq)+'.';
+    const resto=tops.slice(run.length,3);
+    if(resto.length)s+=' Você também marcou '+resto.map(x=>q(x)+' ('+rqMin(x.freq)+')').join(' e ')+'.';
+    return s;
+  }
+  return per+verbo+' '+junta(tops.slice(0,3).map(x=>q(x)+' ('+rqMin(x.freq)+')'))+'.';
+}
+/* (3) o que a mudança significa no dia a dia. Só existe quando há mudança
+   com direção única; estável ou mista não ganha frase própria (o escore já
+   diz). Em escalas de bem-estar ("bem"), subir é melhora: a frase muda. */
+function devolDiaADia(id,a,mud,bem){
+  if(!mud||mud.dir==='estavel'||mud.dir==='mista'||!mud.dias)return'';
+  const tops=rqItens(id,a),it=tops[0];
+  const ha='há '+mud.dias+(mud.dias===1?' dia':' dias');
+  if(bem){
+    const q=it?'“'+rqMin(it.texto)+'”':'o bem-estar';
+    return mud.dir==='subiu'?('O que está mais presente — '+q+' — está aparecendo mais no seu dia a dia do que '+ha+'.'):('O que está mais presente — '+q+' — está aparecendo menos no seu dia a dia do que '+ha+'.');
+  }
+  const q=it?', “'+rqMin(it.texto)+'”':'';
+  return'O ponto que mais pesou'+q+', está '+(mud.dir==='subiu'?'tomando mais espaço':'pesando menos')+' no seu dia a dia do que '+ha+'.';
+}
+/* Junta abertura + escore (+ dia a dia, depois de ":") num só parágrafo.
+   O escore é a segunda frase, nunca a primeira. */
+function devolJuntarAbertura(abertura,escoreFrase,dia){
+  let p=(abertura?abertura+' ':'')+escoreFrase;
+  if(dia)p+=': '+dia.charAt(0).toLowerCase()+dia.slice(1,-1)+'.';
+  else p+='.';
+  return p;
+}
+/* Frase do escore (2ª frase da abertura), com a mudança acoplada. */
+function devolEscoreFrase(id,a,f,ser,mud){
+  if(!ser||!ser.length)return'';
+  let s='';
+  if(ser.length===1)s='A sua pontuação foi '+fm(ser[0][1])+' de '+ser[0][2];
+  else s='As suas pontuações foram: '+ser.map(y=>y[0].toLowerCase()+' '+fm(y[1])+' de '+y[2]).join('; ');
+  if(ser.length===1&&f.faixa)s+=', na faixa '+f.faixa;
+  if(mud)s+=', '+mud.cl;
+  return s;
+}
+/* Tradução das condutas do LZ (linguagem do psicólogo) para passos do
+   paciente, ancorados no item mais marcado. [regex, chave, passo, precisaItem]
+   A ordem importa: a primeira conduta casa com o primeiro tema que casa
+   nela, e um tema não se repete nos dois passos. O passo 3 ("trazer as
+   anotações") permanece fixo. */
+const DEVOL_TEMAS=[
+ [/pensamentos automáticos|reestruturação cognitiva|exame de evidências|evidências a favor e contra|crenças|tríade cognitiva/i,'pensamentos',it=>'Quando aparecer um pensamento ligado a “'+rqMin(it.texto)+'”, anote a frase exata e pergunte a si mesmo, uma vez por dia nesta semana: que fato prova isso, e que fato mostra o contrário?',true],
+ [/experimentos comportamentais|ativação comportamental|atividades reforçadoras|atividades significativas|domínio e prazer/i,'ativacao',()=>'Escolha uma coisa pequena que você faz bem e marque um dia e uma hora para fazê-la — mesmo sem vontade.',false],
+ [/autocompaixão|crítico/i,'autocompaixao',it=>'Quando a voz crítica aparecer'+(it?' — por exemplo, “'+rqMin(it.texto)+'” —,':',')+' responda a si mesmo com a gentileza que você teria com um amigo: escreva essa resposta e leia em voz alta.',false],
+ [/respiração|relaxamento|aterramento|regulação fisiológica/i,'respiracao',it=>'Quando “'+rqMin(it.texto)+'” apertar, respire devagar pela barriga: inspire pelo nariz contando até 4 e solte pela boca contando até 6, de 5 a 10 vezes.',true],
+ [/sono|dormir|insônia/i,'sono',it=>it?('Nesta semana, anote a que horas você deita e levanta, e o que fez na hora antes de dormir — principalmente nas noites em que “'+rqMin(it.texto)+'” aparece mais; leve esses registros para a sessão.'):('Nesta semana, anote a que horas você deita e levanta, e o que fez na hora antes de dormir; leve esses registros para a sessão.'),false],
+ [/exposição gradual|enfrentar aos poucos|enfrentar/i,'exposicao',it=>it?('Escolha uma situação pequena que você tem evitado — ligada a “'+rqMin(it.texto)+'” — e enfrente-a aos poucos, um passo de cada vez, e anote como foi.'):('Escolha uma situação pequena que você tem evitado e enfrente-a aos poucos, um passo de cada vez, e anote como foi.'),false],
+ [/assertividade|dizer não|limites|subjugação|submissão/i,'limites',()=>'Escolha um pedido desta semana para dizer não — ou pedir um tempo antes de responder — e anote como foi.',false],
+ [/agenda|lembretes|organiza|rotina|planejamento|dividir|divisão de tarefas|metas graduais|estratégias externas/i,'organizacao',it=>it?('Escolha um só compromisso desta semana, anote em um lugar fixo (agenda ou celular) e marque um lembrete para ele — isso ajuda quando “'+rqMin(it.texto)+'” aparece.'):('Escolha um só compromisso desta semana, anote em um lugar fixo (agenda ou celular) e marque um lembrete para ele.'),false],
+ [/regulação emocional|nomear|expressão emocional|expressar as emoções|tolerância ao desconforto/i,'regulacao',()=>'Quando a emoção apertar, pare e nomeie o que você sente em uma palavra, e anote o que estava acontecendo na hora.',false],
+ [/registro de preocupa|preocupaç|intolerância à incerteza/i,'preocupacao',()=>'Anote a preocupação do dia em uma frase e pergunte a si mesmo: o que de fato pode acontecer, e o que eu faria se acontecesse?',false],
+ [/rede de apoio|apoio social|apoio familiar|apoio|falar com|conversar com/i,'apoio',it=>'Escolha uma pessoa de confiança e combine com ela como pedir ajuda quando “'+rqMin(it.texto)+'” apertar.',true],
+ [/tempo de uso|notifica|controle de estímulos/i,'telas',()=>'Nesta semana, desligue as notificações por um período do dia e anote o que mudou no seu humor e no seu sono.',false],
+ [/resolução de problemas|metas pequenas|experiências graduais|experiências de sucesso/i,'problemas',()=>'Escolha um problema pequeno, escreva três saídas possíveis e teste uma delas nesta semana.',false],
+ [/pausas|autocuidado|recuperação|desligar/i,'pausas',()=>'Reserve uma pausa curta por dia, sem telas, só para você, e anote o que ajudou a descansar.',false],
+ [/modos|gatilhos/i,'modos',it=>'Quando perceber “'+rqMin(it.texto)+'” aparecendo, anote o que aconteceu antes e o que essa parte de você estava precisando.',true],
+ [/moviment|exercício físico|atividade física/i,'movimento',()=>'Reserve um momento do dia para se movimentar um pouco — uma caminhada curta já conta — e anote como se sentiu depois.',false],
+ [/genograma|família|familiar/i,'familia',it=>it?('Anote uma situação desta semana em que o apoio da família fez falta — ou ajudou — com “'+rqMin(it.texto)+'”, e traga para a sessão.'):('Anote uma situação desta semana em que o apoio da família fez falta — ou ajudou — e traga para a sessão.'),false],
+ [/metas de redução|redução do consumo|entrevista motivacional/i,'reducao',it=>it?('Escolha uma meta concreta para esta semana ligada a “'+rqMin(it.texto)+'” (por exemplo, quantos dias sem beber) e anote o que aconteceu a cada dia.'):('Escolha uma meta concreta para esta semana (por exemplo, quantos dias sem beber) e anote o que aconteceu a cada dia.'),false],
+ [/diário/i,'diario',()=>'Anote todos os dias, em poucas linhas, o que aconteceu e como você se sentiu; traga o caderno para a sessão.',false]
+];
+/* Próximos passos da devolutiva genérica: as 2 primeiras condutas do LZ da
+   escala, traduzidas para a linguagem do paciente e ancoradas nos itens
+   mais altos; sem conduta que case, cai no passo ancorado no item (ou, sem
+   item alto, no tema do questionário). Só o passo 3 permanece fixo. */
+function devolPassosLZ(id,a){
+  const nome=nomeC(id);
+  let tec={condutas:[],significado:''};
+  try{tec=rqTec(id,a)||tec}catch(e){}
+  const cond=tec.condutas||[],sig=tec.significado||'';
+  const tops=rqItens(id,a),it1=tops[0];
+  const usados=new Set();
+  const traduz=c=>{
+    if(!c)return null;
+    for(const t of DEVOL_TEMAS){
+      if(usados.has(t[1]))continue;
+      if(t[3]&&!it1)continue;
+      if(t[0].test(c)){
+        usados.add(t[1]);
+        /* Âncora do passo no dado real da aplicação: o par de traços (com
+           o nome da escala, para TIPI e BFI-44 com o mesmo par não
+           coincidirem); sem item e sem par, o nome da escala; com item mas
+           sem citação dele no passo, uma frase com o item. */
+        const m=c.match(/Combinação de traços \(([^)]+)\):/);
+        const pre=m?('Na combinação '+rqMin(m[1])+' ('+SC[id].n+'), '):'';
+        let passo=t[2](it1);
+        if(!it1&&!pre)passo='No tema deste questionário ('+SC[id].n+'), '+passo.charAt(0).toLowerCase()+passo.slice(1);
+        else if(it1&&passo.indexOf('“')<0)passo+=' Pense em “'+rqMin(it1.texto)+'” quando fizer isso.';
+        return pre+passo;
+      }
+    }
+    return null;
+  };
+  let p1=traduz(cond[0])||traduz(sig);
+  if(!p1)p1=it1?('Escolha um passo pequeno para esta semana ligado a “'+rqMin(it1.texto)+'”, e marque um dia e uma hora para fazê-lo.'):('Escolha um passo pequeno para esta semana ligado ao tema deste questionário ('+nome+'), e marque um dia e uma hora para fazê-lo.');
+  let p2=cond.length>1?traduz(cond[1]):null;
+  if(!p2)p2=traduz(sig);
+  if(!p2)p2=it1?('Observe e anote quando “'+rqMin(it1.texto)+'” aparece no seu dia a dia e o que estava acontecendo na hora.'):('Observe e anote durante a semana, no tema deste questionário ('+SC[id].n+'), o que ajudou e o que ficou difícil.');
+  if(p2===p1)p2=it1?('Observe e anote quando “'+rqMin(it1.texto)+'” aparece no seu dia a dia e o que estava acontecendo na hora.'):('Observe e anote durante a semana, no tema deste questionário ('+SC[id].n+'), o que ajudou e o que ficou difícil.');
+  return devolPassos(p1,p2,'Traga essas anotações para a nossa próxima sessão, para conversarmos sobre o que ajudou e o que ficou difícil.');
+}
+function devolPHQ9(a,R){
   const t=sum(a),i=ix_(t,[4,9,14,19,27]),nm=['mínima','leve','moderada','moderadamente grave','grave'][i];
-  const itens=devolItens('phq9',a,3);
-  const linhas=[
-    'No questionário sobre humor (PHQ-9), a sua pontuação foi '+t+' de 27, na faixa '+nm+'.',
-    'Isso quer dizer que, nas últimas duas semanas, os sintomas de tristeza e cansaço apareceram '+(t<=4?'pouco':t<=9?'em nível leve':t<=14?'com frequência moderada':t<=19?'com bastante frequência':'com muita frequência')+'. '+DEVOL_AVISO
-  ];
-  if(itens)linhas.push(itens);
-  else linhas.push('Você não marcou nenhum sintoma com frequência alta nesta aplicação.');
+  const mud=devolMudanca('phq9',R);
+  let abertura=devolAberturaItens('phq9',a);
+  /* O item 9 é o alerta de risco: quando endossado, entra na abertura com
+     a frequência real, mesmo que não esteja entre os 3 itens mais altos. */
+  if(a[8]>0&&abertura.indexOf('se ferir')<0){
+    const fr=rqRotulo('phq9',8,a[8]);
+    abertura+=(abertura?' ':'')+'Você também marcou “'+rqMin(SC.phq9.i[8])+'” ('+rqMin(fr||String(a[8]))+').';
+  }
+  const escore='A sua pontuação foi '+t+' de 27, na faixa '+nm+(mud?', '+mud.cl:'');
+  const dia=devolDiaADia('phq9',a,mud,false);
+  const linhas=[devolJuntarAbertura(abertura,escore,dia)];
+  if(!abertura)linhas.push('Nesta aplicação do PHQ-9, nenhum sintoma foi marcado com frequência alta.');
   if(a[8]>0)linhas.push('Você indicou pensamentos sobre se ferir ou sobre morrer. Obrigado por ter contado: isso mostra coragem. Você merece apoio. Fale comigo sobre isso e, se a angústia ficar forte, ligue para o CVV (188) ou para o SAMU (192).');
   linhas.push(devolPassos(
     'Escolha uma atividade pequena que já lhe deu prazer ou sensação de realização e marque um dia e uma hora para fazê-la nesta semana, mesmo sem vontade — a vontade costuma vir depois da ação.',
@@ -454,15 +651,14 @@ function devolPHQ9(a){
   ));
   return linhas.join('\n\n');
 }
-function devolGAD7(a){
+function devolGAD7(a,R){
   const t=sum(a),nm=['mínima','leve','moderada','grave'][ix_(t,[4,9,14,21])];
-  const itens=devolItens('gad7',a,3);
-  const linhas=[
-    'No questionário sobre ansiedade (GAD-7), a sua pontuação foi '+t+' de 21, na faixa '+nm+'.',
-    'Isso quer dizer que, nas últimas duas semanas, preocupação, tensão e nervosismo incomodaram você '+(t<=4?'pouco':t<=9?'em nível leve':t<=14?'com frequência moderada':'com bastante frequência')+'. '+DEVOL_AVISO
-  ];
-  if(itens)linhas.push(itens);
-  else linhas.push('Você não marcou nenhum sintoma de ansiedade com frequência alta nesta aplicação.');
+  const mud=devolMudanca('gad7',R);
+  const abertura=devolAberturaItens('gad7',a);
+  const escore='A sua pontuação foi '+t+' de 21, na faixa '+nm+(mud?', '+mud.cl:'');
+  const dia=devolDiaADia('gad7',a,mud,false);
+  const linhas=[devolJuntarAbertura(abertura,escore,dia)];
+  if(!abertura)linhas.push('Nesta aplicação do GAD-7, nenhum sintoma de ansiedade foi marcado com frequência alta.');
   linhas.push(devolPassos(
     'Quando a ansiedade apertar, respire devagar pela barriga: inspire pelo nariz contando até 4 e solte pela boca contando até 6, de 5 a 10 vezes.',
     'Anote a preocupação do dia em uma frase e pergunte a si mesmo: o que de fato pode acontecer, e o que eu faria se acontecesse?',
@@ -470,17 +666,17 @@ function devolGAD7(a){
   ));
   return linhas.join('\n\n');
 }
-function devolDASS21(a){
+function devolDASS21(a,R){
   const N=['normal','leve','moderada','severa','extremamente severa'],S={Depressão:[[3,5,10,13,16,17,21],[9,13,20,27]],Ansiedade:[[2,4,7,9,15,19,20],[7,9,14,19]],Estresse:[[1,6,8,11,12,14,18],[14,18,25,33]]},r={};
   for(const k in S){const v=2*sum(S[k][0].map(q=>a[q-1])),i=S[k][1].findIndex(x=>v<=x);r[k]={v,n:N[i<0?4:i],i:i<0?4:i}}
   const nE=['normal','leve','moderado','severo','extremamente severo'][r.Estresse.i];
-  const itens=devolItens('dass21',a,3);
-  const linhas=[
-    'No questionário sobre depressão, ansiedade e estresse (DASS-21), os seus resultados foram: depressão '+r.Depressão.n+' ('+r.Depressão.v+' de 42), ansiedade '+r.Ansiedade.n+' ('+r.Ansiedade.v+' de 42) e estresse '+nE+' ('+r.Estresse.v+' de 42).',
-    'Essas três experiências costumam andar juntas e se influenciam. '+DEVOL_AVISO
-  ];
-  if(itens)linhas.push(itens);
-  else linhas.push('Você não marcou nenhum sintoma com frequência alta nesta aplicação.');
+  const mud=devolMudanca('dass21',R);
+  const abertura=devolAberturaItens('dass21',a);
+  const escore='Os seus resultados foram: depressão '+r.Depressão.n+' ('+r.Depressão.v+' de 42), ansiedade '+r.Ansiedade.n+' ('+r.Ansiedade.v+' de 42) e estresse '+nE+' ('+r.Estresse.v+' de 42)'+(mud?', '+mud.cl:'');
+  const dia=devolDiaADia('dass21',a,mud,false);
+  const linhas=[devolJuntarAbertura(abertura,escore,dia)];
+  linhas.push('Essas três experiências costumam andar juntas e se influenciam.');
+  if(!abertura)linhas.push('Nesta aplicação da DASS-21, nenhum sintoma foi marcado com frequência alta.');
   if(a[20]>=2)linhas.push('Você indicou que sentiu que a vida não tinha sentido. Obrigado por ter contado: isso mostra coragem. Fale comigo sobre isso e, se a angústia ficar forte, ligue para o CVV (188) ou para o SAMU (192).');
   const maior=Object.keys(r).sort((x,y)=>r[y].i-r[x].i)[0];
   linhas.push(devolPassos(
@@ -552,62 +748,76 @@ SMI:{
    perfil, com os traços/domínios/modos/esquemas marcados. Retorna '' nas
    demais escalas. Os cálculos espelham os dos LZ (mesmas chaves e limiares). */
 function devolPerfil(id,a){
-  const ini='O que isso significa no seu dia a dia: ';
+  /* v44: cada traço/domínio/modo/esquema citado traz o seu valor nesta
+     aplicação (média) — sem o valor, o mesmo texto serviria para qualquer
+     paciente. O nome da escala entra no início do parágrafo, para o texto
+     não se repetir igual entre escalas de perfil. */
+  const ini='O que isso significa no seu dia a dia ('+SC[id].n+'): ';
   if(id==='tipi'||id==='bfi44'||id==='ipip20'){
     let v;
     if(id==='tipi'){const R=x=>8-x;v={'Extroversão':(a[0]+R(a[5]))/2,'Amabilidade':(R(a[1])+a[6])/2,'Conscienciosidade':(a[2]+R(a[7]))/2,'Neuroticismo':(a[3]+R(a[8]))/2,'Abertura':(a[4]+R(a[9]))/2}}
     else if(id==='bfi44'){const K={'Extroversão':[1,-6,11,16,-21,26,-31,36],'Amabilidade':[-2,7,-12,17,22,-27,32,-37,42],'Conscienciosidade':[3,-8,13,-18,-23,28,33,38,-43],'Neuroticismo':[4,-9,14,19,-24,29,-34,39],'Abertura':[5,10,15,20,25,30,-35,40,-41,44]};v={};for(const k in K)v[k]=sum(K[k].map(q=>q<0?6-a[-q-1]:a[q-1]))/K[k].length}
     else{const F={'Extroversão':[[0,1],[1,-1],[2,1],[3,-1],[6,1]],'Abertura':[[4,1],[5,-1],[7,-1],[12,-1]],'Conscienciosidade':[[8,-1],[10,1],[15,-1],[18,-1]],'Amabilidade':[[11,-1],[14,1],[17,-1]],'Estabilidade emocional':[[9,1],[13,1],[16,1],[19,-1]]};const val=(i,d)=>d>0?a[i]:6-a[i];v={};for(const k in F)v[k]=sum(F[k].map(x=>val(x[0],x[1])))/F[k].length}
     const alto=id==='tipi'?5.5:4,baixo=id==='tipi'?2.5:2;
-    const txt=Object.entries(v).map(([k,x])=>x>=alto?PERFIL_S.BF5[k][0]:x<=baixo?PERFIL_S.BF5[k][1]:'').filter(Boolean);
+    const txt=Object.entries(v).map(([k,x])=>x>=alto?k+' ('+f1(x)+'): '+PERFIL_S.BF5[k][0]:x<=baixo?k+' ('+f1(x)+'): '+PERFIL_S.BF5[k][1]:'').filter(Boolean);
     const vN=id==='ipip20'?Object.assign({},v,{'Neuroticismo':6-v['Estabilidade emocional']}):v;
-    const comb=bfComb(vN,alto,baixo).map(c=>c.simples);
-    if(!txt.length&&!comb.length)return ini+'nenhum traço apareceu muito acima ou muito abaixo dos outros: o seu jeito é mais equilibrado entre as dimensões.';
+    const comb=bfComb(vN,alto,baixo).map(c=>c.simples.replace(/^Juntando os dois pontos:/,'Juntando os dois pontos ('+rqMin(c.t1)+' '+f1(vN[c.t1])+' e '+rqMin(c.t2)+' '+f1(vN[c.t2])+'):'));
+    if(!txt.length&&!comb.length){const o=Object.entries(v).sort((x,y)=>y[1]-x[1]);return ini+'nenhum traço apareceu muito acima ou muito abaixo dos outros: o mais alto foi '+o[0][0]+' ('+f1(o[0][1])+') e o mais baixo foi '+o[o.length-1][0]+' ('+f1(o[o.length-1][1])+') — o seu jeito é mais equilibrado entre as dimensões.';}
     return ini+txt.join(' ')+(comb.length?' '+comb.join(' '):'');
   }
-  if(id==='pid5bf'){const G={'Afeto negativo':[8,9,10,11,15],'Desapego':[4,13,14,16,18],'Antagonismo':[17,19,20,22,25],'Desinibição':[1,2,3,5,6],'Psicoticismo':[7,12,21,23,24]};const txt=Object.entries(G).map(([k,q])=>{const m=sum(q.map(i=>a[i-1]))/q.length;return m>=2?PERFIL_S.PID5[k]:''}).filter(Boolean);if(!txt.length)return ini+'nenhum dos cinco domínios apareceu com força neste questionário — o que também é uma informação: os traços medidos aqui não se mostraram marcados.';return ini+txt.join(' ')}
-  if(id==='erq'){const m=ix=>sum(ix.map(i=>a[i]))/ix.length,R=m([0,2,4,6,7,9]),S=m([1,3,5,8]),d=R-S;return ini+(d<-0.5?PERFIL_S.ERQ.sup:d>0.5?PERFIL_S.ERQ.rea:PERFIL_S.ERQ.eq)}
-  if(id==='ysq'){const m=YN.map((n,s)=>avg(a,[0,1,2,3,4].map(x=>s*5+x)));const ord=m.map((v,s)=>[v,s]).sort((x,y)=>y[0]-x[0]);const altos=ord.filter(x=>x[0]>=4).slice(0,3);const lista=altos.length?altos:ord.slice(0,2);const txt=lista.map(x=>PERFIL_S.YSQ[YN[x[1]]]);return ini+(altos.length?'Os padrões que mais apareceram foram: ':'Nenhum padrão apareceu com muita força; os que mais apareceram foram: ')+txt.join(' ')}
-  if(id==='smi'){const m=smiMed(a),des=Object.entries(m).filter(([k])=>!SMI_ADAP.includes(k)).sort((x,y)=>y[1]-x[1]),top=des.filter(x=>x[1]>=3).slice(0,3);const txt=top.map(x=>PERFIL_S.SMI[x[0]]);if(m['Adulto saudável']<=3)txt.push('A sua parte adulta, que cuida e decide com equilíbrio, apareceu pouco — fortalecê-la é um dos alvos da terapia.');if(m['Criança feliz']<=3)txt.push('A sua parte que sente alegria e segurança apareceu pouco — vale recuperar momentos de prazer e conexão.');if(!txt.length)return ini+'nenhum modo apareceu com muita frequência nesta aplicação.';return ini+'As partes de você que mais apareceram foram: '+txt.join(' ')}
+  if(id==='pid5bf'){const G={'Afeto negativo':[8,9,10,11,15],'Desapego':[4,13,14,16,18],'Antagonismo':[17,19,20,22,25],'Desinibição':[1,2,3,5,6],'Psicoticismo':[7,12,21,23,24]};const txt=Object.entries(G).map(([k,q])=>{const m=sum(q.map(i=>a[i-1]))/q.length;return m>=2?k+' ('+f1(m)+'): '+PERFIL_S.PID5[k]:''}).filter(Boolean);if(!txt.length)return ini+'nenhum dos cinco domínios apareceu com força neste questionário — o que também é uma informação: os traços medidos aqui não se mostraram marcados.';return ini+txt.join(' ')}
+  if(id==='erq'){const m=ix=>sum(ix.map(i=>a[i]))/ix.length,R=m([0,2,4,6,7,9]),S=m([1,3,5,8]),d=R-S;return ini+'Reavaliação cognitiva ('+f1(R)+') e supressão emocional ('+f1(S)+'): '+(d<-0.5?PERFIL_S.ERQ.sup:d>0.5?PERFIL_S.ERQ.rea:PERFIL_S.ERQ.eq)}
+  if(id==='ysq'){const m=YN.map((n,s)=>avg(a,[0,1,2,3,4].map(x=>s*5+x)));const ord=m.map((v,s)=>[v,s]).sort((x,y)=>y[0]-x[0]);const altos=ord.filter(x=>x[0]>=4).slice(0,3);const lista=altos.length?altos:ord.slice(0,2);const txt=lista.map(x=>YN[x[1]]+' ('+f1(x[0])+'): '+PERFIL_S.YSQ[YN[x[1]]]);return ini+(altos.length?'Os padrões que mais apareceram foram: ':'Nenhum padrão apareceu com muita força; os que mais apareceram foram: ')+txt.join(' ')}
+  if(id==='smi'){const m=smiMed(a),des=Object.entries(m).filter(([k])=>!SMI_ADAP.includes(k)).sort((x,y)=>y[1]-x[1]),top=des.filter(x=>x[1]>=3).slice(0,3);const txt=top.map(x=>x[0]+' ('+f1(x[1])+'): '+PERFIL_S.SMI[x[0]]);if(m['Adulto saudável']<=3)txt.push('A sua parte adulta, que cuida e decide com equilíbrio, apareceu pouco ('+f1(m['Adulto saudável'])+') — fortalecê-la é um dos alvos da terapia.');if(m['Criança feliz']<=3)txt.push('A sua parte que sente alegria e segurança apareceu pouco ('+f1(m['Criança feliz'])+') — vale recuperar momentos de prazer e conexão.');if(!txt.length)return ini+'nenhum modo apareceu com muita frequência nesta aplicação.';return ini+'As partes de você que mais apareceram foram: '+txt.join(' ')}
   return'';
 }
-/* Construtor genérico: escore (quando calculado) + faixa (só quando cadastrada)
-   + itens mais marcados + próximos passos. Serve para todas as demais escalas,
-   inclusive as sem LZ próprio (ex.: WHO-5) e as cadastradas por ingestão. */
-function devolGenerica(id,a,c,lz){
+/* Construtor genérico (v44): abertura em 3 tempos — (1) a experiência em
+   palavras do paciente (itens mais marcados), (2) o lugar no tempo
+   (mudança desde a aplicação anterior, quando houver), (3) o que isso
+   significa no dia a dia — e o escore como SEGUNDA frase, nunca a primeira.
+   O aviso de não-diagnóstico NÃO vai aqui: ele entra uma só vez por
+   mensagem (devol/B1, devolEvolucao/B2, devolConsolidada/B3). O ED_ (frase
+   fixa de "retrato do momento" que se repetia em todo LZ.edu) é retirado
+   daqui pelo mesmo motivo. Os próximos passos vêm de devolPassosLZ: as 2
+   primeiras condutas do LZ, traduzidas e ancoradas nos itens mais altos. */
+function devolGenerica(id,a,c,lz,R){
   const S=SC[id],nome=nomeC(id);
   const linhas=[];
   const f=rqFaixa(id,a),ser=SER(id,a);
   /* v43: perfil/traço não tem escore único nem "item com frequência alta" — a
      frase antiga ("Você não marcou nenhum item...") não faz sentido aqui. */
   const perfil=RQ_SEM_ITENS.indexOf(id)>=0;
-  if(ser&&ser.length){
-    let escore='';
-    if(ser.length===1)escore='a sua pontuação foi '+fm(ser[0][1])+' de '+ser[0][2];
-    else escore='as suas pontuações foram: '+ser.map(y=>y[0].toLowerCase()+' '+fm(y[1])+' de '+y[2]).join('; ');
-    const faixa=f.faixa?('na faixa '+f.faixa):'';
-    linhas.push('No questionário '+nome+', '+escore+(faixa?' '+faixa:'')+'. '+DEVOL_AVISO);
+  const bem=BEM_ALTO.indexOf(id)>=0||ALTO.indexOf(id)>=0;
+  const mud=devolMudanca(id,R);
+  if(perfil){
+    const perfilTxt=devolPerfil(id,a);
+    if(perfilTxt)linhas.push(perfilTxt);
+    else linhas.push('Na '+nome+', nenhum traço apareceu muito acima ou muito abaixo dos outros nesta aplicação.');
   }else{
-    /* P1 B1 (v43): SER() é null nas 5 escalas de perfil (TIPI, BFI-44,
-       PID-5-BF, ERQ, IPIP-20) e a frase antiga saía quebrada ("..., .").
-       Sem escore único, descreve-se o perfil; o detalhe por traço vem no
-       parágrafo seguinte (devolPerfil). */
-    linhas.push('No questionário '+nome+', não há uma pontuação única: ele descreve o seu jeito habitual de ser, e não um nível de sintoma. '+DEVOL_AVISO);
+    const abertura=devolAberturaItens(id,a,bem);
+    const escore=devolEscoreFrase(id,a,f,ser,mud);
+    const dia=devolDiaADia(id,a,mud,bem);
+    const p1=devolJuntarAbertura(abertura,escore,dia);
+    if(p1.trim()!=='.')linhas.push(p1);
+    /* Sem itens altos: dizer explicitamente, com o nome da escala — a frase
+       antiga, sem o nome, era idêntica em todas as escalas. Só faz sentido
+       quando a escala tem rótulos de frequência (ORS/SRS usam números). */
+    if(!abertura){
+      let rot=false;
+      try{for(let k=0;k<(SC[id].i||[]).length&&!rot;k++){for(const vv of[1,2,3]){const rr=rqRotulo(id,k,vv);if(rr!==null&&!/^\d+$/.test(rr)){rot=true;break}}}}catch(e){}
+      if(rot)linhas.push('Nesta aplicação de '+nome+', nenhum item foi marcado com frequência alta.');
+    }
   }
-  const perfilTxt=devolPerfil(id,a);
-  if(perfilTxt)linhas.push(perfilTxt);
-  const itens=devolItens(id,a,3);
-  if(itens)linhas.push(itens);
-  else if(!perfil&&(SC[id].i||[]).length)linhas.push('Você não marcou nenhum item com frequência alta nesta aplicação.');
-  const edu=lz.edu?plain(lz.edu):'';
-  if(edu)linhas.push(edu);
+  /* O ED_ ("retrato do momento...") e o parágrafo "Em linguagem simples:"
+     (anexado pelo wrapper de laudo() a TODAS as escalas, com a faixa) são
+     frases fixas que se repetiriam iguais entre escalas; a faixa já está
+     na abertura e o aviso vai uma só vez por mensagem. O relatório
+     individual (relat) continua mostrando os dois. */
+  const edu=lz.edu?plain(lz.edu).split('\n').map(s=>s.replace(ED_,'').replace(/\s{2,}/g,' ').trim()).filter(Boolean).filter(s=>s.indexOf('Em linguagem simples:')!==0).join('\n'):'';
+  if(edu&&edu!=='Este questionário reúne perguntas sobre como você tem se sentido.')linhas.push(edu);
   const alertas=(c&&c.al||[]).concat(lz.al||[]);
   if(alertas.some(x=>/suicid|autoagress|se machucar|se ferir|morrer|morte|188/i.test(x)))linhas.push('Um dos seus itens pede atenção especial: se a angústia ficar forte, ligue para o CVV (188) ou para o SAMU (192), e fale comigo o quanto antes.');
-  linhas.push(devolPassos(
-    'Escolha um passo pequeno para esta semana ligado ao que pesou mais nas suas respostas, e marque um dia e uma hora para fazê-lo.',
-    'Observe e anote quando isso aparece no seu dia a dia e o que estava acontecendo na hora.',
-    'Traga essas anotações para a nossa próxima sessão, para conversarmos sobre o que ajudou e o que ficou difícil.'
-  ));
+  linhas.push(devolPassosLZ(id,a));
   return linhas.join('\n\n');
 }
 /* Devolutiva de UMA escala (corpo, sem saudação): usada por devol() e por
@@ -616,13 +826,16 @@ function devolEscala(r){
   if(!r||!SC[r.s])return'';
   const a=decR(r.s,r.r);if(!a)return'';
   const c=calc(r.s,a),lz=laudo(r.s,a,c);
-  if(r.s==='phq9')return devolPHQ9(a);
-  if(r.s==='gad7')return devolGAD7(a);
-  if(r.s==='dass21')return devolDASS21(a);
-  return devolGenerica(r.s,a,c,lz);
+  const R=devolHist(r);
+  if(r.s==='phq9')return devolPHQ9(a,R);
+  if(r.s==='gad7')return devolGAD7(a,R);
+  if(r.s==='dass21')return devolDASS21(a,R);
+  return devolGenerica(r.s,a,c,lz,R);
 }
 function devol(i){const r=LS.g('rp-reg',[])[i];if(!r)return '';const corpo=devolEscala(r);if(!corpo)return '';
-return `Olá, ${r.n}! Segue a devolutiva da sua aplicação da escala ${SC[r.s].n} (${SC[r.s].t}), de ${new Date(r.d).toLocaleDateString('pt-BR')}:\n\n${corpo}\n\nQualquer dúvida, me chama aqui no WhatsApp. Até a nossa próxima sessão!`;
+/* v44: o aviso de não-diagnóstico aparece uma só vez por mensagem, aqui —
+   o corpo de cada escala não o traz mais. */
+return `Olá, ${r.n}! Segue a devolutiva da sua aplicação da escala ${SC[r.s].n} (${SC[r.s].t}), de ${new Date(r.d).toLocaleDateString('pt-BR')}:\n\n${corpo}\n\n${DEVOL_AVISO}\n\nQualquer dúvida, me chama aqui no WhatsApp. Até a nossa próxima sessão!`;
 }
 /* B3 — Devolutiva consolidada por paciente: uma só mensagem com o resumo de
    cada escala do paciente (última aplicação de cada uma) + próximos passos. */
@@ -639,8 +852,12 @@ function devolConsolidada(i){
   }).filter(Boolean);
   if(!partes.length)return'';
   const corpo=partes.join('\n\n');
-  const passos='Próximos passos gerais:\n1. Escolha um passo pequeno para esta semana, ligado ao que pesou mais nas suas respostas.\n2. Observe e anote quando isso aparece no seu dia a dia.\n3. Traga as suas anotações para a nossa próxima sessão, para escolhermos juntos o que trabalhar primeiro.';
-  return `Olá, ${p.n}! Segue a devolutiva consolidada das suas escalas (${ids.length} ${ids.length===1?'instrumento':'instrumentos'}):\n\n${corpo}\n\n${passos}\n\nLembre-se: estes resultados são um retrato do momento, não um diagnóstico. Qualquer dúvida, me chama aqui no WhatsApp. Até a nossa próxima sessão!`;
+  /* v44: os próximos passos de cada escala já estão no fim da seção de cada
+     uma (específicos, de devolPassosLZ) — o bloco fixo "Próximos passos
+     gerais" não se repete mais aqui. O aviso de não-diagnóstico aparece
+     uma só vez, no "Lembre-se" abaixo. */
+  const fecho='Os próximos passos de cada escala estão no fim da seção de cada uma, acima.';
+  return `Olá, ${p.n}! Segue a devolutiva consolidada das suas escalas (${ids.length} ${ids.length===1?'instrumento':'instrumentos'}):\n\n${corpo}\n\n${fecho}\n\nLembre-se: estes resultados são um retrato do momento, não um diagnóstico. Qualquer dúvida, me chama aqui no WhatsApp. Até a nossa próxima sessão!`;
 }
 function del(b){if(!b.dataset.c){b.dataset.c=1;b.textContent='Toque de novo para confirmar a exclusão';b.setAttribute('aria-label','Toque de novo para confirmar a exclusão');say('Toque de novo para confirmar a exclusão');return}
 const L=LS.g('rp-reg',[]),r=L[+b.dataset.i];L.splice(+b.dataset.i,1);LS.s('rp-reg',L);$('#rv').innerHTML='';lista();hstRebaixar('visao','tab2');say('Registro excluído');focoPaciente(r?r.n:null)}
@@ -718,7 +935,7 @@ if(b.id==='icp'){const{d}=lerRev();try{navigator.clipboard.writeText(JSON.string
 if(b.dataset.s){gbRegistrar('Escalas','esc:'+b.dataset.s,SC[b.dataset.s]?nomeC(b.dataset.s):b.dataset.s);let t=(LS.g('rp-cfg',{}).t||'').replace(/\D/g,'');if(t.length<10){say('Informe o seu WhatsApp nas configurações da Aba Escalas.');return}if(t.length<=11)t='55'+t;const tok=novoTok();emitir(tok);/* Frente 6 (O-A11): anunciar antes de trocar de tela. */say('Abrindo a aplicação em sessão: '+(SC[b.dataset.s]?SC[b.dataset.s].n:b.dataset.s)+'.');location.hash='#'+b.dataset.s+'-'+tok+'-'+t}});
 const MAT=()=>LS.g('rp-mat',[]),escA=x=>esc(x).replace(/'/g,'&#39;');
 const MATCAT_OV=()=>LS.g('rp-matcat',{});const catDe=k=>MATCAT_OV()[k]||MATCAT[k]||'';
-function listaMat(){const M=MAT(),best={};M.forEach((m,i)=>{const k=normTit(m.t),j=best[k];if(j===undefined||(m.x||'').length>=(M[j].x||'').length)best[k]=i});const vis=Object.values(best).sort((a,b)=>a-b),h=vis.map(i=>{const m=M[i];return `<li class='card'><h4>${esc(m.t)}</h4><p>${esc(m.x.slice(0,160))}${m.x.length>160?'...':''}</p><button class='sec' data-mv='${i}' aria-label='Ver o material ${escA(m.t)}'>Ver</button><button class='sec' data-mc='${i}' aria-label='Copiar o material ${escA(m.t)}'>Copiar</button><button data-mlivre='${i}' aria-label='Gerar link para paciente do material ${escA(m.t)}'>Gerar link para paciente</button><a class='btn sec' href="whatsapp://send?text=${encodeURIComponent(m.t+'\n\n'+m.x)}" aria-label='Enviar por WhatsApp o material ${escA(m.t)}'>Enviar por WhatsApp</a><button class='sec' data-mx='${i}' aria-label='Excluir o material ${escA(m.t)}'>Excluir</button></li>`}).join('')||'<li>Nenhum material salvo ainda.</li>';const o=$('#mats');if(o)o.innerHTML=h;const o2=$('#mats-psi');if(o2)o2.innerHTML=h}
+function listaMat(){const M=MAT(),best={};M.forEach((m,i)=>{const k=normTit(m.t),j=best[k];if(j===undefined||(m.x||'').length>=(M[j].x||'').length)best[k]=i});const vis=Object.values(best).sort((a,b)=>a-b),h=vis.map(i=>{const m=M[i];return `<li class='card'><h3>${esc(m.t)}</h3><p>${m.x.length} caracteres</p><div class='qnav'><button data-mlivre='${i}' aria-label='Gerar link para paciente do material ${escA(m.t)}'>Gerar link para paciente</button><button class='sec' data-mv='${i}' aria-label='Ver o material ${escA(m.t)}'>Ver</button><button class='sec' data-mc='${i}' aria-label='Copiar o material ${escA(m.t)}'>Copiar</button><a class='btn sec' href="whatsapp://send?text=${encodeURIComponent(m.t+'\n\n'+m.x)}" aria-label='Enviar por WhatsApp o material ${escA(m.t)}'>Enviar por WhatsApp</a><button class='sec' data-mx='${i}' aria-label='Excluir o material ${escA(m.t)}'>Excluir</button></div><details><summary>Ver prévia do texto</summary><p>${esc(m.x.slice(0,160))}${m.x.length>160?'...':''}</p></details></li>`}).join('')||'<li>Nenhum material salvo ainda.</li>';const o=$('#mats');if(o)o.innerHTML=h;const o2=$('#mats-psi');if(o2)o2.innerHTML=h}
 const mst=t=>{const o=$('#mst');if(o)o.textContent=t;say(t)};
 /* v35 — abrir material salvo em diálogo (extraído do handler para o voltar poder reabrir). */
 function abrirMat(i,btn){const m=MAT()[+i];if(!m)return false;const d=dlg();opener2=btn||null;d.innerHTML=`<h2 id='d2t' tabindex='-1'>${esc(m.t)}</h2><div style='white-space:pre-wrap'>${esc(m.x)}</div><div class='np'><button id='d2x' class='sec' aria-label='Fechar ${escA(m.t)}'>Fechar</button></div>`;d.showModal();$('#d2t').focus();return true}
@@ -1000,6 +1217,110 @@ function rqAlertas(T){
   });
   return{atuais:atuais,antigos:antigos};
 }
+/* v44 — os 1–2 itens que mais mudaram entre a primeira e a última aplicação,
+   na forma curta ("“item” passou de “a” para “b”"), para entrar na abertura
+   do parágrafo da escala — em vez de itensMudaram() como parágrafo separado.
+   Mesma lógica de itensMudaram() (rótulos das opções, não números crus).
+   v44-fix: a informação que só existia no parágrafo separado da v43 (o 3º
+   item que mudou e a contagem de itens sem mudança) volta aqui, dentro da
+   frase integrada — sem recriar o parágrafo separado. Sem mudança, nada. */
+function rqMudancaCurta(id,R){
+  if(!SC[id]||!R||R.length<2)return'';
+  const a0=decR(id,R[0].r),aL=decR(id,R[R.length-1].r),it=SC[id].i||[];
+  if(!it.length||!a0||!aL||a0.length!==aL.length)return'';
+  const deltas=a0.map((v,k)=>({k,d:aL[k]-v})).filter(x=>x.d!==0&&it[x.k]).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+  if(!deltas.length)return'';
+  const rot=(k,v)=>{const r=rqRotulo(id,k,v);return r===null||/^\d+$/.test(r)?String(v):'“'+r+'”'};
+  const est=a0.filter((v,k)=>aL[k]===v).length;
+  const curta=deltas.slice(0,2).map(x=>'“'+it[x.k]+'” passou de '+rot(x.k,a0[x.k])+' para '+rot(x.k,aL[x.k])).join(' e ');
+  let extra='';
+  if(deltas.length>2){const x=deltas[2];extra='“'+it[x.k]+'” também passou de '+rot(x.k,a0[x.k])+' para '+rot(x.k,aL[x.k])+'. ';}
+  extra+='Dos '+a0.length+' itens, '+est+' '+(est===1?'manteve':'mantiveram')+' exatamente a mesma resposta';
+  return curta+'. '+extra;
+}
+/* v44-fix: compõe "nome + faixa" sem repetir o construto. A faixa de várias
+   escalas já reafirma o nome ("bem-estar bom", "sintomas depressivos
+   clinicamente relevantes", "uso de risco", "independência em todas as
+   atividades"), e "nome + faixa" repetia o construto ("bem-estar
+   autorrelatado bem-estar bom"). Regras: (1) a faixa já contém o nome (ou
+   a raiz do nome, como "dependência" em "independência") -> só a faixa;
+   (2) há adjetivo da faixa -> nome + adjetivo; (3) a faixa é um adjetivo
+   ou locução prepositiva ("abaixo do ponto de corte") -> nome + faixa;
+   (4) resto (faixa nominal, ex. "rastreio positivo") -> nome + " com " +
+   faixa. Escalas sem nome descritivo em RQ_NOME (siglas, ex. YMRS, CBI)
+   mantêm "nome + faixa". Só texto: escores, faixas e alertas não mudam. */
+function rqDesc(id,nome,f){
+  if(!f||!f.faixa)return nome||'';
+  if(!RQ_NOME[id])return nome+' '+f.faixa;
+  const fx=f.faixa,prim=nome.split(' ')[0],primFx=fx.split(' ')[0];
+  const plural=nome.charAt(nome.length-1)==='s';
+  if(fx.indexOf(nome)>=0||fx.split(' ').indexOf(prim)>=0||(primFx.length>=4&&prim.indexOf(primFx)>=0))return fx;
+  if(f.adj)return nome+' '+(plural?rqPluralFaixa(f.adj):f.adj);
+  const faixaAdj=/^(mínima|leve|moderada|moderadamente grave|grave|baixa|intermediária|alta|baixo|moderado|alto|elevado|elevada|reduzido|reduzida|bom|boa|severo|severa|extremo|extrema)$/.test(fx);
+  if(faixaAdj)return nome+' '+(plural?rqPluralFaixa(fx):fx);
+  if(/^(abaixo|acima|na faixa|igual|sem |indicativo|sugestivo)/.test(fx))return nome+' '+fx;
+  return nome+' com '+fx;
+}
+/* v44 — Substituição C: fragmento narrativo de um instrumento para a
+   "Leitura geral": nome + faixa + escore + mudança ("subiu de 8 em 9 dias").
+   Perfil/traço, sem escore único, volta a cláusula de rqClausula(). */
+function rqLeituraFrag(t,ev){
+  const id=t.id,last=t.R[t.R.length-1],aL=decR(id,last.r);
+  const fL=rqFaixa(id,aL),nome=RQ_NOME[id]||t.nome;
+  const S=SER(id,aL),R=t.R;
+  let mudTxt='';
+  if(R.length>1){
+    const a0=decR(id,R[0].r),S0=SER(id,a0);
+    const dias=rqDias(R[0],last);
+    if(S&&S0&&S.length===1&&S0.length===1){
+      const v0=S0[0][1],vL=S[0][1];
+      if(vL>v0)mudTxt=', subiu de '+fm(v0)+' em '+dias+(dias===1?' dia':' dias');
+      else if(vL<v0)mudTxt=', caiu de '+fm(v0)+' em '+dias+(dias===1?' dia':' dias');
+      else mudTxt=', estável desde '+dt(R[0]);
+    }else if(S&&S0&&S.length>1){
+      const ch=[];
+      S.forEach((y,j)=>{const dl=y[1]-S0[j][1];if(dl>0)ch.push(y[0].toLowerCase()+' subiu de '+fm(S0[j][1])+' para '+fm(y[1]));else if(dl<0)ch.push(y[0].toLowerCase()+' caiu de '+fm(S0[j][1])+' para '+fm(y[1]))});
+      if(ch.length)mudTxt=', '+ch.join(' e ');
+    }
+  }
+  if(S&&S.length===1){
+    /* v44-fix: o descritivo vem de rqDesc() (nome UMA só vez — a faixa de
+       várias escalas já reafirma o construto). Sem faixa, mantém o
+       parêntese com semFaixa, como antes. */
+    const desc=rqDesc(id,nome,fL);
+    const faixa=fL.faixa?'':(fL.semFaixa?' ('+fL.semFaixa+')':'');
+    return{nome:nome,plural:/s$/.test(desc.split(' ')[0]),txt:desc+faixa+' ('+t.nome+' '+fm(S[0][1])+' de '+S[0][2]+mudTxt+')'};
+  }
+  if(S&&S.length>1){
+    const partes=S.map(y=>y[0].toLowerCase()+' '+fm(y[1])+' de '+y[2]).join(', ');
+    return{nome:nome,plural:/s$/.test(nome),txt:nome+' ('+partes+mudTxt+')'};
+  }
+  return{nome:nome,plural:/s$/.test(nome),txt:rqClausula(t,ev)};
+}
+/* v44 — Substituição C: a "Leitura geral" deixa de ser a junção de cláusulas
+   com "; " e vira um parágrafo narrativo composto das 4 fontes que o código
+   já calcula: rqClausula (faixas) + rqEvolucao (direção) + rqItens (itens
+   que puxam) + rqAlertas (alerta, que segue abaixo, no bloco existente). */
+function rqLeituraGeral(Tord,evs,al){
+  if(!Tord.length)return'';
+  const dom=Tord[0],fd=rqLeituraFrag(dom,evs[dom.id]);
+  const bemDom=BEM_ALTO.indexOf(dom.id)>=0||ALTO.indexOf(dom.id)>=0;
+  const topsDom=rqItens(dom.id,decR(dom.id,dom.R[dom.R.length-1].r)).slice(0,3);
+  let puxado='';
+  if(topsDom.length){
+    const junta=l=>l.length===1?l[0]:l.slice(0,-1).join(', ')+' e '+l[l.length-1];
+    const fs=new Set(topsDom.map(x=>x.freq));
+    if(bemDom)puxado=', com '+junta(topsDom.map(x=>'“'+rqMin(x.texto)+'”'))+' mais presentes';
+    else if(fs.size===1)puxado=', puxado por '+junta(topsDom.map(x=>'“'+rqMin(x.texto)+'”'))+', marcados em '+rqMin(topsDom[0].freq);
+    else puxado=', puxado por '+junta(topsDom.map(x=>'“'+rqMin(x.texto)+'” ('+rqMin(x.freq)+')'));
+  }
+  let lg=bemDom?('O quadro atual tem como ponto de apoio '+fd.txt+puxado+'.'):('O quadro atual é dominado por '+fd.txt+puxado+'.');
+  Tord.slice(1).forEach(t=>{
+    const f2=rqLeituraFrag(t,evs[t.id]);
+    lg+=' '+rqCap(f2.txt)+' '+(f2.plural?'acompanham':'acompanha')+'.';
+  });
+  return lg;
+}
 function relatorioQuali(G){
   if(!G||!G.length)return{html:'',texto:''};
   const T=tendencias(G),p=G[0],H=[],X=[];
@@ -1022,9 +1343,8 @@ function relatorioQuali(G){
   X.push('RELATÓRIO QUALITATIVO',cab,'');
   let n=0;
   n++;
-  const clausulas=Tord.map(t=>rqClausula(t,evs[t.id]));
   const pioraTs=Tord.filter(t=>evs[t.id].dir==='piora'),melhoraTs=Tord.filter(t=>evs[t.id].dir==='melhora');
-  let lg='Os dados mostram '+clausulas.join('; ')+'.';
+  let lg=rqLeituraGeral(Tord,evs,al);
   if(pioraTs.length&&melhoraTs.length){
     const pn=rqNomes(pioraTs,'piora','pioram'),mn=rqNomes(melhoraTs,'melhora','melhoram');
     if(pioraTs.length===1&&melhoraTs.length===1&&pioraTs[0].R.length>1){
@@ -1057,7 +1377,10 @@ function relatorioQuali(G){
           const fs=rqFaixaSerie(id,s.nome,v);
           return s.nome+' '+fm(v)+' de '+mx+(fs?' ('+fs.faixa+')':'');
         }).join('; ');
-        p1+='Na última aplicação ('+dt(last)+'): '+ultTxt+'. '+rqCap(ev.resumo)+'.';
+        const mudC=rqMudancaCurta(id,R);
+        p1+='Na última aplicação ('+dt(last)+'): '+ultTxt;
+        if(mudC)p1+=', e o que mais mudou foi '+mudC;
+        p1+='. '+rqCap(ev.resumo)+'.';
       }else if(R.length<2){
         if(lead)p1+=lead+'. ';
         if(vL===null)p1+='Uma única aplicação ('+dt(last)+'): sem escore total calculado para esta escala (perfil de traços/dimensões).';
@@ -1066,13 +1389,22 @@ function relatorioQuali(G){
         p1+=' Sem segunda aplicação, não dá para dizer se está piorando ou melhorando.';
       }else{
         if(lead)p1+=lead+'. ';
-        const dias=rqDias(R[0],last);
+        /* v44: a mudança entra na abertura do parágrafo da escala ("subiu de
+           8 para 17, e o que mais mudou foi..."), em vez de itensMudaram()
+           como parágrafo separado no fim da seção. */
+        const dirTxt=vL===null?'':(vL>v0?('subiu de '+fm(v0)+' para '+fm(vL)+' desde '+dt(R[0])):vL<v0?('caiu de '+fm(v0)+' para '+fm(vL)+' desde '+dt(R[0])):('se manteve em '+fm(vL)+' desde '+dt(R[0])));
+        const mudC=vL===null?'':rqMudancaCurta(id,R);
         if(vL===null){p1+='Na última aplicação ('+dt(last)+'): sem escore total calculado para esta escala (perfil de traços/dimensões). ';}
         else if(fL.faixa){
-          p1+='Na última aplicação ('+dt(last)+'), faixa '+faixaDisp(fL)+' ('+fm(vL)+' de '+mxL+'). ';
-          p1+=(dias===1?'Um dia antes':dias===0?'Na mesma data':'Há '+dias+' dias')+', faixa '+faixaDisp(f0)+' ('+fm(v0)+' de '+mxL+'). ';
+          p1+='Na última aplicação ('+dt(last)+'), faixa '+faixaDisp(fL)+' ('+fm(vL)+' de '+mxL+'), '+dirTxt;
+          if(mudC)p1+=', e o que mais mudou foi '+mudC;
+          else p1+=', e nenhum item mudou de resposta entre as aplicações';
+          p1+='. ';
         }else{
-          p1+='Na última aplicação ('+dt(last)+'): escore total '+fm(vL)+' de '+mxL+'. ';
+          p1+='Na última aplicação ('+dt(last)+'): escore total '+fm(vL)+' de '+mxL+', '+dirTxt;
+          if(mudC)p1+=', e o que mais mudou foi '+mudC;
+          else p1+=', e nenhum item mudou de resposta entre as aplicações';
+          p1+='. ';
         }
         p1+=rqCap(ev.resumo)+'.';
       }
@@ -1088,7 +1420,6 @@ function relatorioQuali(G){
         if(itN>=4&&tops.length>=Math.ceil(itN*0.75))p2+=' '+((BEM_ALTO.indexOf(id)>=0||ALTO.indexOf(id)>=0)?'Recursos presentes em quase todos os itens.':'Quadro disseminado: quase todos os sintomas estão presentes com frequência alta.');
       }
       H.push('<p>'+esc(p2)+'</p>');X.push(p2);
-      if(R.length>=2){const mud=itensMudaram(id,R);if(mud){H.push('<p>'+esc(mud)+'</p>');X.push(mud)}}
       if(tec.condutas.length){
         H.push('<p>O que sugere para o trabalho:</p><ul>'+tec.condutas.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>');
         X.push('O que sugere para o trabalho:');tec.condutas.forEach(c=>X.push('- '+c));
@@ -1122,11 +1453,16 @@ function relatorioQuali(G){
     const bem=BEM_ALTO.indexOf(t.id)>=0||ALTO.indexOf(t.id)>=0;
     if(bem&&f.faixa&&f.melhor&&f.idx!==null&&f.n>1&&f.idx/(f.n-1)>=0.5){
       const tops=rqItens(t.id,decR(t.id,t.R[t.R.length-1].r));
-      s4+=' Como ponto de apoio, '+(RQ_NOME[t.id]||t.nome)+' está '+(f.adj||f.faixa)+' na aplicação mais recente'+(tops.length?' ('+tops.slice(0,3).map(x=>rqMin(x.texto)).join('; ')+')':'')+'.';
+      /* v44-fix2: o descritivo vem de rqDesc() — "está independente" depois de
+         "independência nas atividades básicas" era tautologia (KATZ/LAWTON). */
+      s4+=' Como ponto de apoio na aplicação mais recente: '+rqDesc(t.id,RQ_NOME[t.id]||t.nome,f)+(tops.length?' ('+tops.slice(0,3).map(x=>rqMin(x.texto)).join('; ')+')':'')+'.';
       return;
     }
-    if(bem&&f.faixa){s4+=' Também pesa: '+(RQ_NOME[t.id]||t.nome)+' '+(f.adj||f.faixa)+'.';return}
-    s4+=' '+rqCap((RQ_NOME[t.id]||t.nome)+' '+(f.faixa||f.semFaixa||'sem faixa interpretativa cadastrada'))+' reforça o quadro.';
+    if(bem&&f.faixa){s4+=' Também pesa: '+rqDesc(t.id,RQ_NOME[t.id]||t.nome,f)+'.';return}
+    /* v44-fix: mesmo descritivo sem repetição do construto que a "Leitura
+       geral"; sem faixa, mantém o parêntese com semFaixa, como antes. */
+    const dsc=rqDesc(t.id,RQ_NOME[t.id]||t.nome,f);
+    s4+=' '+rqCap(dsc+(f.faixa?'':(' ('+(f.semFaixa||'sem faixa interpretativa cadastrada')+')')))+' reforça o quadro.';
   });
   H.push('<p>'+esc(s4)+'</p>');X.push(s4);
   n++;
@@ -1277,19 +1613,19 @@ function devolEvolucao(G){
     if(!corpo)return;
     const paras=corpo.split('\n\n'),ev=evs[t.id];
     const evoTxt=R.length>1?('Desde a primeira aplicação ('+dt(R[0])+'), '+ev.resumo+'.'):'Foi uma única aplicação, então ainda não dá para comparar com um momento anterior.';
-    const bloco=[paras[0]];
-    if(paras[1]&&!/^Próximos passos/.test(paras[1]))bloco.push(paras[1]);
-    const itens=paras.find(x=>/^Os pontos que você marcou/.test(x)||/^Você não marcou nenhum item/.test(x));
-    if(itens&&!bloco.includes(itens))bloco.push(itens);
-    const risco=paras.find(x=>/CVV \(188\)/.test(x));
-    if(risco&&!bloco.includes(risco))bloco.push(risco);
-    bloco.push(evoTxt);
+    /* v44: os parágrafos da devolutiva por escala entram inteiros — os
+       próximos passos agora são específicos de cada escala (não mais o
+       bloco fixo "O que vamos fazer" do fim). A frase de mudança já está
+       na abertura quando a escala tem escore (R.length>1 e SER calculado);
+       nesses casos o evoTxt repetiria a mesma informação e sai. */
+    const temMudancaNaAbertura=R.length>1&&!!SER(t.id,decR(t.id,last.r));
+    const bloco=paras.slice();
+    if(!temMudancaNaAbertura)bloco.push(evoTxt);
     H.push('<h4>'+esc(t.nome)+'</h4>'+bloco.map(x=>'<p>'+esc(x)+'</p>').join(''));
     X.push('',t.nome,bloco.join(' '));
   });
-  const passos='O que vamos fazer: 1) escolher um passo pequeno para esta semana, ligado ao que pesou mais nas suas respostas; 2) observar e anotar quando isso aparece no dia a dia; 3) trazer as anotações para a próxima sessão, para escolhermos juntos o que trabalhar primeiro.';
-  H.push('<h4>O que vamos fazer</h4><p>'+esc(passos)+'</p><p>'+esc(DEVOL_AVISO)+'</p></section>');
-  X.push('',passos,DEVOL_AVISO);
+  H.push('<p>'+esc(DEVOL_AVISO)+'</p></section>');
+  X.push('',DEVOL_AVISO);
   const texto='Olá, '+p.n+'! Segue a devolutiva das suas escalas:\n\n'+X.slice(1).join('\n\n')+'\n\nQualquer dúvida, me chama aqui no WhatsApp. Até a nossa próxima sessão!';
   return{html:H.join(''),texto:texto};
 }
@@ -1507,7 +1843,18 @@ const BF_COMB=[
 {t1:'Extroversão',d1:'alto',t2:'Conscienciosidade',d2:'baixo',pro:'Extroversão alta com conscienciosidade baixa: muita energia social com dificuldade de concluir tarefas — a pessoa começa com entusiasmo e não termina. Investigar: impulsividade e planejamento; separar um horário fixo e curto para as tarefas antes do lazer.',simples:'Juntando os dois pontos: você tem energia de sobra para as pessoas, mas concluir tarefas custa mais. Vale separar um horário fixo e curto para as tarefas chatas, antes do lazer.'},
 {t1:'Amabilidade',d1:'baixo',t2:'Neuroticismo',d2:'alto',pro:'Amabilidade baixa com neuroticismo alto: conflitos frequentes nas relações — quando a emoção aperta, as palavras saem mais duras, e depois vem o arrependimento. Investigar: expressão da raiva e expectativas sobre os outros; treinar uma pausa antes de responder quando irritado.',simples:'Juntando os dois pontos: quando a emoção aperta, as palavras saem mais duras — e depois vem o arrependimento. Vale treinar uma pausa antes de responder quando estiver irritado.'}];
 function bfComb(v,alto,baixo){const dir=k=>v[k]===undefined?null:v[k]>=alto?'alto':v[k]<=baixo?'baixo':null;return BF_COMB.filter(c=>dir(c.t1)===c.d1&&dir(c.t2)===c.d2)}
-const trLz=(v,alto,baixo,nome,esc)=>{const o=Object.entries(v).sort((x,y)=>y[1]-x[1]);const marcados=Object.entries(v).map(([k,x])=>x>=alto?{k,x,dir:'alta'}:x<=baixo?{k,x,dir:'baixa'}:null).filter(Boolean);const paras=marcados.map(m=>`${m.k} ${m.dir} (${f1(m.x)}): ${TR[m.k][m.dir==='alta'?0:1]}.`);const combs=bfComb(v,alto,baixo);return{res:`Perfil de traços (${nome}): mais alto em ${o[0][0]} (${f1(o[0][1])}) e mais baixo em ${o[o.length-1][0]} (${f1(o[o.length-1][1])})`,al:[],tec:P_([`Médias descritivas de traços, sem normas clínicas validadas nesta ferramenta. Traços não são transtornos.`].concat(paras,['Hipótese de trabalho: usar o perfil para adaptar o estilo da intervenção (por exemplo, mais estrutura e lembretes para quem tem baixa conscienciosidade; mais regulação emocional para quem tem neuroticismo elevado) e para entender padrões nos relacionamentos.']))+L_(combs.map(c=>'Combinação de traços: '+c.pro)),edu:P_([`Este questionário descreve o seu jeito habitual de ser em cinco grandes dimensões da personalidade. Ele não mede qualidades boas ou ruins: cada jeito de ser tem pontos fortes e desafios. ${ED_}`,'Conhecer o seu perfil ajuda a escolher estratégias que combinam com você.'])}};
+/* v44 — fecho das escalas de perfil: a hipótese final usa o texto que já
+   existe em BF_COMB para o par marcado (pro); sem par marcado, diz isso
+   explicitamente, em vez de citar traços que o paciente não tem. As
+   condutas ("O que sugere para o trabalho") trazem só a parte acionável
+   de cada combinação (o "Investigar:/treinar..."), para o pro não se
+   repetir duas vezes no laudo. */
+function bfCombFecho(combs){
+  const hipotese=combs.length?combs.map(c=>'Hipótese de trabalho: '+c.pro):['Hipótese de trabalho: nenhum par de traços se destacou nesta aplicação — adaptar o estilo da intervenção aos traços marcados acima, sem presumir combinações que os dados não mostram.'];
+  const acoes=combs.map(c=>{const ix=c.pro.indexOf(' Investigar:');const rot=c.pro.indexOf(':');const par=rot>0?c.pro.slice(0,rot):(c.t1+' '+c.d1+' + '+c.t2+' '+c.d2);return ix>=0?('Combinação de traços ('+par+'): '+c.pro.slice(ix+1)):('Combinação de traços ('+par+'): '+c.pro)});
+  return{hipotese:hipotese,acoes:acoes};
+}
+const trLz=(v,alto,baixo,nome,esc)=>{const o=Object.entries(v).sort((x,y)=>y[1]-x[1]);const marcados=Object.entries(v).map(([k,x])=>x>=alto?{k,x,dir:'alta'}:x<=baixo?{k,x,dir:'baixa'}:null).filter(Boolean);const paras=marcados.map(m=>`${m.k} ${m.dir} (${f1(m.x)}): ${TR[m.k][m.dir==='alta'?0:1]}.`);const fecho=bfCombFecho(bfComb(v,alto,baixo));return{res:`Perfil de traços (${nome}): mais alto em ${o[0][0]} (${f1(o[0][1])}) e mais baixo em ${o[o.length-1][0]} (${f1(o[o.length-1][1])})`,al:[],tec:P_([`Médias descritivas de traços, sem normas clínicas validadas nesta ferramenta. Traços não são transtornos.`].concat(paras,fecho.hipotese))+L_(fecho.acoes),edu:P_([`Este questionário (${nome}) descreve o seu jeito habitual de ser em cinco grandes dimensões da personalidade: não mede qualidades boas ou ruins — cada jeito de ser tem pontos fortes e desafios. ${ED_}`,'Conhecer o seu perfil ('+nome+') ajuda a escolher estratégias que combinam com você.'])}};
 const LZ={};
 
 /* v43 — cada modo: como aparece no dia a dia, qual necessidade está por trás e
@@ -1609,7 +1956,7 @@ LZ.asrm=a=>{const t=sum(a),top=a.map((v,k)=>[v,k]).filter(x=>x[0]>=3).map(x=>SC.
 return{res:`Rastreio de mania/hipomania ${t>=6?'positivo':'negativo'} (ASRM = ${t}/20)`,
 al:(t>=6?['ASRM igual ou acima de 6: rastreio positivo para mania/hipomania; avaliar o episódio atual com entrevista clínica e investigar sono, risco e necessidade de suporte.']:[]).concat(a[2]>=2?['Necessidade de sono reduzida (item 3, dormir bem menos ou não precisar dormir): sinal relevante de episódio maníaco/hipomaníaco; investigar duração e prejuízo.']:[]),
 tec:P_([`Escore ${t}/20; 6 ou mais sugere mania/hipomania provável (Altman). Medida de autorrelato para rastreio, sem diagnóstico.`,top.length?`Itens mais elevados (3 ou 4): ${top.join('; ')}.`:'Nenhum item com pontuação 3 ou 4.'])+L_([t>=6&&'Avaliar duração do episódio, prejuízo funcional, sintomas psicóticos, uso de substâncias e risco; complementar com YMRS e MDQ.',t>=6&&'Investigar episódios anteriores de humor elevado e história familiar de transtorno bipolar.',REV_]),
-edu:P_([`Este questionário pergunta sobre humor, confiança, sono, fala e atividade — sinais que aparecem quando o humor fica muito elevado. O resultado foi ${t>=6?'rastreio positivo':'rastreio negativo'}. ${ED_}`,'Quando o humor sobe demais, a pessoa pode se sentir muito bem e ao mesmo tempo tomar decisões arriscadas ou dormir pouco. Conversar sobre isso ajuda a cuidar da sua saúde e da sua segurança.'])}};
+edu:P_([`Este questionário pergunta sobre humor, confiança, sono, fala e atividade — sinais que aparecem quando o humor fica muito elevado. O resultado no ASRM foi ${t>=6?'rastreio positivo':'rastreio negativo'}. ${ED_}`,'Quando o humor sobe demais, a pessoa pode se sentir muito bem e ao mesmo tempo tomar decisões arriscadas ou dormir pouco. Conversar sobre isso ajuda a cuidar da sua saúde e da sua segurança.'])}};
 LZ.csi4=a=>{const t=sum(a),baix=a.map((v,k)=>[v,k]).filter(x=>(x[1]===0?x[0]<=2:x[0]<=1)).map(x=>SC.csi4.i[x[1]]);
 return{res:`Satisfação com o relacionamento ${t<13.5?'abaixo da faixa esperada (insatisfação conjugal notável)':'na faixa esperada'} (CSI-4 = ${t}/21)`,al:[],
 tec:P_([`Escore ${t}/21; abaixo de 13,5 sugere insatisfação conjugal notável (Funk e Rogge). O primeiro item vai de 0 a 6 (felicidade geral) e os demais, de 0 a 5.`,baix.length?`Itens com menor pontuação: ${baix.join('; ')}.`:'Nenhum item com pontuação baixa.'])+L_([t<13.5&&'Explorar as áreas de insatisfação (felicidade geral, calor, recompensa, satisfação) e o contexto do casal; considerar terapia de casal, com consentimento dos dois.',REV_]),
@@ -1620,7 +1967,7 @@ end=a.slice(0,13).map((v,k)=>[v,k]).filter(x=>x[0]===1).map(x=>nom[x[1]]);
 return{res:`Rastreio de transtorno bipolar ${pos?'positivo':'negativo'} (MDQ: ${s} de 13 sintomas${a[13]===1?', com co-ocorrência':''}${a[14]>=2?', com problema moderado ou grave':''})`,
 al:pos?['MDQ positivo: avaliar espectro bipolar com entrevista clínica (episódios de humor, duração, prejuízo, história familiar) e investigar risco.']:[],
 tec:P_([`Critério clássico de positividade: 7 ou mais sintomas + co-ocorrência no mesmo período + problema moderado ou grave. Aqui: ${s} sintoma(s), co-ocorrência ${a[13]===1?'sim':'não'}, problema ${['nenhum','leve','moderado','grave'][a[14]]}.`,end.length?`Sintomas endossados: ${end.join('; ')}.`:'Nenhum sintoma endossado.'])+L_([pos&&'Aprofundar a avaliação (episódios anteriores, duração, prejuízo, sintomas psicóticos, uso de substâncias, história familiar) e considerar encaminhamento para avaliação psiquiátrica.',s>=7&&!pos&&'Sete ou mais sintomas, mas critério incompleto (falta co-ocorrência ou problema moderado/grave): investigar os episódios na entrevista antes de descartar.',REV_]),
-edu:P_([`Este questionário investiga períodos em que o humor, a energia e o comportamento ficam muito elevados. O resultado foi ${pos?'rastreio positivo':'rastreio negativo'}. ${ED_}`,'Esses períodos podem trazer muita energia e também decisões arriscadas. Entender como eles acontecem ajuda a proteger você e a escolher o cuidado certo.'])}};
+edu:P_([`Este questionário investiga períodos em que o humor, a energia e o comportamento ficam muito elevados. O resultado no MDQ foi ${pos?'rastreio positivo':'rastreio negativo'}. ${ED_}`,'Esses períodos podem trazer muita energia e também decisões arriscadas. Entender como eles acontecem ajuda a proteger você e a escolher o cuidado certo.'])}};
 LZ.ymrs=a=>{const t=sum(a),i=t<=12?0:t<=19?1:t<=25?2:t<=37?3:4,nm=['remissão','sintomas mínimos','hipomania leve','mania moderada','mania grave'][i],
 top=a.map((v,k)=>[v,k]).sort((x,y)=>y[0]-x[0]).slice(0,3).filter(x=>x[0]>0).map(x=>SC.ymrs.i[x[1]].replace(/^\d+\.\s*/,'')+' ('+x[0]+')');
 return{res:`${nm.charAt(0).toUpperCase()+nm.slice(1)} (YMRS = ${t}/60)`,
@@ -1635,19 +1982,20 @@ LZ.ipip20=a=>{const F={'Extroversão':[[0,1],[1,-1],[2,1],[3,-1],[6,1]],'Abertur
 const val=(i,d)=>d>0?a[i]:6-a[i],v={};for(const k in F)v[k]=sum(F[k].map(x=>val(x[0],x[1])))/F[k].length;
 const o=Object.entries(v).sort((x,y)=>y[1]-x[1]);
 const D={'Extroversão':['No dia a dia, busca contato social e ambientes com estímulo: conversa com facilidade, procura novidades e se energiza com outras pessoas. Na prática, tende a se expor mais, a liderar conversas e a sentir falta de interação quando fica muito tempo sozinha. Investigar: se a busca por estímulo vira impulsividade ou dificuldade de ficar só; e se o isolamento atual é escolha ou retraimento por humor ou ansiedade social','No dia a dia, prefere ambientes calmos e poucos contatos: fala menos em grupo, precisa de tempo sozinho para recarregar e escolhe interações mais profundas. Na prática, pode ser lido como timidez ou frieza, mas costuma ser preferência por menos estímulo, não falta de interesse. Investigar: diferenciar preferência por solidão de retraimento por depressão, ansiedade social ou esquiva; e se a pessoa tem apoio quando precisa'],'Abertura':['No dia a dia, busca ideias novas, arte, conversas diferentes e mudanças de rotina: curiosidade e imaginação marcam as escolhas. Na prática, adapta-se bem a novidades e gosta de explorar, mas pode se dispersar e ter dificuldade com rotinas repetitivas. Investigar: se a busca por novidade atrapalha a constância; e como lida com tarefas rotineiras','No dia a dia, prefere o conhecido: rotina, hábitos e ideias práticas, com pouca atração por novidades ou abstrações. Na prática, traz constância e pé no chão, mas mudanças e imprevistos custam mais. Investigar: rigidez diante de mudanças; e se a preferência por rotina é conforto ou evitação'],'Conscienciosidade':['No dia a dia, organiza compromissos, cumpre prazos e planeja antes de agir: listas, rotinas e metas fazem parte da rotina. Na prática, traz confiabilidade e constância, mas pode virar rigidez e autocrítica quando algo sai do plano. Investigar: se a organização vira perfeccionismo ou cobrança excessiva; e como lida com imprevistos','No dia a dia, tem dificuldade de organizar tarefas, cumprir prazos e manter rotinas: começa várias coisas, adia o que é chato e perde compromissos de vista. Na prática, isso aparece como desorganização, atrasos e dificuldade de concluir — e costuma gerar cobrança de si e dos outros. Investigar: diagnóstico diferencial com TDAH, depressão e dificuldades de funções executivas; e se há estratégias externas em uso (agenda, lembretes, divisão de tarefas)'],'Amabilidade':['No dia a dia, coopera com facilidade, confia nas pessoas e se coloca no lugar do outro: ajuda, cede e evita conflitos. Na prática, as relações tendem a ser mais harmoniosas, mas pode haver dificuldade de dizer não e de defender os próprios interesses. Investigar: se a cooperação vira submissão ou sobrecarga; dificuldade de dizer não; e se há ressentimento acumulado por ceder demais','No dia a dia, é mais direto e competitivo: questiona, desconfia antes de confiar e defende o próprio ponto de vista com firmeza. Na prática, pode gerar atritos e a impressão de frieza, mas também traz clareza e capacidade de negociar. Investigar: impacto nos vínculos e no trabalho; se a desconfiança tem base em experiências reais ou no esquema de Desconfiança/abuso; e treino de empatia e negociação'],'Estabilidade emocional':['No dia a dia, mantém a calma sob pressão: reage com menos intensidade a contratempos e se recupera mais rápido do estresse. Na prática, transmite estabilidade e é procurado em crises, mas pode parecer distante quando outros esperam reação emocional. Investigar: se a calma é regulação ou evitação de sentir; e como expressa as emoções aos outros','No dia a dia, reage com mais intensidade a contratempos: preocupa-se com facilidade, sente as emoções com força e demora mais para se acalmar. Na prática, tende a interpretar situações ambíguas como ameaçadoras e a antecipar problemas. Investigar: ansiedade e humor rebaixado associados; treino de regulação emocional e tolerância ao desconforto; e o que dispara a reatividade']};
+const fecho=bfCombFecho(bfComb(Object.assign({},v,{'Neuroticismo':6-v['Estabilidade emocional']}),4,2));
 return{res:`Perfil de traços (IPIP-20): mais alto em ${o[0][0]} (${f1(o[0][1])}) e mais baixo em ${o[o.length-1][0]} (${f1(o[o.length-1][1])})`,al:[],
-tec:P_([`Médias por fator (1 a 5; itens invertidos já ajustados). Perfil de traços, sem pontos de corte clínicos; traços não são transtornos. Nota: a chave desta forma breve distribui os itens conforme o IPIP; confira a chave oficial ao interpretar.`].concat(Object.entries(v).map(([k,x])=>x>=4?`${k} alta (${f1(x)}): ${D[k][0]}.`:x<=2?`${k} baixa (${f1(x)}): ${D[k][1]}.`:'').filter(Boolean),['Hipótese de trabalho: usar o perfil para adaptar o estilo da intervenção e para entender padrões nos relacionamentos.']))+L_(bfComb(Object.assign({},v,{'Neuroticismo':6-v['Estabilidade emocional']}),4,2).map(c=>'Combinação de traços: '+c.pro)),
-edu:P_([`Este questionário descreve o seu jeito habitual de ser em cinco dimensões da personalidade. Ele não mede qualidades boas ou ruins: cada jeito de ser tem pontos fortes e desafios. ${ED_}`,'Conhecer o seu perfil ajuda a escolher estratégias que combinam com você.'])}};
+tec:P_([`Médias por fator (1 a 5; itens invertidos já ajustados). Perfil de traços, sem pontos de corte clínicos; traços não são transtornos. Nota: a chave desta forma breve distribui os itens conforme o IPIP; confira a chave oficial ao interpretar.`].concat(Object.entries(v).map(([k,x])=>x>=4?`${k} alta (${f1(x)}): ${D[k][0]}.`:x<=2?`${k} baixa (${f1(x)}): ${D[k][1]}.`:'').filter(Boolean),fecho.hipotese))+L_(fecho.acoes),
+edu:P_([`Este questionário (IPIP-20) descreve o seu jeito habitual de ser em cinco dimensões da personalidade: não mede qualidades boas ou ruins — cada jeito de ser tem pontos fortes e desafios. ${ED_}`,'Conhecer o seu perfil (IPIP-20) ajuda a escolher estratégias que combinam com você.'])}};
 LZ.scoff=a=>{const t=sum(a),end=a.map((v,k)=>[v,k]).filter(x=>x[0]===1).map(x=>SC.scoff.i[x[1]]);
 return{res:`Rastreio de transtornos alimentares ${t>=2?'positivo':'negativo'} (SCOFF = ${t}/5)`,
 al:(t>=2?['SCOFF igual ou acima de 2: aprofundar avaliação de transtornos alimentares e estado nutricional.']:[]).concat(a[2]===1?['Perda de mais de 6 kg em 3 meses (item 3): avaliar estado nutricional e a causa da perda de peso.']:[]),
 tec:P_([`Escore ${t}/5; 2 ou mais respostas "sim" indicam investigar transtorno alimentar. Rastreio breve, sem diagnóstico.`,end.length?`Itens respondidos "sim": ${end.join('; ')}.`:'Nenhum item respondido "sim".'])+L_([t>=2&&'Entrevista detalhada sobre alimentação, peso, imagem corporal, vômitos, uso de laxantes e impacto funcional; avaliar estado nutricional e encaminhar conforme o quadro.',REV_]),
-edu:P_([`Este questionário pergunta sobre a relação com a comida e com o corpo. O resultado foi ${t>=2?'rastreio positivo':'rastreio negativo'}. ${ED_}`,'Falar sobre alimentação e imagem corporal pode ser difícil — e é um passo importante de cuidado. Vamos conversar sem julgamento sobre o que tem acontecido.'])}};
+edu:P_([`Este questionário pergunta sobre a relação com a comida e com o corpo. O resultado no SCOFF foi ${t>=2?'rastreio positivo':'rastreio negativo'}. ${ED_}`,'Falar sobre alimentação e imagem corporal pode ser difícil — e é um passo importante de cuidado. Vamos conversar sem julgamento sobre o que tem acontecido.'])}};
 LZ.cage=a=>{const t=sum(a),end=a.map((v,k)=>[v,k]).filter(x=>x[0]===1).map(x=>SC.cage.i[x[1]]);
 return{res:`Rastreio de problemas com álcool ${t>=2?'positivo':'negativo'} (CAGE = ${t}/4)`,
 al:(t>=2?['CAGE igual ou acima de 2: investigar uso de álcool (história, consequências, AUDIT).']:[]).concat(a[3]===1?['Beber pela manhã para acalmar os nervos ou aliviar a ressaca (item 4): sinal de dependência; avaliar o padrão atual com o AUDIT.']:[]),
 tec:P_([`Escore ${t}/4; 2 ou mais respostas "sim" sugerem investigar problemas relacionados ao álcool ao longo da vida. Complemente com o AUDIT para o padrão atual de consumo.`,end.length?`Itens respondidos "sim": ${end.join('; ')}.`:'Nenhum item respondido "sim".'])+L_([t>=2&&'Investigar história de uso, quantidade, frequência, consequências e tentativas de parar; aplicar o AUDIT e usar entrevista motivacional.',REV_]),
-edu:P_([`Este questionário pergunta sobre a sua relação com o álcool ao longo da vida. O resultado foi ${t>=2?'rastreio positivo':'rastreio negativo'}. ${ED_}`,'Conversar com franqueza sobre isso é o primeiro passo. Não é preciso julgamento: o objetivo é cuidar da sua saúde e escolher metas realistas.'])}};
+edu:P_([`Este questionário pergunta sobre a sua relação com o álcool ao longo da vida. O resultado no CAGE foi ${t>=2?'rastreio positivo':'rastreio negativo'}. ${ED_}`,'Falar sobre a relação com o álcool ao longo da vida pode ser difícil — e é um passo importante de cuidado: o objetivo é entender o padrão e escolher metas realistas, sem julgamento.'])}};
 LZ.cbi=a=>{const conv=ix=>Math.round((sum(ix.map(i=>a[i]))/ix.length)*25);const p=conv([0,1,2,3,4,5]);const inv=v=>4-v;const trab=Math.round(((a[6]+a[7]+a[8]+inv(a[9])+a[10]+a[11]+a[12])/7)*25);const mx=Math.max(p,trab);
 return{res:`Burnout ${mx>=50?'elevado em alguma dimensão':'abaixo do ponto de corte de 50'} (CBI: pessoal ${p}, trabalho ${trab}, de 0 a 100)`,
 al:(p>=50||trab>=50)?['CBI: alguma dimensão igual ou acima de 50 — investigar exaustão, carga e recuperação.']:[],
@@ -1710,7 +2058,7 @@ function renderMChips(){const m=$('#mchips');if(!m)return;const ks=mkeys(),cnt={
 function matCat(msg){const ul=$('#mlist');if(!ul)return;const q=($('#mbq')?$('#mbq').value:'').toLowerCase();let vis=0,tot=0;ul.querySelectorAll('li').forEach(li=>{const b=li.querySelector('[data-tool]');if(!b)return;tot++;const k=b.dataset.tool,ok=(MCAT===0||catDe(k)===MATCATS[MCAT-1])&&(!q||(MATNOME(k)+' '+k).toLowerCase().includes(q));li.style.display=ok?'':'none';if(ok)vis++});const st=$('#mfiltro');if(st){const partes=[];if(MCAT!==0)partes.push('categoria '+MATCATS[MCAT-1]);if(q)partes.push('busca "'+q+'"');st.innerHTML=(!partes.length&&vis===tot)?'':'<p>Mostrando '+vis+' de '+tot+' materiais'+(partes.length?' — '+partes.map(esc).join(' · '):'')+'. '+(partes.length?'<button type="button" class="sec" data-mlimpar="1">Limpar filtro</button>':'')+'</p>'}if(msg)say(msg)}
 function cat(msg,quiet){const q=$('#bq').value.toLowerCase(),ks=Object.keys(SC).filter(k=>(SC[k].n+' '+SC[k].t+' '+(META[k]?META[k][0]:'')).toLowerCase().includes(q)&&(MOSTRA||!OC().includes(k))&&(CAT===0||catsDe(k).includes(CATS[CAT])));
 const fl=$('#filtro');if(fl){const partes=[];if(CAT!==0)partes.push('categoria '+CATS[CAT]);if(q)partes.push('busca "'+q+'"');const _fh=partes.length?'<p>Filtro ativo: '+partes.map(esc).join(' · ')+'. <button type="button" class="sec" data-limpar-filtro="1">Limpar filtro</button></p>':'';if(_fh!==window.__catFH){window.__catFH=_fh;fl.innerHTML=_fh}}
-const _ch=ks.map(k=>{const S=SC[k],n=S.i.length||90,nm=nomeC(k),desc=META[k]?META[k][2]:(CU[k]?'Escala cadastrada por você.':''),descC=desc.length>180?desc.slice(0,177).replace(/\s+\S*$/,'')+'…':desc;return `<li><article class='card' role='group' aria-label='${escA(nm+', '+n+' perguntas, cerca de '+minutos(k)+' minutos'+(descC?'. '+descC:''))}'><h3 id='h-${k}'>${nm}</h3><p><span class='tag'>${S.n}</span> <span class='tag'>${n} perguntas</span> <span class='tag'>cerca de ${minutos(k)} min</span></p><p>${desc}</p><details><summary>Referência</summary><p><small>${esc(REF[k]||'')}${NEWS.includes(k)?' Redação em português a conferir com a versão validada.':''}</small></p></details><button data-g="${k}" aria-label="Gerar link de WhatsApp para ${nm}">Gerar link para paciente</button><button data-s="${k}" class="sec" aria-label="Aplicar em sessão: ${nm}">Aplicar em sessão</button>${CU[k]?`<button class='sec' data-ce='${k}' aria-label='Excluir a escala ${nm}'>Excluir escala</button>`:OC().includes(k)?`<button class='sec' data-oc='${k}' aria-label='Mostrar ${nm} no catálogo'>Mostrar no catálogo</button>`:`<button class='sec' data-oc='${k}' aria-label='Ocultar ${nm} do catálogo'>Ocultar do catálogo</button>`}</article></li>`}).join('')+(OC().length?`<li><button class='sec' data-sh='1'>${MOSTRA?'Esconder de novo':'Mostrar'} escalas ocultas (${OC().length})</button></li>`:'')||`<li>Nenhuma escala nesta seleção.${CAT?' Cadastre escalas desta categoria na aba Ingestão.':''}</li>`;if(_ch!==window.__catH){window.__catH=_ch;$('#cat').innerHTML=_ch}
+const _ch=ks.map(k=>{const S=SC[k],n=S.i.length||90,nm=nomeC(k),desc=META[k]?META[k][2]:(CU[k]?'Escala cadastrada por você.':''),descC=desc.length>180?desc.slice(0,177).replace(/\s+\S*$/,'')+'…':desc;return `<li><article class='card' role='group' aria-label='${escA(nm+', '+n+' perguntas, cerca de '+minutos(k)+' minutos'+(descC?'. '+descC:''))}'><h3 id='h-${k}'>${nm}</h3><p><span class='tag'>${S.n}</span> <span class='tag'>${n} perguntas</span> <span class='tag'>cerca de ${minutos(k)} min</span></p><p>${desc}</p><button data-g="${k}" aria-label="Gerar link de WhatsApp para ${nm}">Gerar link para paciente</button><button data-s="${k}" class="sec" aria-label="Aplicar em sessão: ${nm}">Aplicar em sessão</button>${CU[k]?`<button class='sec' data-ce='${k}' aria-label='Excluir a escala ${nm}'>Excluir escala</button>`:OC().includes(k)?`<button class='sec' data-oc='${k}' aria-label='Mostrar ${nm} no catálogo'>Mostrar no catálogo</button>`:`<button class='sec' data-oc='${k}' aria-label='Ocultar ${nm} do catálogo'>Ocultar do catálogo</button>`}<details><summary>Referência</summary><p><small>${esc(REF[k]||'')}${NEWS.includes(k)?' Redação em português a conferir com a versão validada.':''}</small></p></details></article></li>`}).join('')+(OC().length?`<li><button class='sec' data-sh='1'>${MOSTRA?'Esconder de novo':'Mostrar'} escalas ocultas (${OC().length})</button></li>`:'')||`<li>Nenhuma escala nesta seleção.${CAT?' Cadastre escalas desta categoria na aba Ingestão.':''}</li>`;if(_ch!==window.__catH){window.__catH=_ch;$('#cat').innerHTML=_ch}
 if(!quiet)say((msg?msg+' ':'')+ks.length+' escalas encontradas')}
 
 /* ===== BUSCA GLOBAL, RECENTES E FAVORITOS (v27) ===== */
@@ -1817,7 +2165,7 @@ function gbAbrir(v,btn){
     const resto=r.id.slice(5),sep=resto.lastIndexOf('|'),d=resto.slice(0,sep),i=+resto.slice(sep+1);
     tab($('#tab-neuro'));
     const sel=$('#reab-sel');if(sel){sel.value=d;renderReab()}
-    const h=document.querySelectorAll('#reab-out article h4')[i];
+    const h=document.querySelectorAll('#reab-out article h3')[i];
     if(h){h.focus();say('Exercício '+r.titulo+', '+d+'.')}
     else say('Exercício '+r.titulo+' não encontrado.');
     return;
@@ -1960,7 +2308,16 @@ const filaSemDup=(L,chave)=>{const vistos=new Set(),saida=[];for(const x of L){l
 function limparFilaToken(tok){if(!tok)return;const tirar=(L,chave)=>L.filter(x=>{try{return chave(x)!==tok}catch(e){return true}});LS.s('rp-pend',tirar(LS.g('rp-pend',[]),x=>x.o&&x.o.t));LS.s('rp-pendq',tirar(LS.g('rp-pendq',[]),x=>x.resp&&x.resp.t));LS.s('rp-pendm',tirar(LS.g('rp-pendm',[]),x=>x.resp&&x.resp.t));LS.s('rp-pendassin',tirar(LS.g('rp-pendassin',[]),x=>x.o&&x.o.t))}
 let ULTERRO='';
 let ENVIO_TIMEOUT_MS=25000;
-async function enviarNuvem(cfg,o){ULTERRO='';let ctrl=null,timer=null;try{ctrl=new AbortController();const envio=fetch(cfg.url.replace(/\/$/,'')+'/rest/v1/respostas_pacientes?on_conflict=token,escala',{method:'POST',headers:{apikey:cfg.key,...(/^eyJ/.test(cfg.key)?{Authorization:'Bearer '+cfg.key}:{}),'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({token:o.t,escala:o.s,nome:o.n,idade:o.a,whatsapp:o.w,respostas:o.r,concluido_em:o.d}),signal:ctrl.signal});envio.catch(()=>{});const r=await Promise.race([envio,new Promise((_,rej)=>{timer=setTimeout(()=>{try{ctrl.abort()}catch(e){}rej(Object.assign(new Error('tempo esgotado'),{name:'AbortError'}))},ENVIO_TIMEOUT_MS)})]);if(timer)clearTimeout(timer);if(r.ok)return true;ULTERRO='código '+r.status;try{ULTERRO+=' '+(await r.text()).slice(0,90)}catch(e){}return false}catch(e){if(timer)clearTimeout(timer);ULTERRO=(e&&e.name==='AbortError')?'tempo esgotado ('+(ENVIO_TIMEOUT_MS>=1000?Math.round(ENVIO_TIMEOUT_MS/1000)+' s':ENVIO_TIMEOUT_MS+' ms')+' sem resposta do Supabase)':'sem conexão com o Supabase (URL errada, internet ou bloqueio)';return false}}
+/* Envio do paciente (v44 — correcao do envio): INSERT simples, SEM upsert.
+   O upsert (?on_conflict=token,escala + merge-duplicates) exigia politica de
+   SELECT para o papel anon, e SELECT para anon exporia TODAS as respostas dos
+   pacientes (a chave anonima e publica, esta no proprio site). Comprovado em
+   2026-12-10: INSERT simples como anon = 201; upsert = 401/42501, mesmo com a
+   politica UPDATE para anon criada. 409 = este token+escala ja foi enviado
+   (reenvio/fila): a resposta ja esta na nuvem, entao conta como sucesso.
+   Colisao de token entre pacientes diferentes e desprezivel com 11 caracteres
+   (36^11) e checagem contra rp-emitidos; e um 409 nunca sobrescreve nada. */
+async function enviarNuvem(cfg,o){ULTERRO='';let ctrl=null,timer=null;try{ctrl=new AbortController();const envio=fetch(cfg.url.replace(/\/$/,'')+'/rest/v1/respostas_pacientes',{method:'POST',headers:{apikey:cfg.key,...(/^eyJ/.test(cfg.key)?{Authorization:'Bearer '+cfg.key}:{}),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({token:o.t,escala:o.s,nome:o.n,idade:o.a,whatsapp:o.w,respostas:o.r,concluido_em:o.d}),signal:ctrl.signal});envio.catch(()=>{});const r=await Promise.race([envio,new Promise((_,rej)=>{timer=setTimeout(()=>{try{ctrl.abort()}catch(e){}rej(Object.assign(new Error('tempo esgotado'),{name:'AbortError'}))},ENVIO_TIMEOUT_MS)})]);if(timer)clearTimeout(timer);if(r.ok||r.status===409)return true;/* 409 = token+escala ja existe: reenvio; a resposta ja esta na nuvem, entao e sucesso e a fila pode ser limpa. */ULTERRO='código '+r.status;try{ULTERRO+=' '+(await r.text()).slice(0,90)}catch(e){}return false}catch(e){if(timer)clearTimeout(timer);ULTERRO=(e&&e.name==='AbortError')?'tempo esgotado ('+(ENVIO_TIMEOUT_MS>=1000?Math.round(ENVIO_TIMEOUT_MS/1000)+' s':ENVIO_TIMEOUT_MS+' ms')+' sem resposta do Supabase)':'sem conexão com o Supabase (URL errada, internet ou bloqueio)';return false}}
 async function nuvem(os,aoOk,aoFalha,alerta){if(!Array.isArray(os)||!os.length||!os.every(o=>rpValido(o))){/* P2-C5: entrada inválida também avisa quem chamou — o callback de falha é chamado (com o erro) antes de mostrar a tela de erro, para o fluxo do paciente seguir o caminho de fallback em vez de ficar parado sem resposta. A tela de erro continua sendo mostrada depois, porque repetir o mesmo envio não adianta: as respostas precisam ser refeitas. */if(typeof aoFalha==='function'){try{aoFalha(new Error('respostas inválidas'))}catch(e){}}app.innerHTML=`<main><h2 id='dn-inv' tabindex='-1'>Não foi possível enviar</h2><p role='alert'>As respostas não puderam ser validadas e nada foi enviado. Peça um novo link ao seu psicólogo e responda de novo.</p></main>`;const _dn=$('#dn-inv');if(_dn)_dn.focus();return}
 app.innerHTML=`<main><h2 id='dn-env' tabindex='-1'>Enviando suas respostas</h2><p role='status' aria-live='polite' aria-busy='true'>Aguarde um instante.</p></main>`;$('#dn-env').focus();
 let ok=true;const falhadas=[];for(const o of os){const r=await enviarNuvem(CLOUDCFG,o).catch(()=>false);if(!r){ok=false;falhadas.push(o)}}
@@ -2070,7 +2427,7 @@ const s=dec8(new Uint8Array(buf));if(/\.rtf$/.test(n))return{t:textoRtf(s),aviso
 if(/\.(txt|md|csv|json|tsv)$/.test(n)||f.type.startsWith('text/'))return{t:s,aviso:''};throw new Error('tipo')}
 const msgErro=(nome,e)=>{const m=e&&e.message;return nome+': '+(m==='scan'?'este PDF é ESCANEADO (imagem, sem texto extraível): o navegador não consegue ler o conteúdo. Faça OCR antes (abra no Google Drive e use a opção Abrir com Documentos Google, Adobe Scan ou app de scanner com OCR) ou abra o PDF, selecione o texto e cole no campo de texto desta aba.':m==='tipo'?'tipo de arquivo não suportado. Use PDF, Word (.docx ou .doc), .odt, .txt, .md ou .csv.':m==='doc'?'não consegui ler este .doc. Salve como .docx no Word, ou copie e cole o texto.':m==='pdfjs'||m==='sem-pdfjs'?'Não foi possível carregar o leitor de PDF. Verifique a internet e tente de novo. Se continuar, copie o texto do PDF e cole no campo de texto desta aba.':'não consegui ler o arquivo. Copie o texto e cole.')}; 
 const escA2=x=>esc(x).replace(/'/g,'&#39;');
-function listaDocs(){const o=$('#docs');if(!o)return;o.innerHTML=DOCS.map((d,i)=>`<li class='card'><p><b>${esc(d.nome)}</b> (${d.t.length} caracteres)${esc(d.aviso||'')}</p><button type='button' class='sec' data-dv='${i}' aria-label='Ver o texto de ${escA2(d.nome)} no campo'>Ver o texto no campo</button><button type='button' class='sec' data-dr='${i}' aria-label='Remover ${escA2(d.nome)} da lista'>Remover</button></li>`).join('')||'<li>Nenhum documento carregado.</li>'}
+function listaDocs(){const o=$('#docs');if(!o)return;o.innerHTML=DOCS.map((d,i)=>`<li class='card'><h3>${esc(d.nome)}</h3><p>${d.t.length} caracteres${esc(d.aviso||'')}</p><div class='qnav'><button type='button' class='sec' data-dv='${i}' aria-label='Ver o texto de ${escA2(d.nome)} no campo'>Ver o texto no campo</button><button type='button' class='sec' data-dr='${i}' aria-label='Remover ${escA2(d.nome)} da lista'>Remover</button></div></li>`).join('')||'<li>Nenhum documento carregado.</li>'}
 document.addEventListener('change',async e=>{if(e.target.id!=='if')return;const fs=[...e.target.files];if(!fs.length)return;let ok=0;const erros=[];
 const prog=$('#up-prog'),stEl=$('#up-st'),tinhaDocs=DOCS.length;
 if(prog){prog.hidden=false;prog.max=fs.length;prog.value=0}
@@ -2955,7 +3312,7 @@ return h}catch(e){return h}};
 const temIdentidade=(n,w)=>(typeof n==='string'&&n.trim().length>0)||(typeof w==='string'&&w.replace(/\D/g,'').length>=10);
 const ORFAOS=()=>LS.g('rp-orfaos',[]);
 function porOrfao(origem,rec){const L=ORFAOS();if(L.some(x=>x.t===rec.t&&x.origem===origem))return false;L.push({t:rec.t,origem:origem,titulo:rec.titulo||'',d:rec.d||new Date().toISOString(),n:rec.n||'',w:rec.w||'',respostas:Array.isArray(rec.respostas)?rec.respostas:[],texto:rec.texto||''});LS.s('rp-orfaos',L);return true}
-function orfaoHTML(origem){const todos=ORFAOS(),L=todos.map((x,i)=>[x,i]).filter(([x])=>x.origem===origem);if(!L.length)return'';return `<section aria-label="Respostas sem identificação"><h4>Sem identificação — quarentena (${L.length})</h4><p>Estas respostas chegaram sem nome nem WhatsApp: não viraram paciente e não foram apagadas. Confira a origem e exclua quando resolver.</p>`+L.map(([r,gi])=>`<article class="card"><h5>${esc(r.titulo||'Resposta sem identificação')}</h5><p><small>${new Date(r.d).toLocaleString('pt-BR')}</small></p><button class="sec" data-orfdel="${gi}" aria-label="Excluir resposta sem identificação — ${escA(r.titulo||'resposta')}, ${new Date(r.d).toLocaleString('pt-BR')}">Excluir resposta sem identificação</button></article>`).join('')+`</section>`}
+function orfaoHTML(origem){const todos=ORFAOS(),L=todos.map((x,i)=>[x,i]).filter(([x])=>x.origem===origem);if(!L.length)return'';return `<section aria-label="Respostas sem identificação"><h4>Sem identificação — quarentena (${L.length})</h4><p>Estas respostas chegaram sem nome nem WhatsApp: não viraram paciente e não foram apagadas. Confira a origem e exclua quando resolver.</p>`+L.map(([r,gi])=>`<article class="card"><h3>${esc(r.titulo||'Resposta sem identificação')}</h3><p><small>${new Date(r.d).toLocaleString('pt-BR')}</small></p><button class="sec" data-orfdel="${gi}" aria-label="Excluir resposta sem identificação — ${escA(r.titulo||'resposta')}, ${new Date(r.d).toLocaleString('pt-BR')}">Excluir resposta sem identificação</button></article>`).join('')+`</section>`}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-orfdel]');if(!b)return;const L=ORFAOS();const r=L[+b.dataset.orfdel];if(!r)return;L.splice(+b.dataset.orfdel,1);LS.s('rp-orfaos',L);try{renderQuests();renderMatResp();renderAssin()}catch(x){}say('Resposta sem identificação excluída da quarentena.')});
 async function puxarQM(manual){const c=CL();if(c.url&&c.key&&!c.pro&&!authValido()){const a=await ensureAuth();if(window.__authRedeFalhou)return{n:0,presas:0,quarentena:[],erro:'rede'}}if(!c.url||!c.key||(!c.pro&&!authValido()))return{n:0,presas:0,quarentena:[],erro:'sem-login'};try{const{rows,H,erro}=await getRowsProf(c,'?importado=eq.false&escala=in.(quest,mat)&select=*&order=criado_em');if(!H)return{n:0,presas:0,quarentena:[],erro:erro===401||erro===403?'leitura:'+erro:(erro?'rede':'sem-autorizacao')};const em=LS.g('rp-emitidos',[]);let n=0,presas=0,orf=0,marcacao=true;const ok=[],quar=[];
 for(const w of rows){if(!em.includes(w.token)){presas++;continue}let p=null,inv=false;try{p=b64d(w.respostas);if(!p||typeof p!=='object'||!Array.isArray(p.itens))inv=true}catch(e){inv=true}if(inv){presas++;quar.push('token '+(w.token||'?')+' ('+(w.escala||'?')+') — resposta inválida, não importada');continue}/* P2-C3: sem nome nem WhatsApp não vira paciente identificado — vai para a quarentena (rp-orfaos), visível, e a linha é marcada como importada para não ser buscada de novo. */if(!temIdentidade(w.nome,w.whatsapp)){if(porOrfao(w.escala==='quest'?'quest':'mat',{t:w.token,titulo:p.titulo||(w.escala==='quest'?'Questionário':'Material'),d:w.concluido_em,n:w.nome,w:w.whatsapp,respostas:p.itens||[]}))orf++;ok.push(w.id);continue}if(w.escala==='quest'){const L=QRESP();if(!L.some(x=>x.t===w.token)){L.push({t:w.token,q:p.qid||'',titulo:p.titulo||'Questionário',n:w.nome,a:w.idade,w:w.whatsapp,d:w.concluido_em,respostas:p.itens||[]});LS.s('rp-qresp',L)}}else{const L=LS.g('rp-matresp',[]);if(!L.some(x=>x.t===w.token)){L.push({t:w.token,mat:p.mat||'',titulo:p.titulo||'Material',n:w.nome,a:w.idade,w:w.whatsapp,d:w.concluido_em,respostas:p.itens||[]});LS.s('rp-matresp',L)}}ok.push(w.id);n++}
@@ -3117,6 +3474,10 @@ function refocoQ(sel,fallback){const el=(sel&&document.querySelector(sel))||(fal
 function secSet(btn,open,anunciar){if(!btn)return false;btn.setAttribute('aria-expanded',open?'true':'false');const c=document.getElementById(btn.getAttribute('aria-controls'));if(c)c.hidden=!open;if(anunciar)say('Seção '+(btn.textContent||'').trim()+(open?' aberta.':' fechada.'));return open}
 function secAbrirEl(el){if(!el||!el.closest)return false;const s=el.closest('[data-sec]');if(!s)return false;const b=s.querySelector('[data-sectoggle]');if(!b||b.getAttribute('aria-expanded')==='true')return false;secSet(b,true,false);return true}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sectoggle]');if(!b)return;secSet(b,b.getAttribute('aria-expanded')!=='true',true)});
+/* Abrir/fechar a ficha do paciente: não empilha histórico; o foco fica no botão. */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ficha]');if(!b)return;const nome=b.dataset.ficha,open=b.getAttribute('aria-expanded')!=='true';secSet(b,open,false);b.textContent=(open?'Ocultar ficha de ':'Ver ficha de ')+nome;say('Ficha de '+nome+(open?' aberta.':' fechada.'))});
+/* Preenche as respostas do <details> preguiçoso na primeira abertura. */
+document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.matches('details[data-qlazy]'))return;if(!d.open||d.dataset.qlazyDone)return;const p=pacientes().find(x=>x.chave===d.dataset.qk),it=p&&p.itens[+d.dataset.qi];if(!it)return;const body=d.querySelector('[data-qbody]');if(!body)return;let resps=[];if(it.tipo==='quest')resps=(normQResp(it.r).respostas||[]);else if(it.tipo==='mat')resps=(normMResp(it.r).respostas||[]);body.innerHTML=resps.map(x=>respItemHTML(x)).join('')||'<li>Nenhuma resposta registrada.</li>';d.dataset.qlazyDone='1'},true);
 function renderPrev(){const o=$('#q-prev');if(!o)return;if(!EDITQ||!EDITQ.perguntas.length){o.innerHTML='';return}
 const qs=EDITQ.perguntas;if(PREVK<0)PREVK=0;if(PREVK>=qs.length)PREVK=qs.length-1;
 const q=qs[PREVK],n=qs.length,escolha=(q.tipo==='simnao'||q.tipo==='escolha'||q.tipo==='multipla');let campo='';
@@ -3127,7 +3488,7 @@ else if(q.tipo==='multipla')campo=`<fieldset><legend>${esc(q.texto)}</legend>`+(
 else if(q.tipo==='likert'){const mn=+(q.opcoes&&q.opcoes[0]!==undefined?q.opcoes[0]:0),mx=+(q.opcoes&&q.opcoes[1]!==undefined?q.opcoes[1]:10);campo=`<label for="pv-q-likert">Sua resposta (${mn} a ${mx})</label><input id="pv-q-likert" type="range" min="${mn}" max="${mx}" value="${mn}" aria-valuemin="${mn}" aria-valuemax="${mx}" aria-valuetext="${mn} de ${mx}"><output for="pv-q">${mn} de ${mx}</output>`}
 else if(q.tipo==='data')campo=`<label for="pv-q-data">Data</label><input id="pv-q-data" type="date">`;
 else if(q.tipo==='anexo')campo=`<label for="pv-q-anexo">Arquivo</label><input id="pv-q-anexo" type="file">`;
-o.innerHTML=`<div class='card'><h4 id='pv-t' tabindex='-1'>Pré-visualização — Pergunta ${PREVK+1} de ${n}</h4>${escolha?'':'<p><b>'+esc(q.texto)+'</b></p>'}<p><small>Tipo: ${QTIPOS[q.tipo]||q.tipo}${q.req===false?' (opcional)':' (obrigatória)'} — no link real, uma pergunta por tela, com botões grandes e progresso anunciado ao leitor de tela.</small></p><div class='q-ops'>${campo}</div><div class='qnav'><button type='button' class='sec' data-prev='-1'${PREVK===0?' disabled':''}>Pergunta anterior</button><button type='button' data-prev='1'${PREVK===n-1?' disabled':''}>Próxima pergunta</button></div><p><small>Prévia — nada é salvo.</small></p></div>`;
+o.innerHTML=`<div class='card'><h3 id='pv-t' tabindex='-1'>Pré-visualização — Pergunta ${PREVK+1} de ${n}</h3>${escolha?'':'<p><b>'+esc(q.texto)+'</b></p>'}<p><small>Tipo: ${QTIPOS[q.tipo]||q.tipo}${q.req===false?' (opcional)':' (obrigatória)'} — no link real, uma pergunta por tela, com botões grandes e progresso anunciado ao leitor de tela.</small></p><div class='q-ops'>${campo}</div><div class='qnav'><button type='button' class='sec' data-prev='-1'${PREVK===0?' disabled':''}>Pergunta anterior</button><button type='button' data-prev='1'${PREVK===n-1?' disabled':''}>Próxima pergunta</button></div><p><small>Prévia — nada é salvo.</small></p></div>`;
 const h=$('#pv-t');if(h)h.focus();
 const rg=o.querySelector('input[type=range]');if(rg)rg.oninput=()=>{const txt=rg.value+' de '+rg.max;const out=rg.nextElementSibling;if(out)out.textContent=txt;rg.setAttribute('aria-valuetext',txt)}}
 function parseLista(txt){const qs=[];let cur=null;const push=()=>{if(cur&&cur.texto)qs.push(cur);cur=null};
@@ -3140,22 +3501,22 @@ push();return qs.filter(q=>q.texto)}
 function questPanelHTML(){return `<h2>Questionários</h2>
 <p>Crie questionários seus e receba as respostas do paciente por link.</p>
 <details><summary>Sobre questionários</summary><p>Use um modelo pronto ou monte a partir de uma lista colada. O paciente responde por link, uma pergunta por tela, de forma acessível — e as respostas voltam pela nuvem (quando configurada) ou por código no WhatsApp.</p></details>
-<nav class='irpara' aria-label='Ir para uma seção de Questionários'><h3>Ir para uma seção de Questionários</h3><ul><li><a href='#qh1' data-qgo='qh1'>Meus questionários</a></li><li><a href='#qh2' data-qgo='qh2'>Respostas recebidas</a></li><li><a href='#qh3' data-qgo='qh3'>Editor</a></li><li><a href='#qh4' data-qgo='qh4'>Montar colando uma lista</a></li></ul></nav>
+<nav class='irpara' aria-label='Ir para uma seção de Questionários'><h4>Ir para uma seção de Questionários</h4><ul><li><a href='#qh1' data-qgo='qh1'>Meus questionários</a></li><li><a href='#qh2' data-qgo='qh2'>Respostas recebidas</a></li><li><a href='#qh3' data-qgo='qh3'>Editor</a></li><li><a href='#qh4' data-qgo='qh4'>Montar colando uma lista</a></li></ul></nav>
 <p>Há ${QTPL.length} modelos prontos abaixo de 'Meus questionários'.</p>
-<section aria-labelledby='qh1' data-sec><h3><button type='button' id='qh1' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-1'>Meus questionários</button></h3><div id='qsec-1' hidden><div id='q-list'></div>
+<section aria-labelledby='qh1' data-sec><h4><button type='button' id='qh1' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-1'>Meus questionários</button></h4><div id='qsec-1' hidden><div id='q-list'></div>
 <button id='q-novo'>Criar questionário em branco</button>
 <details id='q-tpls-det'><summary id='q-tpls-sum'>Modelos prontos (${QTPL.length})</summary><div id='q-tpls'></div></details></div></section>
-<section aria-labelledby='qh2' data-sec><h3><button type='button' id='qh2' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-2'>Respostas recebidas</button></h3><div id='qsec-2' hidden>
+<section aria-labelledby='qh2' data-sec><h4><button type='button' id='qh2' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-2'>Respostas recebidas</button></h4><div id='qsec-2' hidden>
 <label for='q-imp'>Importar resultado recebido pelo WhatsApp (contém RQ:)</label><textarea id='q-imp' rows='3'></textarea><button id='q-impb' class='sec'>Importar resposta</button>
 <div id='q-resp'></div></div></section>
-<section aria-labelledby='qh3' data-sec><h3><button type='button' id='qh3' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-3'>Editor</button></h3><div id='qsec-3' hidden>
+<section aria-labelledby='qh3' data-sec><h4><button type='button' id='qh3' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-3'>Editor</button></h4><div id='qsec-3' hidden>
 <button type='button' id='q-save-top'>Salvar questionário</button>
 <label for='qb-tit'>Título</label><input id='qb-tit' type='text'>
 <label for='qb-desc'>Descrição/instruções ao paciente</label><textarea id='qb-desc' rows='2'></textarea>
 <div id='q-rows'></div>
 <div class='qnav'><button type='button' id='q-add'>Adicionar pergunta</button><button type='button' id='q-preview' class='sec'>Pré-visualizar como o paciente vê</button><button type='button' id='q-save'>Salvar questionário</button></div>
 <div id='q-prev'></div><div id='q-st' role='status' aria-live='polite'></div><div id='q-out'></div></div></section>
-<section aria-labelledby='qh4' data-sec><h3><button type='button' id='qh4' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-4'>Montar colando uma lista</button></h3><div id='qsec-4' hidden>
+<section aria-labelledby='qh4' data-sec><h4><button type='button' id='qh4' class='sec-toggle' data-sectoggle aria-expanded='false' aria-controls='qsec-4'>Montar colando uma lista</button></h4><div id='qsec-4' hidden>
 <details><summary>Ver formato, regras e campo para colar a lista</summary>
 <p>Formato simples, uma pergunta por vez:</p>
 <pre style='white-space:pre-wrap'>Como você dormiu esta noite?
@@ -3173,9 +3534,9 @@ Você tomou a medicação hoje?
 <label for='q-paste'>Cole a lista aqui</label><textarea id='q-paste' rows='7'></textarea>
 <button id='q-parse'>Montar questionário da lista</button></details></div></section>`}
 function renderQuests(){migrarQResp();const L=QUESTS(),o=$('#q-list');if(!o)return;
-o.innerHTML=L.length?L.map((q,i)=>`<article class='card'><h4>${esc(q.titulo)}</h4><p>${q.perguntas.length} pergunta(s). Respostas recebidas: ${QRESP().filter(r=>r.q===q.id).length}</p><div class='qnav'><button class='sec' data-qedit='${i}' aria-label='Editar ${escA(q.titulo)}'>Editar</button><button class='sec' data-qdupl='${i}' aria-label='Duplicar ${escA(q.titulo)}'>Duplicar</button><button data-qlink='${i}' aria-label='Gerar link para paciente: ${escA(q.titulo)}'>Gerar link para paciente</button><button class='sec' data-qexcl='${i}' aria-label='Excluir ${escA(q.titulo)}'>Excluir</button></div></article>`).join(''):'<p>Nenhum questionário criado ainda.</p>';
+o.innerHTML=L.length?L.map((q,i)=>`<article class='card'><h3>${esc(q.titulo)}</h3><p>${q.perguntas.length} pergunta(s). Respostas recebidas: ${QRESP().filter(r=>r.q===q.id).length}</p><div class='qnav'><button class='sec' data-qedit='${i}' aria-label='Editar ${escA(q.titulo)}'>Editar</button><button class='sec' data-qdupl='${i}' aria-label='Duplicar ${escA(q.titulo)}'>Duplicar</button><button data-qlink='${i}' aria-label='Gerar link para paciente: ${escA(q.titulo)}'>Gerar link para paciente</button><button class='sec' data-qexcl='${i}' aria-label='Excluir ${escA(q.titulo)}'>Excluir</button></div></article>`).join(''):'<p>Nenhum questionário criado ainda.</p>';
 $('#q-tpls').innerHTML=QTPL.map((t,i)=>`<button class='sec' data-qtpl='${i}'>Usar modelo: ${esc(t.titulo)}</button>`).join(' ');const _qts=$('#q-tpls-sum');if(_qts)_qts.textContent='Modelos prontos ('+QTPL.length+')';
-const R=QRESP();$('#q-resp').innerHTML=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} <small>${new Date(r.d).toLocaleString('pt-BR')}</small></summary><ul>${(r.respostas||[]).map(x=>respItemHTML(x)).join('')}</ul><div class='qnav'><button class='sec' data-dlq='${i}' aria-label='Baixar .doc da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .doc</button><button class='sec' data-dlq2='${i}' aria-label='Baixar .txt da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .txt</button><button class='sec' data-dlqpdf='${i}' aria-label='Baixar em PDF a resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar em PDF</button><button class='sec' data-qrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Excluir resposta</button></div></details></article>`).join(''):'<p>Nenhuma resposta recebida ainda.</p>')+orfaoHTML('quest')}
+const R=QRESP();$('#q-resp').innerHTML=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} — ${new Date(r.d).toLocaleDateString('pt-BR')} — ${(r.respostas||[]).length} perguntas respondidas</summary><div class='qnav'><button class='sec' data-dlq='${i}' aria-label='Baixar .doc da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .doc</button><button class='sec' data-dlq2='${i}' aria-label='Baixar .txt da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .txt</button><button class='sec' data-dlqpdf='${i}' aria-label='Baixar em PDF a resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar em PDF</button><button class='sec' data-qrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Excluir resposta</button></div><ul>${(r.respostas||[]).map(x=>respItemHTML(x)).join('')}</ul></details></article>`).join(''):'<p>Nenhuma resposta recebida ainda.</p>')+orfaoHTML('quest')}
 function genQLink(i){const q=QUESTS()[i],c=LS.g('rp-cfg',{});let tel=telProf();const out=$('#q-out');
 if(!tel){secAbrirEl(out);out.innerHTML=`<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações.</div>`;return}
 if(!q){secAbrirEl(out);out.innerHTML=`<div class='alert' role='alert'>Questionário não encontrado.</div>`;return}
@@ -3189,8 +3550,8 @@ function ctrPanelHTML(){return `<h2>Contratos e Documentos</h2>
 <p>Modelos originais e editáveis. Preencha os campos, gere o texto, revise no campo final e salve o rascunho neste aparelho, copie, imprima ou baixe o arquivo.</p>
 <p>Como usar na primeira sessão: entregue primeiro a <strong>Leitura para o paciente — Termo de esclarecimento</strong> (linguagem simples: o que é a terapia, sigilo e seus limites, comprometimento e como encerrar), depois colha a assinatura no <strong>Consentimento informado para psicoterapia</strong> e no contrato do caso (adulto, online, casais ou criança/adolescente). Os quatro contratos já trazem as cláusulas de comprometimento e regularidade, de ausência de garantia de resultados e as referências às normas do CFP.</p>
 <p><small>${CTR_NOTA}</small></p>
-<nav class='irpara' aria-label='Ir para uma seção de Contratos'><h3>Ir para uma seção de Contratos</h3><ul><li><a href='#ctr-form-h' data-ctrgo='ctr-form-h'>Preencher contrato</a></li><li><a href='#ctr-assin-h' data-ctrgo='ctr-assin-h'>Contratos assinados recebidos</a></li><li><a href='#ctr-rasc-h' data-ctrgo='ctr-rasc-h'>Rascunhos salvos neste aparelho</a></li></ul></nav>
-<h3 id='ctr-form-h' tabindex='-1'>Preencher contrato</h3>
+<nav class='irpara' aria-label='Ir para uma seção de Contratos'><h4>Ir para uma seção de Contratos</h4><ul><li><a href='#ctr-form-h' data-ctrgo='ctr-form-h'>Preencher contrato</a></li><li><a href='#ctr-assin-h' data-ctrgo='ctr-assin-h'>Contratos assinados recebidos</a></li><li><a href='#ctr-rasc-h' data-ctrgo='ctr-rasc-h'>Rascunhos salvos neste aparelho</a></li></ul></nav>
+<h4 id='ctr-form-h' tabindex='-1'>Preencher contrato</h4>
 <label for='ctr-sel'>Modelo</label><select id='ctr-sel'>${Object.entries(CTR).map(([k,v])=>`<option value='${k}'>${v.n}</option>`).join('')}</select>
 <div id='ctr-fields'></div>
 <div class='qnav'><button id='ctr-gen'>Gerar texto</button><button id='ctr-save' class='sec'>Salvar rascunho</button></div>
@@ -3200,49 +3561,49 @@ function ctrPanelHTML(){return `<h2>Contratos e Documentos</h2>
 <p><small>Assinatura pelo link: o paciente abre o link no celular, lê o documento, marca “Li e concordo” e assina digitando o nome completo (assinatura eletrônica simples). Com a nuvem configurada, a assinatura volta sozinha para a lista abaixo; sem nuvem, o paciente envia um código pelo WhatsApp e você importa esse código aqui.</small></p>
 <div id='ctr-sign-out'></div>
 <div id='ctr-st' role='status' aria-live='polite'></div>
-<h3 id='ctr-assin-h' tabindex='-1'>Contratos assinados recebidos</h3><div id='ctr-assin-list'></div>
+<h4 id='ctr-assin-h' tabindex='-1'>Contratos assinados recebidos</h4><div id='ctr-assin-list'></div>
 <label for='a-imp'>Importar assinatura recebida pelo WhatsApp (contém RA:)</label><textarea id='a-imp' rows='3'></textarea><button id='a-impb' class='sec'>Importar assinatura</button>
-<h3 id='ctr-rasc-h' tabindex='-1'>Rascunhos salvos neste aparelho</h3><div id='ctr-list'></div>`}
+<h4 id='ctr-rasc-h' tabindex='-1'>Rascunhos salvos neste aparelho</h4><div id='ctr-list'></div>`}
 function renderCtrFields(){const k=$('#ctr-sel').value,tpl=CTR[k].corpo;const usados=[...new Set([...tpl.matchAll(/\{\{(\w+)\}\}/g)].map(m=>m[1]))];
 const draft=LS.g('rp-ctr-'+k,{}),P=PROF();
 $('#ctr-fields').innerHTML=usados.map(u=>`<label for='cf-${u}'>${CTRLBL[u]||u}</label><input id='cf-${u}' type='text' value="${esc(draft[u]||(u==='profissional'?P.nome:'')||(u==='crp'?P.crp:''))}">`).join('');
-$('#ctr-list').innerHTML=(LS.g('rp-ctrdrafts',[])).map((d,i)=>`<div class='card'><b>${esc(d.nome)}</b> — ${esc(CTR[d.tipo]?CTR[d.tipo].n:d.tipo)} <small>${new Date(d.data).toLocaleString('pt-BR')}</small><div class='qnav'><button class='sec' data-ctrload='${i}' aria-label='Carregar rascunho: ${escA(d.nome)} — ${escA(CTR[d.tipo]?CTR[d.tipo].n:d.tipo)}, ${new Date(d.data).toLocaleString('pt-BR')}'>Carregar</button><button class='sec' data-ctrdel='${i}' aria-label='Excluir rascunho: ${escA(d.nome)} — ${escA(CTR[d.tipo]?CTR[d.tipo].n:d.tipo)}, ${new Date(d.data).toLocaleString('pt-BR')}'>Excluir</button></div></div>`).join('')||'<p>Nenhum rascunho salvo.</p>'}
+$('#ctr-list').innerHTML=(LS.g('rp-ctrdrafts',[])).map((d,i)=>`<div class='card'><h3>${esc(d.nome)}</h3><p>${esc(CTR[d.tipo]?CTR[d.tipo].n:d.tipo)} — ${new Date(d.data).toLocaleString('pt-BR')}</p><div class='qnav'><button class='sec' data-ctrload='${i}' aria-label='Carregar rascunho: ${escA(d.nome)} — ${escA(CTR[d.tipo]?CTR[d.tipo].n:d.tipo)}, ${new Date(d.data).toLocaleString('pt-BR')}'>Carregar</button><button class='sec' data-ctrdel='${i}' aria-label='Excluir rascunho: ${escA(d.nome)} — ${escA(CTR[d.tipo]?CTR[d.tipo].n:d.tipo)}, ${new Date(d.data).toLocaleString('pt-BR')}'>Excluir</button></div></div>`).join('')||'<p>Nenhum rascunho salvo.</p>'}
 function ctrVals(){const k=$('#ctr-sel').value;const vals={};document.querySelectorAll('#ctr-fields input').forEach(inp=>vals[inp.id.slice(3)]=inp.value.trim());return{k,vals}}
 function sonoPanelHTML(){return `<h2>Sono</h2>
 <p>Escalas e registros de sono. O ISI já estava no seu catálogo; os demais instrumentos clássicos de sono têm licenciamento próprio e aparecem como fichas, sem itens.</p>
-<h3>Instrumentos aplicáveis</h3>
+<h4>Instrumentos aplicáveis</h4>
 <div class='qnav'><button data-g='isi'>Gerar link: ISI (insônia)</button><button class='sec' data-s='isi'>Aplicar ISI em sessão</button>
 <button data-g='who5' class='sec'>Gerar link: WHO-5</button><button class='sec' data-tool='diariosono'>Diário do Sono (7 dias)</button><button class='sec' data-tool='higsono'>Higiene do Sono (TCC-I)</button></div>
-<h3>Fichas de instrumentos com licença própria</h3>${fichasHTML('Sono')}`}
+<h4>Fichas de instrumentos com licença própria</h4>${fichasHTML('Sono')}`}
 function neuroPanelHTML(){return `<h2>Neuropsicologia</h2>
 <p>Rastreio funcional, TDAH e reabilitação cognitiva. Testes psicológicos restritos e instrumentos licenciados aparecem apenas como fichas, sem itens.</p>
-<h3>Instrumentos aplicáveis</h3>
+<h4>Instrumentos aplicáveis</h4>
 <div class='qnav'><button data-g='asrs'>Link: ASRS-18 (TDAH adulto)</button><button class='sec' data-s='asrs'>Aplicar ASRS</button>
 <button data-g='snap4' class='sec'>Link: SNAP-IV</button><button data-g='katz' class='sec'>Link: Katz (ABVD)</button><button data-g='lawton' class='sec'>Link: Lawton (AIVD)</button><button data-g='pfeffer' class='sec'>Link: Pfeffer (FAQ)</button></div>
-<h3>Reabilitação cognitiva — exercícios originais</h3>
+<h4>Reabilitação cognitiva — exercícios originais</h4>
 <label for='reab-sel'>Domínio</label><select id='reab-sel'>${Object.keys(REAB).map(d=>`<option>${d}</option>`).join('')}</select>
 <div id='reab-out'></div>
-<h3>Roteiros de sessão</h3>
+<h4>Roteiros de sessão</h4>
 <p>Guia de condução por função cognitiva e faixa etária: escolha a função e a idade para ver o roteiro — objetivo, abertura, aplicação, exemplo e fechamento. Pense no roteiro como o mapa da sessão: ele mostra o caminho, mas quem conduz é você, ajustando o ritmo conforme o paciente.</p>
 <label for='rotsess-func'>Função</label><select id='rotsess-func'>${Object.keys(ROTSESS).map(f=>`<option>${f}</option>`).join('')}</select>
 <label for='rotsess-faixa'>Faixa etária</label><select id='rotsess-faixa'>${Object.keys(ROTSESS['Atenção']).map(f=>`<option>${f}</option>`).join('')}</select>
 <div id='rotsess-out'></div>
 <div class='qnav'><button id='rotsess-print' aria-label='Imprimir roteiro de sessão'>Imprimir roteiro</button></div>
-<h4>Insights para conduzir a sessão</h4>
+<h5>Insights para conduzir a sessão</h5>
 <ul>${ROTINSIGHTS.map(i=>`<li><b>${esc(i[0])}</b> ${esc(i[1])}</li>`).join('')}</ul>
-<h3>Ficha de sessão com rastreio cognitivo</h3>
+<h4>Ficha de sessão com rastreio cognitivo</h4>
 <p>Formulário em branco para registrar a sessão: identificação, os 7 domínios cognitivos trabalhados, uma impressão global de 1 a 5, o registro dos exercícios, as observações clínicas e a impressão global da sessão.</p>
 <p><b>A escala de 1 a 5 é uma impressão subjetiva do profissional, sem escore:</b> não é uma escala normatizada, não gera pontuação e não serve para diagnóstico — serve apenas para registrar a percepção da sessão.</p>
 <p>Domínios do rastreio: ${FICHA_DOMINIOS.map(d=>d[0]).join(', ')}.</p>
 <div class='qnav'><button id='ficha-print' aria-label='Imprimir ficha de sessão com rastreio cognitivo'>Imprimir ficha de sessão</button></div>
-<h3>Fichas de instrumentos restritos/licenciados</h3>${fichasHTML('Neuropsicologia')}${fichasHTML('TDAH')}${fichasHTML('Habilidades Sociais')}`}
+<h4>Fichas de instrumentos restritos/licenciados</h4>${fichasHTML('Neuropsicologia')}${fichasHTML('TDAH')}${fichasHTML('Habilidades Sociais')}`}
 function renderReab(anunciar){const d=$('#reab-sel').value,o=$('#reab-out');if(!o)return;
-o.innerHTML=REAB[d].map((e,i)=>`<article class='card'><h4 tabindex='-1'>${esc(e[1])} <span class='tag'>${esc(e[0])}</span> <span class='tag'>Nível ${e[4]}</span></h4><p>${esc(e[2])}</p><p><small>Material: ${esc(e[3])}</small></p>${e[5]?`<p><small>Como aplicar: ${esc(e[5])} · Canal: ${esc(e[6])}</small></p>`:''}<button class='sec' data-reab='${d}|${i}' aria-label='Imprimir exercício: ${escA(e[1])} (${escA(e[0])}, nível ${e[4]})'>Imprimir exercício</button></article>`).join('');
+o.innerHTML=REAB[d].map((e,i)=>`<article class='card'><h3 tabindex='-1'>${esc(e[1])}</h3><p><span class='tag'>${esc(e[0])}</span> <span class='tag'>Nível ${e[4]}</span></p><div class='qnav'><button class='sec' data-reab='${d}|${i}' aria-label='Imprimir exercício: ${escA(e[1])} (${escA(e[0])}, nível ${e[4]})'>Imprimir exercício</button></div><details><summary>Ver exercício</summary><p>${esc(e[2])}</p><p><small>Material: ${esc(e[3])}</small></p>${e[5]?`<p><small>Como aplicar: ${esc(e[5])} · Canal: ${esc(e[6])}</small></p>`:''}</details></article>`).join('');
 /* Frente 6 (O-A8): anunciar o domínio carregado e quantos exercícios apareceram. */
 if(anunciar)say('Domínio '+d+': '+REAB[d].length+' exercícios.')}
 function renderRotsess(anunciar){const f=$('#rotsess-func'),x=$('#rotsess-faixa'),o=$('#rotsess-out');if(!f||!x||!o)return;
 const r=ROTSESS[f.value][x.value];
-o.innerHTML=`<article class='card'><h4 id='rotsess-tit' tabindex='-1'>Roteiro: ${esc(f.value)} — ${esc(x.value)}</h4><p><b>Objetivo:</b> ${esc(r.objetivo)}</p><p><b>Abertura:</b> ${esc(r.abertura)}</p><p><b>Aplicação:</b> ${esc(r['aplicação'])}</p><p><b>Exemplo:</b> ${esc(r.exemplo)}</p><p><b>Fechamento:</b> ${esc(r.fechamento)}</p></article>`;
+o.innerHTML=`<article class='card'><h3 id='rotsess-tit' tabindex='-1'>Roteiro: ${esc(f.value)} — ${esc(x.value)}</h3><p><b>Objetivo:</b> ${esc(r.objetivo)}</p><p><b>Abertura:</b> ${esc(r.abertura)}</p><p><b>Aplicação:</b> ${esc(r['aplicação'])}</p><p><b>Exemplo:</b> ${esc(r.exemplo)}</p><p><b>Fechamento:</b> ${esc(r.fechamento)}</p></article>`;
 if(anunciar)say('Roteiro de '+f.value+', '+x.value+' exibido.')}
 function rotsessTxt(){const f=$('#rotsess-func'),x=$('#rotsess-faixa');if(!f||!x)return'';const r=ROTSESS[f.value][x.value];
 return 'ROTEIRO DE SESSÃO — '+f.value+' — '+x.value+'\n\nObjetivo: '+r.objetivo+'\n\nAbertura: '+r.abertura+'\n\nAplicação: '+r['aplicação']+'\n\nExemplo: '+r.exemplo+'\n\nFechamento: '+r.fechamento+'\n\nProfissional: ______________________  Data: __________\nObservações:\n\n\n'}
@@ -3329,22 +3690,22 @@ order.forEach(k=>{if(tabs[k])tl.appendChild(tabs[k])});
 if(tabs.tab3)tabs.tab3.textContent='Adicionar Escalas e Materiais';
 const hIng=document.querySelector('#pn3 h2');if(hIng)hIng.textContent='Adicionar Escalas e Materiais';
 /* Psicoeducação: novos materiais + envio por link + respostas */
-const ul1=document.querySelector('#pn1 ul');if(ul1){NOVOSGEN.forEach(([k,n])=>{const li=document.createElement('li');li.innerHTML=`<button data-tool='${k}'>${n}</button> <button class='sec' data-mlink='${k}' aria-label='Gerar link para paciente do material ${n}'>Gerar link para paciente</button>`;ul1.appendChild(li)});
+const ul1=document.querySelector('#pn1 ul');if(ul1){NOVOSGEN.forEach(([k,n])=>{const li=document.createElement('li');li.className='card';const _G=GEN[k],_res=[matTipo(k),catDe(k),_G?_G.f.length+' campos':''].filter(Boolean).join(' · ');li.innerHTML=`<h3>${n}</h3><p>${_res}</p><div class='qnav'><button data-tool='${k}'>${n}</button> <button class='sec' data-mlink='${k}' aria-label='Gerar link para paciente do material ${n}'>Gerar link para paciente</button></div>`;ul1.appendChild(li)});
 ul1.id='mlist';
 /* Q-P1-1: cada material anuncia nome, tipo (leitura ou ferramenta interativa) e categoria. */
 ul1.querySelectorAll('[data-tool]').forEach(b=>{const k=b.dataset.tool,c=catDe(k);b.setAttribute('aria-label',MATNOME(k)+', '+matTipo(k)+(c?', '+c:''))});
-const mnav=document.createElement('nav');mnav.className='irpara';mnav.setAttribute('aria-label','Ir para uma seção de Psicoeducação');mnav.innerHTML='<h3>Ir para uma seção de Psicoeducação</h3><ul><li><a href="#m-todos-h" data-mgo="m-todos-h">Todos os materiais</a></li><li><a href="#mpsi-h" data-mgo="mpsi-h">Materiais que você enviou</a></li><li><a href="#mresp-h" data-mgo="mresp-h">Respostas de materiais recebidas</a></li></ul>';$('#pn1').insertBefore(mnav,ul1);
+const mnav=document.createElement('nav');mnav.className='irpara';mnav.setAttribute('aria-label','Ir para uma seção de Psicoeducação');mnav.innerHTML='<h4>Ir para uma seção de Psicoeducação</h4><ul><li><a href="#m-todos-h" data-mgo="m-todos-h">Todos os materiais</a></li><li><a href="#mpsi-h" data-mgo="mpsi-h">Materiais que você enviou</a></li><li><a href="#mresp-h" data-mgo="mresp-h">Respostas de materiais recebidas</a></li></ul>';$('#pn1').insertBefore(mnav,ul1);
 mnav.addEventListener('click',e=>{const a=e.target.closest('a[data-mgo]');if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.mgo);if(!h)return;h.focus();h.scrollIntoView()});
 const qnav=document.querySelector('#pn-qst nav.irpara');if(qnav)qnav.addEventListener('click',e=>{const a=e.target.closest('a[data-qgo]');if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.qgo);if(!h)return;document.querySelectorAll('#pn-qst .sec-toggle').forEach(x=>{if(x!==h)secSet(x,false,false)});secAbrirEl(h);h.focus();h.scrollIntoView()});
 /* Q-P1-6: "Ir para" de Contratos — mesmo padrão data-mgo/data-qgo (preventDefault + foco + scrollIntoView). */
 const cnav=document.querySelector('#pn-ctr nav.irpara');if(cnav)cnav.addEventListener('click',e=>{const a=e.target.closest('a[data-ctrgo]');if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.ctrgo);if(!h)return;h.focus();h.scrollIntoView()});
-const hTodos=document.createElement('h3');hTodos.id='m-todos-h';hTodos.tabIndex=-1;hTodos.textContent='Todos os materiais';$('#pn1').insertBefore(hTodos,ul1);
-const mf=document.createElement('div');mf.innerHTML=`<div role="group" aria-label="Filtrar materiais por categoria" class="chips" id="mchips"></div><div id="mfiltro" role="status"></div><label for="mbq">Buscar material por nome</label><input id="mbq" type="search">`;$('#pn1').insertBefore(mf,ul1);
+const hTodos=document.createElement('h4');hTodos.id='m-todos-h';hTodos.tabIndex=-1;hTodos.textContent='Todos os materiais';$('#pn1').insertBefore(hTodos,ul1);
+const mf=document.createElement('div');mf.innerHTML=`<div role="group" aria-label="Filtrar materiais por categoria" class="chips" id="mchips"></div><div id="mfiltro" role="status"></div><label for="mbq">Buscar material por nome</label><input id="mbq" type="search">`;$('#pn1').insertBefore(mf,mnav);
 const mbq=$('#mbq');if(mbq)mbq.oninput=()=>matCat();renderMChips();matCat();
-const secM=document.createElement('section');secM.setAttribute('aria-labelledby','mpsi-h');secM.innerHTML=`<h3 id='mpsi-h' tabindex='-1'>Materiais que você enviou</h3><p>Materiais de psicoeducação que você enviou pela aba Adicionar Escalas e Materiais. Ficam salvos neste aparelho.</p><ul id='mats-psi'></ul>`;$('#pn1').appendChild(secM);listaMat();
-const sec=document.createElement('section');sec.innerHTML=`<h3 id='mresp-h' tabindex='-1'>Respostas de materiais recebidas</h3><div id='mout'></div><label for='m-imp'>Importar resultado recebido pelo WhatsApp (contém RM:)</label><textarea id='m-imp' rows='3'></textarea><button id='m-impb' class='sec'>Importar resposta</button><div id='matresp'></div>`;$('#pn1').appendChild(sec);renderMatResp()}
+const secM=document.createElement('section');secM.setAttribute('aria-labelledby','mpsi-h');secM.innerHTML=`<h4 id='mpsi-h' tabindex='-1'>Materiais que você enviou</h4><p>Materiais de psicoeducação que você enviou pela aba Adicionar Escalas e Materiais. Ficam salvos neste aparelho.</p><ul id='mats-psi'></ul>`;$('#pn1').appendChild(secM);listaMat();
+const sec=document.createElement('section');sec.innerHTML=`<h4 id='mresp-h' tabindex='-1'>Respostas de materiais recebidas</h4><div id='mout'></div><label for='m-imp'>Importar resultado recebido pelo WhatsApp (contém RM:)</label><textarea id='m-imp' rows='3'></textarea><button id='m-impb' class='sec'>Importar resposta</button><div id='matresp'></div>`;$('#pn1').appendChild(sec);renderMatResp()}
 /* Escalas: fichas completas ao final */
-const fich=document.createElement('section');fich.innerHTML=`<h3>Instrumentos restritos ou licenciados (somente ficha, sem itens)</h3>${fichasHTML('')}`;$('#pn0').appendChild(fich);
+const fich=document.createElement('section');fich.innerHTML=`<h4>Instrumentos restritos ou licenciados (somente ficha, sem itens)</h4>${fichasHTML('')}`;$('#pn0').appendChild(fich);
 /* Banner de modo + backup + pendências */
 const av=$('#cfgaviso');if(av){const cl=CL(),nuvem=!!(cl.url&&cl.key&&(cl.pro||authValido())),bk=Math.max(LS.g('rp-bk',0),LS.g('rp-bknuvem',0)),dias=bk?Math.floor((Date.now()-bk)/864e5):null,lim=CFG2().bkdias||7,pend=(LS.g('rp-pend',[]).length||0)+(LS.g('rp-pendq',[]).length||0)+(LS.g('rp-pendm',[]).length||0)+(LS.g('rp-pendassin',[]).length||0),avAuth=authValido();
 av.innerHTML=`<div class='modo-nuvem' role='status'><b>Retorno das respostas:</b> ${nuvem?'nuvem ativa — chegam sozinhas ao seu painel.':'modo WhatsApp/código — configure a nuvem em Configurações para receber automaticamente.'}${pend?` Há ${pend} envio(s) pendente(s) de conexão.`:''}<br><b>Login:</b> ${avAuth?('você está logado como '+esc(avAuth.email||'')+'.'+(LS.g('rp-login-obr',0)?' A exigência de login está ativa neste navegador: ao sair, o painel volta a pedir login.':'')): 'você não está logado — entre na aba Configurações, seção "Login do painel". No primeiro login, a exigência de login é ativada neste navegador; até lá, vale o período de migração com a chave do profissional.'}</div>`+((dias===null||dias>=lim)?`<div class='alert' role='alert'>Backup: ${dias===null?'você ainda não fez backup neste navegador':('último backup há '+dias+' dia(s)')} — com o login feito, o backup automático na nuvem cuida disso (Configurações, seção Backup); sem login, faça um backup em Pacientes e Prontuário → Backup e exportação.</div>`:'')}
@@ -3362,7 +3723,7 @@ if(!window.__idle){window.__idle=1;window.__lastAct=Date.now();['pointerdown','k
 setInterval(()=>{const m=CFG2().pinMin||0;if(m>0&&LS.g('rp-pin',null)&&sessionStorage.getItem('rp-unlock')==='1'&&Date.now()-window.__lastAct>m*60000){sessionStorage.removeItem('rp-unlock');if(!location.hash||location.hash==='#')panel()}},30000)}
 }catch(e){console.error('enhance',e)}}
 function renderMatResp(){const o=$('#matresp');if(!o)return;const R=LS.g('rp-matresp',[]);
-o.innerHTML=(R.length?R.map((r,i)=>`<article class='card'><h4>${esc(r.titulo)} — ${esc(r.n||'')}</h4>${catDe(r.mat)?`<p><small>Categoria: ${esc(catDe(r.mat))}</small></p>`:''}<p><small>${new Date(r.d).toLocaleString('pt-BR')}</small></p><ul>${(r.respostas||r.itens||[]).map(x=>`<li><b>${esc(x.p)}</b>: ${esc(x.r)}</li>`).join('')}</ul><button class='sec' data-mrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'paciente não identificado')} — ${escA(r.titulo)}, ${new Date(r.d).toLocaleString('pt-BR')}'>Excluir resposta</button></article>`).join(''):'<p>Nenhuma resposta de material recebida ainda.</p>')+orfaoHTML('mat')}
+o.innerHTML=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} — ${new Date(r.d).toLocaleDateString('pt-BR')} — ${(r.respostas||r.itens||[]).length} respostas</summary>${catDe(r.mat)?`<p><small>Categoria: ${esc(catDe(r.mat))}</small></p>`:''}<div class='qnav'><button class='sec' data-mrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'paciente não identificado')} — ${escA(r.titulo)}, ${new Date(r.d).toLocaleString('pt-BR')}'>Excluir resposta</button></div><ul>${(r.respostas||r.itens||[]).map(x=>`<li><b>${esc(x.p)}</b>: ${esc(x.r)}</li>`).join('')}</ul></details></article>`).join(''):'<p>Nenhuma resposta de material recebida ainda.</p>')+orfaoHTML('mat')}
 function wireConfig(){const bk=LS.g('rp-bk',0);$('#bk-info').textContent=bk?('Último backup: '+new Date(bk).toLocaleString('pt-BR')+' (há '+Math.floor((Date.now()-bk)/864e5)+' dia(s)).'):'Você ainda não fez backup neste navegador.';
 const saveMsg=(m)=>{$('#cfgx-st').textContent=m;/* Frente 6 (O-A10): o status do topo acompanha o autosave. */const t=$('#cfgx-st-top');if(t)t.textContent=m;say(m)};
 $('#cfgx-save').onclick=()=>{LS.s('rp-prof',{nome:$('#pf-nome').value.trim(),crp:$('#pf-crp').value.trim(),end:$('#pf-end').value.trim(),tel:$('#pf-tel').value.trim(),email:$('#pf-email').value.trim()});
@@ -3752,7 +4113,7 @@ NOVOSGEN.push(['tcc03','Sinais de Chamada: Dando Comandos Efetivos — ficha/res
 const ASSIN=()=>LS.g('rp-assinados',[]);
 function assinTexto(a){return (a.texto||'')+'\n\n————————————————————\nASSINATURA ELETRÔNICA (simples)\nAssinado por: '+(a.n||'')+'\nData e hora da assinatura: '+new Date(a.d).toLocaleString('pt-BR')+'\nForma de assinatura: nome completo digitado pelo(a) próprio(a) signatário(a), após a leitura integral do documento e a marcação da opção “Li e concordo”, por link individual de assinatura. Registro eletrônico gerado pelo sistema do(a) profissional.'}
 function renderAssin(){const o=$('#ctr-assin-list');if(!o)return;const L=ASSIN();
-o.innerHTML=(L.length?L.map((a,i)=>`<article class='card'><h4>${esc(a.titulo||'Documento')} — ${esc(a.n||'')}</h4><p><small>Assinado em ${new Date(a.d).toLocaleString('pt-BR')} — assinatura eletrônica simples (nome digitado + “Li e concordo”).</small></p><div class='qnav'><button class='sec' data-asdoc='${i}' aria-label='Baixar documento assinado (.doc) de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar documento assinado (.doc)</button><button class='sec' data-astxt='${i}' aria-label='Baixar documento assinado (.txt) de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar .txt</button><button class='sec' data-aspdf='${i}' aria-label='Baixar em PDF o documento assinado de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar em PDF</button><button class='sec' data-asver='${i}' aria-expanded='false' aria-label='Ver documento assinado de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Ver documento</button><button class='sec' data-asdel='${i}' aria-label='Excluir assinatura de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Excluir</button></div><div id='asv-${i}' hidden><p style='white-space:pre-wrap'>${esc(assinTexto(a))}</p></div></article>`).join(''):'<p>Nenhum contrato assinado recebido ainda. Gere um link de assinatura acima e envie ao paciente.</p>')+orfaoHTML('assin')}
+o.innerHTML=(L.length?L.map((a,i)=>`<article class='card'><h3>${esc(a.titulo||'Documento')} — ${esc(a.n||'')}</h3><p><small>Assinado em ${new Date(a.d).toLocaleString('pt-BR')} — assinatura eletrônica simples (nome digitado + “Li e concordo”).</small></p><div class='qnav'><button class='sec' data-asdoc='${i}' aria-label='Baixar documento assinado (.doc) de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar documento assinado (.doc)</button><button class='sec' data-astxt='${i}' aria-label='Baixar documento assinado (.txt) de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar .txt</button><button class='sec' data-aspdf='${i}' aria-label='Baixar em PDF o documento assinado de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar em PDF</button><button class='sec' data-asver='${i}' aria-expanded='false' aria-label='Ver documento assinado de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Ver documento</button><button class='sec' data-asdel='${i}' aria-label='Excluir assinatura de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Excluir</button></div><div id='asv-${i}' hidden><p style='white-space:pre-wrap'>${esc(assinTexto(a))}</p></div></article>`).join(''):'<p>Nenhum contrato assinado recebido ainda. Gere um link de assinatura acima e envie ao paciente.</p>')+orfaoHTML('assin')}
 function genSignLink(){const{k,vals}=ctrVals();let texto=$('#ctr-out').value.trim();if(!texto){texto=ctrFill(CTR[k].corpo,vals);$('#ctr-out').value=texto}
 const tel=telProf(),out=$('#ctr-sign-out');
 if(!tel){out.innerHTML=`<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações para gerar o link.</div>`;return}
