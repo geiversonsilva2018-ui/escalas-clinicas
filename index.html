@@ -240,7 +240,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p></article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
+const VERSAO_SITE='v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;
@@ -264,7 +264,7 @@ app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário
 <section role="tabpanel" id="pn1" aria-labelledby="tab1" hidden><h2>Psicoeducação (ferramentas de TCC)</h2><p>Use durante a sessão. Nada é salvo: ao fechar, o conteúdo é descartado. Copie ou envie o resumo antes de fechar.</p><ul>${[['rpd','RPD de 7 colunas'],['dist','Distorções cognitivas (12 cartões)'],['ev','Exame de evidências'],['roda','Roda da Vida (10 áreas)'],['torta','Técnica da Torta'],['mx','Matriz de custos e benefícios'],['ag','Agenda de ativação comportamental']].map(x=>{const _k=x[0],_n=x[1],_G=GEN[_k],_res=[matTipo(_k),catDe(_k),_G?_G.f.length+' campos':''].filter(Boolean).join(' · ');return `<li class='card'><h3>${_n}</h3><p>${_res}</p><div class='qnav'><button data-tool="${_k}">${_n}</button></div></li>`}).join('')}</ul><dialog id="dg"></dialog></section>
 <section role="tabpanel" id="pn2" aria-labelledby="tab2" hidden><h2>Pacientes e Prontuário</h2>
 <section aria-labelledby="ph0"><h3 id="ph0">Respostas recebidas pela nuvem</h3><button id="cl-pull">Atualizar respostas recebidas</button><div id="cl-st2" role="status" aria-live="polite"></div></section><section aria-labelledby="ih-tit"><h3 id="ih-tit">Importar resultado recebido pelo WhatsApp (modo sem nuvem)</h3><label for="im">Cole aqui a mensagem enviada pelo paciente (contém RP:)</label><textarea id="im" rows="4"></textarea><button id="ib">Importar resultado</button><div id="ms" role="status"></div></section>
-<section aria-labelledby="ph"><h3 id="ph" tabindex="-1">Pacientes</h3><div role="search"><label for="pbq">Buscar paciente por nome ou WhatsApp</label><input id="pbq" type="search" autocomplete="off" placeholder="Ex.: Maria Silva ou 73991869059"><button type="button" id="pblimpar" class="sec">Limpar busca</button></div><div id="pls-cont" role="status" aria-live="polite"></div><div id="pls"></div></section><section id="rv"></section><section aria-labelledby="bh"><h3 id="bh">Backup e exportação</h3><p>Os dados ficam apenas neste navegador e podem ser perdidos se ele for limpo. Gere backups com frequência e guarde em local seguro e protegido: o conteúdo é sensível.</p><button id="bx">Gerar backup completo (JSON)</button><button id="bc" class="sec">Gerar planilha de respostas (CSV)</button><label for="bo">Conteúdo gerado</label><textarea id="bo" rows="6" readonly></textarea><button id="bcp" class="sec">Copiar conteúdo</button><label for="br">Restaurar: cole aqui o JSON de um backup</label><textarea id="br" rows="4"></textarea><button id="brs" class="sec">Restaurar backup</button><div id="bm" role="status"></div></section></section>
+<section aria-labelledby="ph" id="pls-sec"><h3 id="ph" tabindex="-1">Pacientes</h3><div role="search"><label for="pbq">Buscar paciente por nome ou WhatsApp</label><input id="pbq" type="search" autocomplete="off" placeholder="Ex.: Maria Silva ou 73991869059"><button type="button" id="pblimpar" class="sec">Limpar busca</button></div><div id="pls-cont" role="status" aria-live="polite"></div><div id="pls"></div></section><section id="rv"></section><section id="ppg" hidden></section><section aria-labelledby="bh"><h3 id="bh">Backup e exportação</h3><p>Os dados ficam apenas neste navegador e podem ser perdidos se ele for limpo. Gere backups com frequência e guarde em local seguro e protegido: o conteúdo é sensível.</p><button id="bx">Gerar backup completo (JSON)</button><button id="bc" class="sec">Gerar planilha de respostas (CSV)</button><label for="bo">Conteúdo gerado</label><textarea id="bo" rows="6" readonly></textarea><button id="bcp" class="sec">Copiar conteúdo</button><label for="br">Restaurar: cole aqui o JSON de um backup</label><textarea id="br" rows="4"></textarea><button id="brs" class="sec">Restaurar backup</button><div id="bm" role="status"></div></section></section>
 <section role="tabpanel" id="pn4" aria-labelledby="tab4" hidden><h2>Configurações</h2>
 <p>${VERSAO_SITE}</p>
 <fieldset><legend>Tema</legend><label class="opt" for="tm-claro"><input type="radio" name="tema" id="tm-claro" value="claro" aria-label="Tema: Modo claro" title="Tema: Modo claro"><span aria-hidden="true">Modo claro</span></label><label class="opt" for="tm-escuro"><input type="radio" name="tema" id="tm-escuro" value="escuro" aria-label="Tema: Modo escuro (preto OLED, alto contraste)" title="Tema: Modo escuro (preto OLED, alto contraste)"><span aria-hidden="true">Modo escuro (preto OLED, alto contraste)</span></label><label class="opt" for="tm-amarelo"><input type="radio" name="tema" id="tm-amarelo" value="amarelo" aria-label="Tema: Alto contraste: amarelo sobre preto" title="Tema: Alto contraste: amarelo sobre preto"><span aria-hidden="true">Alto contraste: amarelo sobre preto</span></label></fieldset>
@@ -283,7 +283,7 @@ app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário
 const c=LS.g('rp-cfg',{});c.u=corrigeUrl(c.u);$('#cu').value=c.u||BASEURL();$('#ct').value=c.t||'';
 const sv=()=>LS.s('rp-cfg',{u:$('#cu').value.trim(),t:$('#ct').value.trim()});$('#cu').oninput=()=>{sv();checaUrl()};$('#ct').oninput=sv;/* Frente 6 (O-A10): confirmar ao sair do campo (change), não a cada tecla. */$('#cu').onchange=()=>say('Endereço salvo.');$('#ct').onchange=()=>say('Configurações de envio salvas.');sv();checaUrl();
 $('#cu-fix').onclick=()=>{$('#cu').value=BASEURL();sv();checaUrl();say('Endereço atualizado para o endereço atual desta página.')};
-$('#bq').oninput=()=>cat();renderChips();cat();lista();bat();aplicaCfgUI();iniciaNuvem();listaMat();listaDocs();const _gbq=$('#gbq');if(_gbq)_gbq.addEventListener('input',()=>gbRender());const _gbl=$('#gblimpar');if(_gbl)_gbl.onclick=()=>{const q=$('#gbq');if(q){q.value='';gbRender();q.focus()}say('Busca limpa.')};const _pbq=$('#pbq');if(_pbq)_pbq.addEventListener('input',()=>{BUSCA_PAC=_pbq.value;lista()});const _pbl=$('#pblimpar');if(_pbl)_pbl.onclick=()=>{const q=$('#pbq');if(q){q.value='';BUSCA_PAC='';lista();q.focus()}say('Busca de paciente limpa.')};gbRenderRecFav();
+$('#bq').oninput=()=>cat();renderChips();cat();lista();bat();aplicaCfgUI();iniciaNuvem();listaMat();listaDocs();const _gbq=$('#gbq');if(_gbq)_gbq.addEventListener('input',()=>gbRender());const _gbl=$('#gblimpar');if(_gbl)_gbl.onclick=()=>{const q=$('#gbq');if(q){q.value='';gbRender();q.focus()}say('Busca limpa.')};const _pbq=$('#pbq');if(_pbq){_pbq.value=BUSCA_PAC||'';_pbq.addEventListener('input',()=>{BUSCA_PAC=_pbq.value;lista()})}const _pbl=$('#pblimpar');if(_pbl)_pbl.onclick=()=>{const q=$('#pbq');if(q){q.value='';BUSCA_PAC='';lista();q.focus()}say('Busca de paciente limpa.')};gbRenderRecFav();
 if(!window.__d){window.__d=1;document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.getAttribute('role')==='tab')return tab(b);
 if(b.dataset.gb!==undefined)return gbAbrir(b.dataset.gb,b);
@@ -301,7 +301,7 @@ if(b.id==='dl')return del(b)})}}
    é afetado); o voltar (popstate) restaura a tela anterior. Quando a pilha
    acaba, o voltar seguinte sai do painel normalmente. */
 let __hstRest=false,__hstAtual=null;
-const hstAbaAtual=()=>{const t=document.querySelector('[role=tab][aria-selected="true"]');return t?t.id:'tab0'};
+const hstAbaAtual=()=>{const t=document.querySelector('nav [role=tab][aria-selected="true"]');return t?t.id:'tab0'};
 function hstPush(s){if(__hstRest)return;const e=Object.assign({v:35},s);try{history.pushState(e,'',location.href);__hstAtual=e}catch(x){}}
 function hstSeed(){try{const s=history.state;if(!s||s.v!==35){const e={v:35,tela:'aba',tab:'tab0'};history.replaceState(e,'',location.href);__hstAtual=e}else __hstAtual=s}catch(e){}}
 function hstRebaixar(tela,tabId){try{const s=history.state;if(s&&s.v===35&&s.tela===tela){const e={v:35,tela:'aba',tab:tabId};history.replaceState(e,'',location.href);__hstAtual=e}}catch(e){}}
@@ -312,6 +312,10 @@ function hstRestaurar(s,anterior){
     const dg=document.getElementById('dg');if(dg&&dg.open)dg.close();
     const dg2=document.getElementById('dg2');if(dg2&&dg2.open)dg2.close();
     if(!document.querySelector('#app main'))panel();
+    /* Frente 1 (v45): sair da página do paciente esconde a página e mostra a
+       lista; guarda chave e rolagem para restaurar o foco ao voltar. */
+    const ppVolta=(anterior&&anterior.tela==='paciente'&&PPG.chave)?{chave:PPG.chave,scroll:PPG.scroll}:null;
+    if(s.tela!=='paciente'&&PPG.chave)ppgEsconder();
     /* Esconde a tela de onde se veio: só o cartão/relatório da entrada anterior
        some; os cartões de outras abas ficam como estavam. */
     if(anterior&&anterior.tela==='cartao'&&anterior.sel){const c0=document.querySelector(anterior.sel);if(c0)c0.innerHTML=''}
@@ -320,10 +324,23 @@ function hstRestaurar(s,anterior){
     if(s.tela==='aba'){
       const b=document.getElementById(s.tab)||document.getElementById('tab0');
       if(b)tab(b);
-      const pn=b?document.getElementById(b.getAttribute('aria-controls')):null;
-      const h=pn?pn.querySelector('h2'):null;
-      if(h)h.focus();else if(b)b.focus();
-      say('Voltou para '+(b?b.textContent.trim():'o painel')+'.');
+      if(ppVolta&&s.tab==='tab2'){
+        try{window.scrollTo(0,ppVolta.scroll||0)}catch(e){}
+        const lb=ppBotaoLinha(ppVolta.chave);
+        if(lb){lb.focus();say('Voltou para Pacientes e Prontuário.')}
+        else{const pn=b?document.getElementById(b.getAttribute('aria-controls')):null;const h=pn?pn.querySelector('h2'):null;if(h)h.focus();else if(b)b.focus();say('Voltou para '+(b?b.textContent.trim():'o painel')+'.');}
+      }else{
+        const pn=b?document.getElementById(b.getAttribute('aria-controls')):null;
+        const h=pn?pn.querySelector('h2'):null;
+        if(h)h.focus();else if(b)b.focus();
+        say('Voltou para '+(b?b.textContent.trim():'o painel')+'.');
+      }
+    }else if(s.tela==='paciente'){
+      const b=document.getElementById('tab2');
+      if(b)tab(b);
+      const _pp=pacientes().find(x=>x.chave===s.chave);
+      if(_pp&&paginaPaciente(s.chave,{aba:s.ptab||'pp-tab-rel'})){const t=$('#pp-tit');if(t)t.focus();say('Voltou para a ficha de '+_pp.nome+'.')}
+      else{const pn=document.getElementById('pn2');const h=pn?pn.querySelector('h2'):null;if(h)h.focus();say('Voltou para Pacientes e Prontuário.')}
     }else if(s.tela==='cartao'){
       /* v38 — o cartão de mensagem não existe mais; uma entrada antiga de histórico (aba v37) só volta para a aba, sem recriar o cartão. */
       const b=document.getElementById(s.tab)||document.getElementById('tab0');
@@ -354,7 +371,7 @@ function hstRestaurar(s,anterior){
   __hstRest=false;
 }
 function hstPop(e){const s=e&&e.state;if(!s||s.v!==35)return;const h=location.hash.slice(1);if(h&&!/^(app|qh[1-4]|m-todos-h|mpsi-h|mresp-h|cfg-[a-z]+(-h)?)$/.test(h))return;const anterior=__hstAtual;__hstAtual=s;setTimeout(()=>hstRestaurar(s,anterior),0)}
-function tab(b){const antes=hstAbaAtual();document.querySelectorAll('[role=tab]').forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);$('#'+t.getAttribute('aria-controls')).hidden=!on});if(b.getAttribute('aria-controls')==='pn4')checaUrl(true);if(!__hstRest&&b&&b.id&&b.id!==antes)hstPush({tela:'aba',tab:b.id});if(!__hstRest)say('Aba '+b.textContent+' aberta')}
+function tab(b){const antes=hstAbaAtual();const _tl=b.closest?b.closest('[role=tablist]'):null;const _tabs=_tl?_tl.querySelectorAll('[role=tab]'):document.querySelectorAll('[role=tab]');_tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);const _pn=document.getElementById(t.getAttribute('aria-controls'));if(_pn)_pn.hidden=!on});if(b.getAttribute('aria-controls')==='pn4')checaUrl(true);if(b.id&&b.id.slice(0,7)==='pp-tab-'){PPG.tab=b.id;if(!__hstRest){try{if(__hstAtual&&__hstAtual.tela==='paciente'){const e=Object.assign({},__hstAtual,{ptab:b.id});history.replaceState(e,'',location.href);__hstAtual=e}}catch(x){}}}else if(!__hstRest&&b&&b.id&&b.id!==antes)hstPush({tela:'aba',tab:b.id});if(!__hstRest)say('Aba '+b.textContent+' aberta')}
 /* v38 — envio direto: abre o WhatsApp sem mostrar o cartão da mensagem. Cria um anchor real com o href whatsapp:// e dispara o clique dentro do mesmo gesto do toque (o mesmo mecanismo do botão da v36, confirmado no Chrome dele): a navegação acontece com a ativação do usuário e o painel fica intacto. */
 function waAbrir(msg){const a=document.createElement('a');a.href='whatsapp://send?text='+encodeURIComponent(msg);document.body.appendChild(a);a.click();a.remove()}
 function gen(id){const S=SC[id],o=$('#out'),c=LS.g('rp-cfg',{});let tel=(c.t||'').replace(/\D/g,'');
@@ -414,16 +431,234 @@ function qrespDetailsHTML(it,ctx,resumo){const pk=ctx&&ctx.pk?ctx.pk:'',qi=ctx&&
 function lista(){const pls=$('#pls');if(!pls)return;const todos=pacientes();const q=(BUSCA_PAC||'').trim(),qn=normNome(q),qd=q.replace(/\D/g,'');
 const vis=q?todos.filter(p=>(qn&&normNome(p.nome).includes(qn))||(qd&&normTel(p.w).includes(qd))):todos;
 const cont=$('#pls-cont');if(cont)cont.textContent=q?(vis.length+(vis.length===1?' paciente encontrado.':' pacientes encontrados.')):'';
-const corpo=vis.map((p,k)=>{const nIt=p.itens.length,primEsc=p.itens.find(x=>x.tipo==='escala'),wa=temTel(p.w)?` — WhatsApp ${fmtTel(p.w)}`:'';const res=resumoPac(p);const resumoTxt=nIt?res.partes.join(', ')+(res.ult?`. Última resposta em ${res.ult}.`:''):'Nenhum item na linha do tempo.';const rotulo=`${p.nome}${p.idade===''?'':', '+p.idade+' anos'}${wa}, ${resumoTxt}`;
-const escIt=p.itens.map((x,qi)=>x.tipo==='escala'?itemLinhaTempo(x,{pk:p.chave,qi:qi}):'').join('');
-const testesHTML=nIt===0?'Nada ainda.':(escIt?`<ul>${escIt}</ul>`:'Nenhum teste ainda.');
-const qIt=p.itens.map((x,qi)=>{if(x.tipo!=='quest')return'';const rr=normQResp(x.r),n=(rr.respostas||[]).length;return qrespDetailsHTML(x,{pk:p.chave,qi:qi},`${esc(rr.titulo||'Questionário')} — ${new Date(x.d).toLocaleDateString('pt-BR')} — ${n} ${n===1?'pergunta respondida':'perguntas respondidas'}`)}).join('');
-const questsHTML=nIt===0?'Nada ainda.':(qIt||'Nenhum questionário ainda.');
-const relatHTML=nIt===0?'Nada ainda.':(primEsc!==undefined?`<p>Abre o relatório qualitativo e a devolutiva ao paciente no diálogo.</p><button class='sec' data-e='${primEsc.i}'>Abrir relatório de ${esc(p.nome)}</button>`:'Nenhum teste ainda.');
-const linhaHTML=nIt===0?'Nenhum item na linha do tempo.':`<ul>${p.itens.map((x,qi)=>itemLinhaTempo(x,{pk:p.chave,qi:qi})).join('')}</ul>`;
-const topoBtns=primEsc!==undefined?`<button class='sec' data-e='${primEsc.i}'>Evolução e relatório de ${esc(p.nome)}</button><button class='sec' data-dc='${primEsc.i}'>Devolutiva consolidada de ${esc(p.nome)} por WhatsApp</button>`:'';
-return `<div class="card" role="group" aria-label="${escA(rotulo)}"><h4 tabindex="-1">${esc(p.nome)}${p.idade===''?'':`, ${esc(p.idade)} anos`}${wa?` — WhatsApp ${esc(fmtTel(p.w))}`:''}</h4><p>${esc(resumoTxt)}</p><button type="button" class="sec-toggle" data-ficha="${escA(p.nome)}" aria-expanded="false" aria-controls="ficha-${k}">Ver ficha de ${esc(p.nome)}</button><div id="ficha-${k}" hidden>${topoBtns}<section data-sec><h5><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="ficha-${k}-testes">Ver testes</button></h5><div id="ficha-${k}-testes" hidden>${testesHTML}</div></section><section data-sec><h5><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="ficha-${k}-quests">Ver questionários</button></h5><div id="ficha-${k}-quests" hidden>${questsHTML}</div></section><section data-sec><h5><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="ficha-${k}-relat">Ver relatório</button></h5><div id="ficha-${k}-relat" hidden>${relatHTML}</div></section><section data-sec><h5><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="ficha-${k}-linha">Ver linha do tempo</button></h5><div id="ficha-${k}-linha" hidden>${linhaHTML}</div></section><button class='sec' data-xpk='${escA(p.chave)}'>Excluir cadastro de ${esc(p.nome)}</button></div></div>`}).join('')||(q?'<p>Nenhum paciente encontrado para esta busca.</p>':'<p>Nenhum resultado importado ainda.</p>');pls.innerHTML=bkAviso(LS.g('rp-reg',[]).length)+corpo;
-if(q)say(vis.length+(vis.length===1?' paciente encontrado.':' pacientes encontrados.'))}
+/* Frente 1 (v45): a lista é só nome + contagens + última data, com um botão
+   "Abrir ficha de [nome]" por paciente. Nada expande na lista: idade e
+   WhatsApp foram para o cabeçalho da página do paciente. */
+const corpo=vis.map(p=>{const nIt=p.itens.length;const res=resumoPac(p);const resumoTxt=nIt?res.partes.join(', ')+(res.ult?`. Última resposta em ${res.ult}.`:''):'Nenhum item na linha do tempo.';const rotulo=`${p.nome}, ${resumoTxt} Abrir ficha.`;
+return `<div class="card" role="group" aria-label="${escA(rotulo)}"><h4 tabindex="-1">${esc(p.nome)}</h4><p>${esc(resumoTxt)}</p><button type="button" data-ppabrir="${escA(p.chave)}" aria-label="Abrir ficha de ${escA(p.nome)}, ${escA(resumoTxt)}">Abrir ficha de ${esc(p.nome)}</button></div>`}).join('')||(q?'<p>Nenhum paciente encontrado para esta busca.</p>':'<p>Nenhum resultado importado ainda.</p>');pls.innerHTML=bkAviso(LS.g('rp-reg',[]).length)+corpo;
+if(q)say(vis.length+(vis.length===1?' paciente encontrado.':' pacientes encontrados.'));
+/* Frente 1 (v45): com a página do paciente aberta, manter o conteúdo dela em
+   dia quando os dados mudam (nova importação, exclusão, sincronização). */
+if(PPG.chave)ppgSincronizar()}
+
+/* ===== FRENTE 1 (v45) — PÁGINA INDIVIDUAL DO PACIENTE =====
+   A ficha deixa de viver dentro da lista e vira uma página própria com 4
+   abas (Relatório, Evolução, Devolutiva, Respostas), na seção #ppg dentro
+   de pn2; a lista (#pls-sec) fica escondida enquanto a página está aberta.
+   Navegação pelo mesmo histórico da v35 (hstPush/hstRestaurar), sem mudança
+   de hash: F5 volta para a lista, como no #rv. O diálogo evo() deixa de ter
+   caminho na interface (só resta para entradas antigas de histórico); o
+   conteúdo numérico dele vive agora em evoNumerico(), junto ao evo(). */
+let PPG={chave:null,tab:'pp-tab-rel',scroll:0,rel:null,sig:''};
+/* Grupo de escalas do paciente pela chave normalizada de pacientes()
+   (Decisão 4: grafias diferentes do mesmo paciente se juntam na Evolução). */
+function grupoChave(chave){return LS.g('rp-reg',[]).filter(x=>chavePac(x.n,x.w)===chave&&!ehLegado(x)).sort((a,b)=>a.d<b.d?-1:1)}
+function ppBotaoLinha(chave){return [...document.querySelectorAll('[data-ppabrir]')].find(x=>x.dataset.ppabrir===chave)||null}
+function ppAssinatura(p){return p?p.itens.map(x=>x.tipo+':'+(x.d||'')+':'+(x.r&&x.r.t||'')).join('|'):''}
+function ppgEsconder(){const g=$('#ppg'),l=$('#pls-sec');if(g){g.innerHTML='';g.hidden=true}if(l)l.hidden=false;PPG.chave=null;PPG.rel=null}
+function ppgSincronizar(){
+  if(!PPG.chave)return;
+  const g=$('#ppg'),p=pacientes().find(x=>x.chave===PPG.chave);
+  if(!p){ppgEsconder();return}
+  if(!g||g.hidden||!g.innerHTML||ppAssinatura(p)!==PPG.sig)paginaPaciente(PPG.chave,{});
+}
+/* Linha de um relatório na aba Relatório: nome, data, faixa e escore. */
+function linhaRelatorio(r){
+  try{
+    const a=decR(r.s,r.r);
+    if(!a||!SC[r.s])return nomeEsc(r.s)+', '+dt(r)+' — sem escore calculado';
+    const Sv=SER(r.s,a);
+    if(!Sv||!Sv.length)return nomeEsc(r.s)+', '+dt(r)+' — sem escore calculado';
+    if(Sv.length>1)return nomeEsc(r.s)+', '+dt(r)+' — '+Sv.map(y=>y[0]+' '+fm(y[1])+' de '+y[2]+(rqFaixaSerie(r.s,y[0],y[1])?' ('+rqFaixaSerie(r.s,y[0],y[1]).faixa+')':'')).join('; ');
+    const f=rqFaixa(r.s,a);
+    return nomeEsc(r.s)+', '+dt(r)+' — '+(f.faixa?f.faixa+' ':'')+'('+fm(Sv[0][1])+' de '+Sv[0][2]+')';
+  }catch(e){return nomeEsc(r.s)+', '+dt(r)}
+}
+/* Aba Relatório: lista dos relatórios (um por teste + qualitativo) e a área
+   de detalhe, que abre dentro da própria aba. */
+function ppRelatorioHTML(p,G){
+  const escIt=p.itens.filter(x=>x.tipo==='escala');
+  const primEsc=p.itens.find(x=>x.tipo==='escala');
+  let h=`<h2 id="pp-pn-rel-h" tabindex="-1">Relatório de ${esc(p.nome)}</h2><div id="pp-rel-lista">`;
+  if(!escIt.length){h+='<p>Nenhum teste ainda.</p>'}
+  else{
+    h+='<ul>'+escIt.map(x=>`<li><button type="button" class="sec" data-vp="${x.i}">${esc(linhaRelatorio(x.r))} — ver relatório</button></li>`).join('')+'</ul>';
+    if(G.length){
+      const d0=dt(G[0]),dL=dt(G[G.length-1]);
+      h+=`<p><button type="button" class="sec" data-vpq="1">Relatório qualitativo — ${d0===dL?d0:d0+' a '+dL}</button></p>`;
+      h+=`<p><button type="button" class="sec" id="rb" data-i="${primEsc.i}" aria-label="Montar relatório psicológico de ${escA(p.nome)}">Montar relatório psicológico</button></p>`;
+    }
+  }
+  h+='</div><div id="pp-rel-det"></div>';
+  return h;
+}
+/* Aba Evolução: o trecho numérico de evo() + hipóteses e supervisão. */
+function ppEvolucaoHTML(p,G){
+  const primEsc=p.itens.find(x=>x.tipo==='escala');
+  let h=`<h2 id="pp-pn-evo-h" tabindex="-1">Evolução de ${esc(p.nome)}</h2>`;
+  if(!G.length){h+='<p>Nenhum teste ainda.</p>'}
+  else{
+    h+=evoNumerico(G);
+    h+=`<div class="np"><button type="button" id="ih" class="sec" data-i="${primEsc.i}">Gerar hipóteses de trabalho</button><button type="button" id="sv" class="sec" data-i="${primEsc.i}">Visão anonimizada para supervisão</button></div><section id="hip"></section>`;
+  }
+  return h;
+}
+/* Aba Devolutiva: as três devolutivas reunidas, cada uma com seu envio. */
+function ppDevolutivaHTML(p,G){
+  const primEsc=p.itens.find(x=>x.tipo==='escala');
+  let h=`<h2 id="pp-pn-dev-h" tabindex="-1">Devolutiva de ${esc(p.nome)}</h2>`;
+  if(!G.length){h+='<p>Nenhum teste ainda.</p>';return h}
+  let dvE=null;try{dvE=devolEvolucao(G)}catch(e){dvE=null}
+  let algum=false;
+  if(dvE){
+    algum=true;
+    h+=dvE.html;
+    h+=`<div class="np"><a class="btn" href="whatsapp://send?text=${encodeURIComponent(dvE.texto)}" aria-label="Enviar devolutiva da evolução de ${escA(p.nome)} por WhatsApp">Enviar devolutiva da evolução por WhatsApp</a></div>`;
+  }
+  const cons=devolConsolidada(primEsc.i);
+  if(cons){
+    algum=true;
+    h+=`<section aria-labelledby="pp-dc-t"><h3 id="pp-dc-t">Devolutiva consolidada</h3><p style="white-space:pre-wrap">${esc(cons)}</p><div class="np"><a class="btn" href="whatsapp://send?text=${encodeURIComponent(cons)}" aria-label="Enviar devolutiva consolidada de ${escA(p.nome)} por WhatsApp">Enviar devolutiva consolidada por WhatsApp</a></div></section>`;
+  }
+  const porApp=p.itens.filter(x=>x.tipo==='escala').map(x=>{
+    const u=devol(x.i);
+    if(!u)return'';
+    const r=x.r;
+    return `<section aria-labelledby="pp-dv-${x.i}"><h3 id="pp-dv-${x.i}">Devolutiva do ${esc(nomeEsc(r.s))} de ${esc(dt(r))}</h3><p style="white-space:pre-wrap">${esc(u)}</p><div class="np"><a class="btn" href="whatsapp://send?text=${encodeURIComponent(u)}" aria-label="Enviar devolutiva de ${escA(nomeEsc(r.s))} de ${escA(r.n)} por WhatsApp">Enviar devolutiva por WhatsApp</a></div></section>`;
+  }).join('');
+  if(porApp){algum=true;h+=porApp}
+  if(!algum)h+='<p>Não foi possível gerar a devolutiva para este paciente.</p>';
+  return h;
+}
+/* Aba Respostas: as seções da v44 (testes, questionários, linha do tempo),
+   movidas da ficha expandida para cá, sem mudar o conteúdo. O botão "ver
+   relatório" de uma linha de teste abre o relatório na aba Relatório. */
+function ppRespostasHTML(p){
+  const nIt=p.itens.length;
+  let h=`<h2 id="pp-pn-resp-h" tabindex="-1">Respostas de ${esc(p.nome)}</h2>`;
+  if(nIt===0){h+='<p>Nada ainda.</p>';return h}
+  const escIt=p.itens.map((x,qi)=>x.tipo==='escala'?itemLinhaTempo(x,{pk:p.chave,qi:qi}):'').join('');
+  const testesHTML=escIt?`<ul>${escIt.replace(/data-v="/g,'data-vp="')}</ul>`:'Nenhum teste ainda.';
+  const qIt=p.itens.map((x,qi)=>{if(x.tipo!=='quest')return'';const rr=normQResp(x.r),n=(rr.respostas||[]).length;return qrespDetailsHTML(x,{pk:p.chave,qi:qi},`${esc(rr.titulo||'Questionário')} — ${new Date(x.d).toLocaleDateString('pt-BR')} — ${n} ${n===1?'pergunta respondida':'perguntas respondidas'}`)}).join('');
+  const questsHTML=qIt||'Nenhum questionário ainda.';
+  const linhaHTML=`<ul>${p.itens.map((x,qi)=>itemLinhaTempo(x,{pk:p.chave,qi:qi})).join('').replace(/data-v="/g,'data-vp="')}</ul>`;
+  h+=`<section data-sec><h3><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="pp-resp-testes">Ver testes</button></h3><div id="pp-resp-testes" hidden>${testesHTML}</div></section><section data-sec><h3><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="pp-resp-quests">Ver questionários</button></h3><div id="pp-resp-quests" hidden>${questsHTML}</div></section><section data-sec><h3><button type="button" class="sec-toggle" data-sectoggle aria-expanded="false" aria-controls="pp-resp-linha">Ver linha do tempo</button></h3><div id="pp-resp-linha" hidden>${linhaHTML}</div></section>`;
+  return h;
+}
+/* Renderiza a página do paciente. opts.fresh = abertura a partir da lista
+   (empilha histórico, foca o título e anuncia); sem fresh é re-render
+   (preserva a aba, o detalhe aberto e o foco, sem anunciar nem empurrar). */
+function paginaPaciente(chave,opts){
+  opts=opts||{};
+  const p=pacientes().find(x=>x.chave===chave);
+  if(!p){ppgEsconder();return false}
+  const g=$('#ppg'),l=$('#pls-sec');
+  if(!g)return false;
+  const focoDentro=g.contains(document.activeElement);
+  const focoId=focoDentro&&document.activeElement&&document.activeElement.id?document.activeElement.id:null;
+  const aba=(opts.aba||PPG.tab||'pp-tab-rel');
+  const G=grupoChave(chave);
+  const res=resumoPac(p);
+  const resumoTxt=p.itens.length?res.partes.join(', ')+(res.ult?`. Última resposta em ${res.ult}.`:''):'Nenhum item na linha do tempo.';
+  const wa=temTel(p.w)?` — WhatsApp ${fmtTel(p.w)}`:'';
+  const idade=p.idade===''?'':`, ${p.idade} anos`;
+  const tabs=[['pp-tab-rel','Relatório'],['pp-tab-evo','Evolução'],['pp-tab-dev','Devolutiva'],['pp-tab-resp','Respostas']];
+  const h=`<button type="button" class="sec" id="pp-voltar">Voltar para Pacientes</button><h2 id="pp-tit" tabindex="-1">Ficha de ${esc(p.nome)}</h2><p>${esc(p.nome)}${esc(idade)}${esc(wa)}. ${esc(resumoTxt)}</p><div role="tablist" aria-label="Seções da ficha de ${escA(p.nome)}">${tabs.map(t=>`<button role="tab" id="${t[0]}" aria-controls="${t[0].replace('pp-tab-','pp-pn-')}" aria-selected="${t[0]===aba}" tabindex="${t[0]===aba?0:-1}">${t[1]}</button>`).join('')}</div><section role="tabpanel" id="pp-pn-rel" aria-labelledby="pp-tab-rel"${aba==='pp-tab-rel'?'':' hidden'}>${ppRelatorioHTML(p,G)}</section><section role="tabpanel" id="pp-pn-evo" aria-labelledby="pp-tab-evo"${aba==='pp-tab-evo'?'':' hidden'}>${ppEvolucaoHTML(p,G)}</section><section role="tabpanel" id="pp-pn-dev" aria-labelledby="pp-tab-dev"${aba==='pp-tab-dev'?'':' hidden'}>${ppDevolutivaHTML(p,G)}</section><section role="tabpanel" id="pp-pn-resp" aria-labelledby="pp-tab-resp"${aba==='pp-tab-resp'?'':' hidden'}>${ppRespostasHTML(p)}</section><p><button type="button" class="sec" data-xpk="${escA(p.chave)}">Excluir cadastro de ${esc(p.nome)}</button></p>`;
+  PPG.chave=chave;PPG.tab=aba;
+  g.innerHTML=h;g.hidden=false;if(l)l.hidden=true;
+  PPG.sig=ppAssinatura(p);
+  if(PPG.rel)ppAbrirRel(PPG.rel.tipo,PPG.rel.i,null,{foco:false});
+  if(opts.fresh){
+    if(opts.push!==false)hstPush({tela:'paciente',chave:chave,tab:'tab2',ptab:aba});
+    const t=$('#pp-tit');if(t)t.focus();
+    say(opts.anuncio||('Ficha de '+p.nome+' aberta.'));
+  }else if(focoId){
+    const el=document.getElementById(focoId);if(el)el.focus();
+  }
+  return true;
+}
+function abrirPaginaPaciente(chave,btn){
+  const p=pacientes().find(x=>x.chave===chave);
+  if(!p)return;
+  PPG.scroll=window.scrollY||0;
+  PPG.rel=null;
+  paginaPaciente(chave,{fresh:true,aba:'pp-tab-rel'});
+}
+function fecharPaginaPaciente(){
+  if(!PPG.chave){ppgEsconder();return}
+  const scroll=PPG.scroll||0,chave=PPG.chave;
+  ppgEsconder();
+  try{window.scrollTo(0,scroll)}catch(e){}
+  const lb=ppBotaoLinha(chave);
+  if(lb)lb.focus();
+  else{const ph=$('#ph');if(ph)ph.focus()}
+  hstRebaixar('paciente','tab2');
+  say('Voltou para Pacientes e Prontuário.');
+}
+/* Detalhe de um relatório dentro da aba Relatório (reusa relat() e
+   relatorioQuali(); o laudo rel() continua no diálogo #dg2). */
+function ppAbrirRel(tipo,i,btn,opts){
+  opts=opts||{};
+  const det=$('#pp-rel-det'),lis=$('#pp-rel-lista');
+  if(!det||!lis)return;
+  const p=pacientes().find(x=>x.chave===PPG.chave);
+  if(!p)return;
+  lis.hidden=true;
+  PPG.rel={tipo:tipo,i:i};
+  if(tipo==='quali'){
+    const G=grupoChave(PPG.chave);
+    let aq=null;try{aq=relatorioQuali(G)}catch(e){aq=null}
+    if(aq){AQTXT=aq.texto;window.__aqNome=p.nome;
+      det.innerHTML=`<button type="button" class="sec" id="pp-rel-voltar">Voltar para a lista de relatórios</button>`+aq.html;
+      if(opts.foco!==false){const h=det.querySelector('h3');if(h){h.setAttribute('tabindex','-1');h.focus()}}
+    }else{
+      det.innerHTML=`<button type="button" class="sec" id="pp-rel-voltar">Voltar para a lista de relatórios</button><p>Não foi possível gerar o relatório qualitativo para este paciente.</p>`;
+      if(opts.foco!==false){const b=det.querySelector('#pp-rel-voltar');if(b)b.focus()}
+    }
+  }else{
+    const r=LS.g('rp-reg',[])[i];
+    if(!r){lis.hidden=false;det.innerHTML='';PPG.rel=null;return}
+    const dv=devol(i);
+    det.innerHTML=`<button type="button" class="sec" id="pp-rel-voltar">Voltar para a lista de relatórios</button>`+relat(r)+`<div class="np"><button id="pr" data-i="${i}" aria-label="Imprimir relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} ou salvar em PDF">Imprimir ou salvar em PDF</button>${dv?`<a class="btn" href="whatsapp://send?text=${encodeURIComponent(dv)}" aria-label="Enviar devolutiva de ${escA(nomeEsc(r.s))} de ${escA(r.n)} por WhatsApp">Enviar devolutiva por WhatsApp</a>`:''}</div>`;
+    if(opts.foco!==false){const rt=det.querySelector('#rt');if(rt)rt.focus()}
+  }
+  if(opts.foco!==false)say(tipo==='quali'?'Relatório qualitativo aberto.':'Relatório aberto.');
+}
+function ppFecharRel(){
+  const det=$('#pp-rel-det'),lis=$('#pp-rel-lista');
+  const rel=PPG.rel;
+  if(det)det.innerHTML='';
+  if(lis)lis.hidden=false;
+  PPG.rel=null;
+  let alvo=null;
+  if(rel&&rel.tipo==='escala')alvo=document.querySelector('#pp-rel-lista [data-vp="'+rel.i+'"]');
+  else if(rel&&rel.tipo==='quali')alvo=document.querySelector('#pp-rel-lista [data-vpq]');
+  if(alvo)alvo.focus();
+  else{const tb=document.getElementById('pp-tab-rel');if(tb)tb.focus()}
+  say('Lista de relatórios.');
+}
+/* "ver relatório" de uma linha de teste (na aba Relatório ou na aba
+   Respostas): troca para a aba Relatório e abre o detalhe lá. */
+function ppIrRelatorio(i,btn){
+  const tb=document.getElementById('pp-tab-rel');
+  if(tb&&tb.getAttribute('aria-selected')!=='true')tab(tb);
+  PPG.tab='pp-tab-rel';
+  ppAbrirRel('escala',i,btn);
+}
+function ppIrRelatorioQuali(btn){
+  const tb=document.getElementById('pp-tab-rel');
+  if(tb&&tb.getAttribute('aria-selected')!=='true')tab(tb);
+  PPG.tab='pp-tab-rel';
+  ppAbrirRel('quali',null,btn);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ppabrir!==undefined){abrirPaginaPaciente(b.dataset.ppabrir,b);return}
+  if(b.id==='pp-voltar'){fecharPaginaPaciente();return}
+  if(b.dataset.vp!==undefined){ppIrRelatorio(+b.dataset.vp,b);return}
+  if(b.dataset.vpq!==undefined){ppIrRelatorioQuali(b);return}
+  if(b.id==='pp-rel-voltar'){ppFecharRel();return}
+});
 /* Foco após excluir (P-A4): o botão de origem é destruído pela re-renderização;
    focar o h4 do paciente (tabindex="-1"), o primeiro paciente restante, ou o h3#ph. */
 function focoPaciente(nome){const hs=[...document.querySelectorAll('#pls h4')];let h=nome?hs.find(x=>x.textContent.trim().startsWith(nome)):null;if(!h)h=hs[0];if(h){h.focus();return}const ph=$('#ph');if(ph)ph.focus()}
@@ -438,10 +673,12 @@ function view(i,btn){const r=LS.g('rp-reg',[])[i];if(!r)return;hstPush({tela:'vi
    ações concretas em linguagem de paciente, traduzidas das condutas do LZ
    (NUNCA cópia literal das condutas de tec, escritas para o psicólogo) e
    ancoradas nos itens mais altos; (3) quando houver alerta de risco, a
-   mensagem traz o CVV (188); (4) v44, regra da profundidade: cada parágrafo
-   cita um dado real da aplicação, o escore é a segunda frase da abertura, e
-   o aviso de não-diagnóstico aparece uma só vez por mensagem (em devol/B1,
-   devolEvolucao/B2 e devolConsolidada/B3), nunca repetido em cada escala. */
+   mensagem traz o CVV (188); (4) v45, regra da profundidade (revisada): a
+   abertura ancora no dado mais importante (escore + faixa) e o parágrafo
+   seguinte diz o que isso significa, com os itens nomeados — a v44 começava
+   pelos itens e ficou incompreensível; o aviso de não-diagnóstico aparece
+   uma só vez por mensagem (em devol/B1, devolEvolucao/B2 e
+   devolConsolidada/B3), nunca repetido em cada escala. */
 const DEVOL_AVISO='Este resultado é um retrato do momento, não um diagnóstico: ele serve para orientar a nossa conversa e o cuidado que faz sentido para você.';
 /* Itens mais marcados, em linguagem de paciente: "você marcou '...' (quase todos os dias)". */
 function devolItens(id,a,n){
@@ -457,12 +694,15 @@ function devolPassos(passo1,passo2,passo3){
    Cada parágrafo da devolutiva cita pelo menos um dado real da aplicação
    (texto de item, escore, data, mudança entre aplicações ou combinação de
    traços). O aviso "não é um diagnóstico" (DEVOL_AVISO) NÃO aparece mais
-   dentro do corpo de cada escala: ele é acrescentado uma só vez por
+   dentro do corpo de cada escala genérica: ele é acrescentado uma só vez por
    mensagem, em devol() (B1), devolEvolucao() (B2) e devolConsolidada()
-   (B3, na forma "Lembre-se: ..."). O escore é a segunda frase da abertura,
-   nunca a primeira. Profundidade aqui é composição: tudo o que segue usa
-   dados que o código já calcula (rqItens, itensMudaram, SER, rqFaixa,
-   rqTec, BF_COMB). */
+   (B3, na forma "Lembre-se: ..."). Nas três escalas com função própria
+   (PHQ-9, GAD-7, DASS-21), o aviso fica no 2º parágrafo (o do significado),
+   como na v43 — e o wrapper só o acrescenta quando o corpo ainda não o
+   trouxe. v45: a abertura volta a ancorar no escore + faixa (ordem da v43);
+   "o escore é a segunda frase, nunca a primeira" (v44) foi rejeitada na
+   prática. Profundidade aqui é composição: tudo o que segue usa dados que o
+   código já calcula (rqItens, itensMudaram, SER, rqFaixa, rqTec, BF_COMB). */
 /* Período de recordação da escala, tirado do próprio preâmbulo (SC[id].pre)
    — só para as três com função própria; nas genéricas, sem frase de tempo. */
 const DEVOL_PERIODO={phq9:'Nas últimas duas semanas, ',gad7:'Nas últimas duas semanas, ',dass21:'Na última semana, '};
@@ -629,20 +869,94 @@ function devolPassosLZ(id,a){
   if(p2===p1)p2=it1?('Observe e anote quando “'+rqMin(it1.texto)+'” aparece no seu dia a dia e o que estava acontecendo na hora.'):('Observe e anote durante a semana, no tema deste questionário ('+SC[id].n+'), o que ajudou e o que ficou difícil.');
   return devolPassos(p1,p2,'Traga essas anotações para a nossa próxima sessão, para conversarmos sobre o que ajudou e o que ficou difícil.');
 }
+/* ===== v45 — Critério de mudança confiável (pesquisa 2026-12-10, §2.5).
+   SÓ para PHQ-9 e GAD-7, sempre com a fonte citada. NHS Talking Therapies:
+   mudança confiável de 6 pontos (PHQ-9) e 4 pontos (GAD-7). MCID de 5
+   pontos no PHQ-9 (Löwe et al., 2004). A pesquisa NÃO encontrou critério
+   para as outras escalas — estes números NÃO se aplicam a elas. */
+function rqCritMudanca(id,delta){
+  const pts=delta===1?'1 ponto':delta+' pontos';
+  if(id==='phq9')return delta>=6?'uma mudança de '+pts+', acima do índice de mudança confiável de 6 pontos (NHS Talking Therapies) e da diferença mínima clinicamente importante de 5 pontos (Löwe et al., 2004)':'uma mudança de '+pts+', abaixo do índice de mudança confiável de 6 pontos (NHS Talking Therapies)';
+  if(id==='gad7')return delta>=4?'uma mudança de '+pts+', acima do índice de mudança confiável de 4 pontos (NHS Talking Therapies)':'uma mudança de '+pts+', abaixo do índice de mudança confiável de 4 pontos (NHS Talking Therapies)';
+  return null;
+}
+/* v45 — parágrafo do significado (B1, 2º parágrafo): o que o escore quer
+   dizer, com os domínios nomeados e os itens mais altos citados — e o aviso
+   de não-diagnóstico no fim dele, como na v43 (só quando comAviso). Sem
+   itens altos, usa a frase genérica da escala (fallback). */
+function devolSignificado(id,a,per,fallback,bem,comAviso){
+  const tops=rqItens(id,a).slice(0,3);
+  const aviso=comAviso?' '+DEVOL_AVISO:'';
+  if(!tops.length)return fallback+aviso;
+  const doms=RQ_DOM[id];
+  let domTxt='';
+  if(doms){
+    const nomes=[];
+    doms.forEach(d=>{if(tops.some(x=>d[1].indexOf(x.k)>=0))nomes.push(d[0])});
+    const art=n=>n.indexOf(' ')>=0?'o '+rqMin(n):rqMin(n);
+    if(nomes.length===1)domTxt=art(nomes[0]);
+    else if(nomes.length>1)domTxt=art(nomes[0])+', com '+nomes.slice(1).map(n=>rqMin(n)).join(' e ')+' junto';
+  }
+  const porFreq={};tops.forEach(x=>{(porFreq[x.freq]=porFreq[x.freq]||[]).push(x)});
+  const grupos=Object.keys(porFreq).map(f=>porFreq[f].map(x=>'“'+rqMin(x.texto)+'”').join(' e ')+' ('+rqMin(f)+')');
+  const itensTxt=grupos.join(' e ');
+  const meio=bem?('o que está mais presente é '+(domTxt?domTxt+' — ':'')+itensTxt):('o que mais pesou foi '+(domTxt?domTxt+' — ':'')+itensTxt);
+  const perTxt=per?per.charAt(0).toLowerCase()+per.slice(1):'';
+  return'Isso quer dizer que, '+perTxt+meio+'.'+aviso;
+}
+/* v45 — parágrafo próprio da mudança entre aplicações (B1): direção + Δ em
+   pontos + critério nomeado (só PHQ-9/GAD-7) + o que muda no dia a dia.
+   Estável ou mista também ganha frase curta — o total parado também é dado. */
+function devolMudancaTexto(id,a,R){
+  const mud=devolMudanca(id,R);
+  if(!mud)return'';
+  const a0=decR(id,R[0].r),aL=decR(id,R[R.length-1].r);
+  const S0=SER(id,a0),SL=SER(id,aL);
+  if(!S0||!SL)return'';
+  const dias=mud.dias,d0=mud.d0;
+  const ha=dias>0?' (há '+dias+(dias===1?' dia':' dias')+')':'';
+  const bem=BEM_ALTO.indexOf(id)>=0||ALTO.indexOf(id)>=0;
+  let s='';
+  if(S0.length===1){
+    const v0=S0[0][1],vL=SL[0][1],dl=vL-v0;
+    const f0=rqFaixa(id,a0),fL=rqFaixa(id,aL);
+    if(mud.dir==='estavel')s='Desde '+d0+ha+', a sua pontuação se manteve em '+fm(vL)+'.';
+    else{
+      s='Desde '+d0+ha+', a sua pontuação '+(mud.dir==='subiu'?'subiu':'caiu')+' de '+fm(v0)+' para '+fm(vL);
+      if(f0.faixa&&fL.faixa&&f0.faixa!==fL.faixa)s+=' (de '+f0.faixa+' para '+fL.faixa+')';
+      s+='.';
+      const crit=rqCritMudanca(id,Math.abs(dl));
+      if(crit)s+=' '+rqCap(crit)+'.';
+    }
+  }else{
+    s=rqCap(mud.cl.replace(/^e, /,'').replace(/^e /,''))+'.';
+  }
+  const dia=devolDiaADia(id,a,mud,bem);
+  if(dia)s+=' '+dia;
+  return s;
+}
+/* v45 — primeiro passo específico da devolutiva de uma escala (o passo 1 de
+   "Próximos passos para você"), para os fechos priorizados de B2 e B3. */
+function devolPrimeiroPasso(corpo){
+  if(!corpo)return null;
+  const m=corpo.match(/Próximos passos para você:\n1\. ([^\n]+)/);
+  return m?m[1].trim():null;
+}
 function devolPHQ9(a,R){
   const t=sum(a),i=ix_(t,[4,9,14,19,27]),nm=['mínima','leve','moderada','moderadamente grave','grave'][i];
-  const mud=devolMudanca('phq9',R);
-  let abertura=devolAberturaItens('phq9',a);
-  /* O item 9 é o alerta de risco: quando endossado, entra na abertura com
-     a frequência real, mesmo que não esteja entre os 3 itens mais altos. */
-  if(a[8]>0&&abertura.indexOf('se ferir')<0){
-    const fr=rqRotulo('phq9',8,a[8]);
-    abertura+=(abertura?' ':'')+'Você também marcou “'+rqMin(SC.phq9.i[8])+'” ('+rqMin(fr||String(a[8]))+').';
-  }
-  const escore='A sua pontuação foi '+t+' de 27, na faixa '+nm+(mud?', '+mud.cl:'');
-  const dia=devolDiaADia('phq9',a,mud,false);
-  const linhas=[devolJuntarAbertura(abertura,escore,dia)];
-  if(!abertura)linhas.push('Nesta aplicação do PHQ-9, nenhum sintoma foi marcado com frequência alta.');
+  /* v45 (R4): ordem da v43 — (1) escore + faixa; (2) o significado, com os
+     itens nomeados; (3) os pontos mais marcados, como parágrafo próprio;
+     (4) a mudança, em parágrafo próprio; (5) passos específicos. O item 9
+     não entra mais na abertura ("Você também marcou" duas vezes) — só no
+     seu parágrafo próprio, com o CVV. */
+  const linhas=[];
+  linhas.push('No questionário sobre humor (PHQ-9), a sua pontuação foi '+t+' de 27, na faixa '+nm+'.');
+  linhas.push(devolSignificado('phq9',a,'Nas últimas duas semanas, ','Isso quer dizer que, nas últimas duas semanas, os sintomas de tristeza e cansaço apareceram '+(t<=4?'pouco':t<=9?'em nível leve':t<=14?'com frequência moderada':t<=19?'com bastante frequência':'com muita frequência')+'.',false,true));
+  const itens=devolItens('phq9',a,3);
+  if(itens)linhas.push(itens);
+  else linhas.push('Você não marcou nenhum sintoma com frequência alta nesta aplicação.');
+  const mudTxt=devolMudancaTexto('phq9',a,R);
+  if(mudTxt)linhas.push(mudTxt);
   if(a[8]>0)linhas.push('Você indicou pensamentos sobre se ferir ou sobre morrer. Obrigado por ter contado: isso mostra coragem. Você merece apoio. Fale comigo sobre isso e, se a angústia ficar forte, ligue para o CVV (188) ou para o SAMU (192).');
   linhas.push(devolPassos(
     'Escolha uma atividade pequena que já lhe deu prazer ou sensação de realização e marque um dia e uma hora para fazê-la nesta semana, mesmo sem vontade — a vontade costuma vir depois da ação.',
@@ -653,12 +967,16 @@ function devolPHQ9(a,R){
 }
 function devolGAD7(a,R){
   const t=sum(a),nm=['mínima','leve','moderada','grave'][ix_(t,[4,9,14,21])];
-  const mud=devolMudanca('gad7',R);
-  const abertura=devolAberturaItens('gad7',a);
-  const escore='A sua pontuação foi '+t+' de 21, na faixa '+nm+(mud?', '+mud.cl:'');
-  const dia=devolDiaADia('gad7',a,mud,false);
-  const linhas=[devolJuntarAbertura(abertura,escore,dia)];
-  if(!abertura)linhas.push('Nesta aplicação do GAD-7, nenhum sintoma de ansiedade foi marcado com frequência alta.');
+  /* v45 (R4): mesma ordem da v43 — âncora primeiro, significado com os
+     itens, pontos mais marcados, mudança em parágrafo próprio, passos. */
+  const linhas=[];
+  linhas.push('No questionário sobre ansiedade (GAD-7), a sua pontuação foi '+t+' de 21, na faixa '+nm+'.');
+  linhas.push(devolSignificado('gad7',a,'Nas últimas duas semanas, ','Isso quer dizer que, nas últimas duas semanas, preocupação, tensão e nervosismo incomodaram você '+(t<=4?'pouco':t<=9?'em nível leve':t<=14?'com frequência moderada':'com bastante frequência')+'.',false,true));
+  const itens=devolItens('gad7',a,3);
+  if(itens)linhas.push(itens);
+  else linhas.push('Você não marcou nenhum sintoma de ansiedade com frequência alta nesta aplicação.');
+  const mudTxt=devolMudancaTexto('gad7',a,R);
+  if(mudTxt)linhas.push(mudTxt);
   linhas.push(devolPassos(
     'Quando a ansiedade apertar, respire devagar pela barriga: inspire pelo nariz contando até 4 e solte pela boca contando até 6, de 5 a 10 vezes.',
     'Anote a preocupação do dia em uma frase e pergunte a si mesmo: o que de fato pode acontecer, e o que eu faria se acontecesse?',
@@ -670,13 +988,15 @@ function devolDASS21(a,R){
   const N=['normal','leve','moderada','severa','extremamente severa'],S={Depressão:[[3,5,10,13,16,17,21],[9,13,20,27]],Ansiedade:[[2,4,7,9,15,19,20],[7,9,14,19]],Estresse:[[1,6,8,11,12,14,18],[14,18,25,33]]},r={};
   for(const k in S){const v=2*sum(S[k][0].map(q=>a[q-1])),i=S[k][1].findIndex(x=>v<=x);r[k]={v,n:N[i<0?4:i],i:i<0?4:i}}
   const nE=['normal','leve','moderado','severo','extremamente severo'][r.Estresse.i];
-  const mud=devolMudanca('dass21',R);
-  const abertura=devolAberturaItens('dass21',a);
-  const escore='Os seus resultados foram: depressão '+r.Depressão.n+' ('+r.Depressão.v+' de 42), ansiedade '+r.Ansiedade.n+' ('+r.Ansiedade.v+' de 42) e estresse '+nE+' ('+r.Estresse.v+' de 42)'+(mud?', '+mud.cl:'');
-  const dia=devolDiaADia('dass21',a,mud,false);
-  const linhas=[devolJuntarAbertura(abertura,escore,dia)];
-  linhas.push('Essas três experiências costumam andar juntas e se influenciam.');
-  if(!abertura)linhas.push('Nesta aplicação da DASS-21, nenhum sintoma foi marcado com frequência alta.');
+  /* v45 (R4): âncora primeiro, com as três faixas — como na v43. */
+  const linhas=[];
+  linhas.push('No questionário sobre depressão, ansiedade e estresse (DASS-21), os seus resultados foram: depressão '+r.Depressão.n+' ('+r.Depressão.v+' de 42), ansiedade '+r.Ansiedade.n+' ('+r.Ansiedade.v+' de 42) e estresse '+nE+' ('+r.Estresse.v+' de 42).');
+  linhas.push(devolSignificado('dass21',a,'Na última semana, ','Essas três experiências costumam andar juntas e se influenciam.',false,true));
+  const itens=devolItens('dass21',a,3);
+  if(itens)linhas.push(itens);
+  else linhas.push('Você não marcou nenhum sintoma com frequência alta nesta aplicação.');
+  const mudTxt=devolMudancaTexto('dass21',a,R);
+  if(mudTxt)linhas.push(mudTxt);
   if(a[20]>=2)linhas.push('Você indicou que sentiu que a vida não tinha sentido. Obrigado por ter contado: isso mostra coragem. Fale comigo sobre isso e, se a angústia ficar forte, ligue para o CVV (188) ou para o SAMU (192).');
   const maior=Object.keys(r).sort((x,y)=>r[y].i-r[x].i)[0];
   linhas.push(devolPassos(
@@ -794,19 +1114,27 @@ function devolGenerica(id,a,c,lz,R){
     if(perfilTxt)linhas.push(perfilTxt);
     else linhas.push('Na '+nome+', nenhum traço apareceu muito acima ou muito abaixo dos outros nesta aplicação.');
   }else{
-    const abertura=devolAberturaItens(id,a,bem);
-    const escore=devolEscoreFrase(id,a,f,ser,mud);
-    const dia=devolDiaADia(id,a,mud,bem);
-    const p1=devolJuntarAbertura(abertura,escore,dia);
-    if(p1.trim()!=='.')linhas.push(p1);
-    /* Sem itens altos: dizer explicitamente, com o nome da escala — a frase
-       antiga, sem o nome, era idêntica em todas as escalas. Só faz sentido
-       quando a escala tem rótulos de frequência (ORS/SRS usam números). */
-    if(!abertura){
+    /* v45 (R4): âncora primeiro (escore + faixa), como na v43 — o escore
+       não é mais a segunda frase depois dos itens. Depois: o significado
+       com os itens nomeados, os pontos mais marcados como parágrafo próprio
+       e a mudança em parágrafo próprio. */
+    const esc=devolEscoreFrase(id,a,f,ser,null);
+    if(esc)linhas.push('Na escala '+S.n+', '+esc.charAt(0).toLowerCase()+esc.slice(1)+'.');
+    const tops=rqItens(id,a);
+    if(tops.length){
+      linhas.push(devolSignificado(id,a,'','',bem,false));
+      const itens=devolItens(id,a,3);
+      if(itens)linhas.push(itens);
+    }else{
+      /* Sem itens altos: dizer explicitamente, com o nome da escala — a frase
+         antiga, sem o nome, era idêntica em todas as escalas. Só faz sentido
+         quando a escala tem rótulos de frequência (ORS/SRS usam números). */
       let rot=false;
       try{for(let k=0;k<(SC[id].i||[]).length&&!rot;k++){for(const vv of[1,2,3]){const rr=rqRotulo(id,k,vv);if(rr!==null&&!/^\d+$/.test(rr)){rot=true;break}}}}catch(e){}
       if(rot)linhas.push('Nesta aplicação de '+nome+', nenhum item foi marcado com frequência alta.');
     }
+    const mudTxt=devolMudancaTexto(id,a,R);
+    if(mudTxt)linhas.push(mudTxt);
   }
   /* O ED_ ("retrato do momento...") e o parágrafo "Em linguagem simples:"
      (anexado pelo wrapper de laudo() a TODAS as escalas, com a faixa) são
@@ -833,9 +1161,11 @@ function devolEscala(r){
   return devolGenerica(r.s,a,c,lz,R);
 }
 function devol(i){const r=LS.g('rp-reg',[])[i];if(!r)return '';const corpo=devolEscala(r);if(!corpo)return '';
-/* v44: o aviso de não-diagnóstico aparece uma só vez por mensagem, aqui —
-   o corpo de cada escala não o traz mais. */
-return `Olá, ${r.n}! Segue a devolutiva da sua aplicação da escala ${SC[r.s].n} (${SC[r.s].t}), de ${new Date(r.d).toLocaleDateString('pt-BR')}:\n\n${corpo}\n\n${DEVOL_AVISO}\n\nQualquer dúvida, me chama aqui no WhatsApp. Até a nossa próxima sessão!`;
+/* v45: o aviso de não-diagnóstico aparece uma só vez por mensagem. Nas
+   escalas com função própria ele já está no 2º parágrafo do corpo (ordem da
+   v43); nas genéricas, entra aqui, no fim. */
+const temAviso=corpo.indexOf(DEVOL_AVISO)>=0;
+return `Olá, ${r.n}! Segue a devolutiva da sua aplicação da escala ${SC[r.s].n} (${SC[r.s].t}), de ${new Date(r.d).toLocaleDateString('pt-BR')}:\n\n${corpo}`+(temAviso?'':'\n\n'+DEVOL_AVISO)+`\n\nQualquer dúvida, me chama aqui no WhatsApp. Até a nossa próxima sessão!`;
 }
 /* B3 — Devolutiva consolidada por paciente: uma só mensagem com o resumo de
    cada escala do paciente (última aplicação de cada uma) + próximos passos. */
@@ -852,11 +1182,21 @@ function devolConsolidada(i){
   }).filter(Boolean);
   if(!partes.length)return'';
   const corpo=partes.join('\n\n');
-  /* v44: os próximos passos de cada escala já estão no fim da seção de cada
-     uma (específicos, de devolPassosLZ) — o bloco fixo "Próximos passos
-     gerais" não se repete mais aqui. O aviso de não-diagnóstico aparece
-     uma só vez, no "Lembre-se" abaixo. */
-  const fecho='Os próximos passos de cada escala estão no fim da seção de cada uma, acima.';
+  /* v45 (R5): o fecho de ação volta — curto e priorizado, com o primeiro
+     passo específico da escala que mais pesa (o passo 1 da devolutiva dela),
+     em vez da meta-instrução da v44 ("os próximos passos estão no fim da
+     seção de cada uma, acima"). O aviso de não-diagnóstico aparece uma só
+     vez, no "Lembre-se" abaixo. */
+  let fecho='O passo mais importante desta semana é começar pelo que pesou mais nas suas respostas.';
+  try{
+    const T=tendencias(G),al=rqAlertas(T);
+    const peso=t=>{const aL=decR(t.id,t.R[t.R.length-1].r),f=rqFaixa(t.id,aL);let sev=0.3;if(f.faixa&&f.idx!==null&&f.n>1)sev=f.melhor?1-f.idx/(f.n-1):f.idx/(f.n-1);else if(f.faixa)sev=0.5;if(al.atuais.some(x=>x.id===t.id))sev+=0.6;return sev};
+    const dom=T.slice().sort((a,b)=>peso(b)-peso(a))[0];
+    const parte=partes.find(x=>x.indexOf('— '+nomeC(dom.id)+' (')===0);
+    const corpoDom=parte?parte.split('\n').slice(1).join('\n'):null;
+    const passo=devolPrimeiroPasso(corpoDom);
+    if(passo)fecho='O passo mais importante desta semana é o da escala que mais pesa ('+nomeC(dom.id)+'): '+passo;
+  }catch(e){}
   return `Olá, ${p.n}! Segue a devolutiva consolidada das suas escalas (${ids.length} ${ids.length===1?'instrumento':'instrumentos'}):\n\n${corpo}\n\n${fecho}\n\nLembre-se: estes resultados são um retrato do momento, não um diagnóstico. Qualquer dúvida, me chama aqui no WhatsApp. Até a nossa próxima sessão!`;
 }
 function del(b){if(!b.dataset.c){b.dataset.c=1;b.textContent='Toque de novo para confirmar a exclusão';b.setAttribute('aria-label','Toque de novo para confirmar a exclusão');say('Toque de novo para confirmar a exclusão');return}
@@ -976,7 +1316,7 @@ if(id==='audit')return[['Escore total',t,40]];
 if(id==='who5')return[['Escore total',t*4,100]];
 const M={phq9:27,gad7:21,gses:40,pcl5:80,iesr:88,ocir:72,isi:28,apgar:10,bsmas:30,swls:35,katz:6,lawton:8,csi4:21,ors:40,srs:40};return M[id]?[['Escore total',t,M[id]]]:null}
 function dlg(){let d=$('#dg2');if(!d){d=document.createElement('dialog');d.id='dg2';d.setAttribute('aria-labelledby','d2t');document.body.appendChild(d);const p=document.createElement('div');p.id='prt';document.body.appendChild(p);d.addEventListener('close',()=>{if(opener2)opener2.focus();say('Diálogo fechado.')})}return d}
-function grupo(i){const L=LS.g('rp-reg',[]),r=L[i];return r?L.filter(x=>x.n===r.n&&x.w===r.w&&!ehLegado(x)).sort((a,b)=>a.d<b.d?-1:1):[]}
+function grupo(i){const L=LS.g('rp-reg',[]),r=L[i];return r?L.filter(x=>chavePac(x.n,x.w)===chavePac(r.n,r.w)&&!ehLegado(x)).sort((a,b)=>a.d<b.d?-1:1):[]}
 function chart(R,S,names,mx){const W=300,H=140,X=i=>R.length>1?20+i*(W-30)/(R.length-1):W/2,Y=v=>H-15-(v/mx)*(H-30);
 return `<svg viewBox='0 0 ${W} ${H}' width='100%' aria-hidden='true' focusable='false'><line x1='20' y1='${H-15}' x2='${W-5}' y2='${H-15}' stroke='currentColor' opacity='.5'/><line x1='20' y1='10' x2='20' y2='${H-15}' stroke='currentColor' opacity='.5'/>`+names.map((n,j)=>`<polyline fill='none' stroke='${['var(--pri)','currentColor','#b45309'][j%3]}' stroke-width='2.5' ${j?"stroke-dasharray='6 4'":''} points='${S.map((s,k)=>X(k).toFixed(1)+','+Y(s[j][1]).toFixed(1)).join(' ')}'/>`).join('')+`</svg><p><small>Gráfico apenas ilustrativo: os valores estão na tabela abaixo.</small></p>`}
 /* ===== ANÁLISE QUALITATIVA E HIPÓTESES LOCAIS ===== */
@@ -1297,29 +1637,109 @@ function rqLeituraFrag(t,ev){
   }
   return{nome:nome,plural:/s$/.test(nome),txt:rqClausula(t,ev)};
 }
-/* v44 — Substituição C: a "Leitura geral" deixa de ser a junção de cláusulas
-   com "; " e vira um parágrafo narrativo composto das 4 fontes que o código
-   já calcula: rqClausula (faixas) + rqEvolucao (direção) + rqItens (itens
-   que puxam) + rqAlertas (alerta, que segue abaixo, no bloco existente). */
+/* ===== v45 — Julgamentos (I2/I3/I4): composição total × itens, velocidade
+   da mudança e divergência entre instrumentos. Só composição de dados que o
+   código já calcula (SER, rqFaixa, rqFaixaSerie, itensMudaram, rqAlertas);
+   linguagem condicional ("vale investigar", "pede pergunta"); sem ponto de
+   corte, faixa ou diagnóstico novo. O critério de mudança confiável vem de
+   rqCritMudanca() — só PHQ-9/GAD-7, com a fonte citada. */
+function rqItensDelta(id,R){
+  if(!SC[id]||!R||R.length<2)return null;
+  const a0=decR(id,R[0].r),aL=decR(id,R[R.length-1].r),it=SC[id].i||[];
+  if(!it.length||!a0||!aL||a0.length!==aL.length)return null;
+  const f=rqFaixa(id,aL),melhor=f.melhor===true;
+  const deltas=a0.map((v,k)=>({k:k,d:aL[k]-v})).filter(x=>x.d!==0&&it[x.k]).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+  const bom=x=>melhor?x.d>0:x.d<0;
+  return{a0:a0,aL:aL,deltas:deltas,melhoram:deltas.filter(bom),pioram:deltas.filter(x=>!bom(x)),est:a0.filter((v,k)=>aL[k]===v).length};
+}
+/* I2 — o total quase não muda, mas os itens mudam muito (e nos dois
+   sentidos): dizer explicitamente, com os dois movimentos nomeados. */
+function rqJulgComposicao(t,ev){
+  if(!t||t.series.length!==1||t.R.length<2)return null;
+  const id=t.id,aL=decR(id,t.R[t.R.length-1].r),S=SER(id,aL),S0=SER(id,decR(id,t.R[0].r));
+  if(!S||!S0||S.length!==1)return null;
+  const v0=S0[0][1],vL=S[0][1];
+  if(Math.abs(vL-v0)>1)return null;
+  const dd=rqItensDelta(id,t.R);
+  if(!dd||dd.melhoram.length<1||dd.pioram.length<1||dd.deltas.length<2)return null;
+  const dias=rqDias(t.R[0],t.R[t.R.length-1]);
+  const rot=(k,v)=>{const r=rqRotulo(id,k,v);return r===null||/^\d+$/.test(r)?String(v):'“'+r+'”'};
+  const fmt=x=>'“'+rqMin(SC[id].i[x.k])+'” passou de '+rot(x.k,dd.a0[x.k])+' para '+rot(x.k,dd.aL[x.k]);
+  const troca=dd.melhoram.slice(0,2).map(fmt).join(' e ')+', enquanto '+dd.pioram.slice(0,1).map(fmt).join(' e ');
+  return'O total quase não mudou ('+fm(v0)+' para '+fm(vL)+' em '+dias+(dias===1?' dia':' dias')+'), mas por dentro houve troca: '+troca+' — vale perguntar o que mudou na rotina nesse intervalo.';
+}
+/* I3 — mudança grande em poucos dias vira frase de senso, com os dois
+   números, a direção e a pergunta da entrevista. */
+function rqJulgVelocidade(t,ev){
+  if(!t||t.series.length!==1||t.R.length<2)return null;
+  const id=t.id,aL=decR(id,t.R[t.R.length-1].r),a0=decR(id,t.R[0].r);
+  const S=SER(id,aL),S0=SER(id,a0);
+  if(!S||!S0||S.length!==1)return null;
+  const v0=S0[0][1],vL=S[0][1],dl=vL-v0,dias=rqDias(t.R[0],t.R[t.R.length-1]);
+  if(Math.abs(dl)<5||dias>14||dias<0)return null;
+  const dir=ev.dir;
+  if(dir!=='piora'&&dir!=='melhora')return null;
+  const f0=rqFaixa(id,a0),fL=rqFaixa(id,aL);
+  const de=f0.faixa?('de '+f0.faixa+' ('+fm(v0)+', em '+dt(t.R[0])+')'):('de '+fm(v0)+' (em '+dt(t.R[0])+')');
+  const para=fL.faixa?('para '+fL.faixa+' ('+fm(vL)+', em '+dt(t.R[t.R.length-1])+')'):('para '+fm(vL)+' (em '+dt(t.R[t.R.length-1])+')');
+  let s='A mudança foi rápida: '+Math.abs(dl)+' pontos em '+dias+(dias===1?' dia':' dias')+', '+de+' '+para+' — uma '+(dir==='piora'?'piora':'melhora')+' dessa velocidade pede a primeira pergunta da entrevista: o que aconteceu nesse intervalo?';
+  const crit=rqCritMudanca(id,Math.abs(dl));
+  if(crit)s+=' '+rqCap(crit)+'.';
+  return s;
+}
+/* I4 — dois instrumentos discordam (sofrimento no máximo + bem-estar bom):
+   nomear a divergência no §1, em vez de deixar só para o §7. */
+function rqJulgDivergencia(Tord,evs){
+  let sof=null,bem=null;
+  Tord.forEach(t=>{
+    const aL=decR(t.id,t.R[t.R.length-1].r),S=SER(t.id,aL);
+    if(!S||!S.length)return;
+    if(BEM_ALTO.indexOf(t.id)>=0){
+      const f=rqFaixa(t.id,aL);
+      if(f.faixa&&f.idx!==null&&f.n>1&&f.idx/(f.n-1)>=0.5)bem={t:t,f:f,S:S};
+    }else{
+      let max=false;
+      t.series.forEach(s=>{const fs=rqFaixaSerie(t.id,s.nome,s.l);if(fs&&fs.idx===fs.n-1)max=true});
+      if(!max){const f=rqFaixa(t.id,aL);if(f.faixa&&f.idx!==null&&f.n>1&&f.idx===f.n-1)max=true}
+      if(max)sof={t:t,S:S};
+    }
+  });
+  if(!sof||!bem)return null;
+  const sofTxt=sof.S.length>1?sof.S.map(y=>y[0].toLowerCase()+' '+fm(y[1])+' de '+y[2]).join(', '):(sof.t.nome+' '+fm(sof.S[0][1])+' de '+sof.S[0][2]);
+  const bemTxt=bem.t.nome+' '+fm(bem.S[0][1])+' de '+bem.S[0][2];
+  return'E há uma divergência que pede pergunta: sofrimento no máximo ('+sofTxt+') e '+(bem.f.faixa||'bem-estar bom')+' ('+bemTxt+') ao mesmo tempo. Vale investigar na entrevista se o paciente separa bem-estar e sofrimento, ou se um dos dois instrumentos não captou o momento.';
+}
+/* v45 — a "Leitura geral" volta a ser a junção de cláusulas da v43
+   (rqClausula: padrão dominante + faixa + direção), curta, com o alerta no
+   mesmo parágrafo — e os julgamentos (I2/I3/I4) entram como parágrafos
+   próprios curtos, depois dela. Sem os 3 textos de item no §1 (I6): os
+   itens completos ficam no §2, em "O que mais pesa". Retorna os parágrafos
+   unidos por linha em branco; quem chama separa em <p> próprios. */
 function rqLeituraGeral(Tord,evs,al){
   if(!Tord.length)return'';
-  const dom=Tord[0],fd=rqLeituraFrag(dom,evs[dom.id]);
-  const bemDom=BEM_ALTO.indexOf(dom.id)>=0||ALTO.indexOf(dom.id)>=0;
-  const topsDom=rqItens(dom.id,decR(dom.id,dom.R[dom.R.length-1].r)).slice(0,3);
-  let puxado='';
-  if(topsDom.length){
-    const junta=l=>l.length===1?l[0]:l.slice(0,-1).join(', ')+' e '+l[l.length-1];
-    const fs=new Set(topsDom.map(x=>x.freq));
-    if(bemDom)puxado=', com '+junta(topsDom.map(x=>'“'+rqMin(x.texto)+'”'))+' mais presentes';
-    else if(fs.size===1)puxado=', puxado por '+junta(topsDom.map(x=>'“'+rqMin(x.texto)+'”'))+', marcados em '+rqMin(topsDom[0].freq);
-    else puxado=', puxado por '+junta(topsDom.map(x=>'“'+rqMin(x.texto)+'” ('+rqMin(x.freq)+')'));
+  const clausulas=Tord.map(t=>rqClausula(t,evs[t.id]));
+  const paras=['Os dados mostram '+clausulas.join('; ')+'.'];
+  const pioraTs=Tord.filter(t=>evs[t.id].dir==='piora'),melhoraTs=Tord.filter(t=>evs[t.id].dir==='melhora');
+  if(pioraTs.length&&melhoraTs.length){
+    const pn=rqNomes(pioraTs,'piora','pioram'),mn=rqNomes(melhoraTs,'melhora','melhoram');
+    if(pioraTs.length===1&&melhoraTs.length===1&&pioraTs[0].R.length>1){
+      const dias=rqDias(pioraTs[0].R[0],pioraTs[0].R[pioraTs[0].R.length-1]);
+      paras.push(pn+' de forma importante em '+dias+(dias===1?' dia':' dias')+', enquanto '+mn+' no mesmo período — os dois instrumentos medem coisas diferentes, e os dois resultados podem ser verdadeiros ao mesmo tempo.');
+    }else paras.push('Os sentidos são diferentes: '+pn+', enquanto '+mn+'. Os instrumentos medem dimensões diferentes, e os dois resultados podem ser verdadeiros ao mesmo tempo.');
   }
-  let lg=bemDom?('O quadro atual tem como ponto de apoio '+fd.txt+puxado+'.'):('O quadro atual é dominado por '+fd.txt+puxado+'.');
-  Tord.slice(1).forEach(t=>{
-    const f2=rqLeituraFrag(t,evs[t.id]);
-    lg+=' '+rqCap(f2.txt)+' '+(f2.plural?'acompanham':'acompanha')+'.';
-  });
-  return lg;
+  if(al.atuais.length){
+    const a0=al.atuais[0],curto=rqAlertaCurto(a0.txt);
+    if(curto)paras[0]+=' O ponto que mais exige atenção imediata é o '+curto+(a0.novo?', que passou a ser endossado na última aplicação':'')+'.';
+    else paras[0]+=' O ponto que mais exige atenção imediata é o alerta de '+a0.escala+(a0.novo?', registrado pela primeira vez na última aplicação':' (presente também em aplicações anteriores)')+'.';
+  }
+  const dom=Tord[0];
+  const j2=rqJulgComposicao(dom,evs[dom.id]);
+  if(j2)paras.push(j2);
+  const j3=rqJulgVelocidade(dom,evs[dom.id]);
+  if(j3)paras.push(j3);
+  const j4=rqJulgDivergencia(Tord,evs);
+  if(j4)paras.push(j4);
+  return paras.join('\n\n');
 }
 function relatorioQuali(G){
   if(!G||!G.length)return{html:'',texto:''};
@@ -1344,20 +1764,12 @@ function relatorioQuali(G){
   let n=0;
   n++;
   const pioraTs=Tord.filter(t=>evs[t.id].dir==='piora'),melhoraTs=Tord.filter(t=>evs[t.id].dir==='melhora');
-  let lg=rqLeituraGeral(Tord,evs,al);
-  if(pioraTs.length&&melhoraTs.length){
-    const pn=rqNomes(pioraTs,'piora','pioram'),mn=rqNomes(melhoraTs,'melhora','melhoram');
-    if(pioraTs.length===1&&melhoraTs.length===1&&pioraTs[0].R.length>1){
-      const dias=rqDias(pioraTs[0].R[0],pioraTs[0].R[pioraTs[0].R.length-1]);
-      lg+=' '+pn+' de forma importante em '+dias+(dias===1?' dia':' dias')+', enquanto '+mn+' no mesmo período — os dois instrumentos medem coisas diferentes, e os dois resultados podem ser verdadeiros ao mesmo tempo.';
-    }else lg+=' Os sentidos são diferentes: '+pn+', enquanto '+mn+'. Os instrumentos medem dimensões diferentes, e os dois resultados podem ser verdadeiros ao mesmo tempo.';
-  }
-  if(al.atuais.length){
-    const a0=al.atuais[0],curto=rqAlertaCurto(a0.txt);
-    if(curto)lg+=' O ponto que mais exige atenção imediata é o '+curto+(a0.novo?', que passou a ser endossado na última aplicação':'')+'.';
-    else lg+=' O ponto que mais exige atenção imediata é o alerta de '+a0.escala+(a0.novo?', registrado pela primeira vez na última aplicação':' (presente também em aplicações anteriores)')+'.';
-  }
-  H.push('<h4>'+n+'. Leitura geral</h4><p>'+esc(lg)+'</p>');X.push('',n+'. Leitura geral',lg);
+  /* v45: a "Leitura geral" volta curta (cláusulas da v43) e os julgamentos
+     entram como parágrafos próprios — rqLeituraGeral() já devolve os
+     parágrafos unidos por linha em branco; aqui cada um vira um <p>. */
+  const lg=rqLeituraGeral(Tord,evs,al);
+  H.push('<h4>'+n+'. Leitura geral</h4>');X.push('',n+'. Leitura geral');
+  lg.split('\n\n').forEach(p=>{H.push('<p>'+esc(p)+'</p>');X.push(p)});
   Tord.forEach(t=>{
     n++;
     const id=t.id,R=t.R,last=R[R.length-1],aL=decR(id,last.r),a0=decR(id,R[0].r);
@@ -1377,10 +1789,9 @@ function relatorioQuali(G){
           const fs=rqFaixaSerie(id,s.nome,v);
           return s.nome+' '+fm(v)+' de '+mx+(fs?' ('+fs.faixa+')':'');
         }).join('; ');
-        const mudC=rqMudancaCurta(id,R);
-        p1+='Na última aplicação ('+dt(last)+'): '+ultTxt;
-        if(mudC)p1+=', e o que mais mudou foi '+mudC;
-        p1+='. '+rqCap(ev.resumo)+'.';
+        /* v45 (R2/R3): a mudança NÃO entra mais na abertura — "Itens que mais
+           mudaram" volta a ser parágrafo próprio, abaixo (como na v43). */
+        p1+='Na última aplicação ('+dt(last)+'): '+ultTxt+'. '+rqCap(ev.resumo)+'.';
       }else if(R.length<2){
         if(lead)p1+=lead+'. ';
         if(vL===null)p1+='Uma única aplicação ('+dt(last)+'): sem escore total calculado para esta escala (perfil de traços/dimensões).';
@@ -1389,24 +1800,34 @@ function relatorioQuali(G){
         p1+=' Sem segunda aplicação, não dá para dizer se está piorando ou melhorando.';
       }else{
         if(lead)p1+=lead+'. ';
-        /* v44: a mudança entra na abertura do parágrafo da escala ("subiu de
-           8 para 17, e o que mais mudou foi..."), em vez de itensMudaram()
-           como parágrafo separado no fim da seção. */
+        /* v45 (R2): abertura curta de novo — faixa + escore + direção, sem
+           os 3 "passou de..." dentro. O detalhe da mudança vive no parágrafo
+           próprio de "Itens que mais mudaram", abaixo (R3). */
         const dirTxt=vL===null?'':(vL>v0?('subiu de '+fm(v0)+' para '+fm(vL)+' desde '+dt(R[0])):vL<v0?('caiu de '+fm(v0)+' para '+fm(vL)+' desde '+dt(R[0])):('se manteve em '+fm(vL)+' desde '+dt(R[0])));
-        const mudC=vL===null?'':rqMudancaCurta(id,R);
+        const j2=rqJulgComposicao(t,ev);
         if(vL===null){p1+='Na última aplicação ('+dt(last)+'): sem escore total calculado para esta escala (perfil de traços/dimensões). ';}
         else if(fL.faixa){
-          p1+='Na última aplicação ('+dt(last)+'), faixa '+faixaDisp(fL)+' ('+fm(vL)+' de '+mxL+'), '+dirTxt;
-          if(mudC)p1+=', e o que mais mudou foi '+mudC;
-          else p1+=', e nenhum item mudou de resposta entre as aplicações';
-          p1+='. ';
+          p1+='Na última aplicação ('+dt(last)+'), faixa '+faixaDisp(fL)+' ('+fm(vL)+' de '+mxL+')';
+          if(j2){
+            /* v45 (I2): o total quase não mudou, mas os itens trocaram — o
+               julgamento fica na abertura (curto) e o detalhe no parágrafo
+               próprio de "Itens que mais mudaram", abaixo. */
+            p1+=' — o total quase não mudou desde '+dt(R[0])+' ('+fm(v0)+' para '+fm(vL)+'), mas por dentro houve troca. ';
+            p1+=rqCap(ev.resumo.replace(/, com estabilidade$/,', com estabilidade no total e mudança na composição'))+'.';
+            /* Δ em pontos + critério nomeado — só PHQ-9/GAD-7, com a fonte
+               (aqui a mudança está abaixo do índice: o total parado também
+               é um resultado a declarar). */
+            const crit2=(id==='phq9'||id==='gad7')?rqCritMudanca(id,Math.abs(vL-v0)):null;
+            if(crit2)p1+=' '+rqCap(crit2)+'.';
+          }else{
+            p1+=', '+dirTxt+' — '+rqCap(ev.resumo)+'.';
+            /* Δ em pontos + critério nomeado — só PHQ-9/GAD-7, com a fonte. */
+            const crit=(id==='phq9'||id==='gad7')&&Math.abs(vL-v0)>=(id==='phq9'?6:4)?rqCritMudanca(id,Math.abs(vL-v0)):null;
+            if(crit)p1+=' '+rqCap(crit)+'.';
+          }
         }else{
-          p1+='Na última aplicação ('+dt(last)+'): escore total '+fm(vL)+' de '+mxL+', '+dirTxt;
-          if(mudC)p1+=', e o que mais mudou foi '+mudC;
-          else p1+=', e nenhum item mudou de resposta entre as aplicações';
-          p1+='. ';
+          p1+='Na última aplicação ('+dt(last)+'): escore total '+fm(vL)+' de '+mxL+', '+dirTxt+' — '+rqCap(ev.resumo)+'.';
         }
-        p1+=rqCap(ev.resumo)+'.';
       }
       if(p1){H.push('<p>'+esc(p1)+'</p>');X.push(p1)}
       const tec=LZ[id]?rqTec(id,aL):{significado:rqCalcSig(id,aL).join(' '),condutas:[]};
@@ -1420,9 +1841,26 @@ function relatorioQuali(G){
         if(itN>=4&&tops.length>=Math.ceil(itN*0.75))p2+=' '+((BEM_ALTO.indexOf(id)>=0||ALTO.indexOf(id)>=0)?'Recursos presentes em quase todos os itens.':'Quadro disseminado: quase todos os sintomas estão presentes com frequência alta.');
       }
       H.push('<p>'+esc(p2)+'</p>');X.push(p2);
+      /* v45 (R3): "Itens que mais mudaram" volta a ser um parágrafo próprio,
+         com a informação completa, como na v43 — encontrável pelo TalkBack,
+         em vez de enterrada no meio da abertura. */
+      if(R.length>=2){const mud=itensMudaram(id,R);if(mud){H.push('<p>'+esc(mud)+'</p>');X.push(mud)}}
       if(tec.condutas.length){
-        H.push('<p>O que sugere para o trabalho:</p><ul>'+tec.condutas.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>');
-        X.push('O que sugere para o trabalho:');tec.condutas.forEach(c=>X.push('- '+c));
+        /* v45 (I5): "O que sugere" priorizado — as condutas do domínio que
+           mais pesa abrem a lista, e a primeira frase diz por onde começar
+           e porquê (o padrão dominante). */
+        let cond=tec.condutas.slice();
+        const tops0=rqItens(id,aL);
+        let topDom=null;
+        if(tops0.length&&RQ_DOM[id]){const d0=RQ_DOM[id].find(d=>d[1].indexOf(tops0[0].k)>=0);if(d0)topDom=d0[0]}
+        if(topDom){const pri=cond.filter(c=>c.indexOf(topDom)===0),rest=cond.filter(c=>c.indexOf(topDom)!==0);if(pri.length)cond=pri.concat(rest)}
+        if(t===Tord[0]){
+          const faixaTxt=fL.faixa?(', na faixa '+fL.faixa):'';
+          const acao='Começar por '+(RQ_NOME[id]||t.nome)+' — é o padrão que mais pesa no quadro atual'+faixaTxt+(topDom?', com '+topDom.charAt(0).toLowerCase()+topDom.slice(1)+' à frente':'')+'.';
+          H.push('<p>'+esc(acao)+'</p>');X.push(acao);
+        }
+        H.push('<p>O que sugere para o trabalho:</p><ul>'+cond.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>');
+        X.push('O que sugere para o trabalho:');cond.forEach(c=>X.push('- '+c));
       }
     }catch(e){
       const fb=t.nome+': não foi possível gerar a leitura desta escala.';
@@ -1613,27 +2051,49 @@ function devolEvolucao(G){
     if(!corpo)return;
     const paras=corpo.split('\n\n'),ev=evs[t.id];
     const evoTxt=R.length>1?('Desde a primeira aplicação ('+dt(R[0])+'), '+ev.resumo+'.'):'Foi uma única aplicação, então ainda não dá para comparar com um momento anterior.';
-    /* v44: os parágrafos da devolutiva por escala entram inteiros — os
+    /* v45: os parágrafos da devolutiva por escala entram inteiros — os
        próximos passos agora são específicos de cada escala (não mais o
        bloco fixo "O que vamos fazer" do fim). A frase de mudança já está
-       na abertura quando a escala tem escore (R.length>1 e SER calculado);
-       nesses casos o evoTxt repetiria a mesma informação e sai. */
+       no parágrafo próprio da mudança dentro do corpo quando a escala tem
+       escore (R.length>1 e SER calculado); nesses casos o evoTxt repetiria
+       a mesma informação e sai. */
     const temMudancaNaAbertura=R.length>1&&!!SER(t.id,decR(t.id,last.r));
     const bloco=paras.slice();
     if(!temMudancaNaAbertura)bloco.push(evoTxt);
     H.push('<h4>'+esc(t.nome)+'</h4>'+bloco.map(x=>'<p>'+esc(x)+'</p>').join(''));
     X.push('',t.nome,bloco.join(' '));
   });
-  H.push('<p>'+esc(DEVOL_AVISO)+'</p></section>');
-  X.push('',DEVOL_AVISO);
+  /* v45 (R6): o fecho único volta — "O que vamos fazer juntos", com os
+     passos específicos de cada escala (o passo 1 de cada uma) + trazer as
+     anotações. Em vez dos passos genéricos da v43 e da ausência de fecho
+     da v44. */
+  const passosFecho=[];
+  T.forEach(t=>{
+    const last=t.R[t.R.length-1];
+    let corpo='';try{corpo=devolEscala(last)||''}catch(e){}
+    const p1=devolPrimeiroPasso(corpo);
+    if(p1&&passosFecho.length<2)passosFecho.push(p1);
+  });
+  passosFecho.push('Trazer as anotações para a nossa próxima sessão, para escolhermos juntos o que trabalhar primeiro.');
+  const fecho='O que vamos fazer juntos: '+passosFecho.map((s,i)=>(i+1)+') '+s).join(' ');
+  H.push('<h4>O que vamos fazer juntos</h4><p>'+esc(fecho)+'</p>');
+  X.push('',fecho);
+  /* O aviso aparece uma só vez por mensagem: já está no 2º parágrafo das
+     escalas com função própria; só entra aqui quando nenhuma escala o
+     trouxe (todas genéricas). */
+  let temAviso=false;
+  T.forEach(t=>{try{if((devolEscala(t.R[t.R.length-1])||'').indexOf(DEVOL_AVISO)>=0)temAviso=true}catch(e){}});
+  if(!temAviso){H.push('<p>'+esc(DEVOL_AVISO)+'</p>');X.push('',DEVOL_AVISO)}
+  H.push('</section>');
   const texto='Olá, '+p.n+'! Segue a devolutiva das suas escalas:\n\n'+X.slice(1).join('\n\n')+'\n\nQualquer dúvida, me chama aqui no WhatsApp. Até a nossa próxima sessão!';
   return{html:H.join(''),texto:texto};
 }
-function evo(i,btn){opener2=btn;const G=grupo(i);if(!G.length)return;const p=G[0],ids=[...new Set(G.map(x=>x.s))],d=dlg();
-let h=`<h2 id='d2t' tabindex='-1'>Evolução: ${esc(p.n)}</h2>`;
-let aq=null;try{aq=relatorioQuali(G)}catch(e){aq=null}if(aq){AQTXT=aq.texto;window.__aqNome=p.n;h+=aq.html}else{AQTXT='';h+=`<section aria-labelledby='aq-t'><h3 id='aq-t'>Relatório qualitativo</h3><p>Não foi possível gerar o relatório automático para este paciente.</p></section>`}
-let dvE=null;try{dvE=devolEvolucao(G)}catch(e){dvE=null}
-if(dvE)h+=dvE.html;
+/* Frente 1 (v45): trecho NUMÉRICO de evo(), extraído sem mudar o conteúdo
+   — tabelas por escala + frases de mudança. Reusado pela aba Evolução da
+   página do paciente; evo() continua chamando-o (histórico antigo). */
+function evoNumerico(G){
+if(!G||!G.length)return'';
+const ids=[...new Set(G.map(x=>x.s))];
 let num=`<section aria-labelledby='dn-t'><h3 id='dn-t'>Dados numéricos (para conferência)</h3><section aria-label='Sumário executivo'><p>${G.length} aplicações de ${ids.length} instrumento(s), de ${dt(G[0])} a ${dt(G[G.length-1])}.</p></section>`;
 ids.forEach(id=>{const R=G.filter(x=>x.s===id),S=R.map(x=>SER(id,decR(id,x.r)));if(!S[0]){num+=`<section aria-labelledby='e-${id}'><h3 id='e-${id}'>${nomeEsc(id)}: ${R.length} aplicaç${R.length>1?'ões':'ão'}</h3><p>Sem escore de evolução calculado para esta escala (perfil de traços/dimensões, sem escore total único).</p></section>`;return;}
 const names=S[0].map(x=>x[0]),alto=ALTO.includes(id)||BEM_ALTO.includes(id);
@@ -1642,8 +2102,16 @@ if(R.length>1){names.forEach((nm,j)=>{const f=S[0][j][1],l=S[S.length-1][j][1],d
 num+=`<p>${esc(nm)}: de ${fm(f)} para ${fm(l)}${pc===null?'':' (variação de '+(pc>0?'+':'')+pc+'%)'}. ${(pc!==null&&Math.abs(pc)<10)||dl===0?'Estável.':mel?'Sentido de melhora.':'Sentido de piora.'}</p>`})}
 else num+='<p>Uma única aplicação: sem comparação temporal.</p>';
 num+=`<div style="overflow-x:auto"><table><caption>Histórico de ${nomeEsc(id)}</caption><tr><th scope='col'>Data</th>${names.map(n=>`<th scope='col'>${esc(n)}</th>`).join('')}</tr>`+R.map((x,k)=>`<tr><th scope='row'>${dt(x)}</th>${S[k].map((y,j)=>`<td>${fm(y[1])}${k?' ('+(y[1]-S[k-1][j][1]>0?'+':'')+fm(y[1]-S[k-1][j][1])+')':''}</td>`).join('')}</tr>`).join('')+'</table></div></section>'});
-num+=`</section>`;h+=num;
-h+=`<p><small>A variação percentual compara a primeira e a última aplicação e não considera erro de medida nem mudança clinicamente significativa. Interprete junto à clínica.</small></p><section id='hip'></section>${dvE?`<div class='np'><a class='btn' id='dvw' href='whatsapp://send?text=${encodeURIComponent(dvE.texto)}' aria-label='Enviar devolutiva de ${escA(p.n)} por WhatsApp'>Enviar devolutiva por WhatsApp</a></div>`:''}<button id='ih' class='sec' data-i='${i}'>Gerar hipóteses de trabalho (rascunho com IA)</button><button id='sv' class='sec' data-i='${i}'>Visão anonimizada para supervisão</button><button id='rb' data-i='${i}'>Montar relatório psicológico</button><button id='d2x' class='sec' aria-label='Fechar Evolução de ${escA(p.n)}'>Fechar</button>`;
+num+=`</section>`;
+return num+`<p><small>A variação percentual compara a primeira e a última aplicação e não considera erro de medida nem mudança clinicamente significativa. Interprete junto à clínica.</small></p>`;
+}
+function evo(i,btn){opener2=btn;const G=grupo(i);if(!G.length)return;const p=G[0],ids=[...new Set(G.map(x=>x.s))],d=dlg();
+let h=`<h2 id='d2t' tabindex='-1'>Evolução: ${esc(p.n)}</h2>`;
+let aq=null;try{aq=relatorioQuali(G)}catch(e){aq=null}if(aq){AQTXT=aq.texto;window.__aqNome=p.n;h+=aq.html}else{AQTXT='';h+=`<section aria-labelledby='aq-t'><h3 id='aq-t'>Relatório qualitativo</h3><p>Não foi possível gerar o relatório automático para este paciente.</p></section>`}
+let dvE=null;try{dvE=devolEvolucao(G)}catch(e){dvE=null}
+if(dvE)h+=dvE.html;
+h+=evoNumerico(G);
+h+=`<section id='hip'></section>${dvE?`<div class='np'><a class='btn' id='dvw' href='whatsapp://send?text=${encodeURIComponent(dvE.texto)}' aria-label='Enviar devolutiva de ${escA(p.n)} por WhatsApp'>Enviar devolutiva por WhatsApp</a></div>`:''}<button id='ih' class='sec' data-i='${i}'>Gerar hipóteses de trabalho (rascunho com IA)</button><button id='sv' class='sec' data-i='${i}'>Visão anonimizada para supervisão</button><button id='rb' data-i='${i}'>Montar relatório psicológico</button><button id='d2x' class='sec' aria-label='Fechar Evolução de ${escA(p.n)}'>Fechar</button>`;
 d.innerHTML=h;d.showModal();$('#d2t').focus();hstPush({tela:'dialogo',qual:'evo',arg:i,tab:'tab2'})}
 function rel(i){const G=grupo(i);if(!G.length)return;const p=G[0],d=dlg(),ids=[...new Set(G.map(x=>x.s))];
 const proc=G.map(x=>`- ${SC[x.s].n} (${SC[x.s].t}), aplicada em ${dt(x)}`).join('\n'),res=G.map(x=>{const s=SER(x.s,decR(x.s,x.r));return `- ${SC[x.s].n} em ${dt(x)}: `+(s?s.map(y=>y[0]+' '+fm(y[1])+' de '+y[2]).join('; '):'ver relatório individual')}).join('\n');
@@ -1654,7 +2122,7 @@ const txtR=()=>['RELATÓRIO PSICOLÓGICO'].concat([...$('#dg2').querySelectorAll
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=t=>{const o=$('#d2m');if(o)o.textContent=t;say(t)};
 if(b.dataset.e!==undefined)return evo(+b.dataset.e,b);
 if(b.dataset.dc!==undefined){const msg=devolConsolidada(+b.dataset.dc);if(!msg){say('Não foi possível gerar a devolutiva consolidada.');return}waAbrir(msg);say('Abrindo o WhatsApp com a devolutiva consolidada.');return}
-if(b.id==='rb')return rel(+b.dataset.i);
+if(b.id==='rb'){opener2=b;return rel(+b.dataset.i)}
 if(b.id==='d2x')return $('#dg2').close();
 if(b.id==='rc'){try{navigator.clipboard.writeText(txtR()).then(()=>m('Texto copiado.'),()=>m('Não foi possível copiar.'))}catch(x){m('Não foi possível copiar.')}return}
 if(b.id==='rp'){$('#prt').textContent=txtR();try{window.print()}catch(x){m('A impressão não está disponível aqui. Use Copiar texto.')}}});
@@ -1734,7 +2202,7 @@ const lin=ids.map(id=>'- '+SC[id].n+': '+G.filter(x=>x.s===id).map(x=>{const s=S
 const txt=`CASO PARA SUPERVISÃO (anonimizado)\nIdade: ${G[0].a} anos\nAplicações: ${G.length} (de ${dt(G[0])} a ${dt(G[G.length-1])})\n\nResultados por escala:\n${lin}\n\nHipóteses de trabalho validadas:\n${HV.i===i&&HV.t?HV.t:'(nenhuma)'}\n\nQueixa principal: (preencher)\n`;
 d.innerHTML=`<h2 id='d2t' tabindex='-1'>Visão anonimizada para supervisão</h2><section aria-label='Sumário executivo'><p>Nome, telefone e documentos foram omitidos. Revise o texto: identificadores digitados em campos livres não são removidos automaticamente.</p></section><label for='sx'>Texto do caso (editável)</label><textarea id='sx' rows='14'></textarea><label for='sup-parecer'>Parecer do supervisor</label><textarea id='sup-parecer' rows='5'></textarea><div class='np'><button id='sc'>Copiar texto</button><button id='d2x' class='sec' aria-label='Fechar visão anonimizada para supervisão'>Fechar</button></div><p id='d2m' role='status'></p>`;$('#sx').value=txt;if(!d.open)d.showModal();$('#d2t').focus();hstPush({tela:'dialogo',qual:'sup',arg:i,tab:'tab2'})}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-if(b.id==='sv'){return sup(+b.dataset.i)}
+if(b.id==='sv'){opener2=b;return sup(+b.dataset.i)}
 if(b.id==='sc'){const t=$('#sx').value+'\n\nPARECER DO SUPERVISOR\n'+$('#sup-parecer').value,m=x=>{$('#d2m').textContent=x;say(x)};try{navigator.clipboard.writeText(t).then(()=>m('Texto copiado.'),()=>m('Não foi possível copiar.'))}catch(x){m('Não foi possível copiar.')}return}
 if(b.id==='bx'){LS.s('rp-bk',Date.now());const L=LS.g('rp-reg',[]);$('#bo').value=JSON.stringify(montarBackup(),null,1);bmsg('Backup completo gerado: '+L.length+' registro(s) de escalas, mais questionários, contratos, materiais e configurações. Toque em Copiar conteúdo e guarde em local seguro.');return}
 if(b.id==='bc'){const L=LS.g('rp-reg',[]),rows=L.map(r=>{const a=decR(r.s,r.r),s=a?SER(r.s,a):null;return [csvq(r.n),r.a,csvq(r.w),csvq(SC[r.s]?SC[r.s].n:r.s),dt(r),csvq(s?s.map(y=>y[0]+'='+fm(y[1])).join(' / '):''),csvq(a?a.join(','):'')].join(';')});$('#bo').value=['paciente;idade;whatsapp;escala;data;escore;respostas_por_item'].concat(rows).join('\n');bmsg('Planilha gerada com '+L.length+' linha(s). Copie e cole em uma planilha.');return}
@@ -1766,7 +2234,7 @@ const aviso=h=>{const m=$('#ms');if(m)m.innerHTML=h;say(h.replace(/<[^>]+>/g,' '
 async function xr(i){const L=LS.g('rp-reg',[]),r=L[i];if(!r)return;
 if(!await confirma('Excluir esta resposta?',`Resposta de ${r.n} à escala ${SC[r.s]?SC[r.s].n:r.s}, de ${dt(r)}. O cadastro do paciente e as outras escalas continuam salvos.`,'Excluir resposta'))return;
 L.splice(i,1);LS.s('rp-reg',L);nuvemDel(r.t,r.s);logDel('resposta');lista();
-aviso(SC[r.s]?`Resposta excluída. <button class='sec' data-g2='${r.s}'>Gerar novo link desta escala para refazer</button>`:'Resposta excluída.');focoPaciente(r.n)}
+aviso(SC[r.s]?`Resposta excluída. <button class='sec' data-g2='${r.s}'>Gerar novo link desta escala para refazer</button>`:'Resposta excluída.');if(PPG.chave){const _t=document.getElementById('pp-tab-resp');if(_t)_t.focus();say('Resposta excluída.');return}focoPaciente(r.n)}
 async function xp(i){const L=LS.g('rp-reg',[]),r=L[i];if(!r)return;return excluirCadastroPorChave(chavePac(r.n,r.w))}
 async function excluirCadastroPorChave(k){const alvo=LS.g('rp-reg',[]).find(x=>chavePac(x.n,x.w)===k)||QRESP().find(x=>chavePac(x.n,x.w)===k)||LS.g('rp-matresp',[]).find(x=>chavePac(x.n,x.w)===k)||ASSIN().find(x=>chavePac(x.n,x.w)===k);if(!alvo)return;const nome=alvo.n||'paciente',nReg=LS.g('rp-reg',[]).filter(x=>chavePac(x.n,x.w)===k).length,nQ=QRESP().filter(x=>chavePac(x.n,x.w)===k).length,nM=LS.g('rp-matresp',[]).filter(x=>chavePac(x.n,x.w)===k).length,nA=ASSIN().filter(x=>chavePac(x.n,x.w)===k).length,total=nReg+nQ+nM+nA;
 if(!await confirma('Excluir o cadastro?',`Cadastro de ${nome} e ${total} item(ns) da linha do tempo (${nReg} escala(s), ${nQ} questionário(s), ${nM} material(is), ${nA} contrato(s)). Isso apaga o histórico e a evolução deste paciente neste aparelho.`,'Excluir cadastro'))return;
@@ -3477,7 +3945,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sectoggle]
 /* Abrir/fechar a ficha do paciente: não empilha histórico; o foco fica no botão. */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ficha]');if(!b)return;const nome=b.dataset.ficha,open=b.getAttribute('aria-expanded')!=='true';secSet(b,open,false);b.textContent=(open?'Ocultar ficha de ':'Ver ficha de ')+nome;say('Ficha de '+nome+(open?' aberta.':' fechada.'))});
 /* Preenche as respostas do <details> preguiçoso na primeira abertura. */
-document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.matches('details[data-qlazy]'))return;if(!d.open||d.dataset.qlazyDone)return;const p=pacientes().find(x=>x.chave===d.dataset.qk),it=p&&p.itens[+d.dataset.qi];if(!it)return;const body=d.querySelector('[data-qbody]');if(!body)return;let resps=[];if(it.tipo==='quest')resps=(normQResp(it.r).respostas||[]);else if(it.tipo==='mat')resps=(normMResp(it.r).respostas||[]);body.innerHTML=resps.map(x=>respItemHTML(x)).join('')||'<li>Nenhuma resposta registrada.</li>';d.dataset.qlazyDone='1'},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.matches('details[data-qlazy]'))return;if(!d.open||d.dataset.qlazyDone)return;const p=pacientes().find(x=>x.chave===d.dataset.qk),it=p&&p.itens[+d.dataset.qi];if(!it)return;const body=d.querySelector('[data-qbody]');if(!body)return;let resps=[];if(it.tipo==='quest')resps=(normQResp(it.r).respostas||[]);else if(it.tipo==='mat')resps=(normMResp(it.r).respostas||[]);const _leit=it.tipo==='quest'?leituraQResp(it.r):it.tipo==='mat'?leituraMatResp(it.r):'';body.innerHTML=resps.map(x=>respItemHTML(x)).join('')||'<li>Nenhuma resposta registrada.</li>';if(_leit){const _dv=document.createElement('div');_dv.innerHTML=_leit;d.insertBefore(_dv,body)}d.dataset.qlazyDone='1'},true);
 function renderPrev(){const o=$('#q-prev');if(!o)return;if(!EDITQ||!EDITQ.perguntas.length){o.innerHTML='';return}
 const qs=EDITQ.perguntas;if(PREVK<0)PREVK=0;if(PREVK>=qs.length)PREVK=qs.length-1;
 const q=qs[PREVK],n=qs.length,escolha=(q.tipo==='simnao'||q.tipo==='escolha'||q.tipo==='multipla');let campo='';
@@ -3536,7 +4004,7 @@ Você tomou a medicação hoje?
 function renderQuests(){migrarQResp();const L=QUESTS(),o=$('#q-list');if(!o)return;
 o.innerHTML=L.length?L.map((q,i)=>`<article class='card'><h3>${esc(q.titulo)}</h3><p>${q.perguntas.length} pergunta(s). Respostas recebidas: ${QRESP().filter(r=>r.q===q.id).length}</p><div class='qnav'><button class='sec' data-qedit='${i}' aria-label='Editar ${escA(q.titulo)}'>Editar</button><button class='sec' data-qdupl='${i}' aria-label='Duplicar ${escA(q.titulo)}'>Duplicar</button><button data-qlink='${i}' aria-label='Gerar link para paciente: ${escA(q.titulo)}'>Gerar link para paciente</button><button class='sec' data-qexcl='${i}' aria-label='Excluir ${escA(q.titulo)}'>Excluir</button></div></article>`).join(''):'<p>Nenhum questionário criado ainda.</p>';
 $('#q-tpls').innerHTML=QTPL.map((t,i)=>`<button class='sec' data-qtpl='${i}'>Usar modelo: ${esc(t.titulo)}</button>`).join(' ');const _qts=$('#q-tpls-sum');if(_qts)_qts.textContent='Modelos prontos ('+QTPL.length+')';
-const R=QRESP();$('#q-resp').innerHTML=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} — ${new Date(r.d).toLocaleDateString('pt-BR')} — ${(r.respostas||[]).length} perguntas respondidas</summary><div class='qnav'><button class='sec' data-dlq='${i}' aria-label='Baixar .doc da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .doc</button><button class='sec' data-dlq2='${i}' aria-label='Baixar .txt da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .txt</button><button class='sec' data-dlqpdf='${i}' aria-label='Baixar em PDF a resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar em PDF</button><button class='sec' data-qrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Excluir resposta</button></div><ul>${(r.respostas||[]).map(x=>respItemHTML(x)).join('')}</ul></details></article>`).join(''):'<p>Nenhuma resposta recebida ainda.</p>')+orfaoHTML('quest')}
+const R=QRESP();$('#q-resp').innerHTML=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} — ${new Date(r.d).toLocaleDateString('pt-BR')} — ${(r.respostas||[]).length} perguntas respondidas</summary><div class='qnav'><button class='sec' data-dlq='${i}' aria-label='Baixar .doc da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .doc</button><button class='sec' data-dlq2='${i}' aria-label='Baixar .txt da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .txt</button><button class='sec' data-dlqpdf='${i}' aria-label='Baixar em PDF a resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar em PDF</button><button class='sec' data-qrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Excluir resposta</button></div>${leituraQResp(r)}<ul>${(r.respostas||[]).map(x=>respItemHTML(x)).join('')}</ul></details></article>`).join(''):'<p>Nenhuma resposta recebida ainda.</p>')+orfaoHTML('quest')}
 function genQLink(i){const q=QUESTS()[i],c=LS.g('rp-cfg',{});let tel=telProf();const out=$('#q-out');
 if(!tel){secAbrirEl(out);out.innerHTML=`<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações.</div>`;return}
 if(!q){secAbrirEl(out);out.innerHTML=`<div class='alert' role='alert'>Questionário não encontrado.</div>`;return}
@@ -3723,7 +4191,7 @@ if(!window.__idle){window.__idle=1;window.__lastAct=Date.now();['pointerdown','k
 setInterval(()=>{const m=CFG2().pinMin||0;if(m>0&&LS.g('rp-pin',null)&&sessionStorage.getItem('rp-unlock')==='1'&&Date.now()-window.__lastAct>m*60000){sessionStorage.removeItem('rp-unlock');if(!location.hash||location.hash==='#')panel()}},30000)}
 }catch(e){console.error('enhance',e)}}
 function renderMatResp(){const o=$('#matresp');if(!o)return;const R=LS.g('rp-matresp',[]);
-o.innerHTML=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} — ${new Date(r.d).toLocaleDateString('pt-BR')} — ${(r.respostas||r.itens||[]).length} respostas</summary>${catDe(r.mat)?`<p><small>Categoria: ${esc(catDe(r.mat))}</small></p>`:''}<div class='qnav'><button class='sec' data-mrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'paciente não identificado')} — ${escA(r.titulo)}, ${new Date(r.d).toLocaleString('pt-BR')}'>Excluir resposta</button></div><ul>${(r.respostas||r.itens||[]).map(x=>`<li><b>${esc(x.p)}</b>: ${esc(x.r)}</li>`).join('')}</ul></details></article>`).join(''):'<p>Nenhuma resposta de material recebida ainda.</p>')+orfaoHTML('mat')}
+o.innerHTML=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} — ${new Date(r.d).toLocaleDateString('pt-BR')} — ${(r.respostas||r.itens||[]).length} respostas</summary>${catDe(r.mat)?`<p><small>Categoria: ${esc(catDe(r.mat))}</small></p>`:''}<div class='qnav'><button class='sec' data-mrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'paciente não identificado')} — ${escA(r.titulo)}, ${new Date(r.d).toLocaleString('pt-BR')}'>Excluir resposta</button></div>${leituraMatResp(r,R)}<ul>${(r.respostas||r.itens||[]).map(x=>`<li><b>${esc(x.p)}</b>: ${esc(x.r)}</li>`).join('')}</ul></details></article>`).join(''):'<p>Nenhuma resposta de material recebida ainda.</p>')+orfaoHTML('mat')}
 function wireConfig(){const bk=LS.g('rp-bk',0);$('#bk-info').textContent=bk?('Último backup: '+new Date(bk).toLocaleString('pt-BR')+' (há '+Math.floor((Date.now()-bk)/864e5)+' dia(s)).'):'Você ainda não fez backup neste navegador.';
 const saveMsg=(m)=>{$('#cfgx-st').textContent=m;/* Frente 6 (O-A10): o status do topo acompanha o autosave. */const t=$('#cfgx-st-top');if(t)t.textContent=m;say(m)};
 $('#cfgx-save').onclick=()=>{LS.s('rp-prof',{nome:$('#pf-nome').value.trim(),crp:$('#pf-crp').value.trim(),end:$('#pf-end').value.trim(),tel:$('#pf-tel').value.trim(),email:$('#pf-email').value.trim()});
@@ -3827,6 +4295,121 @@ function respItemHTML(x){const r=x.r;
 if(typeof r==='string'&&r.startsWith('Anexo enviado: ')){const path=r.slice('Anexo enviado: '.length);return `<li><b>${esc(x.p)}</b>: anexo recebido (${esc(path.split('/').pop())}) <button class='sec' data-anexo="${esc(path)}">Baixar/visualizar anexo</button><br><small>Cautela: arquivo enviado pelo paciente. Baixe apenas de pacientes conhecidos, mantenha o antivírus ativo e trate o conteúdo como dado sensível (LGPD).</small></li>`}
 if(typeof r==='string'&&r.startsWith('Anexo a ser enviado'))return `<li><b>${esc(x.p)}</b>: <b>${esc(r)}</b> — confira a conversa do WhatsApp com o paciente.</li>`;
 return `<li><b>${esc(x.p)}</b>: ${esc(Array.isArray(r)?r.join(' | '):r)}</li>`}
+/* ===== LEITURAS DE QUESTIONÁRIOS E MATERIAIS (v45 — Frente 3) =====
+   Mecanismos genéricos, um construtor por tipo: usam o título, as
+   perguntas/campos e as respostas que já existem — nada por item, nada
+   inventado. Cada parágrafo cita ≥1 dado real (resposta entre aspas,
+   data ou contagem); sem ponto de corte, faixa, diagnóstico ou
+   significado que não esteja nos dados. Inferência de formato (o que
+   falta conferir) vem sempre em linguagem condicional ("vale confirmar").
+   A leitura aparece acima da lista crua; a lista continua abaixo, sem mudar. */
+const Q_SINAIS=[
+ {rot:'Medicação',re:/medicament|medicaç/i},
+ {rot:'Tratamento anterior ou atual',re:/psicoterapia|tratamento|terapia anterior|acompanhamento psicol/i},
+ {rot:'Motivo da procura',re:/motivo da procura|queixa principal|o que te traz|traz à terapia|principal motivo/i},
+ {rot:'Risco ou autolesão',re:/se ferir|se machucar|não estar viv|seria melhor.*mort|suicid|autoagress/i},
+ {rot:'Violência',re:/violênc|agress|abus/i},
+ {rot:'Álcool ou drogas',re:/álcool|droga|substânc/i},
+ {rot:'Internação',re:/internaç|hospitaliz/i}];
+const qrespTxt=v=>Array.isArray(v)?v.filter(x=>String(x).trim()).join(' | '):String(v==null?'':v);
+const respVazia=v=>{if(v===undefined||v===null)return true;if(Array.isArray(v))return !v.some(x=>String(x).trim());return !String(v).trim()};
+const respNegativa=v=>/^\s*(não|nao|nenhum|nenhuma|nunca)\b/i.test(qrespTxt(v));
+const respAfirma=v=>/^\s*sim\b/i.test(qrespTxt(v));
+const normPergunta=s=>normNome(String(s||'')).replace(/[?.!:;\s]+$/,'');
+function idadeEm(s,ref){const m=String(s||'').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);let d=null;
+if(m)d=new Date(+m[3],+m[2]-1,+m[1]);else{const t=Date.parse(s);if(!isNaN(t))d=new Date(t)}
+if(!d||isNaN(d))return null;const r=ref?new Date(ref):new Date();if(isNaN(r))return null;
+let a=r.getFullYear()-d.getFullYear();const mm=r.getMonth()-d.getMonth();
+if(mm<0||(mm===0&&r.getDate()<d.getDate()))a--;return (a>=0&&a<=120)?a:null}
+/* Modelo do questionário (rp-quest, com fallback nos modelos prontos):
+   devolve as perguntas como [{texto, req}] ou null quando o modelo não
+   está neste aparelho (neste caso "O que falta" diz isso, sem afirmar). */
+function modeloQuest(rr){const qs=QUESTS();
+let m=qs.find(q=>q&&rr.q&&q.id===rr.q)||qs.find(q=>q&&q.titulo===rr.titulo);
+if(m&&Array.isArray(m.perguntas))return m.perguntas.map(p=>({texto:p.texto||'',req:p.req!==false}));
+const t=(typeof QTPL!=='undefined'?QTPL:[]).find(t=>t&&t.titulo===rr.titulo);
+if(t&&Array.isArray(t.perguntas))return t.perguntas.map(p=>({texto:p[0]||'',req:p[3]!==false}));
+return null}
+/* "Leitura das respostas" (questionários): 3 parágrafos curtos —
+   (1) Identificação, (2) Pontos de atenção, (3) O que falta. */
+function leituraQResp(resp){try{
+const rr=normQResp(resp);if(!rr||!Array.isArray(rr.respostas))return '';
+const resps=rr.respostas.filter(x=>x&&typeof x.p==='string');
+const comResp=resps.filter(x=>!respVazia(x.r));
+const n=comResp.length,data=rr.d?new Date(rr.d).toLocaleDateString('pt-BR'):'';
+const titulo=rr.titulo||'Questionário';
+const acha=re=>{const x=comResp.find(y=>re.test(y.p));return x?qrespTxt(x.r):''};
+/* (1) Identificação — quem, quando, quantas; idade calculada da data
+   de nascimento quando o modelo tem essa pergunta (senão, a idade
+   registrada na resposta, quando houver). */
+let p1=esc(titulo)+' recebido'+(data?' em '+esc(data):'')+', com '+n+' '+(n===1?'pergunta respondida':'perguntas respondidas')+'.';
+const nome=acha(/^(nome|nome completo)$/i)||rr.n||'';
+let idade=null;const nasc=comResp.find(x=>/nascimento/i.test(x.p));
+if(nasc)idade=idadeEm(qrespTxt(nasc.r),rr.d);
+if(idade===null&&typeof rr.a==='number'&&rr.a>=1&&rr.a<=120)idade=rr.a;
+const prof=acha(/profiss/i),cid=acha(/^cidade$/i);
+if(nome)p1+=' '+esc(nome)+(idade!==null?', '+idade+' anos':'')+(prof?', '+esc(prof):'')+(cid?', de '+esc(cid):'')+'.';
+/* (2) Pontos de atenção — perguntas-sinal (lista fixa, casada pelo
+   texto da pergunta). A resposta é citada entre aspas, sem acrescentar
+   significado; "Não"/"Nenhum" não é ponto de atenção. Uma pergunta
+   "Se sim, ..." herda os sinais da pergunta anterior. */
+const porSinal={};let ultSinais=[];
+comResp.forEach(x=>{const txt=qrespTxt(x.r);if(!txt||respNegativa(x.r))return;
+let sins=Q_SINAIS.filter(s=>s.re.test(x.p)).map(s=>s.rot);
+if(/^se\s/i.test(x.p)&&ultSinais.length)sins=ultSinais.slice();
+if(sins.length){ultSinais=sins;sins.forEach(s=>{(porSinal[s]=porSinal[s]||[]).push(x)})}});
+const citSinal=Q_SINAIS.filter(s=>porSinal[s.rot]).map(s=>esc(s.rot)+': '+porSinal[s.rot].map(x=>'em "'+esc(x.p)+'", "'+esc(qrespTxt(x.r))+'"').join('; ')).join('. ');
+const p2=citSinal?citSinal+'.':'Nenhum ponto de atenção nas respostas.';
+/* (3) O que falta — condicionais em branco (pergunta "Se sim, ..."
+   sem resposta, com a pergunta anterior respondida "Sim") e
+   obrigatórias sem resposta, segundo o modelo do questionário. */
+let p3='';const modelo=modeloQuest(rr);
+if(!modelo){p3='Não foi possível conferir as perguntas obrigatórias: o modelo deste questionário não está neste aparelho.'}
+else{const porTexto={};comResp.forEach(x=>{porTexto[normPergunta(x.p)]=x});
+const faltas=[];
+modelo.forEach((q,i)=>{if(/^se\s/i.test(q.texto)&&i>0){const ant=modelo[i-1],ra=porTexto[normPergunta(ant.texto)];
+if(ra&&respAfirma(ra.r)&&!porTexto[normPergunta(q.texto)])faltas.push('Falta "'+esc(q.texto)+'": a resposta em "'+esc(ant.texto)+'" foi "'+esc(qrespTxt(ra.r))+'" e esta pergunta ficou em branco — vale confirmar com o paciente.')}});
+const reqFalta=modelo.filter(q=>q.req&&!/^se\s/i.test(q.texto)&&!porTexto[normPergunta(q.texto)]).map(q=>q.texto);
+if(reqFalta.length){const lista=reqFalta.slice(0,5).map(t=>'"'+esc(t)+'"').join('; ');faltas.push('Faltam respostas obrigatórias em: '+lista+(reqFalta.length>5?' — e mais '+ (reqFalta.length-5) +' pergunta(s).':'.'))}
+p3=faltas.length?faltas.join(' '):'Nenhuma pergunta obrigatória ficou sem resposta.'}
+return `<div class="leitura"><h4>Leitura das respostas</h4><p>${p1}</p><h5>Pontos de atenção</h5><p>${p2}</p><h5>O que falta</h5><p>${p3}</p></div>`;
+}catch(e){return ''}}
+/* "Leitura da resposta" (materiais): segue a ordem e a lógica do
+   próprio material (os campos dele, na ordem) — (1) narrativa do
+   exercício, (2) "Para a sessão" (o passo = último campo), (3) "Padrão"
+   só com 2+ respostas do mesmo paciente ao mesmo material. */
+function leituraMatResp(resp,todas){try{
+const rr=normMResp(resp);if(!rr||!Array.isArray(rr.respostas))return '';
+const resps=rr.respostas.filter(x=>x&&typeof x.p==='string');
+const comResp=resps.filter(x=>!respVazia(x.r));
+if(!comResp.length)return '';
+const g=rr.mat&&typeof GEN!=='undefined'?GEN[rr.mat]:null;
+let passo=null;
+if(g&&Array.isArray(g.f)&&g.f.length){const ult=g.f[g.f.length-1][0];passo=comResp.find(x=>normPergunta(x.p)===normPergunta(ult))||null}
+if(!passo)passo=comResp[comResp.length-1];
+const narr=comResp.filter(x=>x!==passo);
+/* (1) Narrativa — os campos ligados, na ordem do material, com as
+   respostas entre aspas. */
+const pNarr=narr.length?narr.map(x=>esc(x.p)+': "'+esc(qrespTxt(x.r))+'"').join('. ')+'.':'Só o passo foi registrado nesta resposta: '+esc(passo.p)+': "'+esc(qrespTxt(passo.r))+'".';
+/* (2) Para a sessão — o passo escolhido, como o combinado a conferir. */
+const pSessao='Para a sessão: o passo escolhido foi "'+esc(qrespTxt(passo.r))+'" — vale perguntar na próxima sessão se conseguiu e o que aconteceu.';
+/* (3) Padrão — só com 2+ respostas do mesmo paciente ao mesmo material:
+   a resposta mais repetida no primeiro campo, contada e citada. */
+let padrao='';
+let lista=null;try{lista=Array.isArray(todas)?todas:LS.g('rp-matresp',[])}catch(e){lista=[]}
+const chave=chavePac(rr.n,rr.w);
+const irmaos=(lista||[]).filter(x=>x&&x.mat===rr.mat&&chavePac(x.n,x.w)===chave);
+if(!irmaos.some(x=>x.t===rr.t))irmaos.push(rr);
+const N=irmaos.length;
+if(N>=2){const primRot=(g&&g.f&&g.f.length?g.f[0][0]:comResp[0].p);
+const cont={};
+irmaos.forEach(x=>{const rs=normMResp(x).respostas||[];const f=rs.find(y=>y&&typeof y.p==='string'&&normPergunta(y.p)===normPergunta(primRot)&&!respVazia(y.r));
+if(f){const k=normNome(qrespTxt(f.r));if(!cont[k])cont[k]={n:0,txt:qrespTxt(f.r)};cont[k].n++}});
+const top=Object.values(cont).sort((a,b)=>b.n-a.n)[0];
+if(top&&top.n>=2)padrao='A resposta mais repetida em "'+esc(primRot)+'" nas '+N+' respostas foi "'+esc(top.txt)+'", em '+top.n+' de '+N+'.';
+else padrao='Nas '+N+' respostas, nenhuma resposta em "'+esc(primRot)+'" se repetiu.'}
+return `<div class="leitura"><h4>Leitura da resposta</h4><p>${pNarr}</p><h5>Para a sessão</h5><p>${pSessao}</p>${padrao?`<h5>Padrão</h5><p>${padrao}</p>`:''}</div>`;
+}catch(e){return ''}}
 async function baixarAnexo(path,btn){const c=CL();if(!c.url||!c.key){say('Configure a nuvem para baixar anexos.');return}
 const aA=await ensureAuth();if(!aA||!aA.access_token){say('Entre com seu login (Configurações, seção "Login do painel") para baixar anexos.');return}
 btn.disabled=true;const orig=btn.textContent;btn.textContent='Baixando…';
@@ -4318,7 +4901,7 @@ if(p){const h=p.querySelector('h2');if(h){if(!h.id)h.id=p.id+'-h';h.setAttribute
 if(!window.__tabKeys){window.__tabKeys=1;
 document.addEventListener('keydown',e=>{
 const t=e.target;if(!t||!t.getAttribute||t.getAttribute('role')!=='tab')return;
-const tabs=[...document.querySelectorAll('[role=tab]')];const i=tabs.indexOf(t);if(i<0)return;
+const _tl=t.closest?t.closest('[role=tablist]'):null;const tabs=_tl?[..._tl.querySelectorAll('[role=tab]')]:[...document.querySelectorAll('[role=tab]')];const i=tabs.indexOf(t);if(i<0)return;
 let n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
 else if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
 else if(e.key==='Home')n=tabs[0];
