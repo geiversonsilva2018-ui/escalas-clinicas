@@ -86,6 +86,28 @@ _sayFila.push(t);if(_sayOcup)return;_sayOcup=true;
 const prox=()=>{const x=_sayFila.shift();if(x===undefined){_sayOcup=false;return}
 const l=$('#live');if(!l){_sayOcup=false;return}
 l.textContent='';setTimeout(()=>{_sayUlt=x;_sayUltT=Date.now();l.textContent=x;setTimeout(prox,200)},80)};prox()};
+
+/* ===== FRENTE 3 (v47.1) — ACESSIBILIDADE COM LEITOR DE TELA (Jieshuo) =====
+   Causa-raiz: rebuilds com innerHTML destruiam o elemento focado e o leitor
+   voltava ao topo sem anunciar. Regras aqui: (a) guarda de conteudo — so
+   escrever no DOM quando o HTML mudou (mesmo padrao de cat(), window.__catH);
+   (b) foco por CHAVE ESTAVEL (id / data-* / aria-controls), nunca por
+   referencia de no, que morre no rebuild; (c) se o elemento sumiu, focar o
+   titulo da secao e ANUNCIAR com say() — nunca silencio. Nada aqui muda dado,
+   escore, faixa, sincronizacao ou texto visivel. */
+const __f3Guard={};
+const f3Mudou=(chave,html)=>{if(__f3Guard[chave]===html)return false;__f3Guard[chave]=html;return true};
+const f3InvalidarGuardas=()=>{for(const k in __f3Guard)delete __f3Guard[k]};
+const f3ChaveEl=el=>{if(!el)return null;if(el.id)return{tipo:'id',valor:el.id};const attrs=['data-vp','data-ppabrir','data-vpq','aria-controls','data-v','data-qedit','data-qlink','data-mlivre','data-mv','data-gbfav','data-gb'];for(const a of attrs){const v=el.getAttribute&&el.getAttribute(a);if(v)return{tipo:a,valor:v}}return null};
+const f3CapturarFoco=raiz=>{const a=document.activeElement;if(!a||a===document.body||!document.contains(a))return null;if(raiz&&!raiz.contains(a))return null;const c=f3ChaveEl(a);if(!c)return null;return{tipo:c.tipo,valor:c.valor,scroll:window.scrollY||0}};
+const f3AcharPorChave=c=>{if(!c)return null;try{if(c.tipo==='id')return document.getElementById(c.valor);return document.querySelector('['+c.tipo+'="'+String(c.valor).replace(/"/g,'')+'"]')}catch(e){return null}};
+const f3RestaurarFoco=(cap,fallbackSel,anuncio)=>{const el=cap?f3AcharPorChave(cap):null;if(el){try{if(typeof secAbrirEl==='function')secAbrirEl(el)}catch(e){}try{el.focus()}catch(e){}try{if(el.scrollIntoView)el.scrollIntoView({block:'nearest'})}catch(e){}return true}const fb=fallbackSel?document.querySelector(fallbackSel):null;if(fb){try{fb.focus()}catch(e){}}if(anuncio)say(anuncio);return false};
+const f3Titulo=t=>{try{document.title=t+' — PsicoEscala'}catch(e){}};
+const f3Debounce=(fn,ms)=>{let h=null;return function(){const a=arguments;clearTimeout(h);h=setTimeout(()=>fn.apply(null,a),ms)}};
+const f3DetailsAbertos=raiz=>{if(!raiz)return[];const a=[];raiz.querySelectorAll('details[open]').forEach(d=>{const sm=d.querySelector('summary');if(sm)a.push(sm.textContent.trim())});return a};
+const f3RestaurarDetails=(raiz,abertos)=>{if(!raiz||!abertos||!abertos.length)return;raiz.querySelectorAll('details').forEach(d=>{const sm=d.querySelector('summary');if(sm&&abertos.indexOf(sm.textContent.trim())>=0)d.open=true})};
+const f3PollRender=fn=>{if(document.hidden){window.__f3PollPendente=true;return false}fn();return true};
+const f3FlushPoll=()=>{if(!window.__f3PollPendente)return;window.__f3PollPendente=false;try{lista()}catch(e){}try{renderQuests()}catch(e){}try{renderMatResp()}catch(e){}try{renderAssin()}catch(e){}};
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const CVV='Obrigado por responder com sinceridade. Sentimos muito que esteja passando por isso, e você não está sozinho/a. Se estiver pensando em se ferir ou em morrer, ligue agora para o CVV: 188 (gratuito, 24 horas), ou procure o SAMU (192) ou o pronto-socorro mais próximo. Avise também o seu psicólogo.';
 
@@ -207,7 +229,7 @@ gad7:{val:'Validação original: Spitzer, Kroenke, Williams & Löwe (2006, Arch 
 dass21:{val:'Validação original: Lovibond & Lovibond (1995/2004); 3 subescalas de 7 itens, soma multiplicada por 2.',valBR:'Validação brasileira: Vignola & Tucci (2014, J Affect Disord 155:104–109; alfas: depressão .92, estresse .90, ansiedade .86); Patias et al. (2016).',corte:'Faixas (escores dobrados): depressão — normal 0–9, leve 10–13, moderada 14–20, grave 21–27, extremamente grave ≥28; ansiedade — 0–7 / 8–9 / 10–14 / 15–19 / ≥20; estresse — 0–14 / 15–18 / 19–25 / 26–33 / ≥34.',uso:'Perfil por dimensão; não somar como diagnóstico único. Rastreio e gravidade, não diagnóstico. '+_SAT,evid:'A DASS-21 operacionaliza o modelo tripartido (Clark & Watson, 1991): depressão como afeto negativo com perda de prazer, ansiedade como hiperativação fisiológica e estresse como tensão crônica e irritabilidade (Lovibond & Lovibond, 1995/2004). Na literatura, a estrutura de 3 fatores se replica em vários países, inclusive no Brasil (Vignola & Tucci, 2014: alfas de .92 para depressão, .90 para estresse e .86 para ansiedade). Por isso a leitura é por dimensão, nunca por um total único: as três subescalas podem subir juntas — sofrimento emocional geral — ou separadas, apontando alvos diferentes.'},
 ysq:{val:'Validação original: Young (2005); Bach et al. (2017, Eur J Psychol Assess 33:134–143).',valBR:'Validação brasileira: Cazassa & Oliveira (2012, Estud Psicol 29:23–31, n=372, alfa=.955); Souza et al. (2021, Trends Psychol 30:225–241, n=1.050, alfas .74–.94 por esquema).',corte:'Sem ponto de corte — escore por esquema (média); interpretar os esquemas elevados em relação ao perfil clínico.',uso:'Perfil de esquemas iniciais desadaptativos (autorrelato clínico e de pesquisa). Não é teste favorável no SATEPSI como encontrado; copyright do Schema Therapy Institute — a licença restringe reprodução e tradução. '+_SAT,evid:'O YSQ-S3 mede 18 esquemas iniciais desadaptativos — padrões estáveis de pensar, sentir e agir, formados na infância e organizados em 5 domínios (Young, 2005; Bach et al., 2017). Na literatura, esquemas elevados se associam a transtornos de personalidade e a quadros crônicos de depressão e ansiedade; a validação brasileira (Cazassa & Oliveira, 2012, n=372, alfa=.955; Souza et al., 2021, n=1.050) apoiou a estrutura. Esquemas são traços estáveis — o YSQ descreve vulnerabilidade duradoura, e os modos (SMI) descrevem o estado do momento.',nota:'Na literatura, o YSQ-S3 tem 90 itens (18 esquemas × 5, escala 1–6). A plataforma trabalha com a ficha, sem reproduzir os itens.'},
 ear:{val:'Validação original: Rosenberg (1965, Society and the Adolescent Self-Image); total de 10 a 40.',valBR:'Validação brasileira: Hutz (2000); Hutz & Zanon (2011, Aval Psicol 10:41–49); Sbicigo, Bandeira & Dell\u2019Aglio (2010, Psico-USF 15:395–403).',corte:'Sem corte oficial (University of Maryland: sem cortes discretos). Bandas ad hoc em estudos brasileiros — por exemplo, <30 pobre / ≥30 satisfatório; ≤25 baixo, 26–29 médio, 30–40 alto — devem ser citadas como estudo-específicas, não como corte validado.',uso:'Autoestima global contínua (autorrelato de pesquisa e clínica), não diagnóstico. '+_SAT,evid:'A EAR mede a autoestima global — a atitude geral da pessoa para consigo mesma (Rosenberg, 1965) — como um traço contínuo e unidimensional. Na literatura, é a medida de autoestima mais usada no mundo: a autoestima global baixa se associa a sintomas depressivos e ansiosos e a pior bem-estar, e a alta a maior resiliência diante de fracassos e rejeições. A validação brasileira (Hutz & Zanon, 2011) confirmou a estrutura unidimensional; não há corte oficial — as bandas citadas em estudos brasileiros são descritivas, não validadas.'},
-pss10:{val:'Validação original: Cohen, Kamarck & Mermelstein (1983); total de 0 a 40.',valBR:'Validação brasileira: Luft et al. (2007, primeiro estudo psicométrico, SC); unidimensional em estudos brasileiros, alfa ≈.83.',corte:'Sem corte diagnóstico; bandas descritivas usuais 0–13 baixo, 14–26 moderado, 27–40 alto — não validadas como corte.',uso:'Estresse percebido contínuo; rastreio e pesquisa. '+_SAT,evid:'A PSS-10 operacionaliza o estresse como avaliação — o quanto a vida é sentida como imprevisível, incontrolável e sobrecarregante no último mês (Cohen, Kamarck & Mermelstein, 1983; modelo transacional de Lazarus & Folkman). Na literatura, o estresse percebido elevado se associa a mais sintomas depressivos e ansiosos, a sono pior e a pior saúde física; em estudos experimentais, previu maior suscetibilidade a infecções respiratórias (Cohen et al., 1991). A validação brasileira (Luft et al., 2007) encontrou estrutura unidimensional (alfa ≈.83). Não há corte diagnóstico — as bandas 0–13, 14–26 e 27–40 são descritivas.'},
+pss10:{val:'Validação original: Cohen, Kamarck & Mermelstein (1983); total de 0 a 40.',valBR:'Validação brasileira: Luft et al. (2007, primeiro estudo psicométrico, SC); unidimensional em estudos brasileiros, alfa ≈.83.',corte:'Sem corte diagnóstico; bandas descritivas usuais 0–13 baixo, 14–26 moderado, 27–40 alto — não validadas como corte.',uso:'Estresse percebido contínuo; rastreio e pesquisa. '+_SAT,evid:'A PSS-10 operacionaliza o estresse como avaliação — o quanto a vida é sentida como imprevisível, incontrolável e sobrecarregante no último mês (Cohen, Kamarck & Mermelstein, 1983; modelo transacional de Lazarus & Folkman). Na literatura, o estresse percebido elevado se associa a mais sintomas depressivos e ansiosos, a sono pior e a pior saúde física. A validação brasileira (Luft et al., 2007) encontrou estrutura unidimensional (alfa ≈.83). Não há corte diagnóstico — as bandas 0–13, 14–26 e 27–40 são descritivas.'},
 pcl5:{val:'Validação original: Weathers et al. (2013, National Center for PTSD); 4 clusters do DSM-5; Blevins et al. (2015, J Trauma Stress 28:489–498, alfa=.94).',valBR:'Validação brasileira: Lima et al. (2016, Trends Psychiatry Psychother 38:207–215, adaptação PCL-5 + LEC-5); Osório et al. (2017); Pereira-Lima et al. (2019, Eur J Psychotraumatol 10:1581020).',corte:'Ponto de corte provisório para TEPT 31–33 (Forkus et al. 2022, revisão de 64 estudos; Bovin et al. 2016); sem faixas de gravidade empiricamente derivadas (National Center for PTSD).',uso:'Rastreio e gravidade provisória de TEPT, não diagnóstico; a entrevista confirma. '+_SAT,evid:'O PCL-5 operacionaliza os 4 grupos de sintomas do TEPT do DSM-5 — intrusão, evitação, cognições e humor negativos, hiperativação (Weathers et al., 2013; Blevins et al., 2015, alfa=.94). Na literatura, o PCL-5 é sensível à mudança: em tratamentos focados no trauma (exposição prolongada, terapia de processamento cognitivo), a queda do escore acompanha a melhora clínica. O corte 31–33 é provisório (Forkus et al., 2022, revisão de 64 estudos) e não há faixas de gravidade empiricamente derivadas — um escore alto é rastreio positivo, não diagnóstico.'},
 gses:{val:'Validação original: Schwarzer & Jerusalem (1995; original alemão de 1981, reduzido de 20 para 10 itens); total de 10 a 40, unidimensional; alfa .75–.90.',valBR:'Validação brasileira: Souza & Souza (2004, n=283, alfa=.81); Sbicigo et al. (2012, Psico 43:139–146); Leme et al. (2013, Span J Psychol 16:e93); Damásio et al. (2016, N=2.394).',corte:'Sem ponto de corte — quanto maior o escore, maior a autoeficácia percebida.',uso:'Autoeficácia geral contínua (autorrelato de pesquisa e clínica). '+_SAT,evid:'A GSES mede a autoeficácia geral — a crença de que se consegue lidar com dificuldades e imprevistos (Bandura, 1977; Schwarzer & Jerusalem, 1995). Na literatura, a autoeficácia percebida é um dos preditores mais consistentes de enfrentamento: quem pontua alto adere mais a tratamentos, persiste mais diante de obstáculos e se recupera melhor após eventos estressantes. A validação brasileira (Souza & Souza, 2004, n=283, alfa=.81; Damásio et al., 2016, N=2.394) confirmou a estrutura unidimensional. Não há corte — quanto maior, maior a autoeficácia percebida.'},
 tipi:{val:'Validação original: Gosling, Rentfrow & Swann (2003); 10 itens, pares de adjetivos, escala 1–7, Cinco Grandes Fatores.',valBR:'Validação brasileira: Carvalho et al. (2012, Paidéia 22(51):63–71) — evidência desfavorável: a solução de 5 fatores não foi recuperada (n=404 adolescentes), encontrando-se 3 fatores, com alfas de .41 a .63.',corte:'Sem ponto de corte — perfil de traço.',uso:'Rastreio breve de traços em pesquisa; baixa fidedignidade — usar com cautela e preferir o BFI-44 no Brasil. Apenas triagem exploratória de traços. '+_SAT,nota:'Evidência brasileira desfavorável (Carvalho et al. 2012): a estrutura de 5 fatores não se confirmou na amostra brasileira estudada e a consistência interna foi baixa (alfas .41–.63). Na dúvida entre TIPI e BFI-44, preferir o BFI-44.',evid:'O TIPI foi desenhado como triagem brevísima dos Cinco Grandes Fatores (Gosling, Rentfrow & Swann, 2003): 2 itens por fator, com fidedignidade baixa por construção — os autores admitem a perda de precisão em troca de brevidade. No Brasil, a evidência é desfavorável: Carvalho et al. (2012, Paidéia, n=404 adolescentes) não recuperaram a solução de 5 fatores (3 fatores; alfas .41–.63). Usar só como triagem exploratória; para perfil de traços no Brasil, preferir o BFI-44.'},
@@ -410,43 +432,43 @@ function respHtml(id,a){
   return h;
 }
 function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex="-1">Relatório indisponível</h3><p>Esta resposta é da escala ${esc(r.s.toUpperCase())}, que não existe mais neste sistema. É um registro legado: as respostas não podem ser interpretadas.</p></article>`;const S=SC[r.s],a=decR(r.s,r.r);if(!a)return `<article class="card"><h3 id="rt" tabindex="-1">Relatório indisponível</h3><p>Esta resposta é da escala ${esc(r.s.toUpperCase())} no formato antigo, que não pode ser interpretado (registro legado). Você pode excluí-lo na lista de pacientes.</p></article>`;const c=calc(r.s,a),lz=laudo(r.s,a,c,r);
-return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${iaBloco(r)}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p></article>`}
+return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='v47 — Relatórios profissionais aprofundados nas 57 escalas: hipóteses de trabalho geradas a partir dos dados (o que sugere, o que conferir na entrevista, o que refutaria), leitura por domínio em cada escala, evidência do construto específica por escala, síntese qualitativa lida pós-inversão, limitações específicas por escala e mudança com critério nomeado (PHQ-9 6 pontos, GAD-7 4 pontos; nas demais, sem critério estabelecido); botão "Rascunho com IA" no relatório profissional das 40 escalas existentes (Gemini, só números, sem botão nas originais e no RISCO); v46 — 17 escalas originais adaptadas (só para o profissional: sem devolutiva, PDF, relatório ao paciente, WhatsApp com resultado nem "O que você respondeu"; triagem de risco em cascata, sem CVV na tela); base teórica validada nos relatórios profissionais das 40 escalas existentes; v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
+const VERSAO_SITE='v47.1 — Interpretações dos relatórios aprofundadas (ASRS-18 e PSS-10: hipóteses com conteúdo, contagem de sintomas por domínio e apresentação combinada no ASRS, média pós-inversão e Lazarus aplicado na PSS-10; higiene nas 57 escalas); botão "Rascunho com IA" no fim do relatório profissional; teste da chave com 300 tokens e rascunho com 2048; erros da IA mostram a mensagem da API; seção de IA em Configurações num toque só; acessibilidade com leitor de tela (foco preservado nos polls, títulos focáveis, título da página por tela); v47 — Relatórios profissionais aprofundados nas 57 escalas: hipóteses de trabalho geradas a partir dos dados (o que sugere, o que conferir na entrevista, o que refutaria), leitura por domínio em cada escala, evidência do construto específica por escala, síntese qualitativa lida pós-inversão, limitações específicas por escala e mudança com critério nomeado (PHQ-9 6 pontos, GAD-7 4 pontos; nas demais, sem critério estabelecido); botão "Rascunho com IA" no relatório profissional das 40 escalas existentes (Gemini, só números, sem botão nas originais e no RISCO); v46 — 17 escalas originais adaptadas (só para o profissional: sem devolutiva, PDF, relatório ao paciente, WhatsApp com resultado nem "O que você respondeu"; triagem de risco em cascata, sem CVV na tela); base teórica validada nos relatórios profissionais das 40 escalas existentes; v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
-let FOCO_ABA=null;
+let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){const a=document.activeElement;FOCO_ABA=(a&&a!==document.body&&document.contains(a))?a:null}
-  else if(FOCO_ABA){const el=FOCO_ABA;FOCO_ABA=null;if(document.contains(el)){try{secAbrirEl(el);el.focus()}catch(e){}}}
+  if(document.hidden){FOCO_ABA=f3CapturarFoco();window.__f3ScrollOculto=window.scrollY||0}
+  else{const cap=FOCO_ABA;FOCO_ABA=null;f3FlushPoll();if(window.__f3PinPendente){window.__f3PinPendente=false;try{panel()}catch(e){}}if(cap){const ok=f3RestaurarFoco(cap,'#app h1','Você está no painel.');if(!ok){try{window.scrollTo(0,window.__f3ScrollOculto||0)}catch(e){}}}}
 });
 const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','Configurações'];
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
-window.__catH=null;window.__catFH=null;
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão 08/12/2026.</p><p>${VERSAO_SITE}</p></header><main><section aria-labelledby='gb-h'><h2 id='gb-h'>Busca global</h2>
+window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão 08/12/2026.</p><p>${VERSAO_SITE}</p></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
 <section aria-labelledby='gfav-h'><h3 id='gfav-h' tabindex='-1'>Favoritos</h3><ul id='gfav'></ul></section>
 </section><nav aria-label="Seções do painel"><div role="tablist">${TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-controls="pn${i}" aria-selected="${i===0}">${t}</button>`).join('')}</div></nav>
-<section role="tabpanel" id="pn0" aria-labelledby="tab0"><h2>Escalas</h2>
+<section role="tabpanel" id="pn0" aria-labelledby="tab0"><h2 tabindex='-1'>Escalas</h2>
 <div id="cfgaviso"></div>
 <div role="group" aria-label="Filtrar por categoria clínica" class="chips" id="chips"></div><div id="filtro" role="status"></div><label for="bq">Buscar escala por nome ou sigla</label><input id="bq" type="search"><ul id="cat"></ul><div id="bt"></div><div id="out"></div></section>
-<section role="tabpanel" id="pn1" aria-labelledby="tab1" hidden><h2>Psicoeducação (ferramentas de TCC)</h2><p>Use durante a sessão. Nada é salvo: ao fechar, o conteúdo é descartado. Copie ou envie o resumo antes de fechar.</p><ul>${[['rpd','RPD de 7 colunas'],['dist','Distorções cognitivas (12 cartões)'],['ev','Exame de evidências'],['roda','Roda da Vida (10 áreas)'],['torta','Técnica da Torta'],['mx','Matriz de custos e benefícios'],['ag','Agenda de ativação comportamental']].map(x=>{const _k=x[0],_n=x[1],_G=GEN[_k],_res=[matTipo(_k),catDe(_k),_G?_G.f.length+' campos':''].filter(Boolean).join(' · ');return `<li class='card'><h3>${_n}</h3><p>${_res}</p><div class='qnav'><button data-tool="${_k}">${_n}</button></div></li>`}).join('')}</ul><dialog id="dg"></dialog></section>
-<section role="tabpanel" id="pn2" aria-labelledby="tab2" hidden><h2>Pacientes e Prontuário</h2>
+<section role="tabpanel" id="pn1" aria-labelledby="tab1" hidden><h2 tabindex='-1'>Psicoeducação (ferramentas de TCC)</h2><p>Use durante a sessão. Nada é salvo: ao fechar, o conteúdo é descartado. Copie ou envie o resumo antes de fechar.</p><ul>${[['rpd','RPD de 7 colunas'],['dist','Distorções cognitivas (12 cartões)'],['ev','Exame de evidências'],['roda','Roda da Vida (10 áreas)'],['torta','Técnica da Torta'],['mx','Matriz de custos e benefícios'],['ag','Agenda de ativação comportamental']].map(x=>{const _k=x[0],_n=x[1],_G=GEN[_k],_res=[matTipo(_k),catDe(_k),_G?_G.f.length+' campos':''].filter(Boolean).join(' · ');return `<li class='card'><h3>${_n}</h3><p>${_res}</p><div class='qnav'><button data-tool="${_k}">${_n}</button></div></li>`}).join('')}</ul><dialog id="dg"></dialog></section>
+<section role="tabpanel" id="pn2" aria-labelledby="tab2" hidden><h2 tabindex='-1'>Pacientes e Prontuário</h2>
 <section aria-labelledby="ph0"><h3 id="ph0">Respostas recebidas pela nuvem</h3><button id="cl-pull">Atualizar respostas recebidas</button><div id="cl-st2" role="status" aria-live="polite"></div></section><section aria-labelledby="ih-tit"><h3 id="ih-tit">Importar resultado recebido pelo WhatsApp (modo sem nuvem)</h3><label for="im">Cole aqui a mensagem enviada pelo paciente (contém RP:)</label><textarea id="im" rows="4"></textarea><button id="ib">Importar resultado</button><div id="ms" role="status"></div></section>
 <section aria-labelledby="ph" id="pls-sec"><h3 id="ph" tabindex="-1">Pacientes</h3><div role="search"><label for="pbq">Buscar paciente por nome ou WhatsApp</label><input id="pbq" type="search" autocomplete="off" placeholder="Ex.: Maria Silva ou 73991869059"><button type="button" id="pblimpar" class="sec">Limpar busca</button></div><div id="pls-cont" role="status" aria-live="polite"></div><div id="pls"></div></section><section id="rv"></section><section id="ppg" hidden></section><section aria-labelledby="bh"><h3 id="bh">Backup e exportação</h3><p>Os dados ficam apenas neste navegador e podem ser perdidos se ele for limpo. Gere backups com frequência e guarde em local seguro e protegido: o conteúdo é sensível.</p><button id="bx">Gerar backup completo (JSON)</button><button id="bc" class="sec">Gerar planilha de respostas (CSV)</button><label for="bo">Conteúdo gerado</label><textarea id="bo" rows="6" readonly></textarea><button id="bcp" class="sec">Copiar conteúdo</button><label for="br">Restaurar: cole aqui o JSON de um backup</label><textarea id="br" rows="4"></textarea><button id="brs" class="sec">Restaurar backup</button><div id="bm" role="status"></div></section></section>
-<section role="tabpanel" id="pn4" aria-labelledby="tab4" hidden><h2>Configurações</h2>
+<section role="tabpanel" id="pn4" aria-labelledby="tab4" hidden><h2 id="cfg-h2" tabindex="-1">Configurações</h2><p><button type="button" id="cfg-ia-go">Ir para a seção de IA</button></p>
 <p>${VERSAO_SITE}</p>
 <fieldset><legend>Tema</legend><label class="opt" for="tm-claro"><input type="radio" name="tema" id="tm-claro" value="claro" aria-label="Tema: Modo claro" title="Tema: Modo claro"><span aria-hidden="true">Modo claro</span></label><label class="opt" for="tm-escuro"><input type="radio" name="tema" id="tm-escuro" value="escuro" aria-label="Tema: Modo escuro (preto OLED, alto contraste)" title="Tema: Modo escuro (preto OLED, alto contraste)"><span aria-hidden="true">Modo escuro (preto OLED, alto contraste)</span></label><label class="opt" for="tm-amarelo"><input type="radio" name="tema" id="tm-amarelo" value="amarelo" aria-label="Tema: Alto contraste: amarelo sobre preto" title="Tema: Alto contraste: amarelo sobre preto"><span aria-hidden="true">Alto contraste: amarelo sobre preto</span></label></fieldset>
 <fieldset><legend>Tamanho do texto</legend><label class="opt" for="fn-padrao"><input type="radio" name="fonte" id="fn-padrao" value="1" aria-label="Tamanho do texto: Padrão" title="Tamanho do texto: Padrão"><span aria-hidden="true">Padrão</span></label><label class="opt" for="fn-grande"><input type="radio" name="fonte" id="fn-grande" value="1.25" aria-label="Tamanho do texto: Grande" title="Tamanho do texto: Grande"><span aria-hidden="true">Grande</span></label><label class="opt" for="fn-extra"><input type="radio" name="fonte" id="fn-extra" value="1.5" aria-label="Tamanho do texto: Extragrande" title="Tamanho do texto: Extragrande"><span aria-hidden="true">Extragrande</span></label></fieldset>
 <fieldset><legend>Configurações de envio</legend><label for="cu">Endereço (URL) desta página</label><input id="cu" type="text" inputmode="url"><p id="cu-aviso" role="alert" hidden></p><button type="button" id="cu-fix" class="sec" hidden>Usar o endereço atual</button><label for="ct">Seu WhatsApp com DDD, para receber os resultados</label><input id="ct" type="tel" inputmode="tel" placeholder="11999999999"></fieldset>
 <fieldset><legend>Sincronização em nuvem (Supabase)</legend><p id="cl-nota"></p><label for="su">Supabase URL</label><input id="su" type="text" inputmode="url" placeholder="https://xxxx.supabase.co"><label for="sk">Chave pública (Publishable key ou Anon key)</label><input id="sk" type="text" autocomplete="off"><label for="sp">Chave do profissional (você inventa; protege a leitura — alternativa ao login, mantenha preenchida enquanto testa o login)</label><input id="sp" type="text" autocomplete="off"><button id="cl-test">Testar conexão</button><button id="cl-sql" class="sec">Copiar SQL de preparação</button><div id="cl-st" role="status" aria-live="polite"></div></fieldset>
-<fieldset><legend>IA — rascunho de interpretação</legend><p>Para gerar um rascunho de interpretação com IA no relatório profissional. A chave fica só neste navegador e NÃO entra no backup: depois de restaurar um backup em outro navegador, digite a chave de novo.</p><label for="iak">Chave da IA (Gemini)</label><input id="iak" type="password" autocomplete="off"><button type="button" id="iak-mostrar" class="sec">Mostrar chave</button><label for="iam">Modelo da IA</label><input id="iam" type="text" autocomplete="off"><button type="button" id="iak-test">Testar chave</button><div id="iak-st" role="status" aria-live="polite"></div><p>Como obter a chave: no Google AI Studio (aistudio.google.com), entre com a sua conta Google, abra "Get API key" e crie uma chave — o nível gratuito não pede cartão. A IA recebe só números (escala, notas dos itens, total e médias por domínio), sem nome, contato, idade ou texto das perguntas. Os limites do nível gratuito variam e só aparecem dentro do AI Studio.</p></fieldset>
+<fieldset id="cfg-ia" tabindex="-1"><legend>IA — rascunho de interpretação</legend><p>Para gerar um rascunho de interpretação com IA no relatório profissional. A chave fica só neste navegador e NÃO entra no backup: depois de restaurar um backup em outro navegador, digite a chave de novo.</p><label for="iak">Chave da IA (Gemini)</label><input id="iak" type="password" autocomplete="off"><button type="button" id="iak-mostrar" class="sec">Mostrar chave</button><label for="iam">Modelo da IA</label><input id="iam" type="text" autocomplete="off"><button type="button" id="iak-test">Testar chave</button><div id="iak-st" role="status" aria-live="polite"></div><p>Como obter a chave: no Google AI Studio (aistudio.google.com), entre com a sua conta Google, abra "Get API key" e crie uma chave — o nível gratuito não pede cartão. A IA recebe só números (escala, notas dos itens, total e médias por domínio), sem nome, contato, idade ou texto das perguntas. Os limites do nível gratuito variam e só aparecem dentro do AI Studio.</p></fieldset>
 <fieldset><legend>Login do painel (conta do profissional)</legend><div id="auth-box"><p role="status">Verificando se você já está logado neste navegador…</p></div></fieldset></section>
-<section role="tabpanel" id="pn3" aria-labelledby="tab3" hidden><h2>Inserir documentos</h2><p>Escolha os arquivos (PDF, Word, texto), confira a lista e depois decida como inserir: como escala ou teste, ou como material de psicoeducação. Respeite os direitos autorais da fonte.</p>
+<section role="tabpanel" id="pn3" aria-labelledby="tab3" hidden><h2 tabindex='-1'>Inserir documentos</h2><p>Escolha os arquivos (PDF, Word, texto), confira a lista e depois decida como inserir: como escala ou teste, ou como material de psicoeducação. Respeite os direitos autorais da fonte.</p>
 <label for="if">Escolher arquivos (PDF, Word .docx ou .doc, .odt, .txt, .md, .csv; pode selecionar vários)</label><input id="if" type="file" multiple>
 <p id="if-ajuda">Se o seletor de arquivos não abrir (acontece dentro do aplicativo do Claude), cole o texto no campo ou abra a cópia hospedada no Chrome. PDF digitalizado (imagem) não tem texto para ler.</p>
 <button type="button" id="icb" class="sec">Colar da área de transferência</button>
@@ -457,7 +479,7 @@ app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário
 const c=LS.g('rp-cfg',{});c.u=corrigeUrl(c.u);$('#cu').value=c.u||BASEURL();$('#ct').value=c.t||'';
 const sv=()=>LS.s('rp-cfg',{u:$('#cu').value.trim(),t:$('#ct').value.trim()});$('#cu').oninput=()=>{sv();checaUrl()};$('#ct').oninput=sv;/* Frente 6 (O-A10): confirmar ao sair do campo (change), não a cada tecla. */$('#cu').onchange=()=>say('Endereço salvo.');$('#ct').onchange=()=>say('Configurações de envio salvas.');sv();checaUrl();
 $('#cu-fix').onclick=()=>{$('#cu').value=BASEURL();sv();checaUrl();say('Endereço atualizado para o endereço atual desta página.')};
-$('#bq').oninput=()=>cat();renderChips();cat();lista();bat();aplicaCfgUI();iniciaNuvem();listaMat();listaDocs();const _gbq=$('#gbq');if(_gbq)_gbq.addEventListener('input',()=>gbRender());const _gbl=$('#gblimpar');if(_gbl)_gbl.onclick=()=>{const q=$('#gbq');if(q){q.value='';gbRender();q.focus()}say('Busca limpa.')};const _pbq=$('#pbq');if(_pbq){_pbq.value=BUSCA_PAC||'';_pbq.addEventListener('input',()=>{BUSCA_PAC=_pbq.value;lista()})}const _pbl=$('#pblimpar');if(_pbl)_pbl.onclick=()=>{const q=$('#pbq');if(q){q.value='';BUSCA_PAC='';lista();q.focus()}say('Busca de paciente limpa.')};gbRenderRecFav();
+$('#bq').oninput=()=>cat();renderChips();cat();lista();bat();aplicaCfgUI();iniciaNuvem();listaMat();listaDocs();const _gbq=$('#gbq');if(_gbq)_gbq.addEventListener('input',()=>gbRender());const _gbl=$('#gblimpar');if(_gbl)_gbl.onclick=()=>{const q=$('#gbq');if(q){q.value='';gbRender();q.focus()}say('Busca limpa.')};const _pbq=$('#pbq');if(_pbq){_pbq.value=BUSCA_PAC||'';_pbq.addEventListener('input',f3Debounce(()=>{BUSCA_PAC=_pbq.value;lista()},300))}const _pbl=$('#pblimpar');if(_pbl)_pbl.onclick=()=>{const q=$('#pbq');if(q){q.value='';BUSCA_PAC='';lista();q.focus()}say('Busca de paciente limpa.')};gbRenderRecFav();
 if(!window.__d){window.__d=1;document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.getAttribute('role')==='tab')return tab(b);
 if(b.dataset.gb!==undefined)return gbAbrir(b.dataset.gb,b);
@@ -514,7 +536,7 @@ function hstRestaurar(s,anterior){
       if(b)tab(b);
       const _pp=pacientes().find(x=>x.chave===s.chave);
       if(_pp&&paginaPaciente(s.chave,{aba:s.ptab||'pp-tab-rel'})){const t=$('#pp-tit');if(t)t.focus();say('Voltou para a ficha de '+_pp.nome+'.')}
-      else{const pn=document.getElementById('pn2');const h=pn?pn.querySelector('h2'):null;if(h)h.focus();say('Voltou para Pacientes e Prontuário.')}
+      else{const pn=document.getElementById('pn2');const h=pn?pn.querySelector('h2'):null;if(h)h.focus();else if(b)b.focus();say('Voltou para Pacientes e Prontuário.')}
     }else if(s.tela==='cartao'){
       /* v38 — o cartão de mensagem não existe mais; uma entrada antiga de histórico (aba v37) só volta para a aba, sem recriar o cartão. */
       const b=document.getElementById(s.tab)||document.getElementById('tab0');
@@ -528,7 +550,7 @@ function hstRestaurar(s,anterior){
       const L=LS.g('rp-reg',[]);
       const b=document.getElementById('tab2');
       if(L[s.i]){if(b)tab(b);view(s.i);say('Voltou para o relatório.')}
-      else{if(b)tab(b);const pn=document.getElementById('pn2');const h=pn?pn.querySelector('h2'):null;if(h)h.focus();say('Voltou para Pacientes e Prontuário.')}
+      else{if(b)tab(b);const pn=document.getElementById('pn2');const h=pn?pn.querySelector('h2'):null;if(h)h.focus();else if(b)b.focus();say('Voltou para Pacientes e Prontuário.')}
     }else if(s.tela==='dialogo'){
       const b=document.getElementById(s.tab)||document.getElementById('tab0');
       if(b)tab(b);
@@ -545,7 +567,7 @@ function hstRestaurar(s,anterior){
   __hstRest=false;
 }
 function hstPop(e){const s=e&&e.state;if(!s||s.v!==35)return;const h=location.hash.slice(1);if(h&&!/^(app|qh[1-4]|m-todos-h|mpsi-h|mresp-h|cfg-[a-z]+(-h)?)$/.test(h))return;const anterior=__hstAtual;__hstAtual=s;setTimeout(()=>hstRestaurar(s,anterior),0)}
-function tab(b){const antes=hstAbaAtual();const _tl=b.closest?b.closest('[role=tablist]'):null;const _tabs=_tl?_tl.querySelectorAll('[role=tab]'):document.querySelectorAll('[role=tab]');_tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);const _pn=document.getElementById(t.getAttribute('aria-controls'));if(_pn)_pn.hidden=!on});if(b.getAttribute('aria-controls')==='pn4')checaUrl(true);if(b.id&&b.id.slice(0,7)==='pp-tab-'){PPG.tab=b.id;if(!__hstRest){try{if(__hstAtual&&__hstAtual.tela==='paciente'){const e=Object.assign({},__hstAtual,{ptab:b.id});history.replaceState(e,'',location.href);__hstAtual=e}}catch(x){}}}else if(!__hstRest&&b&&b.id&&b.id!==antes)hstPush({tela:'aba',tab:b.id});if(!__hstRest)say('Aba '+b.textContent+' aberta')}
+function tab(b){const antes=hstAbaAtual();const _tl=b.closest?b.closest('[role=tablist]'):null;const _tabs=_tl?_tl.querySelectorAll('[role=tab]'):document.querySelectorAll('[role=tab]');_tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);const _pn=document.getElementById(t.getAttribute('aria-controls'));if(_pn)_pn.hidden=!on});if(b.getAttribute('aria-controls')==='pn4'){checaUrl(true);if(!__hstRest){const h2=document.getElementById('cfg-h2');if(h2)h2.focus()}}if(b.id&&b.id.slice(0,7)==='pp-tab-'){PPG.tab=b.id;if(!__hstRest){try{if(__hstAtual&&__hstAtual.tela==='paciente'){const e=Object.assign({},__hstAtual,{ptab:b.id});history.replaceState(e,'',location.href);__hstAtual=e}}catch(x){}}}else if(!__hstRest&&b&&b.id&&b.id!==antes)hstPush({tela:'aba',tab:b.id});if(b.id&&b.id.slice(0,3)==='tab')f3Titulo(b.textContent.trim());if(!__hstRest)say('Aba '+b.textContent+' aberta')}
 /* v38 — envio direto: abre o WhatsApp sem mostrar o cartão da mensagem. Cria um anchor real com o href whatsapp:// e dispara o clique dentro do mesmo gesto do toque (o mesmo mecanismo do botão da v36, confirmado no Chrome dele): a navegação acontece com a ativação do usuário e o painel fica intacto. */
 function waAbrir(msg){const a=document.createElement('a');a.href='whatsapp://send?text='+encodeURIComponent(msg);document.body.appendChild(a);a.click();a.remove()}
 function gen(id){const S=SC[id],o=$('#out'),c=LS.g('rp-cfg',{});let tel=(c.t||'').replace(/\D/g,'');
@@ -602,14 +624,14 @@ function resumoPac(p){const c={escala:0,quest:0,mat:0,assin:0};p.itens.forEach(x
 /* <details> preguiçoso de questionário/material: o resumo é uma linha só;
    as respostas só entram no DOM na primeira abertura (ver o 'toggle' abaixo). */
 function qrespDetailsHTML(it,ctx,resumo){const pk=ctx&&ctx.pk?ctx.pk:'',qi=ctx&&ctx.qi!==undefined?ctx.qi:'';return `<details data-qlazy data-qk="${escA(pk)}" data-qi="${qi}"><summary>${resumo}</summary><ul data-qbody></ul></details>`}
-function lista(){const pls=$('#pls');if(!pls)return;const todos=pacientes();const q=(BUSCA_PAC||'').trim(),qn=normNome(q),qd=q.replace(/\D/g,'');
+function lista(){const pls=$('#pls');if(!pls)return;const _f3cap=f3CapturarFoco(pls);const todos=pacientes();const q=(BUSCA_PAC||'').trim(),qn=normNome(q),qd=q.replace(/\D/g,'');
 const vis=q?todos.filter(p=>(qn&&normNome(p.nome).includes(qn))||(qd&&normTel(p.w).includes(qd))):todos;
 const cont=$('#pls-cont');if(cont)cont.textContent=q?(vis.length+(vis.length===1?' paciente encontrado.':' pacientes encontrados.')):'';
 /* Frente 1 (v45): a lista é só nome + contagens + última data, com um botão
    "Abrir ficha de [nome]" por paciente. Nada expande na lista: idade e
    WhatsApp foram para o cabeçalho da página do paciente. */
 const corpo=vis.map(p=>{const nIt=p.itens.length;const res=resumoPac(p);const resumoTxt=nIt?res.partes.join(', ')+(res.ult?`. Última resposta em ${res.ult}.`:''):'Nenhum item na linha do tempo.';const rotulo=`${p.nome}, ${resumoTxt} Abrir ficha.`;
-return `<div class="card" role="group" aria-label="${escA(rotulo)}"><h4 tabindex="-1">${esc(p.nome)}</h4><p>${esc(resumoTxt)}</p><button type="button" data-ppabrir="${escA(p.chave)}" aria-label="Abrir ficha de ${escA(p.nome)}, ${escA(resumoTxt)}">Abrir ficha de ${esc(p.nome)}</button></div>`}).join('')||(q?'<p>Nenhum paciente encontrado para esta busca.</p>':'<p>Nenhum resultado importado ainda.</p>');pls.innerHTML=bkAviso(LS.g('rp-reg',[]).length)+corpo;
+return `<div class="card" role="group" aria-label="${escA(rotulo)}"><h4 tabindex="-1">${esc(p.nome)}</h4><p>${esc(resumoTxt)}</p><button type="button" data-ppabrir="${escA(p.chave)}" aria-label="Abrir ficha de ${escA(p.nome)}, ${escA(resumoTxt)}">Abrir ficha de ${esc(p.nome)}</button></div>`}).join('')||(q?'<p>Nenhum paciente encontrado para esta busca.</p>':'<p>Nenhum resultado importado ainda.</p>');const _f3html=bkAviso(LS.g('rp-reg',[]).length)+corpo;if(f3Mudou('pls',_f3html)){pls.innerHTML=_f3html;if(_f3cap)f3RestaurarFoco(_f3cap,'#pn2 h2','Lista de pacientes atualizada: '+vis.length+(vis.length===1?' paciente.':' pacientes.'))}
 if(q)say(vis.length+(vis.length===1?' paciente encontrado.':' pacientes encontrados.'));
 /* Frente 1 (v45): com a página do paciente aberta, manter o conteúdo dela em
    dia quando os dados mudam (nova importação, exclusão, sincronização). */
@@ -728,8 +750,7 @@ function paginaPaciente(chave,opts){
   if(!p){ppgEsconder();return false}
   const g=$('#ppg'),l=$('#pls-sec');
   if(!g)return false;
-  const focoDentro=g.contains(document.activeElement);
-  const focoId=focoDentro&&document.activeElement&&document.activeElement.id?document.activeElement.id:null;
+  const _f3cap=f3CapturarFoco(g);/* Frente 3 (v47.1): chave estavel em vez de so id. */
   const aba=(opts.aba||PPG.tab||'pp-tab-rel');
   const G=grupoChave(chave);
   const res=resumoPac(p);
@@ -744,10 +765,11 @@ function paginaPaciente(chave,opts){
   if(PPG.rel)ppAbrirRel(PPG.rel.tipo,PPG.rel.i,null,{foco:false});
   if(opts.fresh){
     if(opts.push!==false)hstPush({tela:'paciente',chave:chave,tab:'tab2',ptab:aba});
+    f3Titulo('Ficha de '+p.nome);
     const t=$('#pp-tit');if(t)t.focus();
     say(opts.anuncio||('Ficha de '+p.nome+' aberta.'));
-  }else if(focoId){
-    const el=document.getElementById(focoId);if(el)el.focus();
+  }else if(_f3cap){
+    f3RestaurarFoco(_f3cap,'#pp-tit','Ficha de '+p.nome+'.');
   }
   return true;
 }
@@ -837,7 +859,7 @@ document.addEventListener('click',e=>{
    focar o h4 do paciente (tabindex="-1"), o primeiro paciente restante, ou o h3#ph. */
 function focoPaciente(nome){const hs=[...document.querySelectorAll('#pls h4')];let h=nome?hs.find(x=>x.textContent.trim().startsWith(nome)):null;if(!h)h=hs[0];if(h){h.focus();return}const ph=$('#ph');if(ph)ph.focus()}
 let viewOpener=null,viewPaciente='';
-function view(i,btn){const r=LS.g('rp-reg',[])[i];if(!r)return;hstPush({tela:'visao',i:i});viewOpener=(btn&&document.contains(btn))?btn:document.activeElement;viewPaciente=r.n||'';if(!SC[r.s]){$('#rv').innerHTML=`<article class="card"><h3 id="rt" tabindex="-1">Relatório indisponível</h3><p>Esta resposta é da escala ${esc(r.s.toUpperCase())}, que não existe mais neste sistema. É um registro legado: as respostas não podem ser interpretadas. Você pode excluí-lo na lista de pacientes.</p></article><div class="np"><button id="xv2" class="sec" aria-label="Fechar relatório de ${escA(r.s.toUpperCase())} de ${escA(r.n||'')}">Fechar</button></div>`;$('#rt').focus();return}$('#rv').innerHTML=relat(r)+`<div class="np">${SC[r.s].orig?'':`<button id="pr" data-i="${i}" aria-label="Imprimir relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} ou salvar em PDF">Imprimir ou salvar em PDF</button>`}${(()=>{const u=devol(i);return u?`<a class="btn" href="whatsapp://send?text=${encodeURIComponent(u)}" aria-label="Enviar devolutiva de ${escA(nomeEsc(r.s))} de ${escA(r.n)} por WhatsApp">Enviar devolutiva por WhatsApp</a>`:''})()}<button id="dl" class="sec" data-i="${i}" aria-label="Excluir este registro de ${escA(nomeEsc(r.s))} de ${escA(r.n)}">Excluir este registro</button><button id="xv" class="sec" aria-label="Fechar relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)}">Fechar relatório</button></div>`;$('#rt').focus()}
+function view(i,btn){const r=LS.g('rp-reg',[])[i];if(!r)return;hstPush({tela:'visao',i:i});viewOpener=(btn&&document.contains(btn))?btn:document.activeElement;viewPaciente=r.n||'';if(!SC[r.s]){$('#rv').innerHTML=`<article class="card"><h3 id="rt" tabindex="-1">Relatório indisponível</h3><p>Esta resposta é da escala ${esc(r.s.toUpperCase())}, que não existe mais neste sistema. É um registro legado: as respostas não podem ser interpretadas. Você pode excluí-lo na lista de pacientes.</p></article><div class="np"><button id="xv2" class="sec" aria-label="Fechar relatório de ${escA(r.s.toUpperCase())} de ${escA(r.n||'')}">Fechar</button></div>`;f3Titulo('Relatório '+r.s.toUpperCase()+' de '+(r.n||''));$('#rt').focus();return}$('#rv').innerHTML=relat(r)+`<div class="np">${SC[r.s].orig?'':`<button id="pr" data-i="${i}" aria-label="Imprimir relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} ou salvar em PDF">Imprimir ou salvar em PDF</button>`}${(()=>{const u=devol(i);return u?`<a class="btn" href="whatsapp://send?text=${encodeURIComponent(u)}" aria-label="Enviar devolutiva de ${escA(nomeEsc(r.s))} de ${escA(r.n)} por WhatsApp">Enviar devolutiva por WhatsApp</a>`:''})()}<button id="dl" class="sec" data-i="${i}" aria-label="Excluir este registro de ${escA(nomeEsc(r.s))} de ${escA(r.n)}">Excluir este registro</button><button id="xv" class="sec" aria-label="Fechar relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)}">Fechar relatório</button></div>`;f3Titulo('Relatório '+nomeEsc(r.s)+' de '+(r.n||''));$('#rt').focus()}
 /* ===== DEVOLUTIVA AO PACIENTE (v42 — Frente B; v44 — Frente 2) =====
    A devolutiva por escala é escrita em linguagem simples, em segunda pessoa,
    e nunca fecha diagnóstico: escalas de rastreio só orientam a conversa.
@@ -1454,7 +1476,7 @@ if(b.id==='icp'){const{d}=lerRev();try{navigator.clipboard.writeText(JSON.string
 if(b.dataset.s){gbRegistrar('Escalas','esc:'+b.dataset.s,SC[b.dataset.s]?nomeC(b.dataset.s):b.dataset.s);let t=(LS.g('rp-cfg',{}).t||'').replace(/\D/g,'');if(t.length<10){say('Informe o seu WhatsApp nas configurações da Aba Escalas.');return}if(t.length<=11)t='55'+t;const tok=novoTok();emitir(tok);/* Frente 6 (O-A11): anunciar antes de trocar de tela. */say('Abrindo a aplicação em sessão: '+(SC[b.dataset.s]?SC[b.dataset.s].n:b.dataset.s)+'.');location.hash='#'+b.dataset.s+'-'+tok+'-'+t}});
 const MAT=()=>LS.g('rp-mat',[]),escA=x=>esc(x).replace(/'/g,'&#39;');
 const MATCAT_OV=()=>LS.g('rp-matcat',{});const catDe=k=>MATCAT_OV()[k]||MATCAT[k]||'';
-function listaMat(){const M=MAT(),best={};M.forEach((m,i)=>{const k=normTit(m.t),j=best[k];if(j===undefined||(m.x||'').length>=(M[j].x||'').length)best[k]=i});const vis=Object.values(best).sort((a,b)=>a-b),h=vis.map(i=>{const m=M[i];return `<li class='card'><h3>${esc(m.t)}</h3><p>${m.x.length} caracteres</p><div class='qnav'><button data-mlivre='${i}' aria-label='Gerar link para paciente do material ${escA(m.t)}'>Gerar link para paciente</button><button class='sec' data-mv='${i}' aria-label='Ver o material ${escA(m.t)}'>Ver</button><button class='sec' data-mc='${i}' aria-label='Copiar o material ${escA(m.t)}'>Copiar</button><a class='btn sec' href="whatsapp://send?text=${encodeURIComponent(m.t+'\n\n'+m.x)}" aria-label='Enviar por WhatsApp o material ${escA(m.t)}'>Enviar por WhatsApp</a><button class='sec' data-mx='${i}' aria-label='Excluir o material ${escA(m.t)}'>Excluir</button></div><details><summary>Ver prévia do texto</summary><p>${esc(m.x.slice(0,160))}${m.x.length>160?'...':''}</p></details></li>`}).join('')||'<li>Nenhum material salvo ainda.</li>';const o=$('#mats');if(o)o.innerHTML=h;const o2=$('#mats-psi');if(o2)o2.innerHTML=h}
+function listaMat(){const _f3cap=f3CapturarFoco();const M=MAT(),best={};M.forEach((m,i)=>{const k=normTit(m.t),j=best[k];if(j===undefined||(m.x||'').length>=(M[j].x||'').length)best[k]=i});const vis=Object.values(best).sort((a,b)=>a-b),h=vis.map(i=>{const m=M[i];return `<li class='card'><h3>${esc(m.t)}</h3><p>${m.x.length} caracteres</p><div class='qnav'><button data-mlivre='${i}' aria-label='Gerar link para paciente do material ${escA(m.t)}'>Gerar link para paciente</button><button class='sec' data-mv='${i}' aria-label='Ver o material ${escA(m.t)}'>Ver</button><button class='sec' data-mc='${i}' aria-label='Copiar o material ${escA(m.t)}'>Copiar</button><a class='btn sec' href="whatsapp://send?text=${encodeURIComponent(m.t+'\n\n'+m.x)}" aria-label='Enviar por WhatsApp o material ${escA(m.t)}'>Enviar por WhatsApp</a><button class='sec' data-mx='${i}' aria-label='Excluir o material ${escA(m.t)}'>Excluir</button></div><details><summary>Ver prévia do texto</summary><p>${esc(m.x.slice(0,160))}${m.x.length>160?'...':''}</p></details></li>`}).join('')||'<li>Nenhum material salvo ainda.</li>';if(f3Mudou('mats',h)){const o=$('#mats');if(o)o.innerHTML=h;const o2=$('#mats-psi');if(o2)o2.innerHTML=h;if(_f3cap)f3RestaurarFoco(_f3cap,null,'Lista de materiais atualizada.')}}
 const mst=t=>{const o=$('#mst');if(o)o.textContent=t;say(t)};
 /* v35 — abrir material salvo em diálogo (extraído do handler para o voltar poder reabrir). */
 function abrirMat(i,btn){const m=MAT()[+i];if(!m)return false;const d=dlg();opener2=btn||null;d.innerHTML=`<h2 id='d2t' tabindex='-1'>${esc(m.t)}</h2><div style='white-space:pre-wrap'>${esc(m.x)}</div><div class='np'><button id='d2x' class='sec' aria-label='Fechar ${escA(m.t)}'>Fechar</button></div>`;d.showModal();$('#d2t').focus();return true}
@@ -1684,8 +1706,8 @@ function rqTec(id,a){
     /* v47 Frente 1: os parágrafos novos do relatório profissional (leitura por domínio /
        grupos de itens) não entram na devolutiva ao paciente — como já acontece com a
        síntese e as hipóteses. Os <li> das hipóteses já não são lidos porque usam
-       class="hip47" (o regex abaixo só casa <li> sem atributos). */
-    const sig=paras.map(p=>p.replace(/^Escore [^.]*\.\s*/,'').trim()).filter(p=>p&&p!==REV_&&!/^Sintomas mais frequentes/.test(p)&&!/^Cinco maiores médias/.test(p)&&!/^Frequência \d/.test(p)&&!/^Limitações:/.test(p)&&!/^Leitura por (domínio|grupos de itens)/.test(p)&&p.indexOf('Síntese qualitativa (gerada a partir do padrão')<0&&p.indexOf('Hipóteses de trabalho (hipóteses, não conclusões)')<0&&p.indexOf('Itens/alertas críticos já sinalizados pelo sistema:')<0&&p.indexOf('Nenhum alerta crítico automático foi disparado por este instrumento.')<0);
+       class="hip47" (o regex abaixo só casa <li> sem atributos). v47.1 Frente 1: os parágrafos "Contagem por domínio" (ASRS) e "Pelo modelo transacional" (PSS-10) também não entram na devolutiva. */
+    const sig=paras.map(p=>p.replace(/^Escore [^.]*\.\s*/,'').trim()).filter(p=>p&&p!==REV_&&!/^Sintomas mais frequentes/.test(p)&&!/^Cinco maiores médias/.test(p)&&!/^Frequência \d/.test(p)&&!/^Limitações:/.test(p)&&!/^Leitura por (domínio|grupos de itens)/.test(p)&&p.indexOf('Síntese qualitativa (gerada a partir do padrão')<0&&p.indexOf('Hipóteses de trabalho (hipóteses, não conclusões)')<0&&p.indexOf('Itens/alertas críticos já sinalizados pelo sistema:')<0&&p.indexOf('Nenhum alerta crítico automático foi disparado por este instrumento.')<0&&!/^Contagem por domínio/.test(p)&&!/^Pelo modelo transacional/.test(p));
     const con=itens.filter(x=>x&&x!==REV_&&!/^Reaplicar/.test(x));
     return{significado:sig.join(' '),condutas:con};
   }catch(e){return{significado:'',condutas:[]}}
@@ -2435,7 +2457,16 @@ HV={i:+$('#rb').dataset.i,t:o.join('\n\n')};m.textContent=o.length+' hipótese(s
    bruto não é guardado: só vira nota do profissional depois de "Salvar no relatório".
    Nas 17 escalas originais e no RISCO o botão não existe (iaBloco retorna ''). */
 const IA_MODELO_PADRAO='gemini-3.8-flash';
-const IA_CFG=()=>{const s=LS.g('rp-ia',{})||{};return{key:(typeof s.key==='string'?s.key.trim():''),modelo:(typeof s.modelo==='string'&&s.modelo.trim())||IA_MODELO_PADRAO}};
+function iaErroMsg(st,ctx){
+  const base=ctx==='teste'?'A chave não pôde ser validada':'A IA devolveu um erro';
+  if(st===503)return 'O Google está sobrecarregado neste modelo agora (código 503) — isso não é a chave. Espere um pouco e teste de novo, ou troque o modelo em Configurações.';
+  if(st===400)return base+' (código 400): o Google rejeitou a chave ou o pedido. Confira se a chave foi colada inteira, sem espaços, no campo da chave.';
+  if(st===404)return 'O modelo configurado não existe mais (código 404) — confira o nome do modelo em Configurações.';
+  if(st===429)return 'Limite gratuito do dia atingido (código 429) — o rascunho com IA volta amanhã.';
+  if(st===401||st===403)return 'A chave da IA foi recusada (código '+st+') — confira a chave em Configurações.';
+  return base+' (código '+st+').';
+}
+const IA_CFG=()=>{const s=LS.g('rp-ia',{})||{};return{key:(typeof s.key==='string'?s.key.replace(/\s+/g,'') :''),modelo:(typeof s.modelo==='string'&&s.modelo.replace(/[^a-zA-Z0-9.\-_]/g,''))||IA_MODELO_PADRAO}};
 const PH_IA=`Você é um assistente de apoio a um psicólogo clínico que trabalha com Terapia Cognitivo-Comportamental e Terapia do Esquema. Você receberá APENAS NÚMEROS de uma escala de autorrelato publicada: o nome da escala, as notas numéricas de cada item (na ordem do instrumento), o total e os totais de aplicações anteriores. Você NÃO recebeu o texto dos itens, nenhuma interpretação pronta e nenhum dado do paciente. Gere um RASCUNHO de interpretação profissional — hipóteses de trabalho a investigar, nunca diagnósticos. Responda em português (pt-BR) e SOMENTE com um objeto JSON com os campos: resumo (até 3 frases), hipoteses (lista de até 4 objetos com titulo, texto, evidencias, alternativa, confianca, investigar), limitacoes (lista de textos).
 
 DADOS (só números):
@@ -2526,6 +2557,12 @@ function iaRender(j,origem,p,r,msgErro){
   (j.hipoteses||[]).forEach((h,k)=>{$('#iar-ht'+k).value=(h.texto||'')+(h.alternativa?'\n\nExplicação alternativa: '+h.alternativa:'')});
   $('#iar-tit').focus();say(origem==='local'?'Rascunho local gerado. Revise cada hipótese.':'Rascunho gerado. Revise cada hipótese.');
 }
+/* Lê a mensagem de erro da API (error.message) quando a resposta não é ok,
+   para distinguir chave inválida de modelo indisponível, em vez de mostrar
+   só o código. Devolve '' quando não há mensagem legível. */
+async function iaErroApi(resp){
+  try{const t=await resp.text();try{const j=JSON.parse(t);return (j&&j.error&&typeof j.error.message==='string')?j.error.message.trim():''}catch(e){return ''}}catch(e){return ''}
+}
 async function iaGerar(tok,sig,btn){
   const sec=$('#iar-sec');
   const cfg=IA_CFG();
@@ -2544,9 +2581,11 @@ async function iaGerar(tok,sig,btn){
   const url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.modelo)+':generateContent?key='+encodeURIComponent(cfg.key);
   let j=null,erro='';
   try{
-    const resp=await fetchComTimeout(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.2,maxOutputTokens:1200,responseMimeType:'application/json'}})},30000);
+    const resp=await fetchComTimeout(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.2,maxOutputTokens:4096,responseMimeType:'application/json'}})},30000);
     if(!resp.ok){
-      erro=resp.status===429?'Limite gratuito do dia atingido — o rascunho com IA volta amanhã. O relatório da plataforma continua completo.':(resp.status===401||resp.status===403)?'A chave da IA foi recusada — confira a chave em Configurações.':resp.status===404?'O modelo configurado não existe mais — confira o nome em Configurações.':'A IA devolveu um erro (código '+resp.status+'). O relatório da plataforma continua completo.';
+      const api=await iaErroApi(resp);
+      const det=api?' Mensagem da API: '+api:'';
+      erro=iaErroMsg(resp.status,'gerar')+det+' O relatório da plataforma continua completo.';
     }else{
       try{const d=await resp.json();j=iaExtrair(d);if(!j)erro='A IA devolveu uma resposta que não pôde ser lida.'}catch(e){erro='A IA devolveu uma resposta que não pôde ser lida.'}
     }
@@ -2581,18 +2620,31 @@ function iaSalvar(tok){
   const tit=$('#iar-sv-tit');if(tit)tit.focus();
   say('Rascunho salvo no relatório.');
 }
+/* Atalho no topo de Configurações (botão #cfg-ia-go): abre a seção de IA,
+   mesmo recolhida pela reorg, e leva o foco ao botão da seção, para o leitor
+   anunciar onde está. Sem a reorg, leva o foco ao próprio fieldset. */
+function cfgIrIA(){
+  const pn4=document.getElementById('pn4');
+  if(pn4&&pn4.hidden){const t4=document.getElementById('tab4');if(t4)tab(t4)}
+  const h=document.getElementById('cfg-ia-h');
+  if(h){document.querySelectorAll('#pn4 .sec-toggle').forEach(x=>{if(x!==h)secSet(x,false,false)});secAbrirEl(h);h.focus();h.scrollIntoView();say('Seção IA — rascunho de interpretação aberta.');return}
+  const fs=document.getElementById('cfg-ia');
+  if(fs){fs.scrollIntoView();fs.focus();say('Seção IA — rascunho de interpretação.');return}
+  say('A seção de IA não foi encontrada.');
+}
 async function iaTestar(btn){
   const m=$('#iak-st');const diz=t=>{if(m)m.textContent=t;say(t)};
   const cfg=IA_CFG();
   if(!cfg.key)return diz('Cole a chave do Gemini no campo "Chave da IA (Gemini)" antes de testar.');
+  if(cfg.key.length<30)return diz('A chave no campo parece incompleta (curta demais) — copie de novo a chave inteira na página das chaves do Google e cole aqui, sem espaços.');
   if(btn)btn.setAttribute('aria-busy','true');diz('Testando a chave. Aguarde.');
   const url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.modelo)+':generateContent?key='+encodeURIComponent(cfg.key);
   try{
-    const resp=await fetchComTimeout(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Responda apenas com a palavra OK.'}]}],generationConfig:{maxOutputTokens:10}})},30000);
-    if(!resp.ok){diz(resp.status===429?'Limite gratuito do dia atingido — o rascunho com IA volta amanhã.':(resp.status===401||resp.status===403)?'A chave da IA foi recusada — confira a chave em Configurações.':resp.status===404?'O modelo configurado não existe mais — confira o nome em Configurações.':'A chave não pôde ser validada (código '+resp.status+').');return}
+    const resp=await fetchComTimeout(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Responda apenas com a palavra OK.'}]}],generationConfig:{maxOutputTokens:300}})},30000);
+    if(!resp.ok){const api=await iaErroApi(resp);const det=api?' Mensagem da API: '+api:'';diz(iaErroMsg(resp.status,'teste')+det);return}
     const d=await resp.json();const t=(((d.candidates||[])[0]||{}).content||{}).parts||[];
     const txt=t.map(p=>p.text||'').join('').trim();
-    diz(txt&&/OK/i.test(txt)?'Chave válida.':'A chave respondeu, mas a resposta não foi a esperada. Tente de novo.');
+    diz(txt&&/OK/i.test(txt)?'Chave válida.':'A chave respondeu, mas a resposta veio vazia — o modelo pode ter gastado os tokens pensando. Se persistir, troque o modelo em Configurações ou tente de novo.');
   }catch(e){diz((e&&e.name==='AbortError')?'A IA demorou demais — tente de novo.':'Sem conexão com a internet — o teste da chave precisa de internet.')}
   finally{if(btn)btn.removeAttribute('aria-busy')}
 }
@@ -2616,6 +2668,7 @@ if(b.id==='iar-ng')return iaGerar(b.dataset.t,b.dataset.s,b);
 if(b.dataset.iarhx!==undefined){const a=$('#iar-hp'+b.dataset.iarhx);if(a)a.remove();say('Hipótese excluída.');const n=document.querySelector('#iar-tit');if(n)n.focus();return}
 if(b.id==='iak-mostrar'){const i=$('#iak');if(!i)return;const mostrar=i.type==='password';i.type=mostrar?'text':'password';b.textContent=mostrar?'Ocultar chave':'Mostrar chave';say(mostrar?'Chave visível.':'Chave oculta.');return}
 if(b.id==='iak-test')return iaTestar(b);
+if(b.id==='cfg-ia-go')return cfgIrIA();
 });
 
 /* ===== BACKUP E SUPERVISÃO ===== */
@@ -2776,8 +2829,9 @@ LZ.ear=a=>{const t=sum(a.map((x,i)=>[2,4,7,8,9].includes(i)?5-x:x)),nv=t<=20?'ba
 return{res:`Autoestima autorrelatada ${nv} (EAR = ${t}/40)`,al:[],tec:P_([`Escore ${t}/40. Quanto maior, maior a autoestima global autorrelatada. A divisão em terços (10 a 20, 21 a 30, 31 a 40) é apenas descritiva; não há ponto de corte clínico universal.`,t<=20?'Autoavaliação negativa persistente pode se associar aos esquemas de Defectividade/Vergonha e Fracasso, a um crítico interno intenso e a sintomas depressivos.':'Sem indicativo de autoavaliação globalmente baixa; observar oscilações em contextos específicos (trabalho, relações).'])+L_([t<=20&&'Investigar origem, gatilhos e evidências a favor e contra as crenças centrais sobre si.',t<=20&&'Intervenções possíveis: registro de pensamentos automáticos sobre valor pessoal, experimentos comportamentais, treino de autocompaixão e trabalho com o modo Crítico Punitivo.']),
 edu:P_([`Este questionário mostra como você costuma enxergar o seu próprio valor. A sua pontuação ficou na faixa ${nv}. ${ED_}`,'A forma como nos vemos é aprendida ao longo da vida e pode ser modificada. Com prática, é possível reconhecer a voz crítica e responder a ela com mais justiça e gentileza.'])}};
 LZ.pss10=a=>{const t=sum(a.map((x,i)=>[3,4,6,7].includes(i)?4-x:x)),nv=t<=13?'baixo':t<=26?'moderado':'alto';
-return{res:`Estresse percebido ${nv} (PSS-10 = ${t}/40)`,al:[],tec:P_([`Escore ${t}/40: o quanto a vida foi sentida como imprevisível, incontrolável e sobrecarregante no último mês. A divisão em terços é descritiva; não há corte clínico validado.`])+L_([t>13&&'Investigar a avaliação cognitiva das demandas (ameaça versus recurso), sobrecarga, suporte social e hábitos de recuperação (sono, pausas).',t>26&&'Nível alto: avaliar sintomas depressivos e ansiosos associados e risco de esgotamento.',(a[3]<=1||a[4]<=1)&&'Itens de controle e confiança com pontuação baixa: possível percepção de pouca autoeficácia; considerar resolução de problemas e metas graduais.',REV_]),
-edu:P_([`Este questionário mede o quanto a sua vida tem parecido imprevisível e pesada no último mês. O seu resultado ficou na faixa ${nv}. ${ED_}`,'Estresse é uma resposta às exigências da vida. Quando fica alto por muito tempo, cansa o corpo e a mente; pausas, apoio e organização das prioridades ajudam a recuperar o sentimento de controle.'])}};
+const _mx=[];if(a[1]===4)_mx.push('o item 2 está no máximo ("Sempre")');if(a[9]===4)_mx.push('o item 10 está no máximo ("Sempre")');const _mn=[];if(a[3]<=1)_mn.push('o item 4 está em "'+(SC.pss10.o[a[3]]||a[3])+'"');if(a[7]<=1)_mn.push('o item 8 está em "'+(SC.pss10.o[a[7]]||a[7])+'"');const _det=[_mx.join(' e '),_mn.join(' e ')].filter(Boolean).join('; ');
+const _laz47='Pelo modelo transacional de Lazarus & Folkman, o padrão desta aplicação é de avaliação de ameaça com recursos esgotados'+(_det?': '+_det:'')+' — as dificuldades são sentidas como acumuladas e incontroláveis, e a confiança percebida para lidar com elas está esgotada.';
+return{res:`Estresse percebido ${nv} (PSS-10 = ${t}/40)`,al:[],tec:P_([`Escore ${t}/40: o quanto a vida foi sentida como imprevisível, incontrolável e sobrecarregante no último mês. A divisão em terços é descritiva; não há corte clínico validado.`,_laz47])+L_([t>13&&'Investigar a avaliação cognitiva das demandas (ameaça versus recurso), sobrecarga, suporte social e hábitos de recuperação (sono, pausas).',t>26&&'Nível alto: avaliar sintomas depressivos e ansiosos associados e risco de esgotamento.',(a[3]<=1||a[4]<=1)&&'Itens de controle e confiança com pontuação baixa: possível percepção de pouca autoeficácia; considerar resolução de problemas e metas graduais.','Reaplicar em 2 a 4 semanas junto com o PHQ-9 e o GAD-7; na reaplicação, observar a sensação de controle (itens 4, 5, 7 e 8), não só o total.']),edu:P_([`Este questionário mede o quanto a sua vida tem parecido imprevisível e pesada no último mês. O seu resultado ficou na faixa ${nv}. ${ED_}`,'Estresse é uma resposta às exigências da vida. Quando fica alto por muito tempo, cansa o corpo e a mente; pausas, apoio e organização das prioridades ajudam a recuperar o sentimento de controle.'])}};
 LZ.pcl5=a=>{const t=sum(a),G=[['Revivências (intrusão)',0,5],['Evitação',5,7],['Alterações negativas de humor e cognição',7,14],['Hiperativação e reatividade',14,20]].map(([k,x,y])=>[k,sum(a.slice(x,y)),(y-x)*4]),mx=G.slice().sort((p,q)=>q[1]/q[2]-p[1]/p[2])[0];
 return{res:`Sintomas de estresse pós-traumático ${t>=31?'na faixa ou acima do corte provisório':'abaixo do corte provisório'} (PCL-5 = ${t}/80)`,al:t>=31?['PCL-5 na faixa ou acima do corte provisório (31 a 33): avaliar TEPT com entrevista estruturada (por exemplo, CAPS-5) e investigar segurança, sono e uso de substâncias.']:[],
 tec:P_([`Escore ${t}/80; corte provisório de 31 a 33 (Centro Nacional de TEPT, EUA). Rastreia sintomas do último mês ligados a um evento estressante; não diagnostica.`,`Grupo proporcionalmente mais elevado: ${mx[0]} (${mx[1]} de ${mx[2]}).`])+L_([(a[8]>=2||a[9]>=2||a[10]>=2)&&'Cognições e emoções pós-trauma (crenças negativas, culpa, vergonha): considerar reestruturação cognitiva focada no trauma; investigar os esquemas de Defectividade/Vergonha e Vulnerabilidade ao Dano.',(a[5]>=2||a[6]>=2)&&'Evitação de lembranças e situações: considerar exposição gradual e psicoeducação sobre o ciclo da evitação.',(a[14]>=2||a[16]>=2||a[17]>=2||a[19]>=2)&&'Hiperativação e sono: considerar regulação fisiológica (respiração, aterramento) e higiene do sono.',a[15]>=2&&'Comportamentos de risco (item 16): avaliar segurança e função do comportamento.']),
@@ -2802,7 +2856,9 @@ return{res:`Uso de redes sociais ${k>=4?'com critério de uso problemático aten
 LZ.ocir=a=>{const t=sum(a),G={'Acumulação':[1,7,13],'Verificação':[2,8,14],'Ordem':[3,9,15],'Neutralização':[4,10,16],'Lavagem':[5,11,17],'Obsessão':[6,12,18]},m=Object.entries(G).map(([k,q])=>[k,sum(q.map(i=>a[i-1]))]).sort((x,y)=>y[1]-x[1]);
 return{res:`Sintomas obsessivo-compulsivos ${t>=21?'acima do ponto de corte':'abaixo do ponto de corte'} (OCI-R = ${t}/72)`,al:[],tec:P_([`Escore ${t}/72; corte de 21. Dimensão mais elevada: ${m[0][0]} (${m[0][1]} de 12). Rastreio, sem diagnóstico.`])+L_([t>=21&&'Aprofundar com entrevista (por exemplo, Y-BOCS): conteúdo das obsessões, compulsões, tempo gasto e prejuízo.',t>=21&&'Hipótese de trabalho: ciclo de obsessão, ansiedade e ritual de alívio; considerar exposição com prevenção de resposta, com hierarquia construída em conjunto.',m[0][1]>=6&&`Foco em ${m[0][0]}: direcionar a hierarquia de exposição a essa dimensão.`]),edu:P_([`Este questionário investiga pensamentos que insistem em voltar e comportamentos repetidos que aliviam a ansiedade por pouco tempo. ${ED_}`,'Esses pensamentos e rituais são comuns e tratáveis. A terapia ajuda a quebrar o ciclo, enfrentando o medo aos poucos e sem pressa.'])}};
 LZ.asrs=a=>{const A=[0,1,2].filter(i=>a[i]>=2).length+[3,4,5].filter(i=>a[i]>=3).length,B=sum(a.slice(6));
-return{res:`Rastreio de TDAH em adultos ${A>=4?'positivo':'negativo'} (Parte A: ${A} de 6 itens na faixa de risco; Parte B: ${B}/48)`,al:[],tec:P_([`Parte A com ${A} de 6 itens na faixa de risco (4 ou mais é rastreio positivo); Parte B (soma ${B}/48) informa sobre a extensão dos sintomas, sem corte oficial. O ASRS não diagnostica.`])+L_([A>=4&&'Avaliar critérios do DSM-5: início antes dos 12 anos, prejuízo em 2 ou mais contextos, e exclusão de ansiedade, depressão, sono e uso de substâncias como explicação.',A>=4&&'Hipótese de trabalho: dificuldades de funções executivas (organização, início de tarefas, adiamento); considerar estratégias externas (agendas, lembretes, divisão de tarefas) e discutir encaminhamento para avaliação especializada.',A<4&&B>=24&&'Rastreio negativo, mas Parte B elevada: observar impacto funcional e causas alternativas de desatenção.']),edu:P_([`Este questionário investiga dificuldades de atenção, organização e inquietação. ${ED_}`,'Dificuldades de atenção têm muitas causas, como cansaço, ansiedade e sono ruim. O resultado ajuda a decidir se vale aprofundar a avaliação.'])}};
+const _c47=contagemAsrs47(a);
+const _cont47='Contagem por domínio (resposta "Frequentemente" ou mais): Desatenção '+_c47.des+' de 9; Hiperatividade/impulsividade '+_c47.hip+' de 9'+(_c47.des>=6&&_c47.hip>=6?' — acima do limiar do DSM (≥6 sintomas por domínio) nos dois domínios: apresentação combinada.':_c47.des>=6||_c47.hip>=6?' — acima do limiar do DSM (≥6 sintomas por domínio) em um domínio.':' — abaixo do limiar do DSM (≥6 sintomas por domínio) nos dois domínios.')+(_c47.abaixo.length?' Abaixo do limiar: '+_c47.abaixo.map(i=>'“'+CURTO47.asrs[i]+'” ('+(SC.asrs.o[a[i]]||a[i])+')').join('; ')+'.':'');
+return{res:`Rastreio de TDAH em adultos ${A>=4?'positivo':'negativo'} (Parte A: ${A} de 6 itens na faixa de risco; Parte B: ${B}/48)`,al:[],tec:P_([`Parte A com ${A} de 6 itens na faixa de risco (4 ou mais é rastreio positivo); Parte B (soma ${B}/48) informa sobre a extensão dos sintomas, sem corte oficial. O ASRS não diagnostica.`,_cont47])+L_([A>=4&&'Avaliar critérios do DSM-5: início antes dos 12 anos, prejuízo em 2 ou mais contextos, e exclusão de ansiedade, depressão, sono e uso de substâncias como explicação.',A>=4&&'Hipótese de trabalho: dificuldades de funções executivas (organização, início de tarefas, adiamento). Conduta para este perfil: estratégias externas nomeadas — checklist de detalhes finais, lembretes externos para compromissos e pausas programadas — com revisão do que funcionou na próxima sessão. O encaminhamento para avaliação especializada deve esclarecer o início antes dos 12 anos, o prejuízo em 2 ou mais contextos e os diferenciais (ansiedade, depressão e uso de substâncias).',A<4&&B>=24&&'Rastreio negativo, mas Parte B elevada: observar impacto funcional e causas alternativas de desatenção.']),edu:P_([`Este questionário investiga dificuldades de atenção, organização e inquietação. ${ED_}`,'Dificuldades de atenção têm muitas causas, como cansaço, ansiedade e sono ruim. O resultado ajuda a decidir se vale aprofundar a avaliação.'])}};
 LZ.ors=a=>{const t=sum(a),mn=Math.min(...a),ix=a.indexOf(mn);
 return{res:`Bem-estar autorrelatado ${t<25?'abaixo do ponto de corte (sofrimento clínico)':'acima do ponto de corte'} (ORS = ${t}/40)`,al:t<25?['ORS abaixo de 25: sofrimento clinicamente significativo; aprofundar avaliação na entrevista.']:[],tec:P_([`Escore ${t}/40; abaixo de 25 indica sofrimento clinicamente significativo pelo corte usual da ORS para adultos (Miller & Duncan, PCOMS). Mede o bem-estar na última semana em 4 áreas: individual, interpessoal, social e geral.`,`Área com menor pontuação: ${SC.ors.i[ix]} (${mn} de 10).`])+L_([t<25&&'Investigar o que pesa mais no momento (área com menor pontuação), o contexto da última semana e os fatores de proteção; comparar com aplicações anteriores (mudança de 5 pontos ou mais é considerada confiável).',t<25&&'Hipótese de trabalho: o sofrimento atual pode refletir sobrecarga recente, conflito relacional ou piora de um quadro já acompanhado — confirmar na entrevista antes de mudar o plano.',t>=25&&'Escore fora da faixa clínica: manter o acompanhamento sessão a sessão; quedas de 5 pontos ou mais entre aplicações merecem conversa.']),edu:P_([`Este questionário mostra como você tem se sentido na última semana, em quatro áreas da sua vida. ${ED_}`,'Acompanhar essa pontuação a cada sessão ajuda a perceber se o trabalho está ajudando e onde ainda pesa mais.'])}};
 LZ.srs=a=>{const t=sum(a),mn=Math.min(...a),ix=a.indexOf(mn);
@@ -3221,9 +3277,9 @@ function gbRender(){
 function gbRenderRecFav(){
   const f=$('#gfav');
   if(!f)return;
+  const _f3cap=f3CapturarFoco();
   const F=gbFavLer();
-  f.innerHTML=F.length?F.map(x=>`<li><button data-gb='${escA(x.area+'|'+x.id)}' aria-label='${escA(x.titulo+', em '+x.area)}'>${esc(x.titulo)}</button> <span>(${esc(x.area)})</span> <button type='button' class='sec' data-gbfav='${escA(x.area+'|'+x.id)}' aria-pressed='true' aria-label='Remover dos favoritos: ${escA(x.titulo)}'>Remover dos favoritos</button></li>`).join(''):'<li>Nenhum favorito ainda. Na busca, toque em Favoritar no item que você mais usa.</li>';
-}
+  const _f3h=F.length?F.map(x=>`<li><button data-gb='${escA(x.area+'|'+x.id)}' aria-label='${escA(x.titulo+', em '+x.area)}'>${esc(x.titulo)}</button> <span>(${esc(x.area)})</span> <button type='button' class='sec' data-gbfav='${escA(x.area+'|'+x.id)}' aria-pressed='true' aria-label='Remover dos favoritos: ${escA(x.titulo)}'>Remover dos favoritos</button></li>`).join(''):'<li>Nenhum favorito ainda. Na busca, toque em Favoritar no item que você mais usa.</li>';if(f3Mudou('gfav',_f3h))f.innerHTML=_f3h;if(_f3cap)f3RestaurarFoco(_f3cap,null,'Favoritos atualizados.')}
 function gbAbrir(v,btn){
   const r=gbResolver(v);if(!r)return;
   gbRegistrar(r.area,r.id,r.titulo);
@@ -3440,7 +3496,7 @@ const nstat=t=>{const o=$('#cl-st2');if(o)o.textContent=t;say(t)};
 async function puxar(manual){const c=CL();if(c.url&&c.key&&!c.pro&&!authValido()){const a=await ensureAuth();if(window.__authRedeFalhou)return{n:0,ign:0,erro:'rede'}}if(!c.url||!c.key||(!c.pro&&!authValido()))return{n:0,ign:0,erro:'sem-login'};
 try{const{rows,H,erro}=await getRowsProf(c,'?importado=eq.false&select=*&order=criado_em');if(!H)throw new Error('leitura:'+(erro||'sem-autorizacao'));const em=LS.g('rp-emitidos',[]);let L=LS.g('rp-reg',[]),n=0,ign=0,marcacao=true;const ok=[];
 for(const w of rows){if(w.escala==='teste')continue;if(w.escala==='quest'||w.escala==='mat'||w.escala==='assin')continue;if(!em.includes(w.token)||!SC[w.escala]){ign++;continue}if(!rValidoPara(w.escala,w.respostas)){ign++;continue}L=L.filter(x=>!(x.t===w.token&&x.s===w.escala));L.push({t:w.token,s:w.escala,n:w.nome,a:w.idade,w:w.whatsapp,d:w.concluido_em,r:w.respostas});ok.push(w.id);n++}
-if(ok.length){LS.s('rp-reg',L);marcacao=await patchImportado(c,H,ok);lista()}if($('#bq'))cat('',true);
+if(ok.length){LS.s('rp-reg',L);marcacao=await patchImportado(c,H,ok);f3PollRender(()=>lista())}if($('#bq'))cat('',true);
 if(n&&!manual)say(n+' nova(s) resposta(s) recebida(s).'+(marcacao?'':' A nuvem não registrou a importação; as respostas podem aparecer de novo na próxima busca.'));return{n,ign,erro:null,marcacao}}
 catch(e){return{n:0,ign:0,erro:/^leitura:(401|403)$/.test(e.message||'')?'leitura:'+e.message.slice(8):'rede'}}}
 const nuvemDel=async(t,s)=>{const c=CL();if(!c.url||!t||(!c.pro&&!authValido()))return;const qs='?token=eq.'+encodeURIComponent(t)+'&escala=eq.'+encodeURIComponent(s),base=c.url.replace(/\/$/,'')+'/rest/v1/respostas_pacientes';const a=await ensureAuth();const tent=[];if(a&&a.access_token){const h={apikey:c.key,Authorization:'Bearer '+a.access_token};if(c.pro)h['x-chave-prof']=c.pro;tent.push(h)}if(c.pro)tent.push({apikey:c.key,...(/^eyJ/.test(c.key)?{Authorization:'Bearer '+c.key}:{}),'x-chave-prof':c.pro});for(const H of tent){try{const r=await fetch(base+qs,{method:'DELETE',headers:H});if(r.ok)return}catch(e){}}};
@@ -4360,6 +4416,141 @@ const baixarPDF=(nome,t)=>{try{const b=pdfGerar(t);dlArq(nome,b,'application/pdf
 const telProf=()=>{let t=(LS.g('rp-cfg',{}).t||'').replace(/\D/g,'');if(t.length<=11&&t.length>=10)t='55'+t;return t};
 
 /* ===== RELATÓRIO QUALITATIVO (todas as escalas) ===== */
+/* ===== FRENTE 1 (v47.1) — C1–C6: conteúdo curto de item, períodos de recordação,
+   hipótese de apresentação combinada, faixa como consequência, contraste interno,
+   média pós-inversão, demanda–recurso (PSS-10), contagem por domínio (ASRS) e
+   higiene do alerta crítico. Nada aqui muda escores, faixas, cortes ou totais. */
+const CURTO47={
+asrs:['terminar os detalhes finais de um projeto','organizar as coisas quando precisa realizar uma tarefa que exige organização','lembrar de compromissos ou obrigações','evitar ou adiar o início de uma tarefa que exige muito raciocínio','mexer ou balançar as mãos ou os pés quando precisa ficar sentado/a por muito tempo','sentir-se excessivamente ativo/a e impelido/a a fazer coisas, como se movido/a por um motor','cometer erros por descuido quando trabalha em um projeto chato ou difícil','manter a atenção em trabalho chato ou repetitivo','concentrar-se no que as pessoas dizem, mesmo quando falam diretamente com você','perder ou ter dificuldade para encontrar coisas em casa ou no trabalho','distrair-se com atividade ou barulho ao redor','sair do seu lugar em reuniões ou em outras situações em que deveria permanecer sentado/a','sentir-se inquieto/a ou agitado/a','relaxar quando tem tempo livre','falar demais em situações sociais','terminar as frases das pessoas antes que elas terminem','esperar a sua vez em situações em que isso é necessário','interromper os outros quando estão ocupados'],
+pss10:['ficar aborrecido/a por causa de algo que aconteceu inesperadamente','sentir-se incapaz de controlar as coisas importantes da sua vida','sentir-se nervoso/a e estressado/a','sentir confiança na sua capacidade de resolver problemas pessoais','sentir que as coisas estavam acontecendo como queria','achar que não conseguiria lidar com todas as coisas que tinha para fazer','conseguir controlar as irritações da sua vida','sentir que estava por cima das coisas','ficar irritado/a porque as coisas aconteceram fora do seu controle','sentir que as dificuldades se acumulavam tanto que não conseguiria superá-las']};
+const REC47={asrs:'os últimos 6 meses',pss10:'o último mês',phq9:'as últimas 2 semanas',gad7:'as últimas 2 semanas',dass21:'a última semana',iesr:'os últimos 7 dias',pcl5:'o último mês',isi:'as últimas 2 semanas',cesd:'a última semana',oasis:'a última semana',who5:'as últimas 2 semanas',srq20:'as últimas semanas',audit:'o último ano',ors:'a última semana',srs:'a sessão de hoje'};
+function rec47(id){return REC47[id]||'o período avaliado'}
+function refutacao47(id){
+  if(id==='asrs')return 'se esses itens refletirem só uma fase curta dentro dos últimos 6 meses, e não o padrão dos 6 meses';
+  if(id==='pss10')return 'se esses itens refletirem só uma semana atípica dentro do último mês, e não o padrão do mês';
+  const r=rec47(id);return 'se esses itens refletirem só um episódio isolado em '+r+', e não um padrão ao longo de '+r;
+}
+/* curto47: conteúdo curto do item — nunca a pergunta inteira. Nas escalas com
+   mapa (ASRS-18, PSS-10), o conteúdo curto é fixo; nas demais, retira-se só o
+   enquadramento da pergunta ("Com que frequência você...", "Você..."), sem
+   tocar no conteúdo. A pergunta inteira continua só na tabela "O que você
+   respondeu" (respHtml). */
+function curto47(id,k,txt){
+  try{
+    if(CURTO47[id]&&CURTO47[id][k])return CURTO47[id][k];
+    if(typeof txt!=='string'||!txt.trim())return txt;
+    let s=txt.trim();
+    const pres=['com que frequência você ','com que frequência ','quando você ','em uma conversa, ','você ','nas perguntas a seguir, ','pensando no último mês, ','nos últimos 6 meses, ','na última semana, ','nos últimos 7 dias, ','nas últimas 2 semanas, ','nas últimas semanas, '];
+    const low=s.toLowerCase();
+    for(const p of pres){if(low.indexOf(p)===0){s=s.slice(p.length);break}}
+    s=s.replace(/\?$/,'').trim();
+    if(s.length>=10&&s.length<txt.trim().length)return s;
+    return txt;
+  }catch(e){return txt}
+}
+/* inv47: o item é invertido no cálculo (mesma regra de top47/norm47). */
+function inv47(id,k){
+  try{
+    const inv=RQ_INV[id];
+    if(inv&&inv.idx.indexOf(k)>=0)return true;
+    const dCU=CU[id];
+    if(dCU&&dCU.itens&&dCU.itens[k])return !!dCU.itens[k].inverter_pontuacao;
+    return false;
+  }catch(e){return false}
+}
+/* respFrase47: item invertido no topo, enunciado na forma da resposta dada
+   ("nunca sentiu que as coisas estavam acontecendo como queria"), nunca com
+   o parêntese genérico sobre o sentido contrário. */
+const RESP47={pss10:{3:'sentiu confiança na sua capacidade de resolver problemas pessoais',4:'sentiu que as coisas estavam acontecendo como queria',6:'conseguiu controlar as irritações da vida',7:'sentiu que estava por cima das coisas'}};
+function respFrase47(id,k,a){
+  try{
+    const lab=rqRotulo(id,k,a[k]);
+    const c=(RESP47[id]&&RESP47[id][k])||curto47(id,k,SC[id]&&SC[id].i?SC[id].i[k]:null);
+    if(lab===null||lab===undefined||!c)return c;
+    const l=String(lab).charAt(0).toLowerCase()+String(lab).slice(1);
+    return l+' '+c;
+  }catch(e){return curto47(id,k,SC[id]&&SC[id].i?SC[id].i[k]:null)}
+}
+/* itemTxt47: forma de exibir um item em síntese/hipóteses — conteúdo curto, e
+   na forma da resposta quando o item é invertido. */
+function itemTxt47(id,x,a){
+  try{
+    if(!x)return '';
+    const k=(x.i!==undefined&&x.i!==null)?x.i:x.k;
+    if(x.inv||inv47(id,k))return '“'+respFrase47(id,k,a)+'”';
+    const t=x.txt||curto47(id,k,SC[id]&&SC[id].i?SC[id].i[k]:null);
+    return '“'+t+'”';
+  }catch(e){return '“'+(x.txt||'')+'”'}
+}
+/* mediaPosInv47: média por item PÓS-INVERSÃO, na régua do item (sem inverter
+   a direção nas escalas em que escore alto é bom: a média é a das respostas
+   depois de aplicar as inversões, não a média bruta). */
+function mediaPosInv47(id,a){
+  try{
+    const S=SC[id];if(!S||!a||!a.length)return 0;
+    const inv=RQ_INV[id],dCU=CU[id];
+    const mm=(()=>{if(inv)return{lo:inv.min,hi:inv.max};if(dCU){const vs=dCU.tipo_opcoes_json.map(o=>o.valor);return{lo:Math.min.apply(null,vs),hi:Math.max.apply(null,vs)}}return null})();
+    const vals=a.map((v,k)=>{if(inv47(id,k)&&mm)return mm.lo+mm.hi-v;return v});
+    return sum(vals)/vals.length;
+  }catch(e){return a.length?a.reduce((x,y)=>x+y,0)/a.length:0}
+}
+/* domDe47: nome do domínio (DOM47/OG) a que o item k pertence, ou null. */
+function domDe47(id,k,doms){
+  try{
+    if(!doms||!doms.length)return null;
+    for(const d of doms){if(d.ix.indexOf(k)>=0)return d.nome}
+    return null;
+  }catch(e){return null}
+}
+/* contagemAsrs47: sintomas por domínio do ASRS-18 com o limiar
+   "Frequentemente ou mais" (>=3, régua 0–4); abaixo: itens abaixo do limiar. */
+function contagemAsrs47(a){
+  const D=[0,1,2,3,6,7,8,9,10],H=[4,5,11,12,13,14,15,16,17];
+  return{des:D.filter(i=>a[i]>=3).length,hip:H.filter(i=>a[i]>=3).length,abaixo:[...D,...H].filter(i=>a[i]<3)};
+}
+/* fechoPadrao47: fecho da síntese com a leitura do padrão, não o convite
+   genérico para explorar os itens na devolutiva. */
+function fechoPadrao47(id,a,tops){
+  try{
+    if(id==='pss10')return 'o padrão é de descontrole com acúmulo: a vida é avaliada como ameaça, com os recursos percebidos como esgotados.';
+    const doms=dom47(id,a);
+    if(id==='asrs'&&doms.length>=2&&doms[0].media>=0.6&&doms[doms.length-1].media>=0.6&&(doms[0].media-doms[doms.length-1].media)<0.25)return 'o padrão mistura desatenção e inquietação/impulsividade, com os dois domínios elevados juntos.';
+    if(tops&&tops.length){
+      const ds=[];tops.forEach(x=>{const d=domDe47(id,x.i,doms);if(d&&ds.indexOf(d)<0)ds.push(d)});
+      if(ds.length>1)return 'o padrão mistura '+ds.map(d=>d.toLowerCase()).join(' e ')+', e não se espalha por igual.';
+      if(ds.length===1)return 'o padrão se concentra em '+ds[0].toLowerCase()+', e não se espalha por igual.';
+    }
+    return 'o padrão concentra a dificuldade nesses pontos, e não se espalha por igual.';
+  }catch(e){return 'o padrão concentra a dificuldade nesses pontos, e não se espalha por igual.'}
+}
+/* consequenciaFaixa47: a faixa como consequência (prioridade e conduta), nunca
+   como hipótese em si. */
+function consequenciaFaixa47(id,fx,a,c){
+  try{
+    if(id==='asrs'){
+      const A=[0,1,2].filter(i=>a[i]>=2).length+[3,4,5].filter(i=>a[i]>=3).length;
+      if(A>=4)return{t:'Prioridade para entrevista diagnóstica (Parte A '+A+' de 6)',s:(A===6?'todos os 6 itens mais discriminativos da Parte A foram endossados':'foram endossados '+A+' dos 6 itens mais discriminativos da Parte A')+' — rastreio positivo com prioridade alta para entrevista diagnóstica',c:'confirmar na entrevista o início antes dos 12 anos, o prejuízo em 2 ou mais contextos e os diferenciais (ansiedade, depressão, sono e uso de substâncias)',r:'se a entrevista mostrar início tardio, prejuízo num só contexto ou outro quadro que explique os sintomas'};
+      return{t:'Rastreio negativo na Parte A ('+A+' de 6)',s:'a Parte A não atinge o rastreio positivo — a faixa não pede entrevista diagnóstica por este resultado, mas a Parte B informa a extensão dos sintomas',c:'verificar na entrevista se a queixa principal está fora do alcance da Parte A',r:'se a Parte B ou a entrevista mostrar dificuldade que a Parte A não captou'};
+    }
+    if(id==='pss10'){
+      const t=sum(a.map((x,i)=>[3,4,6,7].includes(i)?4-x:x));
+      if(t>26){const doms=dom47(id,a);const ambos=doms.length>=2&&doms[0].media>=0.6&&doms[doms.length-1].media>=0.6;
+      return{t:'Prioridade a partir do estresse alto ('+t+' de 40)',s:'desequilíbrio demanda–recurso: as demandas são avaliadas como ameaça e os recursos percebidos estão esgotados'+(ambos?' — os dois domínios elevados juntos':'')+', e o total alto pede investigação do que sobrecarrega e do que falta de recurso',c:'investigar na entrevista o que sobrecarrega, o que falta de recurso e o que recupera o controle; verificar anedonia e humor — estresse alto não é depressão',r:'se a entrevista mostrar que o mês foi atípico, ou anedonia e humor rebaixado que apontam para depressão'}}
+      return{t:'Prioridade a partir do nível atual ('+fx.faixa+')',s:'o nível atual é '+fx.faixa+' — a faixa orienta a prioridade do acompanhamento, sem fechar diagnóstico',c:'confirmar na entrevista a duração, o prejuízo funcional e o que o paciente relata, antes de qualquer conclusão',r:'se a entrevista mostrar duração curta, prejuízo pequeno ou contexto que explique o escore'};
+    }
+    return{t:'Prioridade a partir do nível atual ('+fx.faixa+')',s:'o nível atual é '+fx.faixa+' — a faixa orienta a prioridade da entrevista, sem fechar diagnóstico',c:'confirmar na entrevista a duração, o prejuízo funcional e o que o paciente relata, antes de qualquer conclusão',r:'se a entrevista mostrar duração curta, prejuízo pequeno ou contexto que explique o escore'};
+  }catch(e){return{t:'Prioridade a partir do nível atual ('+(fx&&fx.faixa?fx.faixa:'')+')',s:'a faixa orienta a prioridade da entrevista, sem fechar diagnóstico',c:'confirmar na entrevista a duração, o prejuízo funcional e o que o paciente relata',r:'se a entrevista mostrar duração curta, prejuízo pequeno ou contexto que explique o escore'}}
+}
+/* CRIT47: escalas que TÊM item crítico (calc, NOVASCALC ou LZ podem emitir
+   alerta). Só nelas a síntese diz que nenhum alerta foi disparado; nas demais,
+   a linha é omitida (C6). Escalas cadastradas (CU) entram quando têm alertas
+   críticos cadastrados. */
+const CRIT47=['phq9','dass21','iesr','smi','audit','pcl5','odep','orisco','who5','srq20','asrm','ors','srs','mdq','ymrs','pfeffer','scoff','cage','cbi','bemat'];
+function temCrit47(id){
+  if(CRIT47.indexOf(id)>=0)return true;
+  try{const d=CU[id];if(d&&d.alertas_criticos_json&&d.alertas_criticos_json.length)return true}catch(e){}
+  return false;
+}
 /* Frente 4 (v47) — top47(id,a): os 3 itens mais elevados DEPOIS da inversão, para a síntese qualitativa.
    Antes, a síntese listava os itens de maior valor BRUTO: um item invertido com resposta alta aparecia como se a
    resposta confirmasse o enunciado literal (ex.: PSS-10 item 4, "Sentiu confiança...", com resposta alta significa
@@ -4395,7 +4586,7 @@ function top47(id,a){
       const val=alto?1-n:n;
       let txt=null;
       const t=S.i&&S.i[k];
-      if(typeof t==='string'&&t.trim())txt=t;
+      if(typeof t==='string'&&t.trim())txt=curto47(id,k,t);
       else if(id==='ysq'&&YN[Math.floor(k/5)])txt=YN[Math.floor(k/5)];
       if(txt!==null)list.push({i:k,v:val,txt:txt,inv:isInv(k)});
     });
@@ -4424,7 +4615,7 @@ const MUD47={phq9:6,gad7:4};
 const DOM47={
 phq9:{dom:[['Anedonia e humor',[0,1],'perda de interesse e humor rebaixado'],['Vegetativos (sono, energia, apetite)',[2,3,4],'sono, energia e apetite'],['Cognitivos (culpa, concentração)',[5,6],'culpa e dificuldade de concentração'],['Psicomotor e ideação',[7,8],'lentificação ou agitação e pensamentos de morte']]},
 gad7:{dom:[['Preocupação',[1,2],'preocupação difícil de controlar'],['Tensão e inquietação física',[0,3,4,5,6],'nervosismo, tensão, inquietação, irritabilidade e medo']]},
-pss10:{dom:[['Desamparo e sobrecarga',[0,1,2,5,8,9],'sensação de descontrole, sobrecarga e dificuldades que se acumulam'],['Autoeficácia percebida (itens invertidos)',[3,4,6,7],'confiança em resolver problemas e sensação de controle — itens invertidos: resposta alta aqui vale como pouca confiança']]},
+pss10:{dom:[['Desamparo e sobrecarga',[0,1,2,5,8,9],'sensação de descontrole, sobrecarga e dificuldades que se acumulam'],['Autoeficácia percebida',[3,4,6,7],'confiança em resolver problemas e sensação de controle']]},
 asrs:{dom:[['Desatenção',[0,1,2,3,6,7,8,9,10],'dificuldade de terminar, organizar, lembrar e manter a atenção'],['Hiperatividade e impulsividade',[4,5,11,12,13,14,15,16,17],'inquietação, falar demais, interromper e dificuldade de esperar']]},
 ear:{dom:[['Afirmações positivas',[0,1,3,5,6],'valor próprio, qualidades e atitude positiva'],['Afirmações negativas (itens invertidos)',[2,4,7,8,9],'sensação de fracasso, inutilidade e falta de respeito por si — itens invertidos: resposta alta aqui vale como autoavaliação negativa']]},
 isi:{dom:[['Gravidade da dificuldade para dormir',[0,1,2],'adormecer, manter o sono e acordar cedo'],['Satisfação com o sono',[3],'satisfação com o padrão de sono atual'],['Impacto e preocupação com o sono',[4,5,6],'quanto o problema é perceptível, preocupa e interfere no dia']]},
@@ -4525,8 +4716,15 @@ function dom47Txt(id,doms){
   try{
     if(!doms||!doms.length)return'';
     const hi=doms[0],lo=doms[doms.length-1];
-    const fmt=d=>d.nome+' (média '+f1(d.mediaItem)+' na escala '+d.lo+'–'+d.hi+' por item'+(d.pista?': '+d.pista:'')+')';
-    return '<b>Leitura por domínio:</b> médias por item na direção do problema (maior = mais dificuldade): '+doms.map(fmt).join('; ')+'. '+(doms.length>1?('O domínio que mais pesa nesta aplicação é '+hi.nome+(hi.media-lo.media>=0.25?' — vale investigar primeiro na entrevista.':', mas a diferença para '+lo.nome+' é pequena.')):'');
+    const nome=d=>String(d.nome).replace(' (itens invertidos)','');
+    const fmt=d=>nome(d)+' (média '+f1(d.mediaItem)+' na escala '+d.lo+'–'+d.hi+' por item'+(d.pista?': '+d.pista:'')+')';
+    const ambos=doms.length>=2&&hi.media>=0.6&&lo.media>=0.6&&(hi.media-lo.media)<0.25;
+    let s='<b>Leitura por domínio:</b> ';
+    if(ambos)s+='os dois domínios estão elevados juntos — nenhum pesa sozinho nesta aplicação. ';
+    s+='médias por item na direção do problema (maior = mais dificuldade): '+doms.map(fmt).join('; ')+'. ';
+    if(doms.length>1&&!ambos)s+=('O domínio que mais pesa nesta aplicação é '+nome(hi)+(hi.media-lo.media>=0.25?' — vale investigar primeiro na entrevista.':', mas a diferença para '+nome(lo)+' é pequena.'));
+    if(id==='pss10')s+='Na leitura de Lazarus & Folkman, '+(ambos?'isso é um desequilíbrio demanda–recurso: as demandas são avaliadas como ameaça e os recursos percebidos não bastam.':'o estresse aqui é a avaliação das demandas frente aos recursos percebidos: quanto as demandas pesam, e quanto os recursos bastam.');
+    return s;
   }catch(e){return''}
 }
 /* dom47Fallback: escalas unidimensionais sem domínios estabelecidos — grupos de itens mais
@@ -4535,7 +4733,7 @@ function dom47Fallback(id,a){
   try{
     const nrm=norm47(id,a);if(!nrm.length)return'';
     const S=SC[id];if(!S||!S.i)return'';
-    const ord=nrm.map((x,k)=>({k:k,n:x.n,txt:S.i[k]})).filter(x=>typeof x.txt==='string'&&x.txt.trim());
+    const ord=nrm.map((x,k)=>({k:k,n:x.n,txt:curto47(id,k,S.i[k])})).filter(x=>typeof x.txt==='string'&&x.txt.trim());
     const altos=ord.slice().sort((x,y)=>y.n-x.n).slice(0,3).filter(x=>x.n>0);
     const baixos=ord.slice().sort((x,y)=>x.n-y.n).slice(0,3).filter(x=>x.n<1);
     if(!altos.length)return'';
@@ -4591,25 +4789,53 @@ function hip47(id,a,c,top,prev,grp){
     const nrm=norm47(id,a);
     let fx=null;try{fx=rqFaixa(id,a)}catch(e){}
     const eu=elev47(id,a);
-    /* 1. Domínio dominante. */
+    /* 1. Domínios elevados juntos (apresentação combinada) ou domínio dominante. */
     if(doms.length>=2){
       const hi=doms[0],lo=doms[doms.length-1];
-      if(hi.media-lo.media>=0.25){
+      if(hi.media>=0.6&&lo.media>=0.6&&(hi.media-lo.media)<0.25){
+        if(id==='asrs'){
+          const _ca=contagemAsrs47(a);
+          if(_ca.des>=6&&_ca.hip>=6){
+            push('Apresentação combinada: desatenção e hiperatividade/impulsividade elevadas juntas (Desatenção '+_ca.des+' de 9; Hiperatividade/impulsividade '+_ca.hip+' de 9, com "Frequentemente" ou mais)',
+            'que os sintomas dos dois domínios estão acima do limiar do DSM (≥6 por domínio) nesta aplicação — o perfil é de apresentação combinada, e não de um só domínio',
+            'confirmar na entrevista o início antes dos 12 anos, o prejuízo em 2 ou mais contextos e a ordem de surgimento frente a ansiedade, depressão, sono e uso de substâncias',
+            'se a entrevista mostrar que um dos domínios não se confirma, ou que os sintomas começaram junto com outro quadro');
+          }else{
+            push('Os dois domínios estão elevados juntos ('+hi.nome+' e '+lo.nome+')',
+            'que a dificuldade não está concentrada num só domínio — os dois pesam nesta aplicação',
+            'investigar na entrevista como os dois domínios aparecem no dia a dia e se um deles explica o outro',
+            'se a entrevista mostrar que só um dos domínios se confirma, ou que o outro é só deste período');
+          }
+        }else{
+          push('Os dois domínios estão elevados juntos ('+hi.nome+' e '+lo.nome+')',
+          'que a dificuldade não está concentrada num só domínio — os dois pesam nesta aplicação',
+          'investigar na entrevista como os dois domínios aparecem no dia a dia e se um deles explica o outro',
+          'se a entrevista mostrar que só um dos domínios se confirma, ou que o outro é só deste período');
+        }
+      }else if(hi.media-lo.media>=0.25){
         push('O domínio '+hi.nome+' pesa mais que '+lo.nome+' nesta aplicação (médias '+f1(hi.mediaItem)+' e '+f1(lo.mediaItem)+' por item)',
         'que a dificuldade se concentra em '+hi.nome.toLowerCase()+(hi.pista?' ('+hi.pista+')':''),
         'perguntar na entrevista como '+hi.nome.toLowerCase()+' aparece no dia a dia e se '+lo.nome.toLowerCase()+' está mesmo preservado',
-        'se a entrevista mostrar que '+lo.nome.toLowerCase()+' pesa mais, ou que '+hi.nome.toLowerCase()+' é só desta semana');
+        'se a entrevista mostrar que '+lo.nome.toLowerCase()+' pesa mais, ou que '+hi.nome.toLowerCase()+' não se mantém ao longo de '+rec47(id));
       }
     }
     /* 2. Itens mais elevados (top47) ou ausência de endosso. */
     if(top&&top.length){
       const t0=top[0];
       if(t0.v>=0.75){
-        const nomes=top.slice(0,2).map(x=>'“'+x.txt+'”').join(' e ');
+        const nomes=top.slice(0,2).map(x=>itemTxt47(id,x,a)).join(' e ');
+        let padraoTxt='';
+        try{
+          const porDom={};
+          top.slice(0,3).forEach(x=>{const d=domDe47(id,x.i,doms);if(d)porDom[d]=(porDom[d]||0)+1});
+          const chaves=Object.keys(porDom);
+          if(chaves.length===1)padraoTxt=' — todos no domínio '+chaves[0].toLowerCase();
+          else if(chaves.length>1)padraoTxt=' — '+chaves.map(ch=>porDom[ch]+(porDom[ch]===1?' item':' itens')+' em '+ch.toLowerCase()).join(' e ');
+        }catch(e){}
         push('Os itens mais elevados são '+nomes,
-        'que a dificuldade se concentra nesses pontos, e não se espalha por igual',
+        'que a dificuldade se concentra nesses pontos'+padraoTxt+', e não se espalha por igual',
         'explorar na entrevista as situações em que esses itens aparecem e o que os dispara',
-        'se esses itens refletirem um episódio isolado (uma semana atípica) e não um padrão');
+        refutacao47(id));
       }
     }else{
       push('Nenhum item elevado nesta aplicação',
@@ -4694,23 +4920,22 @@ function hip47(id,a,c,top,prev,grp){
     /* 5. Contraste de perfil (escalas de perfil/traço). */
     if(['smi','ysq','bfi44','tipi','ipip20','pid5bf','erq','dass21','cbi','ocir','iesr','pcl5'].indexOf(id)>=0){
       const S=SC[id];
-      const ord=nrm.map((x,k)=>({k:k,n:x.n,txt:S&&S.i?S.i[k]:null})).filter(x=>typeof x.txt==='string'&&x.txt.trim());
+      const ord=nrm.map((x,k)=>({k:k,n:x.n,txt:curto47(id,k,S&&S.i?S.i[k]:null)})).filter(x=>typeof x.txt==='string'&&x.txt.trim());
       const altos=ord.slice().sort((x,y)=>y.n-x.n).slice(0,2);
       const baixos=ord.slice().sort((x,y)=>x.n-y.n).slice(0,2);
       if(altos.length&&baixos.length&&altos[0].n-baixos[0].n>=0.4){
-        push('O perfil contrasta '+altos.map(x=>'“'+x.txt+'”').join(' e ')+' com '+baixos.map(x=>'“'+x.txt+'”').join(' e '),
+        push('O perfil contrasta '+altos.map(x=>itemTxt47(id,x,a)).join(' e ')+' com '+baixos.map(x=>itemTxt47(id,x,a)).join(' e '),
         'que o perfil tem um polo dominante e um polo preservado — o contraste orienta o foco',
         'investigar na entrevista como os dois polos aparecem no dia a dia',
         'se o contraste for só desta aplicação (período atípico) ou se a entrevista mostrar o inverso');
       }
     }
-    /* 6. Faixa do escore total. */
+    /* 6. Faixa como consequência (prioridade e conduta), nunca como hipótese em si. */
     if(fx&&fx.faixa){
-      push('O escore total ficou na faixa '+fx.faixa+' ('+(RQ_NOME[id]||'esta escala')+')',
-      'que o nível atual é '+fx.faixa+' — a faixa orienta a prioridade, sem fechar diagnóstico',
-      'confirmar na entrevista a duração, o prejuízo funcional e o que o paciente relata, antes de qualquer conclusão',
-      'se a entrevista mostrar duração curta, prejuízo pequeno ou contexto que explique o escore');
+      const _cf=consequenciaFaixa47(id,fx,a,c);
+      push(_cf.t,_cf.s,_cf.c,_cf.r);
     }
+
     /* 7. Itens isolados vs. padrão homogêneo (mesma lógica da Frente C, v42). */
     if(nrm.length){
       const mediaN=sum(nrm.map(x=>x.n))/nrm.length;
@@ -4722,11 +4947,29 @@ function hip47(id,a,c,top,prev,grp){
         'explorar na entrevista esses itens isolados e o que os mantém',
         'se os itens isolados forem um episódio único ou um mal-entendido do item');
       }else if(mediaN>=0.6&&dp<=0.25){
-        push('Escore total elevado com itens homogêneos no '+(SC[id]?SC[id].n:id),
-        'sofrimento difuso, e não apenas um sintoma isolado',
-        'investigar na entrevista a duração e o prejuízo geral, e o que sustenta o padrão',
-        'se a entrevista mostrar um foco único por trás dos escores altos');
+        const ord2=nrm.map((x,k)=>({k:k,n:x.n,txt:curto47(id,k,SC[id]&&SC[id].i?SC[id].i[k]:null)})).filter(x=>typeof x.txt==='string'&&x.txt.trim());
+        const altos2=ord2.slice().sort((x,y)=>y.n-x.n).slice(0,2);
+        const baixos2=ord2.slice().sort((x,y)=>x.n-y.n).filter(x=>x.n<mediaN).slice(0,2);
+        if(altos2.length&&baixos2.length){
+          push('Contraste interno: '+altos2.map(x=>itemTxt47(id,x,a)).join(' e ')+' no topo, e '+baixos2.map(x=>itemTxt47(id,x,a)).join(' e ')+' abaixo da média',
+          'que mesmo com o escore alto, nem tudo pesa igual — há pontos preservados dentro do padrão',
+          'investigar na entrevista o que protege os pontos mais baixos e o que mantém os mais altos',
+          'se a entrevista mostrar que os pontos baixos pesam tanto quanto os altos, ou que o padrão é só deste período');
+        }
       }
+    }
+    /* 3b. Diferenciais por escala, sem depender de outras escalas do paciente. */
+    if(id==='asrs'&&eu&&eu.alto){
+      push('TDAH vs. ansiedade, depressão, sono e substâncias',
+      'que a desatenção e a inquietação podem vir de outro quadro — TDAH, ansiedade, depressão, sono ruim e substâncias se sobrepõem',
+      'investigar na entrevista a ordem de surgimento (o que veio primeiro), o início antes dos 12 anos e o prejuízo em 2 ou mais contextos',
+      'se a história de desatenção for anterior e persistente em vários contextos, com início antes dos 12 anos');
+    }
+    if(id==='pss10'&&sum(a.map((x,i)=>[3,4,6,7].includes(i)?4-x:x))>26){
+      push('Estresse alto não é depressão',
+      'que o estresse percebido alto, sozinho, não fecha depressão — é avaliação de ameaça com recursos esgotados',
+      'verificar na entrevista anedonia e humor rebaixado, e se há sintomas depressivos e ansiosos associados',
+      'se a entrevista mostrar anedonia e humor rebaixado persistentes, ou sintomas depressivos que vão além do estresse');
     }
     /* Redes de segurança: garantir 2 a 4 hipóteses, sempre com dado desta aplicação. */
     if(H.length<2&&nrm.length){
@@ -4760,15 +5003,15 @@ return ''})();
    respostas no mínimo (agora medido pós-inversão: numa escala com invertidas, resposta mínima bruta não é ausência
    de endosso — ex.: PSS-10 todo em zero tem os itens invertidos no topo). */
 const tops47=top47(id,a);
-const itensTop=tops47.map(x=>'"'+x.txt+'"'+(x.inv?' (item invertido: a resposta alta vale como o sentido contrário ao enunciado)':''));
-const media=(a.reduce((x,y)=>x+y,0)/a.length);
+const itensTop=tops47.map(x=>itemTxt47(id,x,a));
+const media=mediaPosInv47(id,a);
 /* Sem item elevado: nas escalas em que escore alto é bom (ALTO/BEM_ALTO), isso significa todas as respostas no
    melhor nível — não "nível mínimo". */
 const semDestaque=(BEM_ALTO.indexOf(id)>=0||ALTO.indexOf(id)>=0)?'Todas as respostas ficaram no nível mais favorável do instrumento: padrão compatível com o melhor nível medido aqui, sem indicação de dificuldade neste instrumento.':'Todas as respostas ficaram no nível mínimo do instrumento: padrão compatível com ausência de endosso dos sintomas/perguntas no período avaliado.';
-const padrao=!tops47.length?semDestaque:`A média das respostas foi ${media.toFixed(1).replace('.',',')} por item. ${itensTop.length?`O(s) item(ns) mais elevado(s) foi/foram: ${itensTop.join('; ')} — vale explorá-los na devolutiva, pois costumam indicar onde o sofrimento ou a dificuldade se concentra.`:'Sem itens em destaque.'}`;
+const padrao=!tops47.length?semDestaque:`A média das respostas foi ${media.toFixed(1).replace('.',',')} por item. ${itensTop.length?`O(s) item(ns) mais elevado(s) foi/foram: ${itensTop.join('; ')} — ${fechoPadrao47(id,a,tops47)}`:'Sem itens em destaque.'}`;
 let alT=(c&&c.al&&c.al.length)?c.al:(base.al||[]);
 if(!alT.length){try{const cc=calc(id,a);if(cc&&cc.al&&cc.al.length)alT=cc.al}catch(e){}}
-const crit=alT.length?`Itens/alertas críticos já sinalizados pelo sistema: ${alT.join(' ')}`:'Nenhum alerta crítico automático foi disparado por este instrumento.';
+const crit=alT.length?`Itens/alertas críticos já sinalizados pelo sistema: ${alT.join(' ')}`:(temCrit47(id)?'Nenhum alerta crítico automático foi disparado por este instrumento.':'');
 /* Frente 1 (v47): hipóteses de verdade (hip47), leitura por domínio (dom47) e limitações
    específicas (lim47). Quando r (o registro) vem — relat() — o contexto do paciente
    (aplicações anteriores e outras escalas) alimenta as hipóteses; sem r (simResult() e
@@ -4812,7 +5055,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-orfd
 async function puxarQM(manual){const c=CL();if(c.url&&c.key&&!c.pro&&!authValido()){const a=await ensureAuth();if(window.__authRedeFalhou)return{n:0,presas:0,quarentena:[],erro:'rede'}}if(!c.url||!c.key||(!c.pro&&!authValido()))return{n:0,presas:0,quarentena:[],erro:'sem-login'};try{const{rows,H,erro}=await getRowsProf(c,'?importado=eq.false&escala=in.(quest,mat)&select=*&order=criado_em');if(!H)return{n:0,presas:0,quarentena:[],erro:erro===401||erro===403?'leitura:'+erro:(erro?'rede':'sem-autorizacao')};const em=LS.g('rp-emitidos',[]);let n=0,presas=0,orf=0,marcacao=true;const ok=[],quar=[];
 for(const w of rows){if(!em.includes(w.token)){presas++;continue}let p=null,inv=false;try{p=b64d(w.respostas);if(!p||typeof p!=='object'||!Array.isArray(p.itens))inv=true}catch(e){inv=true}if(inv){presas++;quar.push('token '+(w.token||'?')+' ('+(w.escala||'?')+') — resposta inválida, não importada');continue}/* P2-C3: sem nome nem WhatsApp não vira paciente identificado — vai para a quarentena (rp-orfaos), visível, e a linha é marcada como importada para não ser buscada de novo. */if(!temIdentidade(w.nome,w.whatsapp)){if(porOrfao(w.escala==='quest'?'quest':'mat',{t:w.token,titulo:p.titulo||(w.escala==='quest'?'Questionário':'Material'),d:w.concluido_em,n:w.nome,w:w.whatsapp,respostas:p.itens||[]}))orf++;ok.push(w.id);continue}if(w.escala==='quest'){const L=QRESP();if(!L.some(x=>x.t===w.token)){L.push({t:w.token,q:p.qid||'',titulo:p.titulo||'Questionário',n:w.nome,a:w.idade,w:w.whatsapp,d:w.concluido_em,respostas:p.itens||[]});LS.s('rp-qresp',L)}}else{const L=LS.g('rp-matresp',[]);if(!L.some(x=>x.t===w.token)){L.push({t:w.token,mat:p.mat||'',titulo:p.titulo||'Material',n:w.nome,a:w.idade,w:w.whatsapp,d:w.concluido_em,respostas:p.itens||[]});LS.s('rp-matresp',L)}}ok.push(w.id);n++}
 if(ok.length)marcacao=await patchImportado(c,H,ok);
-if(n||orf){try{renderQuests();renderMatResp();lista()}catch(e){}if(!manual){const _t=((n?n+' nova(s) resposta(s) de questionário/material recebida(s). ':'')+(orf?orf+' resposta(s) sem identificação foi(ram) para a quarentena. ':'')+(!marcacao?'A nuvem não registrou a importação de alguma resposta; ela pode aparecer de novo na próxima busca.':'')).trim();if(_t)say(_t)}}return{n,presas,orf,quarentena:quar,marcacao,erro:null}}catch(e){return{n:0,presas:0,quarentena:[],erro:'rede'}}}
+if(n||orf){try{f3PollRender(()=>{renderQuests();renderMatResp();lista()})}catch(e){}if(!manual){const _t=((n?n+' nova(s) resposta(s) de questionário/material recebida(s). ':'')+(orf?orf+' resposta(s) sem identificação foi(ram) para a quarentena. ':'')+(!marcacao?'A nuvem não registrou a importação de alguma resposta; ela pode aparecer de novo na próxima busca.':'')).trim();if(_t)say(_t)}}return{n,presas,orf,quarentena:quar,marcacao,erro:null}}catch(e){return{n:0,presas:0,quarentena:[],erro:'rede'}}}
 
 /* ===== FLUXO DO PACIENTE: QUESTIONÁRIO ===== */
 function parseHashX(){const raw=location.hash.slice(1),parts=raw.split('-');let cfg=null;if(/^c[0-9a-z]{60,}$/.test(parts[parts.length-1]))cfg=cfgDec(parts.pop());CLOUDCFG=cfg;return parts}
@@ -4993,7 +5236,7 @@ if(ln.startsWith('- ')){if(cur){cur.opcoes.push(ln.slice(2).trim());if(cur.tipo=
 if(mk){push();const tipo0=mk[1].toLowerCase();const tipo=tipo0==='varias'?'multipla':tipo0;cur={texto:mk[3]||'',tipo,opcoes:tipo==='likert'?(mk[2]?mk[2].split(/\s+a\s+|\s*-\s*/).filter(Boolean):['0','10']):[],req:true};continue}
 push();cur={texto:ln,tipo:'texto',opcoes:[],req:true}}
 push();return qs.filter(q=>q.texto)}
-function questPanelHTML(){return `<h2>Questionários</h2>
+function questPanelHTML(){return `<h2 tabindex='-1'>Questionários</h2>
 <p>Crie questionários seus e receba as respostas do paciente por link.</p>
 <details><summary>Sobre questionários</summary><p>Use um modelo pronto ou monte a partir de uma lista colada. O paciente responde por link, uma pergunta por tela, de forma acessível — e as respostas voltam pela nuvem (quando configurada) ou por código no WhatsApp.</p></details>
 <nav class='irpara' aria-label='Ir para uma seção de Questionários'><h4>Ir para uma seção de Questionários</h4><ul><li><a href='#qh1' data-qgo='qh1'>Meus questionários</a></li><li><a href='#qh2' data-qgo='qh2'>Respostas recebidas</a></li><li><a href='#qh3' data-qgo='qh3'>Editor</a></li><li><a href='#qh4' data-qgo='qh4'>Montar colando uma lista</a></li></ul></nav>
@@ -5028,10 +5271,10 @@ Você tomou a medicação hoje?
 <p>Regras: pergunta em uma linha cria pergunta aberta; linhas começando com "- " viram opções de escolha; [simnao], [data], [likert min a max], [varias] e [texto] definem o tipo da pergunta seguinte.</p>
 <label for='q-paste'>Cole a lista aqui</label><textarea id='q-paste' rows='7'></textarea>
 <button id='q-parse'>Montar questionário da lista</button></details></div></section>`}
-function renderQuests(){migrarQResp();const L=QUESTS(),o=$('#q-list');if(!o)return;
-o.innerHTML=L.length?L.map((q,i)=>`<article class='card'><h3>${esc(q.titulo)}</h3><p>${q.perguntas.length} pergunta(s). Respostas recebidas: ${QRESP().filter(r=>r.q===q.id).length}</p><div class='qnav'><button class='sec' data-qedit='${i}' aria-label='Editar ${escA(q.titulo)}'>Editar</button><button class='sec' data-qdupl='${i}' aria-label='Duplicar ${escA(q.titulo)}'>Duplicar</button><button data-qlink='${i}' aria-label='Gerar link para paciente: ${escA(q.titulo)}'>Gerar link para paciente</button><button class='sec' data-qexcl='${i}' aria-label='Excluir ${escA(q.titulo)}'>Excluir</button></div></article>`).join(''):'<p>Nenhum questionário criado ainda.</p>';
-$('#q-tpls').innerHTML=QTPL.map((t,i)=>`<button class='sec' data-qtpl='${i}'>Usar modelo: ${esc(t.titulo)}</button>`).join(' ');const _qts=$('#q-tpls-sum');if(_qts)_qts.textContent='Modelos prontos ('+QTPL.length+')';
-const R=QRESP();$('#q-resp').innerHTML=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} — ${new Date(r.d).toLocaleDateString('pt-BR')} — ${(r.respostas||[]).length} perguntas respondidas</summary><div class='qnav'><button class='sec' data-dlq='${i}' aria-label='Baixar .doc da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .doc</button><button class='sec' data-dlq2='${i}' aria-label='Baixar .txt da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .txt</button><button class='sec' data-dlqpdf='${i}' aria-label='Baixar em PDF a resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar em PDF</button><button class='sec' data-qrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Excluir resposta</button></div>${leituraQResp(r)}<ul>${(r.respostas||[]).map(x=>respItemHTML(x)).join('')}</ul></details></article>`).join(''):'<p>Nenhuma resposta recebida ainda.</p>')+orfaoHTML('quest')}
+function renderQuests(){migrarQResp();const L=QUESTS(),o=$('#q-list');if(!o)return;const _f3cap=f3CapturarFoco();
+const _f3h1=L.length?L.map((q,i)=>`<article class='card'><h3>${esc(q.titulo)}</h3><p>${q.perguntas.length} pergunta(s). Respostas recebidas: ${QRESP().filter(r=>r.q===q.id).length}</p><div class='qnav'><button class='sec' data-qedit='${i}' aria-label='Editar ${escA(q.titulo)}'>Editar</button><button class='sec' data-qdupl='${i}' aria-label='Duplicar ${escA(q.titulo)}'>Duplicar</button><button data-qlink='${i}' aria-label='Gerar link para paciente: ${escA(q.titulo)}'>Gerar link para paciente</button><button class='sec' data-qexcl='${i}' aria-label='Excluir ${escA(q.titulo)}'>Excluir</button></div></article>`).join(''):'<p>Nenhum questionário criado ainda.</p>';if(f3Mudou('qlist',_f3h1))o.innerHTML=_f3h1;
+const _f3h2=QTPL.map((t,i)=>`<button class='sec' data-qtpl='${i}'>Usar modelo: ${esc(t.titulo)}</button>`).join(' ');if(f3Mudou('qtpls',_f3h2))$('#q-tpls').innerHTML=_f3h2;const _qts=$('#q-tpls-sum');if(_qts)_qts.textContent='Modelos prontos ('+QTPL.length+')';
+const R=QRESP();const _f3det=f3DetailsAbertos($('#q-resp'));const _f3h3=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} — ${new Date(r.d).toLocaleDateString('pt-BR')} — ${(r.respostas||[]).length} perguntas respondidas</summary><div class='qnav'><button class='sec' data-dlq='${i}' aria-label='Baixar .doc da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .doc</button><button class='sec' data-dlq2='${i}' aria-label='Baixar .txt da resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar .txt</button><button class='sec' data-dlqpdf='${i}' aria-label='Baixar em PDF a resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Baixar em PDF</button><button class='sec' data-qrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'')} — ${escA(r.titulo)}'>Excluir resposta</button></div>${leituraQResp(r)}<ul>${(r.respostas||[]).map(x=>respItemHTML(x)).join('')}</ul></details></article>`).join(''):'<p>Nenhuma resposta recebida ainda.</p>')+orfaoHTML('quest');if(f3Mudou('qresp',_f3h3)){$('#q-resp').innerHTML=_f3h3;f3RestaurarDetails($('#q-resp'),_f3det)}if(_f3cap)f3RestaurarFoco(_f3cap,null,'Lista de questionários atualizada.')}
 function genQLink(i){const q=QUESTS()[i],c=LS.g('rp-cfg',{});let tel=telProf();const out=$('#q-out');
 if(!tel){secAbrirEl(out);out.innerHTML=`<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações.</div>`;return}
 if(!q){secAbrirEl(out);out.innerHTML=`<div class='alert' role='alert'>Questionário não encontrado.</div>`;return}
@@ -5041,7 +5284,7 @@ const link=(c.u||BASEURL())+'#q-'+tok+'-'+tel+'-'+b64e(def)+(cfgCod()?'-'+cfgCod
 const tpl=CFG2().msgQuest||'Olá! Segue o link para responder ao questionário {titulo}. Pode ser feito no celular e não precisa de cadastro:\n{link}\nSuas respostas são sigilosas.';
 const msg=tpl.replace('{titulo}',q.titulo).replace('{link}',link);
 waAbrir(msg);out.innerHTML='';say('Abrindo o WhatsApp com o link do questionário '+q.titulo+'.')}
-function ctrPanelHTML(){return `<h2>Contratos e Documentos</h2>
+function ctrPanelHTML(){return `<h2 tabindex='-1'>Contratos e Documentos</h2>
 <p>Modelos originais e editáveis. Preencha os campos, gere o texto, revise no campo final e salve o rascunho neste aparelho, copie, imprima ou baixe o arquivo.</p>
 <p>Como usar na primeira sessão: entregue primeiro a <strong>Leitura para o paciente — Termo de esclarecimento</strong> (linguagem simples: o que é a terapia, sigilo e seus limites, comprometimento e como encerrar), depois colha a assinatura no <strong>Consentimento informado para psicoterapia</strong> e no contrato do caso (adulto, online, casais ou criança/adolescente). Os quatro contratos já trazem as cláusulas de comprometimento e regularidade, de ausência de garantia de resultados e as referências às normas do CFP.</p>
 <p><small>${CTR_NOTA}</small></p>
@@ -5064,13 +5307,13 @@ const draft=LS.g('rp-ctr-'+k,{}),P=PROF();
 $('#ctr-fields').innerHTML=usados.map(u=>`<label for='cf-${u}'>${CTRLBL[u]||u}</label><input id='cf-${u}' type='text' value="${esc(draft[u]||(u==='profissional'?P.nome:'')||(u==='crp'?P.crp:''))}">`).join('');
 $('#ctr-list').innerHTML=(LS.g('rp-ctrdrafts',[])).map((d,i)=>`<div class='card'><h3>${esc(d.nome)}</h3><p>${esc(CTR[d.tipo]?CTR[d.tipo].n:d.tipo)} — ${new Date(d.data).toLocaleString('pt-BR')}</p><div class='qnav'><button class='sec' data-ctrload='${i}' aria-label='Carregar rascunho: ${escA(d.nome)} — ${escA(CTR[d.tipo]?CTR[d.tipo].n:d.tipo)}, ${new Date(d.data).toLocaleString('pt-BR')}'>Carregar</button><button class='sec' data-ctrdel='${i}' aria-label='Excluir rascunho: ${escA(d.nome)} — ${escA(CTR[d.tipo]?CTR[d.tipo].n:d.tipo)}, ${new Date(d.data).toLocaleString('pt-BR')}'>Excluir</button></div></div>`).join('')||'<p>Nenhum rascunho salvo.</p>'}
 function ctrVals(){const k=$('#ctr-sel').value;const vals={};document.querySelectorAll('#ctr-fields input').forEach(inp=>vals[inp.id.slice(3)]=inp.value.trim());return{k,vals}}
-function sonoPanelHTML(){return `<h2>Sono</h2>
+function sonoPanelHTML(){return `<h2 tabindex='-1'>Sono</h2>
 <p>Escalas e registros de sono. O ISI já estava no seu catálogo; os demais instrumentos clássicos de sono têm licenciamento próprio e aparecem como fichas, sem itens.</p>
 <h4>Instrumentos aplicáveis</h4>
 <div class='qnav'><button data-g='isi'>Gerar link: ISI (insônia)</button><button class='sec' data-s='isi'>Aplicar ISI em sessão</button>
 <button data-g='who5' class='sec'>Gerar link: WHO-5</button><button class='sec' data-tool='diariosono'>Diário do Sono (7 dias)</button><button class='sec' data-tool='higsono'>Higiene do Sono (TCC-I)</button></div>
 <h4>Fichas de instrumentos com licença própria</h4>${fichasHTML('Sono')}`}
-function neuroPanelHTML(){return `<h2>Neuropsicologia</h2>
+function neuroPanelHTML(){return `<h2 tabindex='-1'>Neuropsicologia</h2>
 <p>Rastreio funcional, TDAH e reabilitação cognitiva. Testes psicológicos restritos e instrumentos licenciados aparecem apenas como fichas, sem itens.</p>
 <h4>Instrumentos aplicáveis</h4>
 <div class='qnav'><button data-g='asrs'>Link: ASRS-18 (TDAH adulto)</button><button class='sec' data-s='asrs'>Aplicar ASRS</button>
@@ -5117,14 +5360,14 @@ return 'FICHA DE SESSÃO COM RASTREIO COGNITIVO\n\n'
 
 
 /* ===== INTEGRAÇÃO AO PAINEL ===== */
-function lockScreen(){app.innerHTML=`<header><h1>PsicoEscala</h1><p>Acesso protegido por PIN.</p></header><main><form id='flock'><label for='pin'>Digite o PIN do painel</label><input id='pin' type='password' inputmode='numeric' autocomplete='off'><div id='per' class='alert' role='alert'></div><button type='submit'>Desbloquear</button></form></main>`;
-$('#flock').onsubmit=e=>{e.preventDefault();const v=$('#pin').value;if(btoa(v+'::rp')===LS.g('rp-pin',{}).h){sessionStorage.setItem('rp-unlock','1');panel()}else{$('#per').textContent='PIN incorreto.';say('PIN incorreto.')}};$('#pin').focus()}
+function lockScreen(){app.innerHTML=`<header><h1 tabindex='-1'>PsicoEscala</h1><p>Acesso protegido por PIN.</p></header><main><form id='flock'><label for='pin'>Digite o PIN do painel</label><input id='pin' type='password' inputmode='numeric' autocomplete='off'><div id='per' class='alert' role='alert'></div><button type='submit'>Desbloquear</button></form></main>`;
+$('#flock').onsubmit=e=>{e.preventDefault();const v=$('#pin').value;if(btoa(v+'::rp')===LS.g('rp-pin',{}).h){sessionStorage.setItem('rp-unlock','1');panel()}else{$('#per').textContent='PIN incorreto.';say('PIN incorreto.')}};$('#pin').focus();say(window.__f3BloqueioInatividade?'Sessão bloqueada por inatividade. Digite o PIN do painel para continuar.':'Painel protegido por PIN. Digite o PIN para continuar.');window.__f3BloqueioInatividade=false}
 const _panelX=panel;panel=function(){const pin=LS.g('rp-pin',null);if(pin&&sessionStorage.getItem('rp-unlock')!=='1'){lockScreen();return}_panelX();enhance()};
 const _routeX=route;route=function(){const h=location.hash;if(/^(app|qh[1-4]|m-todos-h|mpsi-h|mresp-h|cfg-[a-z]+(-h)?)$/.test(h.slice(1)))return _routeX();if(h.startsWith('#q-'))return qPatient();if(h.startsWith('#m-'))return mPatient();if(h.startsWith('#a-'))return aPatient();return _routeX()};
 const _catX=cat;cat=function(m,q){_catX(m,q);const off=AREASOFF();if(off.length)document.querySelectorAll('#cat > li').forEach(li=>{const h=li.querySelector('h3[id^="h-"]');if(h){const k=h.id.slice(2);if(SC[k]&&catsDe(k).some(c=>off.includes(c)))li.remove()}})};
 function mkTab(id,label){const b=document.createElement('button');b.setAttribute('role','tab');b.id=id;b.setAttribute('aria-selected','false');b.textContent=label;return b}
 function mkPanel(id,label,html){const s=document.createElement('section');s.setAttribute('role','tabpanel');s.id=id;s.hidden=true;s.innerHTML=html;return s}
-function simPanelHTML(){return `<h2>Simulações</h2><div class='sim-banner' role='alert'>MODO SIMULAÇÃO: nada aqui é salvo no prontuário nem nos registros. Serve para testar escalas, treinar e conferir relatórios.</div>
+function simPanelHTML(){return `<h2 tabindex='-1'>Simulações</h2><div class='sim-banner' role='alert'>MODO SIMULAÇÃO: nada aqui é salvo no prontuário nem nos registros. Serve para testar escalas, treinar e conferir relatórios.</div>
 <label for='sim-sel'>Escolha a escala</label><select id='sim-sel'>${Object.keys(SC).filter(k=>SC[k].i&&SC[k].i.length).map(k=>`<option value='${k}'>${esc(nomeC(k))}</option>`).join('')}</select>
 <div class='qnav'><button id='sim-manual'>Preencher manualmente</button><button id='sim-rand' class='sec'>Gerar respostas aleatórias</button></div><div id='sim-out'></div>`}
 function configExtraHTML(){const P=PROF(),C=CFG2(),cl=CL(),nuvemOk=!!(cl.url&&cl.key&&(cl.pro||authValido()));
@@ -5215,10 +5458,10 @@ const pn4=$('#pn4');if(pn4&&!$('#cfgx')){const div=document.createElement('div')
 EDITQ={id:null,titulo:'',desc:'',perguntas:[]};migrarQResp();renderBuilder();renderQuests();renderCtrFields();renderReab();renderRotsess();
 puxarQM();if(!window.__qmpoll){window.__qmpoll=setInterval(()=>puxarQM(),30000)}
 if(!window.__idle){window.__idle=1;window.__lastAct=Date.now();['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{window.__lastAct=Date.now()},true));
-setInterval(()=>{const m=CFG2().pinMin||0;if(m>0&&LS.g('rp-pin',null)&&sessionStorage.getItem('rp-unlock')==='1'&&Date.now()-window.__lastAct>m*60000){sessionStorage.removeItem('rp-unlock');if(!location.hash||location.hash==='#')panel()}},30000)}
+setInterval(()=>{const m=CFG2().pinMin||0;if(m>0&&LS.g('rp-pin',null)&&sessionStorage.getItem('rp-unlock')==='1'&&Date.now()-window.__lastAct>m*60000){sessionStorage.removeItem('rp-unlock');window.__f3BloqueioInatividade=true;if(document.hidden){window.__f3PinPendente=true}else if(!location.hash||location.hash==='#')panel()}},30000)}
 }catch(e){console.error('enhance',e)}}
-function renderMatResp(){const o=$('#matresp');if(!o)return;const R=LS.g('rp-matresp',[]);
-o.innerHTML=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} — ${new Date(r.d).toLocaleDateString('pt-BR')} — ${(r.respostas||r.itens||[]).length} respostas</summary>${catDe(r.mat)?`<p><small>Categoria: ${esc(catDe(r.mat))}</small></p>`:''}<div class='qnav'><button class='sec' data-mrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'paciente não identificado')} — ${escA(r.titulo)}, ${new Date(r.d).toLocaleString('pt-BR')}'>Excluir resposta</button></div>${leituraMatResp(r,R)}<ul>${(r.respostas||r.itens||[]).map(x=>`<li><b>${esc(x.p)}</b>: ${esc(x.r)}</li>`).join('')}</ul></details></article>`).join(''):'<p>Nenhuma resposta de material recebida ainda.</p>')+orfaoHTML('mat')}
+function renderMatResp(){const o=$('#matresp');if(!o)return;const _f3cap=f3CapturarFoco();const R=LS.g('rp-matresp',[]);
+const _f3det=f3DetailsAbertos(o);const _f3h=(R.length?R.map((r,i)=>`<article class='card'><details><summary>${esc(r.titulo)} — ${esc(r.n||'')} — ${new Date(r.d).toLocaleDateString('pt-BR')} — ${(r.respostas||r.itens||[]).length} respostas</summary>${catDe(r.mat)?`<p><small>Categoria: ${esc(catDe(r.mat))}</small></p>`:''}<div class='qnav'><button class='sec' data-mrdel='${i}' aria-label='Excluir resposta de ${escA(r.n||'paciente não identificado')} — ${escA(r.titulo)}, ${new Date(r.d).toLocaleString('pt-BR')}'>Excluir resposta</button></div>${leituraMatResp(r,R)}<ul>${(r.respostas||r.itens||[]).map(x=>`<li><b>${esc(x.p)}</b>: ${esc(x.r)}</li>`).join('')}</ul></details></article>`).join(''):'<p>Nenhuma resposta de material recebida ainda.</p>')+orfaoHTML('mat');if(f3Mudou('matresp',_f3h)){o.innerHTML=_f3h;f3RestaurarDetails(o,_f3det)}if(_f3cap)f3RestaurarFoco(_f3cap,null,'Respostas de materiais atualizadas.')}
 function wireConfig(){const bk=LS.g('rp-bk',0);$('#bk-info').textContent=bk?('Último backup: '+new Date(bk).toLocaleString('pt-BR')+' (há '+Math.floor((Date.now()-bk)/864e5)+' dia(s)).'):'Você ainda não fez backup neste navegador.';
 const saveMsg=(m)=>{$('#cfgx-st').textContent=m;/* Frente 6 (O-A10): o status do topo acompanha o autosave. */const t=$('#cfgx-st-top');if(t)t.textContent=m;say(m)};
 $('#cfgx-save').onclick=()=>{LS.s('rp-prof',{nome:$('#pf-nome').value.trim(),crp:$('#pf-crp').value.trim(),end:$('#pf-end').value.trim(),tel:$('#pf-tel').value.trim(),email:$('#pf-email').value.trim()});
@@ -5725,8 +5968,8 @@ NOVOSGEN.push(['tcc03','Sinais de Chamada: Dando Comandos Efetivos — ficha/res
 /* ===== ASSINATURA DE CONTRATO PELO LINK ===== */
 const ASSIN=()=>LS.g('rp-assinados',[]);
 function assinTexto(a){return (a.texto||'')+'\n\n————————————————————\nASSINATURA ELETRÔNICA (simples)\nAssinado por: '+(a.n||'')+'\nData e hora da assinatura: '+new Date(a.d).toLocaleString('pt-BR')+'\nForma de assinatura: nome completo digitado pelo(a) próprio(a) signatário(a), após a leitura integral do documento e a marcação da opção “Li e concordo”, por link individual de assinatura. Registro eletrônico gerado pelo sistema do(a) profissional.'}
-function renderAssin(){const o=$('#ctr-assin-list');if(!o)return;const L=ASSIN();
-o.innerHTML=(L.length?L.map((a,i)=>`<article class='card'><h3>${esc(a.titulo||'Documento')} — ${esc(a.n||'')}</h3><p><small>Assinado em ${new Date(a.d).toLocaleString('pt-BR')} — assinatura eletrônica simples (nome digitado + “Li e concordo”).</small></p><div class='qnav'><button class='sec' data-asdoc='${i}' aria-label='Baixar documento assinado (.doc) de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar documento assinado (.doc)</button><button class='sec' data-astxt='${i}' aria-label='Baixar documento assinado (.txt) de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar .txt</button><button class='sec' data-aspdf='${i}' aria-label='Baixar em PDF o documento assinado de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar em PDF</button><button class='sec' data-asver='${i}' aria-expanded='false' aria-label='Ver documento assinado de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Ver documento</button><button class='sec' data-asdel='${i}' aria-label='Excluir assinatura de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Excluir</button></div><div id='asv-${i}' hidden><p style='white-space:pre-wrap'>${esc(assinTexto(a))}</p></div></article>`).join(''):'<p>Nenhum contrato assinado recebido ainda. Gere um link de assinatura acima e envie ao paciente.</p>')+orfaoHTML('assin')}
+function renderAssin(){const o=$('#ctr-assin-list');if(!o)return;const _f3cap=f3CapturarFoco();const L=ASSIN();
+const _f3h=(L.length?L.map((a,i)=>`<article class='card'><h3>${esc(a.titulo||'Documento')} — ${esc(a.n||'')}</h3><p><small>Assinado em ${new Date(a.d).toLocaleString('pt-BR')} — assinatura eletrônica simples (nome digitado + “Li e concordo”).</small></p><div class='qnav'><button class='sec' data-asdoc='${i}' aria-label='Baixar documento assinado (.doc) de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar documento assinado (.doc)</button><button class='sec' data-astxt='${i}' aria-label='Baixar documento assinado (.txt) de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar .txt</button><button class='sec' data-aspdf='${i}' aria-label='Baixar em PDF o documento assinado de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Baixar em PDF</button><button class='sec' data-asver='${i}' aria-expanded='false' aria-label='Ver documento assinado de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Ver documento</button><button class='sec' data-asdel='${i}' aria-label='Excluir assinatura de ${escA(a.n||'')} — ${escA(a.titulo||'Documento')}, ${new Date(a.d).toLocaleString('pt-BR')}'>Excluir</button></div><div id='asv-${i}' hidden><p style='white-space:pre-wrap'>${esc(assinTexto(a))}</p></div></article>`).join(''):'<p>Nenhum contrato assinado recebido ainda. Gere um link de assinatura acima e envie ao paciente.</p>')+orfaoHTML('assin');if(f3Mudou('assin',_f3h))o.innerHTML=_f3h;if(_f3cap)f3RestaurarFoco(_f3cap,null,'Contratos assinados atualizados.')}
 function genSignLink(){const{k,vals}=ctrVals();let texto=$('#ctr-out').value.trim();if(!texto){texto=ctrFill(CTR[k].corpo,vals);$('#ctr-out').value=texto}
 const tel=telProf(),out=$('#ctr-sign-out');
 if(!tel){out.innerHTML=`<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações para gerar o link.</div>`;return}
@@ -5738,7 +5981,7 @@ waAbrir(msg)}
 async function puxarAssin(manual){const c=CL();if(c.url&&c.key&&!c.pro&&!authValido()){const a=await ensureAuth();if(window.__authRedeFalhou)return{n:0,presas:0,quarentena:[],erro:'rede'}}if(!c.url||!c.key||(!c.pro&&!authValido()))return{n:0,presas:0,quarentena:[],erro:'sem-login'};try{const{rows,H,erro}=await getRowsProf(c,'?importado=eq.false&escala=eq.assin&select=*&order=criado_em');if(!H)return{n:0,presas:0,quarentena:[],erro:erro===401||erro===403?'leitura:'+erro:(erro?'rede':'sem-autorizacao')};const em=LS.g('rp-emitidos',[]);let n=0,presas=0,orf=0,marcacao=true;const ok=[],quar=[];
 for(const w of rows){if(!em.includes(w.token)){presas++;continue}let p=null,inv=false;try{p=b64d(w.respostas);if(!p||typeof p!=='object'||!p.texto)inv=true}catch(e){inv=true}if(inv){presas++;quar.push('token '+(w.token||'?')+' (assin) — assinatura inválida, não importada');continue}/* P2-C3: assinatura sem nome não vira paciente identificado — vai para a quarentena (rp-orfaos), visível, e a linha é marcada como importada. */const _nomeAssin=w.nome||p.nome||'';if(!temIdentidade(_nomeAssin,'')){if(porOrfao('assin',{t:w.token,titulo:p.titulo||'Documento',d:w.concluido_em,n:_nomeAssin,texto:p.texto||''}))orf++;ok.push(w.id);continue}const L=ASSIN();if(!L.some(x=>x.t===w.token)){L.push({t:w.token,titulo:p.titulo||'Documento',n:w.nome||p.nome||'',d:w.concluido_em,texto:p.texto||''});LS.s('rp-assinados',L)}ok.push(w.id);n++}
 if(ok.length)marcacao=await patchImportado(c,H,ok);
-if(n||orf){renderAssin();try{lista()}catch(e){}if(!manual){const _t=((n?n+' contrato(s) assinado(s) recebido(s). ':'')+(orf?orf+' contrato(s) sem identificação foi(ram) para a quarentena. ':'')+(!marcacao?'A nuvem não registrou a importação de alguma assinatura; ela pode aparecer de novo na próxima busca.':'')).trim();if(_t)say(_t)}}return{n,presas,orf,quarentena:quar,marcacao,erro:null}}catch(e){return{n:0,presas:0,quarentena:[],erro:'rede'}}}
+if(n||orf){f3PollRender(()=>{renderAssin();try{lista()}catch(e){}});if(!manual){const _t=((n?n+' contrato(s) assinado(s) recebido(s). ':'')+(orf?orf+' contrato(s) sem identificação foi(ram) para a quarentena. ':'')+(!marcacao?'A nuvem não registrou a importação de alguma assinatura; ela pode aparecer de novo na próxima busca.':'')).trim();if(_t)say(_t)}}return{n,presas,orf,quarentena:quar,marcacao,erro:null}}catch(e){return{n:0,presas:0,quarentena:[],erro:'rede'}}}
 function aPatient(){const parts=parseHashX(),tok=parts[1],tel=parts[2];let def;try{def=b64d(parts.slice(3).join('-'))}catch(e){app.innerHTML='<main><p role="alert">Link inválido. Peça um novo link ao seu psicólogo.</p></main>';return}
 if(!def||!def.texto){app.innerHTML='<main><p role="alert">Link inválido. Peça um novo link ao seu psicólogo.</p></main>';return}
 const key='rp-aa-'+tok;let st=LS.g(key,{n:'',ok:false});const sv=()=>LS.s(key,st);
@@ -6015,6 +6258,8 @@ const body=document.createElement('div');body.id='cfgb-'+s[1];body.hidden=true;
 [...fs.childNodes].forEach(n=>{if(n!==h)body.appendChild(n)});fs.appendChild(body)});
 /* Lista "Ir para" e salvar no topo. */
 const h2=pn4.querySelector('h2'),vp=h2?h2.nextElementSibling:null;
+/* Atalho da IA logo no topo (pedido dele em 11/12 às 02h37: a seção da IA exigia vários toques): um toque abre a seção e já deixa o foco no campo da chave. */
+if(h2&&fsIA&&!document.getElementById('cfg-ia-atalho')){const at=document.createElement('p');at.innerHTML='<button type="button" id="cfg-ia-atalho" class="sec">Ir direto para a chave da IA</button>';h2.after(at);at.querySelector('button').onclick=function(){const hh=document.getElementById('cfg-ia-h');document.querySelectorAll('#pn4 .sec-toggle').forEach(x=>{if(x!==hh)secSet(x,false,false)});if(hh)secAbrirEl(hh);const k=document.getElementById('iak');if(k){k.focus();k.scrollIntoView()}else if(hh){hh.focus();hh.scrollIntoView()}};}
 const nav=document.createElement('nav');nav.className='irpara';nav.setAttribute('aria-label','Ir para uma seção de Configurações');
 nav.innerHTML='<h3>Ir para uma seção de Configurações</h3><ul>'+secoes.filter(s=>s[0]).map(s=>'<li><a href="#'+s[1]+'" data-cfggo="'+s[1]+'">'+s[2]+'</a></li>').join('')+'</ul>';
 const saveTop=document.createElement('div');saveTop.className='cfg-savebar';
@@ -6024,7 +6269,7 @@ saveTop.innerHTML='<button type="button" id="cfgx-save-top">Salvar configuraçõ
 if(vp){vp.after(nav);nav.after(saveTop)}else{pn4.prepend(saveTop);pn4.prepend(nav)}
 nav.addEventListener('click',e=>{const a=e.target.closest('a[data-cfggo]');if(!a)return;e.preventDefault();
 const fs=document.getElementById(a.dataset.cfggo);if(!fs)return;const h=document.getElementById(a.dataset.cfggo+'-h');
-if(h){document.querySelectorAll('#pn4 .sec-toggle').forEach(x=>{if(x!==h)secSet(x,false,false)});secAbrirEl(h);h.focus();h.scrollIntoView()}else{fs.scrollIntoView()}});
+if(h){document.querySelectorAll('#pn4 .sec-toggle').forEach(x=>{if(x!==h)secSet(x,false,false)});secAbrirEl(h);const alvo=a.dataset.cfggo==='cfg-ia'?document.getElementById('iak'):null;if(alvo){alvo.focus();alvo.scrollIntoView()}else{h.focus();h.scrollIntoView()}}else{fs.scrollIntoView()}});
 saveTop.querySelector('#cfgx-save-top').onclick=function(){const s=document.querySelector('#cfgx-save');if(s)s.click();
 const st=document.querySelector('#cfgx-st-top');if(st)st.textContent='Configurações salvas.'};
 /* Reordenar: modo da nuvem em cima, seções na nova ordem, salvar no fim. */
