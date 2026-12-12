@@ -290,7 +290,7 @@ function base40Html(id,a,c){
     '<b>Ponto de corte.</b> '+esc(b.corte)+(tot!==null?(' O escore desta aplicação foi '+totTxt+(mx?' de '+mxTxt:'')+'; a leitura dele frente ao corte está nos resultados numéricos e na síntese técnica acima.'):''),
     '<b>Uso correto.</b> '+esc(b.uso)
   ];
-  if(b.evid)ps.push('<b>Evidência do construto.</b> '+esc(b.evid)+(fx&&fx.faixa?(' Nesta aplicação ('+esc(fx.faixa)+'), essa evidência orienta o que investigar na entrevista e no plano, sem transformar o escore em diagnóstico.'):''));
+  if(b.evid)ps.push('<b>Evidência do construto.</b> '+esc(b.evid)+(()=>{try{const ancB=ancora54(id,a);return ' Nesta aplicação'+(fx&&fx.faixa?' ('+esc(fx.faixa)+')':'')+(ancB?', com '+esc(ancB):'')+', essa evidência orienta o que investigar na entrevista e no plano — um exemplo concreto desse ponto na semana típica — sem transformar o escore em diagnóstico.'}catch(e){return ''}})());
   if(b.nota)ps.push('<b>Atenção.</b> '+esc(b.nota));
   return '<h3>Base teórica validada (para o psicólogo)</h3>'+P_(ps);
 }
@@ -446,7 +446,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='v53 — Rascunho com IA em corrida paralela: todos os modelos são chamados ao mesmo tempo, vence o primeiro que responder e os demais são cancelados, com avisos de andamento; Sessão Única tudo num lugar só: botão Enviar questionário pelo WhatsApp dentro da seção, sem a lista das 8 perguntas; acessibilidade reforçada para leitores de tela em toda a plataforma, com erros ligados ao campo e foco levado ao ponto certo; interpretações mais pessoais, citando respostas, notas e domínios reais e explicando o padrão no dia a dia; v52 — Sessão Única: seção nova com questionário pré-sessão por link, roteiro da sessão em passos curtos e plano de cuidado preenchível; correções: VFQ-25 sem rótulo falso no portão de dirigir, composto decimal completo, domínios PERS e DIM, critérios de mudança de ORS, CSI-4 e ISI, e o rascunho salvo guarda o motivo da falha da IA; v51 — Rascunho com IA: modelos de reserva reordenados — gemini-3-flash e gemini-3.5-flash-lite (rápidos, ~3 s) passam a ser tentados antes dos lentos e sobrecarregados (gemini-3.8-flash e gemini-3.6-flash); modelo padrão passa a ser gemini-3-flash (o modelo configurado continua primeiro); v50 — Rascunho com IA: quando a IA não responde, o erro agora é um título (h4) focável, encontrado por navegação por títulos e por deslize, e o foco é adiado 100 ms para o navegador dispor o elemento antes de focar; o anúncio continua como reforço; v49 — Rascunho com IA: quando a IA não responde, o erro vira o próprio elemento focado (o leitor lê o erro assim que chega no rascunho, em vez de depender só do anúncio da live region, que se perdia junto com o foco no título); v48 — NEI VFQ-25 como escala completa (25 itens em português, 12 subescalas de 0 a 100 e escore composto, sem ponto de corte; texto da tradução UNIFESP/Escola Paulista de Medicina 1996, reprodução autorizada; validação brasileira Simão et al. 2008; fluxo do paciente com pulo do portão de dirigir; interpretação qualitativa e devolutiva); v47.4 — Rascunho com IA: erro anunciado de uma vez só junto com o rascunho local (um só anúncio com o erro completo, sem anúncio separado que se perdia); progresso anunciado ao trocar de modelo durante o fallback; tempo esgotado de 30 s num modelo agora tenta o próximo (só sem internet para na hora); v47.3 — Rascunho com IA tenta os modelos em ordem até um responder (primeiro o modelo configurado, depois gemini-4-hydrogen, gemini-3.8-flash e gemini-3.6-flash; em 503, 429, 500 ou 404 tenta o próximo sem ação do usuário; em 400, 401 ou 403 não tenta outro modelo); se todos falharem, avisa quais modelos foram tentados e monta o rascunho local; o rascunho mostra qual modelo respondeu e grava o modelo junto com o rascunho salvo; v47.2 — Botão Rascunho com IA corrigido: não abre mais o termo de consentimento (os botões da IA usavam a etiqueta data-s do Aplicar em sessão; agora usam data-iat e data-ias); atalho Rascunho com IA na lista de relatórios da ficha do paciente, ao lado de cada ver relatório (só nas 40 escalas, nunca nas originais e no RISCO); v47.1 — Interpretações dos relatórios aprofundadas (ASRS-18 e PSS-10: hipóteses com conteúdo, contagem de sintomas por domínio e apresentação combinada no ASRS, média pós-inversão e Lazarus aplicado na PSS-10; higiene nas 57 escalas); botão "Rascunho com IA" no fim do relatório profissional; teste da chave com 300 tokens e rascunho com 2048; erros da IA mostram a mensagem da API; seção de IA em Configurações num toque só; acessibilidade com leitor de tela (foco preservado nos polls, títulos focáveis, título da página por tela); v47 — Relatórios profissionais aprofundados nas 57 escalas: hipóteses de trabalho geradas a partir dos dados (o que sugere, o que conferir na entrevista, o que refutaria), leitura por domínio em cada escala, evidência do construto específica por escala, síntese qualitativa lida pós-inversão, limitações específicas por escala e mudança com critério nomeado (PHQ-9 6 pontos, GAD-7 4 pontos; nas demais, sem critério estabelecido); botão "Rascunho com IA" no relatório profissional das 40 escalas existentes (Gemini, só números, sem botão nas originais e no RISCO); v46 — 17 escalas originais adaptadas (só para o profissional: sem devolutiva, PDF, relatório ao paciente, WhatsApp com resultado nem "O que você respondeu"; triagem de risco em cascata, sem CVV na tela); base teórica validada nos relatórios profissionais das 40 escalas existentes; v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
+const VERSAO_SITE='v54 — Sessão Única em opções que abrem: Questionário pré-sessão, Roteiro e Plano de Cuidado começam fechados e cada toque abre só a parte escolhida, com foco levado ao conteúdo e devolvido à opção ao fechar; o botão Enviar questionário pelo WhatsApp é a primeira ação do Questionário; síntese e interpretações dos relatórios ainda mais pessoais, citando itens, respostas, contagens, domínios e comparações reais e nomeando o que conferir primeiro; WURS-25 pesquisada para complementar a ASRS-18, mas mantida como ficha sem itens porque não foram confirmadas validação brasileira, licença expressa de uso livre e texto exato em português brasileiro em fonte primária; v53 — Rascunho com IA em corrida paralela: todos os modelos são chamados ao mesmo tempo, vence o primeiro que responder e os demais são cancelados, com avisos de andamento; Sessão Única tudo num lugar só: botão Enviar questionário pelo WhatsApp dentro da seção, sem a lista das 8 perguntas; acessibilidade reforçada para leitores de tela em toda a plataforma, com erros ligados ao campo e foco levado ao ponto certo; interpretações mais pessoais, citando respostas, notas e domínios reais e explicando o padrão no dia a dia; v52 — Sessão Única: seção nova com questionário pré-sessão por link, roteiro da sessão em passos curtos e plano de cuidado preenchível; correções: VFQ-25 sem rótulo falso no portão de dirigir, composto decimal completo, domínios PERS e DIM, critérios de mudança de ORS, CSI-4 e ISI, e o rascunho salvo guarda o motivo da falha da IA; v51 — Rascunho com IA: modelos de reserva reordenados — gemini-3-flash e gemini-3.5-flash-lite (rápidos, ~3 s) passam a ser tentados antes dos lentos e sobrecarregados (gemini-3.8-flash e gemini-3.6-flash); modelo padrão passa a ser gemini-3-flash (o modelo configurado continua primeiro); v50 — Rascunho com IA: quando a IA não responde, o erro agora é um título (h4) focável, encontrado por navegação por títulos e por deslize, e o foco é adiado 100 ms para o navegador dispor o elemento antes de focar; o anúncio continua como reforço; v49 — Rascunho com IA: quando a IA não responde, o erro vira o próprio elemento focado (o leitor lê o erro assim que chega no rascunho, em vez de depender só do anúncio da live region, que se perdia junto com o foco no título); v48 — NEI VFQ-25 como escala completa (25 itens em português, 12 subescalas de 0 a 100 e escore composto, sem ponto de corte; texto da tradução UNIFESP/Escola Paulista de Medicina 1996, reprodução autorizada; validação brasileira Simão et al. 2008; fluxo do paciente com pulo do portão de dirigir; interpretação qualitativa e devolutiva); v47.4 — Rascunho com IA: erro anunciado de uma vez só junto com o rascunho local (um só anúncio com o erro completo, sem anúncio separado que se perdia); progresso anunciado ao trocar de modelo durante o fallback; tempo esgotado de 30 s num modelo agora tenta o próximo (só sem internet para na hora); v47.3 — Rascunho com IA tenta os modelos em ordem até um responder (primeiro o modelo configurado, depois gemini-4-hydrogen, gemini-3.8-flash e gemini-3.6-flash; em 503, 429, 500 ou 404 tenta o próximo sem ação do usuário; em 400, 401 ou 403 não tenta outro modelo); se todos falharem, avisa quais modelos foram tentados e monta o rascunho local; o rascunho mostra qual modelo respondeu e grava o modelo junto com o rascunho salvo; v47.2 — Botão Rascunho com IA corrigido: não abre mais o termo de consentimento (os botões da IA usavam a etiqueta data-s do Aplicar em sessão; agora usam data-iat e data-ias); atalho Rascunho com IA na lista de relatórios da ficha do paciente, ao lado de cada ver relatório (só nas 40 escalas, nunca nas originais e no RISCO); v47.1 — Interpretações dos relatórios aprofundadas (ASRS-18 e PSS-10: hipóteses com conteúdo, contagem de sintomas por domínio e apresentação combinada no ASRS, média pós-inversão e Lazarus aplicado na PSS-10; higiene nas 57 escalas); botão "Rascunho com IA" no fim do relatório profissional; teste da chave com 300 tokens e rascunho com 2048; erros da IA mostram a mensagem da API; seção de IA em Configurações num toque só; acessibilidade com leitor de tela (foco preservado nos polls, títulos focáveis, título da página por tela); v47 — Relatórios profissionais aprofundados nas 57 escalas: hipóteses de trabalho geradas a partir dos dados (o que sugere, o que conferir na entrevista, o que refutaria), leitura por domínio em cada escala, evidência do construto específica por escala, síntese qualitativa lida pós-inversão, limitações específicas por escala e mudança com critério nomeado (PHQ-9 6 pontos, GAD-7 4 pontos; nas demais, sem critério estabelecido); botão "Rascunho com IA" no relatório profissional das 40 escalas existentes (Gemini, só números, sem botão nas originais e no RISCO); v46 — 17 escalas originais adaptadas (só para o profissional: sem devolutiva, PDF, relatório ao paciente, WhatsApp com resultado nem "O que você respondeu"; triagem de risco em cascata, sem CVV na tela); base teórica validada nos relatórios profissionais das 40 escalas existentes; v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -1111,7 +1111,8 @@ function devolSignificado(id,a,per,fallback,bem,comAviso){
   let domTxt='';
   if(doms){
     const nomes=[];
-    doms.forEach(d=>{if(tops.some(x=>d[1].indexOf(x.k)>=0))nomes.push(d[0])});
+    const simples54={'Núcleo anedônico e de humor rebaixado':'interesse, prazer e humor','Autodesvalorização e culpa':'culpa e autocrítica','Lentificação ou agitação':'ritmo do corpo (lentidão ou agitação)','Intrusão':'lembranças que voltam','Hiperativação':'corpo em alerta','Hiperativação e reatividade':'corpo em alerta e irritação','Afeto depressivo':'tristeza e desânimo','Afeto positivo':'bem-estar e prazer','Sintomas somáticos e lentificação':'corpo, sono e cansaço','Relações interpessoais':'relações com outras pessoas','Humor e cognição negativos':'humor e pensamentos negativos','Neutralização':'rituais para aliviar a ansiedade','Obsessão':'pensamentos que insistem em voltar','Acumulação':'guardar coisas e dificuldade de descartar','Burnout pessoal':'cansaço e esgotamento na vida em geral','Burnout relacionado ao trabalho':'esgotamento ligado ao trabalho','Reavaliação cognitiva':'mudar a forma de pensar a situação','Supressão emocional':'guardar o que sente'};
+    doms.forEach(d=>{if(tops.some(x=>d[1].indexOf(x.k)>=0))nomes.push(simples54[d[0]]||d[0])});
     const art=n=>n.indexOf(' ')>=0?'o '+rqMin(n):rqMin(n);
     if(nomes.length===1)domTxt=art(nomes[0]);
     else if(nomes.length>1)domTxt=art(nomes[0])+', com '+nomes.slice(1).map(n=>rqMin(n)).join(' e ')+' junto';
@@ -1121,7 +1122,9 @@ function devolSignificado(id,a,per,fallback,bem,comAviso){
   const itensTxt=grupos.join(' e ');
   const meio=bem?('o que está mais presente é '+(domTxt?domTxt+' — ':'')+itensTxt):('o que mais pesou foi '+(domTxt?domTxt+' — ':'')+itensTxt);
   const perTxt=per?per.charAt(0).toLowerCase()+per.slice(1):'';
-  return'Isso quer dizer que, '+perTxt+meio+'.'+aviso;
+  let presSimples='';
+  try{const fP=forma54(id,a);if(fP&&fP.contraste&&!fP.perfil)presSimples=' Em contraste, '+itemTxt47(id,fP.contraste,a).replace(/ \(\d+\)$/,'')+' ficou no outro extremo — um ponto relativamente preservado, que pode ser apoio para o trabalho.'}catch(e){}
+  return'Isso quer dizer que, '+perTxt+meio+'.'+presSimples+aviso;
 }
 /* v45 — parágrafo próprio da mudança entre aplicações (B1): direção + Δ em
    pontos + critério nomeado (só PHQ-9/GAD-7) + o que muda no dia a dia.
@@ -1152,6 +1155,21 @@ function devolMudancaTexto(id,a,R){
   }
   const dia=devolDiaADia(id,a,mud,bem);
   if(dia)s+=' '+dia;
+  /* v54 Frente B: total parado ou misto não é "nada mudou" — se os itens
+     trocaram de lugar, dizer isso em linguagem simples, nomeando o item
+     que mais mudou e quantos ficaram iguais. */
+  try{
+    if((mud.dir==='estavel'||mud.dir==='mista')&&SC[id]&&SC[id].i&&a0.length===aL.length){
+      const cmp=id==='vfq25'?a0.map((_,k)=>k).filter(k=>vfqPerguntado(k,a0)&&vfqPerguntado(k,aL)):a0.map((_,k)=>k);
+      const deltas=cmp.map(k=>({k:k,d:aL[k]-a0[k]})).filter(x=>x.d!==0&&SC[id].i[x.k]).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d));
+      const est=cmp.filter(k=>aL[k]===a0[k]).length;
+      if(deltas.length){
+        const x=deltas[0];
+        const rotD=v=>{const r=rqRotulo(id,x.k,v);return r===null||/^\d+$/.test(String(r))?String(v):'“'+rqMin(String(r))+'”'};
+        s+=' Por dentro, algumas respostas trocaram de lugar: “'+rqMin(SC[id].i[x.k])+'” passou de '+rotD(a0[x.k])+' para '+rotD(aL[x.k])+', e '+est+' de '+cmp.length+' respostas ficaram exatamente iguais. Vale conversarmos sobre o que mudou nesse ponto.';
+      }else s+=' As respostas foram exatamente as mesmas da aplicação anterior, item a item.';
+    }
+  }catch(e){}
   return s;
 }
 /* v45 — primeiro passo específico da devolutiva de uma escala (o passo 1 de
@@ -2232,11 +2250,20 @@ function relatorioQuali(G){
     H.push('<p>'+esc(linha)+'</p>');X.push(linha);
   });
   const inv=[];
-  if(T.some(t=>t.R.length>1))inv.push('O que mudou entre '+d0+' e '+dL+'.');
-  inv.push('A queixa que motivou a busca por ajuda.');
-  inv.push('O contexto de vida atual e eventos recentes.');
-  T.filter(t=>t.R.length<2).forEach(t=>inv.push('Duração e prejuízo no dia a dia ('+(RQ_NOME[t.id]||t.nome)+').'));
-  inv.push('Fatores de proteção.');
+  /* v54 Frente B: investigar nomeando o dado — item do topo da escala
+     dominante, alerta atual, item que mais mudou e recurso preservado —
+     em vez da lista igual para qualquer paciente. */
+  try{
+    const aDom=decR(dom.id,dom.R[dom.R.length-1].r);
+    const ancDom=ancora54(dom.id,aDom);
+    inv.push('Um exemplo concreto da semana típica de '+(RQ_NOME[dom.id]||dom.nome)+(ancDom?' — começar por '+ancDom:'')+': onde aparece primeiro, o que dispara, o que a pessoa faz depois e onde atrapalha.');
+    if(al.atuais.length)inv.push('O alerta atual ('+al.atuais.map(x=>x.escala+' em '+x.data).join('; ')+') na entrevista direta, com fatores de proteção nomeados por ele.');
+    T.filter(t=>t.R.length>1).forEach(t=>{const mc=rqMudancaCurta(t.id,t.R);inv.push('O que mudou entre '+dt(t.R[0])+' e '+dt(t.R[t.R.length-1])+' em '+t.nome+(mc?': '+mc+'.':'')+' Conferir eventos, tratamento e rotina do período, e se a mudança aparece também no relato.')});
+    const apoio=Tord.slice(1).find(t=>{const f=rqFaixa(t.id,decR(t.id,t.R[t.R.length-1].r));return(BEM_ALTO.indexOf(t.id)>=0||ALTO.indexOf(t.id)>=0)&&f.faixa&&f.melhor&&f.idx!==null&&f.n>1&&f.idx/(f.n-1)>=0.5});
+    if(apoio)inv.push('O que sustenta o ponto de apoio em '+apoio.nome+' ('+rqDesc(apoio.id,RQ_NOME[apoio.id]||apoio.nome,rqFaixa(apoio.id,decR(apoio.id,apoio.R[apoio.R.length-1].r)))+'): rotina, pessoas e estratégias a proteger no plano.');
+    T.filter(t=>t.R.length<2).forEach(t=>{const aT=decR(t.id,t.R[t.R.length-1].r);const ancT=ancora54(t.id,aT);inv.push('Duração e prejuízo no dia a dia de '+(RQ_NOME[t.id]||t.nome)+(ancT?' ('+ancT+')':'')+' — aplicação única em '+dt(t.R[t.R.length-1])+', ainda sem comparação temporal.')});
+    inv.push('A queixa que motivou a busca por ajuda, ligada ao padrão de '+(RQ_NOME[dom.id]||dom.nome)+' acima: o que ele reconhece nesse resultado e o que não reconhece.');
+  }catch(e){inv.push('A queixa que motivou a busca por ajuda.','O contexto de vida atual e eventos recentes.','Fatores de proteção.')}
   H.push('<p>Investigar na entrevista:</p><ul>'+inv.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');
   X.push('Investigar na entrevista:');inv.forEach(x=>X.push('- '+x));
   n++;
@@ -2249,18 +2276,18 @@ function relatorioQuali(G){
     const motivo=al.atuais.some(a=>a.id===dom.id)?'sintomas e risco':'gravidade';
     const melhoraRec=melhoraTs.some(t=>BEM_ALTO.indexOf(t.id)>=0||ALTO.indexOf(t.id)>=0)?'os recursos que estão presentes':'a mudança no sentido de melhora';
     conv='Os instrumentos não concordam — e isso não é erro: '+pn+' no sentido de piora, enquanto '+mn+' no sentido de melhora. Os instrumentos medem dimensões diferentes, e os dois resultados podem ser verdadeiros ao mesmo tempo. Na decisão clínica, o que pesa mais é '+(RQ_NOME[dom.id]||dom.nome)+' ('+motivo+'); '+rqNomes(melhoraTs,'mostra','mostram')+' '+melhoraRec+'.';
-  }else if(pioraN>=2&&!melhoraTs.length)conv='Convergência entre instrumentos no sentido de piora: '+rqNomes(pioraTs,'aponta','apontam')+' na mesma direção.';
-  else if(melhoraN>=2&&!pioraTs.length)conv='Convergência entre instrumentos no sentido de melhora: '+rqNomes(melhoraTs,'aponta','apontam')+' na mesma direção.';
+  }else if(pioraN>=2&&!melhoraTs.length)conv='Convergência entre instrumentos no sentido de piora: '+rqNomes(pioraTs,'aponta','apontam')+' na mesma direção ('+pioraTs.map(t=>t.nome+': '+evs[t.id].resumo).join('; ')+'). A hipótese a conferir é se os instrumentos estão captando o mesmo período difícil ou frentes separadas — um exemplo de cada um na mesma semana típica separa as duas leituras.';
+  else if(melhoraN>=2&&!pioraTs.length)conv='Convergência entre instrumentos no sentido de melhora: '+rqNomes(melhoraTs,'aponta','apontam')+' na mesma direção ('+melhoraTs.map(t=>t.nome+': '+evs[t.id].resumo).join('; ')+'). O que conferir é o que sustentou essa melhora no período (rotina, apoio, tratamento), para proteger o que funcionou.';
   else if(pioraTs.length>=2)conv='Séries de um mesmo instrumento apontam no sentido de piora: '+rqNomes(pioraTs,'aponta','apontam')+'. Isso não é convergência entre instrumentos.';
   else if(melhoraTs.length>=2)conv='Séries de um mesmo instrumento apontam no sentido de melhora: '+rqNomes(melhoraTs,'aponta','apontam')+'. Isso não é convergência entre instrumentos.';
   else if(pioraTs.length===1&&T.length>1)conv='Um único instrumento aponta no sentido de piora ('+pioraTs[0].nome+'). Sem outro instrumento no mesmo sentido, não há como verificar convergência.';
   else if(melhoraTs.length===1&&T.length>1)conv='Um único instrumento aponta no sentido de melhora ('+melhoraTs[0].nome+'). Sem outro instrumento no mesmo sentido, não há como verificar convergência.';
-  else conv='Não há convergência clara entre os instrumentos nas aplicações registradas.';
+  else conv='Não há convergência clara entre os instrumentos nas aplicações registradas ('+inst+', '+d0+' a '+dL+'): a leitura fica por instrumento, começando por '+(RQ_NOME[dom.id]||dom.nome)+', sem forçar uma direção única que os dados não mostram.';
   H.push('<p>'+esc(conv)+'</p>');X.push(conv);
   n++;
   const titLim=n+'. O que este relatório não diz';
   H.push('<h4>'+esc(titLim)+'</h4>');X.push('',titLim);
-  let fr7='Este relatório usa apenas os escores das escalas aplicadas. Não tem entrevista, história clínica nem registros de pensamentos (RPD). Os escores são de rastreio e acompanhamento: não fecham diagnóstico nem substituem teste psicológico.';
+  let fr7='Este relatório usa apenas os escores de '+inst+' ('+d0+' a '+dL+'). Não tem entrevista, história clínica nem registros de pensamentos (RPD): por isso cada leitura acima é hipótese a conferir, e o que ele não diz é justamente a causa, a história e o contexto por trás de '+(RQ_NOME[dom.id]||dom.nome)+'. Os escores são de rastreio e acompanhamento: não fecham diagnóstico nem substituem teste psicológico.';
   if(T.some(t=>t.R.length>1))fr7+=' '+REV_;
   H.push('<p>'+esc(fr7)+'</p>');X.push(fr7);
   n++;
@@ -2297,11 +2324,11 @@ t.series.forEach(s=>{
 if(s.dir==='estável')return;
 const f0h=rqFaixa(t.id,decR(t.id,t.R[0].r)),fLh=rqFaixa(t.id,decR(t.id,t.R[t.R.length-1].r)),fs0h=rqFaixaSerie(t.id,s.nome,s.f),fsLh=rqFaixaSerie(t.id,s.nome,s.l),faixaTxtH=(f0h.faixa&&fLh.faixa&&f0h.faixa!==fLh.faixa)?(' (de faixa '+f0h.faixa+' para '+fLh.faixa+')'):((fs0h&&fsLh&&fs0h.faixa!==fsLh.faixa)?(' (de faixa '+fs0h.faixa+' para '+fsLh.faixa+')'):''),impH=!!faixaTxtH,grauH=impH?' importante':((f0h.faixa&&fLh.faixa)||(fs0h&&fsLh)?' leve a moderada':''),domH=s.nome==='Escore total'?(RQ_DE[t.id]||('em '+t.nome)):('em '+s.nome.toLowerCase());
 H.push({titulo:(s.dir==='melhora'?'Melhora':'Piora')+grauH+' '+domH+' ('+t.nome+')'+origMark(t.id),
-texto:(s.dir==='melhora'?'Melhora':'Piora')+grauH+' '+domH+' entre a primeira e a última aplicação'+faixaTxtH+', o que pode sugerir '+s.dir+' no que essa escala mede.',
+texto:(s.dir==='melhora'?'Melhora':'Piora')+grauH+' '+domH+' entre a primeira e a última aplicação'+faixaTxtH+' ('+s.nome+': de '+fm(s.f)+' em '+dt(t.R[0])+' para '+fm(s.l)+' em '+dt(t.R[t.R.length-1])+'), o que pode sugerir '+s.dir+' no que essa escala mede'+(()=>{const mc=rqMudancaCurta(t.id,t.R);return mc?' — '+mc:''})()+'.',
 evidencias:[citApp(t,t.R[0]),citApp(t,t.R[t.R.length-1])],
-alternativa:'A variação pode refletir erro de medida, mudança no contexto da aplicação ou fatores do momento, e não uma mudança clínica consolidada.',
+alternativa:'A variação de '+fm(Math.abs(s.dl))+' ponto(s) em '+s.nome+' pode refletir erro de medida, mudança no contexto da aplicação ou fatores do momento, e não uma mudança clínica consolidada — sobretudo se o relato do dia a dia não acompanhou.',
 confianca:conv?'moderada':'baixa',
-investigar:['A mudança percebida aparece também fora das escalas, no dia a dia?','O que mudou no período entre as aplicações?']})})});
+investigar:['A mudança em '+s.nome+' (de '+fm(s.f)+' para '+fm(s.l)+') aparece também fora da escala, no dia a dia? Um exemplo da semana típica.','O que mudou entre '+dt(t.R[0])+' e '+dt(t.R[t.R.length-1])+' (eventos, tratamento, rotina) que possa explicar essa direção?']})})});
 if(conv){
 const sentido=convP?'piora':'melhora',L=convP?pioras:melhoras,convOrig=L.some(x=>SC[x.t.id]&&SC[x.t.id].orig);
 H.push({titulo:'Convergência entre instrumentos no sentido de '+sentido+(convOrig?' (origem: escala original, não validada)':''),
@@ -2309,7 +2336,7 @@ texto:'Dois ou mais instrumentos apontam no mesmo sentido de '+sentido+', o que 
 evidencias:L.map(x=>x.t.nome+' ('+x.s.nome+'): de '+fm(x.s.f)+' em '+dt(x.t.R[0])+' para '+fm(x.s.l)+' em '+dt(x.t.R[x.t.R.length-1])+').'),
 alternativa:'Os instrumentos podem estar captando o mesmo fator do momento (por exemplo, uma semana difícil) em vez de uma mudança consolidada.',
 confianca:'moderada',
-investigar:['Os sinais de '+sentido+' aparecem em outros contextos além das escalas?','Há eventos recentes que expliquem a tendência?']})}
+investigar:['Os sinais de '+sentido+' em '+L.map(x=>x.t.nome).join(' e ')+' aparecem em outros contextos além das escalas? Um exemplo de cada um na mesma semana típica.','Há eventos recentes, entre '+dt(G[0])+' e '+dt(G[G.length-1])+', que expliquem a tendência nos dois instrumentos ao mesmo tempo?']})}
 const alH=rqAlertas(T);
 alH.atuais.forEach(a=>{
 H.push({titulo:'Alerta crítico registrado ('+a.escala+')'+origMark(a.id),
@@ -2324,7 +2351,7 @@ texto:'Alguns instrumentos apontam piora enquanto outros apontam melhora, o que 
 evidencias:pioras.concat(melhoras).map(x=>x.t.nome+' ('+x.s.nome+'): de '+fm(x.s.f)+' em '+dt(x.t.R[0])+' para '+fm(x.s.l)+' em '+dt(x.t.R[x.t.R.length-1])+'), sentido de '+x.s.dir+'.'),
 alternativa:'A divergência pode refletir erro de medida ou contextos de aplicação diferentes.',
 confianca:'baixa',
-investigar:['Qual dimensão pesa mais na queixa atual do paciente?','Os instrumentos foram aplicados em momentos comparáveis?']})}
+investigar:['Qual dimensão pesa mais na queixa atual: a que piorou ('+pioras.map(x=>x.t.nome).join(', ')+') ou a que melhorou ('+melhoras.map(x=>x.t.nome).join(', ')+')? Um exemplo de cada uma.','Os instrumentos foram aplicados em momentos comparáveis ('+dt(G[0])+' a '+dt(G[G.length-1])+') e sobre o mesmo período de vida?']})}
 const limitacoes=['Esta análise não tem entrevista, história clínica nem registros de pensamentos (RPD).','Os escores são de rastreio e acompanhamento; não fecham diagnóstico nem substituem teste psicológico.'];
 if(total<2)limitacoes.push('Apenas uma aplicação registrada no total: não há comparação temporal.');
 if(fontes<2)limitacoes.push('Apenas uma fonte de dados (um instrumento): não há como verificar convergência entre instrumentos.');
@@ -2971,12 +2998,13 @@ function bfComb(v,alto,baixo){const dir=k=>v[k]===undefined?null:v[k]>=alto?'alt
    condutas ("O que sugere para o trabalho") trazem só a parte acionável
    de cada combinação (o "Investigar:/treinar..."), para o pro não se
    repetir duas vezes no laudo. */
-function bfCombFecho(combs){
-  const hipotese=combs.length?combs.map(c=>'Hipótese de trabalho: '+c.pro):['Hipótese de trabalho: nenhum par de traços se destacou nesta aplicação — adaptar o estilo da intervenção aos traços marcados acima, sem presumir combinações que os dados não mostram.'];
+function bfCombFecho(combs,v){
+  const ord54=v?Object.entries(v).sort((x,y)=>y[1]-x[1]):[];
+  const hipotese=combs.length?combs.map(c=>'Hipótese de trabalho: '+c.pro):['Hipótese de trabalho: nenhum par de traços se destacou nesta aplicação'+(ord54.length?' — o traço mais alto foi '+ord54[0][0]+' ('+f1(ord54[0][1])+') e o mais baixo, '+ord54[ord54.length-1][0]+' ('+f1(ord54[ord54.length-1][1])+'), diferença de '+f1(ord54[0][1]-ord54[ord54.length-1][1])+' ponto(s)':'')+': adaptar o estilo da intervenção a esse contraste (onde '+ (ord54.length?ord54[0][0].toLowerCase():'o polo mais alto')+' ajuda e onde atrapalha no trabalho, nas relações e nas decisões), sem presumir combinações que os dados não mostram. O que conferir: um exemplo recente de cada polo; o que refutaria: exemplos mostrando o polo oposto no dia a dia.'];
   const acoes=combs.map(c=>{const ix=c.pro.indexOf(' Investigar:');const rot=c.pro.indexOf(':');const par=rot>0?c.pro.slice(0,rot):(c.t1+' '+c.d1+' + '+c.t2+' '+c.d2);return ix>=0?('Combinação de traços ('+par+'): '+c.pro.slice(ix+1)):('Combinação de traços ('+par+'): '+c.pro)});
   return{hipotese:hipotese,acoes:acoes};
 }
-const trLz=(v,alto,baixo,nome,esc)=>{const o=Object.entries(v).sort((x,y)=>y[1]-x[1]);const marcados=Object.entries(v).map(([k,x])=>x>=alto?{k,x,dir:'alta'}:x<=baixo?{k,x,dir:'baixa'}:null).filter(Boolean);const paras=marcados.map(m=>`${m.k} ${m.dir} (${f1(m.x)}): ${TR[m.k][m.dir==='alta'?0:1]}.`);const fecho=bfCombFecho(bfComb(v,alto,baixo));return{res:`Perfil de traços (${nome}): mais alto em ${o[0][0]} (${f1(o[0][1])}) e mais baixo em ${o[o.length-1][0]} (${f1(o[o.length-1][1])})`,al:[],tec:P_([`Médias descritivas de traços, sem normas clínicas validadas nesta ferramenta. Traços não são transtornos.`].concat(paras,fecho.hipotese))+L_(fecho.acoes),edu:P_([`Este questionário (${nome}) descreve o seu jeito habitual de ser em cinco grandes dimensões da personalidade: não mede qualidades boas ou ruins — cada jeito de ser tem pontos fortes e desafios. ${ED_}`,'Conhecer o seu perfil ('+nome+') ajuda a escolher estratégias que combinam com você.'])}};
+const trLz=(v,alto,baixo,nome,esc)=>{const o=Object.entries(v).sort((x,y)=>y[1]-x[1]);const marcados=Object.entries(v).map(([k,x])=>x>=alto?{k,x,dir:'alta'}:x<=baixo?{k,x,dir:'baixa'}:null).filter(Boolean);const paras=marcados.map(m=>`${m.k} ${m.dir} (${f1(m.x)}): ${TR[m.k][m.dir==='alta'?0:1]}.`);const fecho=bfCombFecho(bfComb(v,alto,baixo),v);return{res:`Perfil de traços (${nome}): mais alto em ${o[0][0]} (${f1(o[0][1])}) e mais baixo em ${o[o.length-1][0]} (${f1(o[o.length-1][1])})`,al:[],tec:P_([`Médias descritivas de traços, sem normas clínicas validadas nesta ferramenta. Traços não são transtornos.`].concat(paras,fecho.hipotese))+L_(fecho.acoes),edu:P_([`Este questionário (${nome}) descreve o seu jeito habitual de ser em cinco grandes dimensões da personalidade: não mede qualidades boas ou ruins — cada jeito de ser tem pontos fortes e desafios. ${ED_}`,'Conhecer o seu perfil ('+nome+') ajuda a escolher estratégias que combinam com você.'])}};
 const LZ={};
 
 /* v43 — cada modo: como aparece no dia a dia, qual necessidade está por trás e
@@ -2984,7 +3012,7 @@ const LZ={};
 const SMI_H={'Criança vulnerável':'No dia a dia, aparecem sentimentos de solidão, desamparo e inadequação: a pessoa se sente pequena e sem proteção diante dos problemas. Na prática, busca consolo e segurança, e qualquer crítica confirma que não é boa o suficiente. Investigar os esquemas de Privação Emocional, Abandono e Defectividade/Vergonha; considerar imagética com reparentalização limitada e validação das necessidades','Criança zangada':'No dia a dia, a raiva aparece quando uma necessidade não é atendida ou quando há injustiça: a pessoa protesta, reclama e exige. Na prática, a raiva é um pedido de ajuda disfarçado. Validar a necessidade por trás da raiva e treinar a expressão assertiva','Criança impulsiva':'No dia a dia, age sem pensar: fala o que vem à cabeça, gasta, come ou desiste no impulso. Na prática, as consequências chegam depois e geram arrependimento. Avaliar TDAH e uso de substâncias; treinar pausa antes de agir e planejamento','Criança indisciplinada':'No dia a dia, não tolera frustração nem tarefas chatas: desiste no meio, adia e reclama. Na prática, rotinas e compromissos não se sustentam. Trabalhar limites, metas graduais e reforço','Criança enfurecida':'No dia a dia, a raiva explode: gritos, agressões e perda de controle. Na prática, as relações e a segurança ficam em risco. Avaliar segurança e risco para si e para outras pessoas; priorizar manejo de crise','Capitulador complacente':'No dia a dia, cede a tudo: concorda para evitar conflito, engole o que sente e deixa os outros decidirem. Na prática, acumula ressentimento e some de si. Investigar o esquema de Subjugação e treinar assertividade','Protetor desligado':'No dia a dia, desliga: fica indiferente, distante, sem sentir nada, como se observasse a própria vida de fora. Na prática, protege da dor, mas também tira a alegria e a conexão. Psicoeducar sobre a função protetora do modo e aproximar-se aos poucos das emoções','Protetor autoaliviador':'No dia a dia, foge dos sentimentos com distrações: trabalho sem parar, comida, compras, sexo, TV. Na prática, o alívio é imediato e o problema continua. Avaliar compulsões e comportamentos aditivos','Autoengrandecedor':'No dia a dia, busca ser superior: exibe conquistas, desvaloriza os outros e quer ser o centro. Na prática, os vínculos se desgastam. Avaliar traços narcisistas e impacto nas relações; confrontação empática','Provocativo e ataque':'No dia a dia, domina e intimida: ameaça, humilha e ataca antes de ser atacado. Na prática, as pessoas se afastam ou se submetem. Avaliar risco e traços antissociais; estabelecer limites claros','Pai/mãe punitivo':'No dia a dia, a voz interna cobra e pune sem parar: "você é ruim, não merece, tem que sofrer". Na prática, culpa, vergonha e autolesão. Fortalecer a autocompaixão e enfraquecer o crítico interno; avaliar autolesão (item 5)','Pai/mãe exigente':'No dia a dia, nada é bom o suficiente: padrões altíssimos, pressão constante e medo de errar. Na prática, exaustão e perfeccionismo. Investigar o esquema de Padrões Inflexíveis e os custos do perfeccionismo'};
 LZ.smi=a=>{const m=smiMed(a),des=Object.entries(m).filter(([k])=>!SMI_ADAP.includes(k)).sort((x,y)=>y[1]-x[1]),top=des.slice(0,3);
 return{res:`Modos esquemáticos mais frequentes: ${top.map(x=>x[0]+' ('+f1(x[1])+')').join(', ')}; Adulto saudável ${f1(m['Adulto saudável'])} (SMI, escala de 1 a 6)`,al:[],
-tec:P_(['O SMI estima a frequência de 14 estados do self (modos): 5 modos criança desadaptativos, 3 de enfrentamento desadaptativo, 2 de pai/mãe disfuncional, e os modos adaptativos Criança feliz e Adulto saudável. Não há pontos de corte validados no Brasil; a leitura é relativa. Alguns itens da tradução foram sinalizados pelos autores para revisão (por exemplo, 6, 19, 32, 37, 46, 60, 61, 62, 66, 84 e 89).'].concat(top.filter(x=>x[1]>=3).map(([k,v])=>`${k} (${f1(v)}): ${SMI_H[k]}.`),[m['Adulto saudável']<=3?`Adulto saudável com média baixa (${f1(m['Adulto saudável'])}): pouco acesso a autocuidado e regulação; fortalecer esse modo é alvo central (psicoeducação sobre modos, diálogo entre modos, cadeiras vazias).`:'',m['Criança feliz']<=3?`Criança feliz com média baixa (${f1(m['Criança feliz'])}): poucos momentos de segurança, espontaneidade e conexão; considerar ativação de experiências positivas e trabalho de reparentalização limitada.`:'','Hipótese de trabalho: mapear com o paciente quando cada modo aparece (gatilhos), qual necessidade emocional está por trás e qual modo de enfrentamento entra em seguida.']))+L_([REV_]),
+tec:P_(['O SMI estima a frequência de 14 estados do self (modos): 5 modos criança desadaptativos, 3 de enfrentamento desadaptativo, 2 de pai/mãe disfuncional, e os modos adaptativos Criança feliz e Adulto saudável. Não há pontos de corte validados no Brasil; a leitura é relativa. Alguns itens da tradução foram sinalizados pelos autores para revisão (por exemplo, 6, 19, 32, 37, 46, 60, 61, 62, 66, 84 e 89).'].concat(top.filter(x=>x[1]>=3).map(([k,v])=>`${k} (${f1(v)}): ${SMI_H[k]}.`),[m['Adulto saudável']<=3?`Adulto saudável com média baixa (${f1(m['Adulto saudável'])}): pouco acesso a autocuidado e regulação; fortalecer esse modo é alvo central (psicoeducação sobre modos, diálogo entre modos, cadeiras vazias).`:'',m['Criança feliz']<=3?`Criança feliz com média baixa (${f1(m['Criança feliz'])}): poucos momentos de segurança, espontaneidade e conexão; considerar ativação de experiências positivas e trabalho de reparentalização limitada.`:'',`Hipótese de trabalho: mapear com o paciente quando ${top[0][0]} (${f1(top[0][1])} de 6) aparece (gatilho, necessidade por trás e o modo que entra em seguida), em contraste com Adulto saudável (${f1(m['Adulto saudável'])}) e Criança feliz (${f1(m['Criança feliz'])}): o que conferir é uma situação recente em que ${top[0][0].toLowerCase()} assumiu e o que a parte adulta conseguiu ou não fazer ali; o que refutaria é o relato mostrar outro modo dominando essas situações.`]))+L_([REV_]),
 edu:P_([`Este questionário mostra quais partes de você aparecem com mais frequência no dia a dia, como a parte que se sente vulnerável, a que se irrita, a que se protege, a que se cobra demais e a parte adulta, que cuida e decide com equilíbrio. ${ED_}`,'Todas essas partes fazem sentido na sua história: surgiram para você se proteger ou se adaptar. Na terapia, aprendemos a reconhecê-las, a ouvir o que cada uma precisa e a fortalecer a sua parte adulta saudável.'])}};
 LZ.phq9=a=>{const t=sum(a),i=ix_(t,[4,9,14,19,27]),nm=['mínima','leve','moderada','moderadamente grave','grave'][i],it=['perda de interesse ou prazer','humor deprimido','alteração do sono','cansaço e pouca energia','alteração do apetite','sentimentos de culpa ou fracasso','dificuldade de concentração','lentificação ou agitação','pensamentos de morte ou autoagressão'],top=a.map((v,k)=>[v,k]).filter(x=>x[0]>=2).map(x=>it[x[1]]);
 return{res:`Depressão de gravidade ${nm} (PHQ-9 = ${t}/27)${a[8]>0?', com pensamentos de morte ou autoagressão endossados no item 9':''}`,
@@ -3020,7 +3048,7 @@ edu:P_([`Este questionário mostra o quanto você confia na sua capacidade de en
 LZ.tipi=a=>{const R=x=>8-x;return trLz({'Extroversão':(a[0]+R(a[5]))/2,'Amabilidade':(R(a[1])+a[6])/2,'Conscienciosidade':(a[2]+R(a[7]))/2,'Neuroticismo':(a[3]+R(a[8]))/2,'Abertura':(a[4]+R(a[9]))/2},5.5,2.5,'TIPI')};
 LZ.bfi44=a=>{const K={'Extroversão':[1,-6,11,16,-21,26,-31,36],'Amabilidade':[-2,7,-12,17,22,-27,32,-37,42],'Conscienciosidade':[3,-8,13,-18,-23,28,33,38,-43],'Neuroticismo':[4,-9,14,19,-24,29,-34,39],'Abertura':[5,10,15,20,25,30,-35,40,-41,44]},v={};for(const k in K)v[k]=sum(K[k].map(q=>q<0?6-a[-q-1]:a[q-1]))/K[k].length;return trLz(v,4,2,'BFI-44')};
 LZ.pid5bf=a=>{const G={'Afeto negativo':[8,9,10,11,15],'Desapego':[4,13,14,16,18],'Antagonismo':[17,19,20,22,25],'Desinibição':[1,2,3,5,6],'Psicoticismo':[7,12,21,23,24]},T={'Afeto negativo':'No dia a dia, as emoções mudam rápido e com intensidade: preocupação constante, irritação fácil e medo de ficar sozinho. Na prática, pequenos contratempos viram crises emocionais e as relações ficam instáveis. Investigar: regulação emocional, ansiedade e humor; e se há autolesão ou impulsividade associada','Desapego':'No dia a dia, evita proximidade: pouco interesse por amizades e relacionamentos, prazer reduzido e preferência por ficar só. Na prática, a pessoa parece distante e fria, e perde apoio social. Investigar: diferenciar de depressão (anedonia) e ansiedade social; e o que a pessoa evita nas relações','Antagonismo':'No dia a dia, usa os outros para conseguir o que quer, busca atenção e se coloca acima: manipulação, grandiosidade ou hostilidade aparecem nas relações. Na prática, os vínculos se desgastam e surgem conflitos no trabalho e na família. Investigar: impacto nos vínculos; traços narcisistas e antissociais; e estabelecer limites claros','Desinibição':'No dia a dia, age por impulso e sem planejar: decisões precipitadas, dificuldade de terminar tarefas e irresponsabilidade com compromissos. Na prática, aparecem prejuízos financeiros, no trabalho e nas relações. Investigar: TDAH, uso de substâncias e planejamento; treinar pausa antes de agir','Psicoticismo':'No dia a dia, pensamentos e percepções fogem do comum: ideias estranhas, experiências de irrealidade e excentricidade. Na prática, a pessoa pode se sentir incompreendida e se isolar. Investigar: risco, sintomas psicóticos e necessidade de encaminhamento especializado; não interpretar sozinho como transtorno'},v=Object.entries(G).map(([k,q])=>[k,sum(q.map(i=>a[i-1]))/q.length]);
-return{res:`Domínios de personalidade do DSM-5: maior média em ${v.slice().sort((x,y)=>y[1]-x[1])[0][0]} (${f1(v.slice().sort((x,y)=>y[1]-x[1])[0][1])}), PID-5-BF`,al:[],tec:P_(['Forma breve com 25 itens, para triagem de traços do Modelo Alternativo do DSM-5. Médias de 2,0 ou mais são tratadas aqui como pontos de atenção apenas de forma descritiva; não há corte clínico validado nesta ferramenta. Traços não equivalem a transtorno de personalidade, que exige entrevista.'].concat(v.filter(x=>x[1]>=2).map(([k,x])=>`${k} (${f1(x)}): ${T[k]}.`),[v.every(x=>x[1]<2)?'Nenhum domínio com média 2 ou mais: traços desadaptativos pouco endossados neste rastreio; interpretar junto à entrevista.':'','Hipótese de trabalho: usar os domínios marcados para entender os padrões nos relacionamentos e nas decisões, e para escolher o foco da investigação na entrevista.'])),edu:P_([`Este questionário descreve formas de pensar, sentir e agir que variam entre as pessoas. ${ED_}`,'Conhecer esses jeitos nos ajuda a entender o que costuma dar certo e o que costuma ser difícil nas suas relações e decisões.'])}};
+return{res:`Domínios de personalidade do DSM-5: maior média em ${v.slice().sort((x,y)=>y[1]-x[1])[0][0]} (${f1(v.slice().sort((x,y)=>y[1]-x[1])[0][1])}), PID-5-BF`,al:[],tec:P_(['Forma breve com 25 itens, para triagem de traços do Modelo Alternativo do DSM-5. Médias de 2,0 ou mais são tratadas aqui como pontos de atenção apenas de forma descritiva; não há corte clínico validado nesta ferramenta. Traços não equivalem a transtorno de personalidade, que exige entrevista.'].concat(v.filter(x=>x[1]>=2).map(([k,x])=>`${k} (${f1(x)}): ${T[k]}.`),[v.every(x=>x[1]<2)?'Nenhum domínio com média 2 ou mais: traços desadaptativos pouco endossados neste rastreio; interpretar junto à entrevista.':'',(()=>{const ord=v.slice().sort((x,y)=>y[1]-x[1]);return 'Hipótese de trabalho: o domínio mais marcado foi '+ord[0][0]+' ('+f1(ord[0][1])+' de 3) e o menos marcado, '+ord[ord.length-1][0]+' ('+f1(ord[ord.length-1][1])+') — usar esse contraste para entender os padrões nos relacionamentos e nas decisões e escolher o foco da entrevista: um exemplo de '+ord[0][0].toLowerCase()+' no dia a dia e um de '+ord[ord.length-1][0].toLowerCase()+', onde cada um ajuda e atrapalha. O que refutaria: exemplos mostrando o domínio oposto pesando mais.'})()])),edu:P_([`Este questionário descreve formas de pensar, sentir e agir que variam entre as pessoas. ${ED_}`,'Conhecer esses jeitos nos ajuda a entender o que costuma dar certo e o que costuma ser difícil nas suas relações e decisões.'])}};
 LZ.erq=a=>{const m=ix=>sum(ix.map(i=>a[i]))/ix.length,R=m([0,2,4,6,7,9]),S=m([1,3,5,8]),d=R-S;
 return{res:`Regulação emocional: reavaliação cognitiva ${f1(R)} e supressão emocional ${f1(S)} (ERQ, escala de 1 a 7)`,al:[],tec:P_([`Reavaliação cognitiva (mudar a forma de pensar a situação) média ${f1(R)}; supressão emocional (esconder a emoção) média ${f1(S)}. Não há pontos de corte clínicos.`,d<-0.5?'Uso maior de supressão que de reavaliação: no dia a dia, a pessoa guarda o que sente — evita mostrar tristeza, raiva ou alegria, e tenta resolver tudo por dentro. Na prática, a supressão frequente se associa a mais sofrimento, menos proximidade nas relações e mais tensão física.':d>0.5?'Uso maior de reavaliação: no dia a dia, a pessoa muda a forma de pensar a situação para sentir menos — procura outro ângulo, relativiza e se acalma. Na prática, é um recurso útil, mas pode virar evitação se for usado para não sentir nada difícil.':'Uso equilibrado das duas estratégias: no dia a dia, as duas aparecem em medida parecida — a pessoa repensa as situações e também guarda o que sente em alguns momentos. Na prática, o ponto é a flexibilidade: a estratégia certa depende da situação.'])+L_([d<-0.5?'Investigar: em que situações a supressão aparece (conflitos, família, trabalho); se há medo de julgamento ou de confronto; treinar reavaliação cognitiva e expressão emocional gradual.':d>0.5?'Investigar: se a reavaliação é usada para evitar sentir; e se há espaço para expressar as emoções, não só repensá-las.':'Investigar: se a escolha da estratégia varia conforme o contexto ou se é sempre a mesma.']),edu:P_([`Este questionário mostra como você lida com as emoções: mudando a forma de pensar sobre o que acontece ou guardando o que sente. ${ED_}`,'Nenhuma estratégia é sempre certa ou errada. Aprender a escolher a estratégia que combina com cada situação aumenta o bem-estar.'])}};
 LZ.apgar=a=>{const t=sum(a),i=t>=7?0:t>=4?1:2,nm=['boa funcionalidade','moderada disfunção','elevada disfunção'][i];
@@ -3107,7 +3135,7 @@ LZ.ipip20=a=>{const F={'Extroversão':[[0,1],[1,-1],[2,1],[3,-1],[6,1]],'Abertur
 const val=(i,d)=>d>0?a[i]:6-a[i],v={};for(const k in F)v[k]=sum(F[k].map(x=>val(x[0],x[1])))/F[k].length;
 const o=Object.entries(v).sort((x,y)=>y[1]-x[1]);
 const D={'Extroversão':['No dia a dia, busca contato social e ambientes com estímulo: conversa com facilidade, procura novidades e se energiza com outras pessoas. Na prática, tende a se expor mais, a liderar conversas e a sentir falta de interação quando fica muito tempo sozinha. Investigar: se a busca por estímulo vira impulsividade ou dificuldade de ficar só; e se o isolamento atual é escolha ou retraimento por humor ou ansiedade social','No dia a dia, prefere ambientes calmos e poucos contatos: fala menos em grupo, precisa de tempo sozinho para recarregar e escolhe interações mais profundas. Na prática, pode ser lido como timidez ou frieza, mas costuma ser preferência por menos estímulo, não falta de interesse. Investigar: diferenciar preferência por solidão de retraimento por depressão, ansiedade social ou esquiva; e se a pessoa tem apoio quando precisa'],'Abertura':['No dia a dia, busca ideias novas, arte, conversas diferentes e mudanças de rotina: curiosidade e imaginação marcam as escolhas. Na prática, adapta-se bem a novidades e gosta de explorar, mas pode se dispersar e ter dificuldade com rotinas repetitivas. Investigar: se a busca por novidade atrapalha a constância; e como lida com tarefas rotineiras','No dia a dia, prefere o conhecido: rotina, hábitos e ideias práticas, com pouca atração por novidades ou abstrações. Na prática, traz constância e pé no chão, mas mudanças e imprevistos custam mais. Investigar: rigidez diante de mudanças; e se a preferência por rotina é conforto ou evitação'],'Conscienciosidade':['No dia a dia, organiza compromissos, cumpre prazos e planeja antes de agir: listas, rotinas e metas fazem parte da rotina. Na prática, traz confiabilidade e constância, mas pode virar rigidez e autocrítica quando algo sai do plano. Investigar: se a organização vira perfeccionismo ou cobrança excessiva; e como lida com imprevistos','No dia a dia, tem dificuldade de organizar tarefas, cumprir prazos e manter rotinas: começa várias coisas, adia o que é chato e perde compromissos de vista. Na prática, isso aparece como desorganização, atrasos e dificuldade de concluir — e costuma gerar cobrança de si e dos outros. Investigar: diagnóstico diferencial com TDAH, depressão e dificuldades de funções executivas; e se há estratégias externas em uso (agenda, lembretes, divisão de tarefas)'],'Amabilidade':['No dia a dia, coopera com facilidade, confia nas pessoas e se coloca no lugar do outro: ajuda, cede e evita conflitos. Na prática, as relações tendem a ser mais harmoniosas, mas pode haver dificuldade de dizer não e de defender os próprios interesses. Investigar: se a cooperação vira submissão ou sobrecarga; dificuldade de dizer não; e se há ressentimento acumulado por ceder demais','No dia a dia, é mais direto e competitivo: questiona, desconfia antes de confiar e defende o próprio ponto de vista com firmeza. Na prática, pode gerar atritos e a impressão de frieza, mas também traz clareza e capacidade de negociar. Investigar: impacto nos vínculos e no trabalho; se a desconfiança tem base em experiências reais ou no esquema de Desconfiança/abuso; e treino de empatia e negociação'],'Estabilidade emocional':['No dia a dia, mantém a calma sob pressão: reage com menos intensidade a contratempos e se recupera mais rápido do estresse. Na prática, transmite estabilidade e é procurado em crises, mas pode parecer distante quando outros esperam reação emocional. Investigar: se a calma é regulação ou evitação de sentir; e como expressa as emoções aos outros','No dia a dia, reage com mais intensidade a contratempos: preocupa-se com facilidade, sente as emoções com força e demora mais para se acalmar. Na prática, tende a interpretar situações ambíguas como ameaçadoras e a antecipar problemas. Investigar: ansiedade e humor rebaixado associados; treino de regulação emocional e tolerância ao desconforto; e o que dispara a reatividade']};
-const fecho=bfCombFecho(bfComb(Object.assign({},v,{'Neuroticismo':6-v['Estabilidade emocional']}),4,2));
+const fecho=bfCombFecho(bfComb(Object.assign({},v,{'Neuroticismo':6-v['Estabilidade emocional']}),4,2),v);
 return{res:`Perfil de traços (IPIP-20): mais alto em ${o[0][0]} (${f1(o[0][1])}) e mais baixo em ${o[o.length-1][0]} (${f1(o[o.length-1][1])})`,al:[],
 tec:P_([`Médias por fator (1 a 5; itens invertidos já ajustados). Perfil de traços, sem pontos de corte clínicos; traços não são transtornos. Nota: a chave desta forma breve distribui os itens conforme o IPIP; confira a chave oficial ao interpretar.`].concat(Object.entries(v).map(([k,x])=>x>=4?`${k} alta (${f1(x)}): ${D[k][0]}.`:x<=2?`${k} baixa (${f1(x)}): ${D[k][1]}.`:'').filter(Boolean),fecho.hipotese))+L_(fecho.acoes),
 edu:P_([`Este questionário (IPIP-20) descreve o seu jeito habitual de ser em cinco dimensões da personalidade: não mede qualidades boas ou ruins — cada jeito de ser tem pontos fortes e desafios. ${ED_}`,'Conhecer o seu perfil (IPIP-20) ajuda a escolher estratégias que combinam com você.'])}};
@@ -3132,7 +3160,7 @@ const dom=Object.entries(YD).map(([k,ix])=>[k,sum(ix.map(s=>m[s]))/ix.length]).s
 const PON={'Privação emocional':'No dia a dia, a pessoa sente que ninguém entende ou atende as suas necessidades emocionais: pede pouco, espera pouco e se conforma com pouco carinho e atenção. Na prática, escolhe relações em que dá mais do que recebe e tem dificuldade de pedir ajuda. Investigar: a crença de que as necessidades não serão atendidas; trabalhar validação, vínculo terapêutico e pedidos diretos','Abandono/instabilidade':'No dia a dia, vive com medo de perder as pessoas importantes: qualquer afastamento vira sinal de abandono. Na prática, gruda-se nas relações ou as testa o tempo todo, e crises de ciúme e cobrança são comuns. Investigar: constância e previsibilidade nas relações; a história de perdas e separações; treinar tolerância à distância','Desconfiança/abuso':'No dia a dia, espera ser enganado, usado ou machucado: desconfia das intenções alheias e se protege antes de se aproximar. Na prática, evita intimidade, testa as pessoas e interpreta gestos neutros como ameaça. Investigar: segurança e confiança gradual; a história de abusos ou traições; trabalhar evidências a favor e contra a desconfiança','Isolamento social':'No dia a dia, sente-se diferente e fora do grupo: como se não pertencesse a lugar nenhum, mesmo rodeado de gente. Na prática, evita grupos, festas e convivência, e confirma a ideia de que não se encaixa. Investigar: vínculos e experiências de grupo; trabalhar pertencimento com exposição gradual a situações sociais','Defectividade/vergonha':'No dia a dia, acredita ser falho, inadequado ou indigno de amor: esconde defeitos e teme ser descoberto. Na prática, evita exposição, se critica sem parar e aceita menos do que merece. Investigar: autocompaixão e evidências; trabalhar a vergonha com validação e exposição gradual','Fracasso':'No dia a dia, espera fracassar: evita desafios, desiste antes de tentar e atribui os acertos à sorte. Na prática, a vida fica menor — menos estudo, menos trabalho, menos tentativas. Investigar: evitação e metas graduais; construir experiências de sucesso pequenas e concretas','Dependência/incompetência':'No dia a dia, sente-se incapaz de decidir e agir sozinho: pede opinião para tudo e evita responsabilidades. Na prática, depende dos outros para tarefas simples e se sente perdido sem orientação. Investigar: treinar autonomia gradual; decisões pequenas sem pedir aprovação','Vulnerabilidade ao dano':'No dia a dia, vive esperando uma catástrofe: doença, acidente, assalto ou perda. Na prática, evita lugares e situações, checa o corpo o tempo todo e pede garantias. Investigar: probabilidade real dos medos; trabalhar enfrentamento e exposição gradual','Emaranhamento':'No dia a dia, a identidade se confunde com a de pessoas próximas: não sabe onde termina o outro e onde começa ele. Na prática, decide pelo outro, sente o que o outro sente e não tem vida própria. Investigar: diferenciação e limites; treinar escolhas próprias','Subjugação':'No dia a dia, abre mão das próprias vontades para agradar ou evitar conflito: diz sim quando quer dizer não. Na prática, acumula ressentimento e se sente usado. Investigar: assertividade e expressão de vontades; trabalhar o medo de desagradar','Autossacrifício':'No dia a dia, coloca os outros sempre em primeiro lugar, à custa do próprio sono, saúde e prazer. Na prática, vira a pessoa que resolve tudo para todos e não pede nada. Investigar: culpa ao priorizar a si mesmo; trabalhar limites e autocuidado','Inibição emocional':'No dia a dia, contém as emoções: não mostra alegria, tristeza ou raiva, nem para si. Na prática, parece frio e distante, e as relações ficam rasas. Investigar: expressão e espontaneidade; trabalhar o medo de perder o controle','Padrões inflexíveis':'No dia a dia, vive sob regras rígidas: tudo tem que ser perfeito, no tempo certo, do jeito certo. Na prática, perfeccionismo, cobrança e dificuldade de descansar. Investigar: os custos do perfeccionismo; treinar flexibilidade e autocompaixão','Arrogo/grandiosidade':'No dia a dia, sente-se especial e acima das regras: espera tratamento diferenciado e se irrita quando não recebe. Na prática, conflitos com autoridades e dificuldade de aceitar limites. Investigar: confrontação empática e limites claros; trabalhar empatia','Autocontrole insuficiente':'No dia a dia, tem dificuldade de adiar gratificação e conter impulsos: quer tudo agora, desiste quando frustra. Na prática, gastos, comida, discussões e tarefas inacabadas. Investigar: tolerância à frustração; treinar pausa e planejamento','Busca de aprovação':'No dia a dia, a autoestima depende do olhar alheio: precisa de elogio e aprovação para se sentir bem. Na prática, muda de opinião conforme a plateia e evita desagradar. Investigar: validação interna; trabalhar o valor próprio independente da aprovação','Negativismo/pessimismo':'No dia a dia, foca no que pode dar errado: minimiza o que deu certo e antecipa o pior. Na prática, desânimo, queixa constante e dificuldade de aproveitar o bom. Investigar: reestruturação cognitiva e registro de aspectos positivos','Postura punitiva':'No dia a dia, cobra a si e aos outros com dureza: erro merece punição, não compreensão. Na prática, autocrítica severa, culpa e dificuldade de perdoar. Investigar: autocompaixão e enfraquecer o crítico interno; avaliar autolesão'};
 const altos=top.filter(x=>x[0]>=4);
 return{res:`Esquemas iniciais desadaptativos mais elevados: ${top.slice(0,3).map(x=>YN[x[1]]+' ('+f1(x[0])+')').join(', ')}; média geral ${f1(sum(a)/a.length)} (YSQ-S3, 1 a 6)`,al:[],
-tec:P_([`Médias por esquema (1 a 6; cada esquema é a média de 5 itens). Não há ponto de corte total validado; médias iguais ou maiores que 4 são destacadas neste sistema apenas como ponto de atenção, a confirmar no manual ou na validação brasileira. Os 90 itens não estão incluídos neste arquivo por direitos autorais: as respostas vieram da cópia licenciada do profissional.`,`Domínio mais elevado: ${dom[0][0]} (${f1(dom[0][1])}).`].concat(altos.length?altos.map(x=>`${YN[x[1]]} (${f1(x[0])}): ${PON[YN[x[1]]]}`):[`Nenhum esquema com média 4 ou mais; os mais elevados foram ${top.slice(0,3).map(x=>YN[x[1]]+' ('+f1(x[0])+')').join(', ')}.`],['Hipótese de trabalho: mapear com o paciente as situações em que cada esquema aparece e qual necessidade emocional está por trás.'])),
+tec:P_([`Médias por esquema (1 a 6; cada esquema é a média de 5 itens). Não há ponto de corte total validado; médias iguais ou maiores que 4 são destacadas neste sistema apenas como ponto de atenção, a confirmar no manual ou na validação brasileira. Os 90 itens não estão incluídos neste arquivo por direitos autorais: as respostas vieram da cópia licenciada do profissional.`,`Domínio mais elevado: ${dom[0][0]} (${f1(dom[0][1])}).`].concat(altos.length?altos.map(x=>`${YN[x[1]]} (${f1(x[0])}): ${PON[YN[x[1]]]}`):[`Nenhum esquema com média 4 ou mais; os mais elevados foram ${top.slice(0,3).map(x=>YN[x[1]]+' ('+f1(x[0])+')').join(', ')}.`],['Hipótese de trabalho: mapear com o paciente as situações em que '+YN[top[0][1]]+' ('+f1(top[0][0])+' de 6, no domínio '+dom[0][0]+' '+f1(dom[0][1])+') aparece e qual necessidade emocional está por trás, em contraste com o esquema menos marcado, '+YN[top[top.length-1][1]]+' ('+f1(top[top.length-1][0])+'): o que conferir é um exemplo recente de cada um; o que refutaria é o relato mostrar outro esquema organizando essas situações.'])),
 edu:P_([`Este questionário mostra padrões profundos de pensar e sentir que se formaram ao longo da sua vida — formas de ver a si mesmo, os outros e o mundo. ${ED_}`,'Esses padrões fizeram sentido na sua história e ajudaram você a se adaptar. Na terapia, aprendemos a reconhecê-los e a responder a eles de um jeito novo, mais livre.'])}};
 /* v46 Frente 1 — escalas originais (SC[k].orig): relatório profissional em 6 parágrafos (§1 total + base teórica, §2 itens mais altos citados, §3 dimensões, §4 o que o escore NÃO diz, §5 mudança no tempo, §6 próximos passos). Cada parágrafo cita a base teórica e um dado real da resposta. Sem faixas nem cortes. A devolutiva ao paciente NÃO existe para as originais: LZ.edu é só um aviso interno ao profissional. O protocolo de risco vai em parágrafo, nunca em item de lista — os itens de lista do LZ viram passos da devolutiva ao paciente em devolPassosLZ(). */
 const ORIG_EDU='Escala original PsicoEscala, só para o profissional: não gera devolutiva ao paciente.';
@@ -4010,7 +4038,7 @@ NOVASCALC.mdq=a=>{const s=sum(a.slice(0,13)),co=a[13]===1,imp=a[14]>=2,pos=s>=7&
 NOVASCALC.ymrs=a=>{const t=sum(a);const f=t<=12?'faixa de remissão (≤12)':t<=19?'sintomas mínimos (13-19)':t<=25?'hipomania leve (20-25)':t<=37?'mania moderada (26-37)':'mania grave (≥38)';return{h:`<p><b>Escore total: ${t} de 60</b>. Faixa usual: <b>${f}</b>.</p><p>Avaliação do clínico referente à última semana (itens 5, 6, 8 e 9 têm peso dobrado, já aplicado). Não substitui o julgamento clínico.</p>`,al:t>=26?['YMRS ≥26: sintomas maníacos moderados/graves pela avaliação do clínico; priorizar plano de cuidado e segurança.']:[]}};
 NOVASCALC.pfeffer=a=>{const t=sum(a);return{h:`<p><b>Escore total: ${t} de 30</b>. ${t>=6?'<b>≥6</b>: prejuízo funcional sugestivo, frequentemente associado a comprometimento cognitivo — aprofundar avaliação.':'Abaixo de 6: sem prejuízo funcional importante por este instrumento.'}</p><p>Respondido por informante. Quanto maior, maior a dependência funcional.</p>`,al:t>=6?['FAQ de Pfeffer ≥6: investigar cognição e funcionalidade (entrevista, rastreio cognitivo e exames conforme o caso).']:[]}};
 FICHAS.push(
-{n:'WURS — Wender Utah Rating Scale',area:'TDAH',nota:'Escala retrospectiva de sintomas de TDAH na infância; termos de reprodução do detentor não confirmados em fonte oficial nesta auditoria. Ficha sem itens.',ref:'Ward MF, Wender PH, Reimherr FW. Am J Psychiatry. 1993;150(6):885-890.'},
+{n:'WURS-25 — Wender Utah Rating Scale (ficha sem itens)',area:'TDAH',nota:'Autorrelato retrospectivo: o adulto descreve sintomas e comportamentos da própria infância (desatenção, inquietação/impulsividade, temperamento, humor e dificuldades escolares). Complementaria a ASRS-18 (sintomas atuais) ao investigar o início na infância, mas depende da memória do adulto e não fecha diagnóstico. FICHA SEM ITENS, sem link de aplicação, sem relatório e sem botão de IA, por três motivos verificados em 12/12/2026: (1) NÃO foi localizada validação brasileira em fonte primária — revisão brasileira (Psicol. Clin., SciELO) afirma que os instrumentos disponíveis para o Brasil eram ASRS e AAQoL e que não foram encontradas versões validadas dos instrumentos internacionais para uso nacional; estudo brasileiro da USP (Cunha et al., 2013) apenas aplicou a forma de 25 itens importando o corte original, sem relatar tradução validada nem propriedades psicométricas brasileiras. O corte maior ou igual a 46 é do estudo original norte-americano (Ward et al., 1993: 81 adultos com TDAH, 100 adultos sem diagnóstico e 70 com depressão unipolar; identificou 86%, 99% e 81%, respectivamente) e NÃO é ponto de corte brasileiro. (2) Licença ambígua: os autores afirmam no Handbook of Utah Scales (2022) que publicaram a escala sem restrições, mas esse manual é CC BY-NC-ND 4.0 (sem uso comercial e sem obras derivadas, o que não autoriza traduzir e distribuir em software) e há registros conflitantes sobre direitos do artigo de 1993; não há licença expressa e inequívoca de uso livre clínico, tradução e incorporação em plataforma. (3) Texto exato dos 25 itens em português brasileiro não foi encontrado em artigo, anexo, tese ou repositório primário; as traduções que circulam são de sites comerciais ou cópias sem procedência, e uma delas repete o item 1 no lugar do item 25. Para entrar completa, seria preciso: validação brasileira publicada, licença expressa do detentor e texto PT-BR exato da versão validada. Enquanto isso, investigue a infância na entrevista, com informantes e registros escolares, ao lado da ASRS-18.',ref:'Ward MF, Wender PH, Reimherr FW. Am J Psychiatry. 1993;150(6):885-890 (original, EUA). Cunha PJ et al. Front Psychiatry. 2013;4:126 (uso no Brasil sem validação brasileira relatada). Reimherr FW et al. Handbook of Utah Scales for the Assessment and Treatment of ADHD in Adults. 2022 (manual CC BY-NC-ND 4.0).'},
 {n:'ASRS-5 (versão DSM-5, 6 itens)',area:'TDAH',nota:'Atualização breve do rastreio da OMS para o DSM-5. A ASRS-18 (v1.1) já está incluída com itens neste sistema e cobre o mesmo construto; a forma de 6 itens entra como ficha para não duplicar instrumentos quase idênticos.',ref:'Ustun B et al. Psychol Med. 2017;47(8):1444-1456 (ASRS-5, OMS).'});
 
 
@@ -4569,25 +4597,32 @@ const suRiscoNota = 'Atenção à pergunta 7. Se a resposta indicar risco, a Ses
    8 perguntas são abertas ('texto'), como no documento-fonte. */
 QTPL.push({titulo: suTitulo, desc: 'Questionário pré-sessão da Sessão Única (50 min, TCC): o paciente responde com calma, do seu jeito, até a véspera, e as respostas definem o foco do encontro. A pergunta 7 é de risco e deve ser conferida pelo profissional antes da sessão.', perguntas: suPerguntas.map(function (p) { return [p, 'texto', []]; })});
 
-/* Parte 1 da seção Sessão Única (v53, Frente B): tudo num lugar só.
+/* Parte 1 da seção Sessão Única (v54, Frente A): tudo num lugar só, dentro
+   da parte recolhível "1. Questionário pré-sessão" (ver sessaoPanelHTML).
    Sem a lista das 8 perguntas (elas vivem em suPerguntas/QTPL e vão no
-   link ao paciente): introdução curta, mensagem pronta copiável, botão
-   único de envio pelo WhatsApp e nota de risco ao profissional.
-   O botão não usa atributo de ação de escala; o clique é tratado pelo
-   listener delegado guardado logo abaixo (suEnviarWhatsApp). */
+   link ao paciente). O botão de envio pelo WhatsApp é a PRIMEIRA ação da
+   parte, logo após o título e uma instrução curta — na v53 ele ficava
+   depois da mensagem pronta e o profissional não o encontrava deslizando.
+   A mensagem pronta editável/copiável continua logo depois do botão.
+   O botão não usa atributo de ação de escala (sem data-s); o clique é
+   tratado pelo listener delegado guardado logo abaixo (suEnviarWhatsApp),
+   sem nenhuma mudança de comportamento de envio. A nota de risco estática
+   usa role="note" (não "alert"): ao abrir a parte recolhível, um alerta
+   assertivo recém-exibido poderia competir com a leitura do foco. */
 function suQuestHTML() {
-  return '<h3 tabindex="-1">Questionário pré-sessão</h3>'
+  return '<h3 id="su-quest-t" tabindex="-1">Questionário pré-sessão</h3>'
+    + '<p id="su-enviar-ajuda">Para enviar ao paciente, toque no botão logo abaixo: <b>Enviar questionário pelo WhatsApp</b>. O WhatsApp abre com a mensagem pronta e o link do questionário já juntos; é só escolher o contato do paciente, conferir [nome], [dia] e [hora] e enviar. Se quiser editar ou copiar a mensagem antes, ela está logo depois do botão.</p>'
+    + '<p><button type="button" id="su-enviar-wa" aria-describedby="su-enviar-ajuda">Enviar questionário pelo WhatsApp</button></p>'
+    + '<div id="su-enviar-status" role="status" aria-live="polite"></div>'
     + '<p>O questionário pré-sessão da Sessão Única (50 min, TCC) tem 8 perguntas abertas. O paciente responde com calma, do seu jeito, até a véspera — e é a partir das respostas que a gente define o foco do encontro.</p>'
     + '<h4>Como enviar ao paciente</h4>'
-    + '<p>Confira a mensagem pronta abaixo e toque em <b>Enviar questionário pelo WhatsApp</b>, logo depois da mensagem. O WhatsApp abre com a mensagem e o link do questionário já juntos; é só escolher o contato do paciente e enviar. Não precisa ir a outra aba: se o questionário ainda não existir nos seus questionários salvos, ele é criado automaticamente a partir do modelo, uma única vez.</p>'
+    + '<p>Não precisa ir a outra aba: se o questionário ainda não existir nos seus questionários salvos, ele é criado automaticamente a partir do modelo, uma única vez; nos próximos envios, o mesmo questionário é reutilizado.</p>'
     + '<p>As respostas voltam em <b>Questionários → Respostas recebidas</b> e para a aba do paciente. Antes da sessão, confira a pergunta 7 (veja a nota de risco abaixo).</p>'
     + '<h4>Mensagem pronta de agendamento</h4>'
     + '<p>Troque [nome], [dia] e [hora] pelos dados do agendamento, aqui mesmo ou no WhatsApp, antes de enviar ao paciente.</p>'
     + '<label for="su-msg">Mensagem pronta (pode editar aqui antes de enviar, ou selecionar tudo e copiar)</label>'
     + '<textarea id="su-msg" rows="6">' + esc(suMsgAgendamento) + '</textarea>'
-    + '<p><button type="button" id="su-enviar-wa">Enviar questionário pelo WhatsApp</button></p>'
-    + '<div id="su-enviar-status" role="status" aria-live="polite"></div>'
-    + '<div class="alert" role="alert"><h4>Nota ao profissional — pergunta 7 (risco)</h4><p>' + esc(suRiscoNota) + '</p></div>';
+    + '<div class="alert" role="note"><h4>Nota ao profissional — pergunta 7 (risco)</h4><p>' + esc(suRiscoNota) + '</p></div>';
 }
 
 /* Envio do questionário pré-sessão direto da seção Sessão Única.
@@ -5110,8 +5145,8 @@ pss10:['ficar aborrecido/a por causa de algo que aconteceu inesperadamente','sen
 const REC47={asrs:'os últimos 6 meses',pss10:'o último mês',phq9:'as últimas 2 semanas',gad7:'as últimas 2 semanas',dass21:'a última semana',iesr:'os últimos 7 dias',pcl5:'o último mês',isi:'as últimas 2 semanas',cesd:'a última semana',oasis:'a última semana',who5:'as últimas 2 semanas',srq20:'as últimas semanas',audit:'o último ano',ors:'a última semana',srs:'a sessão de hoje'};
 function rec47(id){return REC47[id]||'o período avaliado'}
 /* Contrações do período: “em a última semana” -> “na última semana”. */
-function recEm47(id){const r=rec47(id);return r.replace(/^a /,'na ').replace(/^os /,'nos ').replace(/^o /,'no ')}
-function recDe47(id){const r=rec47(id);return r.replace(/^a /,'da ').replace(/^os /,'dos ').replace(/^o /,'do ')}
+function recEm47(id){const r=rec47(id);return r.replace(/^as /,'nas ').replace(/^os /,'nos ').replace(/^a /,'na ').replace(/^o /,'no ')}
+function recDe47(id){const r=rec47(id);return r.replace(/^as /,'das ').replace(/^os /,'dos ').replace(/^a /,'da ').replace(/^o /,'do ')}
 function refutacao47(id){
   if(id==='asrs')return 'se esses itens refletirem só uma fase curta dentro dos últimos 6 meses, e não o padrão dos 6 meses';
   if(id==='pss10')return 'se esses itens refletirem só uma semana atípica dentro do último mês, e não o padrão do mês';
@@ -5223,9 +5258,9 @@ function fechoPadrao47(id,a,tops){
     const perfil=['tipi','bfi44','ipip20','pid5bf','opers','odim','smi','ysq','erq','oafeto','oqv','ohab'].indexOf(id)>=0;
     if(id==='pss10'){
       const t=sum(a.map((x,i)=>[3,4,6,7].includes(i)?4-x:x));
-      if(t>26)return 'o padrão é de descontrole com acúmulo: as demandas são avaliadas como ameaça e os recursos percebidos parecem não bastar — conferir, num exemplo concreto do último mês, o que sobrecarregou, o que faltou de recurso e o que, se algo, devolveu algum controle.';
-      if(t<=13)return 'o padrão é de demandas sentidas como manejáveis neste mês: conferir o que sustentou essa sensação de controle (rotina, apoio, pausas) para não ler o total baixo como ausência de estressores.';
-      return 'o padrão é intermediário: há sobrecarga sentida, mas também algum recurso percebido — conferir em que situações o controle se perde e em quais ele se mantém.';
+      if(t>26)return 'o padrão é de descontrole com acúmulo ('+t+' de 40): as demandas são avaliadas como ameaça e os recursos percebidos parecem não bastar — conferir, num exemplo concreto do último mês, o que sobrecarregou, o que faltou de recurso e o que, se algo, devolveu algum controle.';
+      if(t<=13)return 'o padrão é de demandas sentidas como manejáveis neste mês ('+t+' de 40): conferir o que sustentou essa sensação de controle (rotina, apoio, pausas) para não ler o total baixo como ausência de estressores.';
+      return 'o padrão é intermediário ('+t+' de 40): há sobrecarga sentida, mas também algum recurso percebido — conferir em que situações o controle se perde e em quais ele se mantém.';
     }
     if(perfil){
       return faixaN<0.2?'as respostas ficaram parecidas entre si: é um perfil sem um traço que se destaque sozinho nesta aplicação — a leitura é do conjunto, e traço não é dificuldade nem transtorno.':'é um perfil, não uma dificuldade: o contraste entre o que foi mais marcado e o que foi menos marcado é o que orienta a conversa — como cada polo aparece no dia a dia, em que contextos ajuda e em quais atrapalha.';
@@ -5314,8 +5349,8 @@ function consequenciaFaixa47(id,fx,a,c){
     };
     return{t:'Prioridade a partir desta aplicação ('+fx.faixa+(totTxt?', '+totTxt:'')+')',
     s:'a faixa é '+fx.faixa+', mas o que orienta a conduta aqui é o padrão: '+ancora+' — rastreio orienta a entrevista, sem fechar diagnóstico',
-    c:CONF[id]||('pedir um exemplo concreto de '+(tp?itemTxt47(id,tp,a):'como isso aparece')+' '+recEm47(id)+', com duração, prejuízo e o que ajuda'),
-    r:'se a entrevista mostrar duração curta, prejuízo pequeno, período atípico ou contexto que explique o escore melhor que o padrão acima'};
+    c:(CONF[id]||('pedir um exemplo concreto de '+(tp?itemTxt47(id,tp,a):'como isso aparece')+' '+recEm47(id)+', com duração, prejuízo e o que ajuda'))+' — nesta aplicação, '+conferir54(id,a),
+    r:refutar54(id,a)+'; também refuta se a faixa '+fx.faixa+' vier de duração curta, prejuízo pequeno ou período atípico '+recEm47(id)};
   }catch(e){return{t:'Prioridade a partir do nível atual ('+(fx&&fx.faixa?fx.faixa:'')+')',s:'a faixa orienta a prioridade da entrevista, sem fechar diagnóstico',c:'confirmar na entrevista a duração, o prejuízo funcional e o que o paciente relata',r:'se a entrevista mostrar duração curta, prejuízo pequeno ou contexto que explique o escore'}}
 }
 /* CRIT47: escalas que TÊM item crítico (calc, NOVASCALC ou LZ podem emitir
@@ -5530,6 +5565,9 @@ function dom47Txt(id,doms,a){
         s+='A diferença entre '+nome(hi).toLowerCase()+' ('+f1(mediaReal(hi))+') e '+nome(lo).toLowerCase()+' ('+f1(mediaReal(lo))+') é pequena: tratar como tendência leve, não como domínio dominante; conferir os dois com exemplos concretos. ';
       }
     }
+    try{const nrmD=norm47(id,a);const itemDe=(d,alto)=>{const cand=d.ix.map(k=>({k:k,n:nrmD[k]?nrmD[k].n:0,txt:curto47(id,k,SC[id]&&SC[id].i?SC[id].i[k]:null)})).filter(x=>typeof x.txt==='string'&&x.txt.trim());if(!cand.length)return'';cand.sort((x,y)=>alto?y.n-x.n:x.n-y.n);return itemTxt47(id,cand[0],a)};
+    if(doms.length>1&&!empate){const exHi=itemDe(hi,true),exLo=itemDe(lo,false);if(exHi)s+='Dentro de '+nome(hi).toLowerCase()+', o item que mais pesou foi '+exHi+(exLo?'; em '+nome(lo).toLowerCase()+', o ponto mais baixo foi '+exLo:'')+' — é esse contraste, e não só a média, que a entrevista precisa confirmar no dia a dia. '}
+    else if(empate){const exHi=itemDe(hi,true);if(exHi)s+='No empate, um item para desempatar na conversa é '+exHi+': perguntar se ele, e não a média, é o que mais atrapalha na semana típica. '}}catch(e){}
     if(id==='pss10')s+='Na leitura de Lazarus & Folkman, '+(todosAltos?'isso é um desequilíbrio demanda–recurso: as demandas são avaliadas como ameaça e os recursos percebidos não bastam.':'o estresse aqui é a avaliação das demandas frente aos recursos percebidos: quanto as demandas pesam, e quanto os recursos bastam — conferir os dois lados num exemplo do último mês.');
     if(id==='dass21')s+='As médias são por item (0–3); as faixas da DASS-21 usam a soma dobrada de cada subescala — as três não se somam num diagnóstico único.';
     return s;
@@ -5727,6 +5765,124 @@ function hipVFQ25(a,prev,grp){
     return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões):</b></p><p>O padrão desta aplicação precisa de leitura junto à entrevista: o escore sozinho não basta. Confronte sempre com a entrevista clínica, a história e o contexto.</p>';
   }
 }
+/* ===== v54 Frente B — forma do padrão e leitura ancorada nos dados =====
+   A v53 já citava itens, domínios e totais; o que ainda saía igual para
+   qualquer paciente era o fecho: "conferir um exemplo concreto", "se a
+   entrevista mostrar outro padrão", o §4/§5 das originais e a reaplicação
+   genérica. Esta camada mede a FORMA da distribuição desta aplicação
+   (quantas respostas no topo, quantas no mínimo, empates no topo,
+   amplitude, contraste com o ponto preservado, diferença entre domínios)
+   e só então escreve a hipótese do dia a dia e o que conferir — sempre
+   nomeando item + resposta, domínio ou total desta aplicação. Hipótese
+   prudente: o texto diz o que conferir e o que refutaria, sem inventar
+   história, causa, diagnóstico ou contexto não respondido. Não muda
+   escore, faixa, corte, inversão nem a estrutura em movimentos: entra
+   como frases dentro dos parágrafos que já existem. RISCO e VFQ-25 ficam
+   fora (o primeiro não tem total/média; a segunda já lê por subescala
+   recodificada e tem slots não perguntados que distorceriam as contagens). */
+const PERFIL54=['tipi','bfi44','ipip20','pid5bf','opers','odim','smi','ysq','erq','oafeto','oqv','ohab'];
+/* Onde o padrão tenderia a aparecer no dia a dia, por construto — frase
+   condicional ("se aparecer, tenderia a..."), para conferir na entrevista,
+   nunca como fato sobre este paciente. */
+const DIA54={dep:'na rotina, no prazer e na energia para começar o dia',ans:'na antecipação do que pode dar errado, no corpo em alerta e no que se evita',estresse:'na sensação de demanda maior que o recurso, nas pausas que somem e na recuperação que não vem',sono:'na noite (pegar no sono, acordar) e no dia seguinte (energia, humor, concentração)',tdah:'em tarefas que exigem começar, organizar, lembrar e esperar',alcool:'nas situações em que se bebe, no quanto se bebe e no que acontece depois',trauma:'em lembranças que voltam, no que se evita e no corpo em alerta',mania:'no sono, na energia, na fala e nas decisões apressadas',alimentar:'na relação com a comida, com o corpo e com o controle do que se come',burnout:'na energia para o trabalho e para fora dele, e no que a folga recupera ou não',bemestar:'no humor, na energia, no interesse e no descanso da semana',familia:'em quem se procura quando algo preocupa e em como a família responde',relac:'em como o casal conversa, discorda e se aproxima',regulacao:'no que a pessoa faz com a emoção quando ela aperta (repensar, guardar, expressar)',esquemas:'nas relações e nas situações que disparam o padrão, e na necessidade que fica por trás',personalidade:'no trabalho, nas relações e nas decisões — onde o polo ajuda e onde atrapalha',social:'em conversas, pedidos, recusas e situações com outras pessoas',funcional:'nas atividades do dia que a pessoa ainda faz sozinha e nas que já pede ajuda',impuls:'em decisões rápidas, gastos, falas e tarefas que ficam pela metade',cognicao:'em esquecimentos, atenção e organização das tarefas do dia',afeto:'no humor da semana: o que animou, o que pesou e quanto tempo cada um durou',desesp:'no que a pessoa espera do futuro e do que ainda faz sentido tentar'};
+function forma54(id,a){
+  try{
+    if(!id||!a||!a.length||id==='orisco'||id==='vfq25')return null;
+    const nrm=norm47(id,a);if(!nrm.length)return null;
+    const ns=nrm.map(x=>x.n),n=ns.length;
+    const media=sum(ns)/n,dp=Math.sqrt(sum(ns.map(v=>{const d=v-media;return d*d}))/n);
+    const mx=Math.max.apply(null,ns),mn=Math.min.apply(null,ns),amp=mx-mn;
+    const bem=(BEM_ALTO.indexOf(id)>=0||ALTO.indexOf(id)>=0);
+    const perfil=PERFIL54.indexOf(id)>=0;
+    const tops=top47(id,a);
+    const doms=dom47(id,a);
+    const S=SC[id];
+    const ord=nrm.map((x,k)=>({k:k,n:x.n,txt:curto47(id,k,S&&S.i?S.i[k]:null)})).filter(x=>typeof x.txt==='string'&&x.txt.trim());
+    const altoItem=ord.length?ord.slice().sort((x,y)=>y.n-x.n||x.k-y.k)[0]:null;
+    const baixoItem=ord.length?ord.slice().sort((x,y)=>x.n-y.n||x.k-y.k)[0]:null;
+    return{id:id,a:a,n:n,media:media,dp:dp,mx:mx,mn:mn,amp:amp,bem:bem,perfil:perfil,tops:tops,doms:doms,
+      nTopo:ns.filter(v=>v>=0.99).length,nAlto:ns.filter(v=>v>=0.75).length,
+      nBaixo:ns.filter(v=>v<=0.25).length,nMin:ns.filter(v=>v<=0.01).length,
+      empateTopo:mx>0?ns.filter(v=>Math.abs(v-mx)<0.01).length:0,
+      homogeneo:dp<=0.12||amp<=0.25,
+      altoItem:altoItem,baixoItem:baixoItem,
+      contraste:(altoItem&&baixoItem&&altoItem!==baixoItem&&(altoItem.n-baixoItem.n)>=0.5&&baixoItem.n<=0.34&&altoItem.n>=0.66)?baixoItem:null};
+  }catch(e){return null}
+}
+/* Âncora curta e real desta aplicação: item do topo (com a resposta) e,
+   quando há, o domínio que mais pesa e o ponto preservado. */
+function ancora54(id,a){
+  try{
+    const f=forma54(id,a);if(!f)return'';
+    const partes=[];
+    if(f.tops.length)partes.push(itemTxt47(id,f.tops[0],a));
+    else if(f.altoItem)partes.push(itemTxt47(id,f.altoItem,a));
+    if(f.doms.length>=2)partes.push('domínio '+f.doms[0].nome.toLowerCase()+' à frente de '+f.doms[f.doms.length-1].nome.toLowerCase());
+    else if(f.doms.length===1)partes.push('domínio '+f.doms[0].nome.toLowerCase());
+    return partes.join(', ');
+  }catch(e){return''}
+}
+function dia54(id){
+  try{const cs=CUR47[id]||[];for(const c of cs)if(DIA54[c])return DIA54[c]}catch(e){}
+  return'no dia a dia, nas situações em que isso aparece e no que a pessoa faz em seguida';
+}
+/* Leitura da forma do padrão: contagens desta aplicação + hipótese do dia
+   a dia (condicional) + o que conferir nomeando os itens. */
+function leituraPadrao54(id,a){
+  try{
+    const f=forma54(id,a);if(!f)return'';
+    const dir=f.perfil?'na direção do perfil':f.bem?'na direção de menor bem-estar':'na direção do problema';
+    const topoTxt=f.tops.length?itemTxt47(id,f.tops[0],a):(f.altoItem?itemTxt47(id,f.altoItem,a):'');
+    const presTxt=f.contraste?itemTxt47(id,f.contraste,a):'';
+    let forma;
+    if(f.nTopo===f.n)forma='todas as '+f.n+' respostas ficaram no nível mais marcado '+dir;
+    else if(f.nMin===f.n)forma='todas as '+f.n+' respostas ficaram no nível mínimo '+dir;
+    else if(f.homogeneo)forma=f.nAlto+' de '+f.n+' respostas ficaram no trecho alto e '+f.nBaixo+' no trecho baixo '+dir+', com pouca diferença entre elas (amplitude de '+f1(f.amp*100)+'% da régua)';
+    else if(f.nTopo>=1&&f.nTopo<=2&&f.media<0.5)forma='só '+f.nTopo+' de '+f.n+' respostas chegaram ao nível mais marcado '+dir+', com o restante mais baixo (média de '+f1(f.media*100)+'% da régua por item)';
+    else forma=f.nAlto+' de '+f.n+' respostas ficaram no trecho alto e '+f.nBaixo+' no trecho baixo '+dir+' (média de '+f1(f.media*100)+'% da régua por item, amplitude de '+f1(f.amp*100)+'%)';
+    if(f.empateTopo>=3&&f.nTopo<f.n)forma+='; '+f.empateTopo+' respostas empataram no topo, então nenhum item sozinho explica o padrão';
+    let leitura;
+    if(f.perfil)leitura='é a forma do perfil nesta aplicação, não um nível de dificuldade: o que importa é onde cada polo aparece, ajuda e atrapalha';
+    else if(f.homogeneo&&f.media>=0.6)leitura='o padrão é difuso e alto: se ele aparece no dia a dia, tenderia a aparecer '+dia54(id)+', sem um ponto único para culpar — a hipótese a conferir é de carga espalhada, não de um sintoma isolado';
+    else if(f.homogeneo&&f.media<=0.25)leitura='o padrão é difuso e baixo: nesta aplicação quase nada se destacou, e a hipótese a conferir é se o período foi típico e se a queixa principal está dentro do alcance deste instrumento';
+    else if(f.nTopo>=1&&f.nTopo<=2&&f.media<0.5)leitura=f.bem?'há um foco estreito de menor bem-estar dentro do conjunto: se ele aparece no dia a dia, tenderia a aparecer '+dia54(id)+' — e o restante, mais preservado, mostra onde há recurso':'há um foco estreito dentro de um quadro geral mais baixo: se esse foco aparece no dia a dia, tenderia a aparecer '+dia54(id)+' — e item isolado também pode ser mal-entendido do enunciado, o que a entrevista separa';
+    else if(f.contraste)leitura='há contraste interno: nem tudo pesa igual, e o ponto preservado pode ser recurso de trabalho — se o padrão aparece no dia a dia, tenderia a aparecer '+dia54(id)+', com o preservado sustentando parte da rotina';
+    else leitura='o padrão tem pontos que pesam mais que outros: se ele aparece no dia a dia, tenderia a aparecer '+dia54(id)+' — hipótese a conferir com exemplo, sem presumir que acontece assim';
+    let conferir='';
+    if(f.mx<0.34&&topoTxt)conferir=' O que conferir: mesmo o item mais marcado, '+topoTxt+', ficou baixo — perguntar o que a queixa principal tem que este instrumento não perguntou, e se o período foi típico.';
+    else if(topoTxt&&presTxt)conferir=f.perfil?' O que conferir primeiro: um exemplo de '+topoTxt+' e um de '+presTxt+' na semana típica, onde cada polo ajuda e onde atrapalha.':' O que conferir primeiro: um exemplo de '+topoTxt+' na semana típica (o que dispara e o que custa) e um de '+presTxt+', o ponto preservado.';
+    else if(topoTxt)conferir=' O que conferir primeiro: um exemplo de '+topoTxt+' na semana típica (o que dispara e o que custa) e o que ficou de fora do padrão.';
+    else conferir=' O que conferir: pedir um exemplo concreto da semana típica e perguntar onde esse padrão aparece primeiro e o que ficou de fora dele.';
+    return 'Forma do padrão: '+forma+' — '+leitura+'.'+conferir;
+  }catch(e){return''}
+}
+/* "O que conferir" específico: nomeia o item do topo, o domínio e o
+   contraste desta aplicação, em vez do convite genérico ao exemplo. */
+function conferir54(id,a){
+  try{
+    const f=forma54(id,a);if(!f)return'pedir um exemplo concreto da semana típica, com duração, prejuízo e o que ajuda';
+    const topo=f.tops.length?itemTxt47(id,f.tops[0],a):(f.altoItem?itemTxt47(id,f.altoItem,a):'');
+    const dom=f.doms.length?f.doms[0].nome.toLowerCase():'';
+    const pres=f.contraste?itemTxt47(id,f.contraste,a):'';
+    if(f.mx<0.34)return 'perguntar o que ficou de fora deste instrumento '+recEm47(id)+' — mesmo o item mais marcado, '+(topo||'sem item em destaque')+', ficou baixo';
+    let s='começar por '+(topo||'um exemplo da semana típica')+(dom?' ('+dom+')':'')+': onde aparece primeiro, o que dispara e o que custa';
+    if(pres)s+='; e contrastar com '+pres;
+    else if(f.homogeneo)s+='; como as respostas ficaram parecidas, perguntar qual ponto ele reconhece mais';
+    return s;
+  }catch(e){return'pedir um exemplo concreto da semana típica, com duração, prejuízo e o que ajuda'}
+}
+/* "O que refutaria" específico: diz qual dado desta aplicação cairia se a
+   entrevista contasse outra história. */
+function refutar54(id,a){
+  try{
+    const f=forma54(id,a);if(!f)return'se a entrevista mostrar um padrão bem diferente do que as respostas sugerem';
+    const topo=f.tops.length?itemTxt47(id,f.tops[0],a):(f.altoItem?itemTxt47(id,f.altoItem,a):'');
+    const dom=f.doms.length>=2?f.doms[0].nome.toLowerCase():'';
+    if(topo&&dom)return'se o exemplo não confirmar '+topo+' nem o peso de '+dom+' no dia a dia';
+    if(topo)return'se o exemplo não confirmar '+topo+' no dia a dia, ou se for só um episódio isolado '+recEm47(id);
+    return'se a entrevista mostrar dificuldade que este instrumento não captou, ou outra escala do mesmo paciente estiver elevada';
+  }catch(e){return'se a entrevista mostrar um padrão bem diferente do que as respostas sugerem'}
+}
 /* hip47: hipóteses de trabalho geradas dos dados — 2 a 4, cada uma com o que sugere, o que
    conferir na entrevista e o que a refutaria. Fontes dos sinais: dom47 (domínios), top47
    (itens mais elevados pós-inversão), grp (convergência/divergência com outras escalas do
@@ -5796,9 +5952,9 @@ function hip47(id,a,c,top,prev,grp){
       const perto=doms.filter(d=>hi.media-d.media<0.15);
       if(homogeneo47&&hi.media>=0.5){
         push('Padrão difuso: os domínios ficaram próximos e altos ('+doms.map(d=>d.nome.toLowerCase()+' '+f1(mediaReal(d))).join('; ')+' por item)',
-        'que a dificuldade não está concentrada num domínio só nesta aplicação — tratar um deles como “o” problema seria coroar um empate',
-        'pedir um exemplo concreto de cada domínio na semana típica e perguntar onde o prejuízo aparece primeiro (sono, trabalho, relações)',
-        'se a entrevista mostrar um domínio claramente dominante no dia a dia, a leitura passa a ser dele — com o exemplo, não com a média');
+        'que a dificuldade não está concentrada num domínio só nesta aplicação ('+doms.map(d=>d.nome.toLowerCase()+' '+f1(mediaReal(d))).join(', ')+') — tratar um deles como “o” problema seria coroar um empate; se esse padrão difuso aparece no dia a dia, tenderia a aparecer '+dia54(id),
+        'pedir um exemplo concreto de cada domínio na semana típica ('+doms.map(d=>d.nome.toLowerCase()).join(', ')+') e perguntar onde o prejuízo aparece primeiro (sono, trabalho, relações); começar por '+conferir54(id,a),
+        'se a entrevista mostrar um domínio claramente dominante no dia a dia, a leitura passa a ser dele — com o exemplo, não com a média; '+refutar54(id,a));
       }else if(hi.media>=0.6&&lo.media>=0.6&&(hi.media-lo.media)<0.25){
         if(id==='asrs'){
           const _ca=contagemAsrs47(a);
@@ -5815,15 +5971,15 @@ function hip47(id,a,c,top,prev,grp){
           }
         }else{
           push('Domínios elevados juntos ('+doms.map(d=>d.nome.toLowerCase()+' '+f1(mediaReal(d))).join('; ')+' por item)',
-          'que a dificuldade não está concentrada num só domínio — os domínios pesam juntos nesta aplicação, e um pode manter o outro no dia a dia',
-          'investigar na entrevista, com um exemplo de cada domínio, a ordem em que aparecem e o que acontece depois de cada um',
-          'se a entrevista mostrar que só um dos domínios se confirma, ou que o outro é só deste período');
+          'que a dificuldade não está concentrada num só domínio ('+doms.map(d=>d.nome.toLowerCase()).join(' e ')+' elevados juntos) — um pode manter o outro no dia a dia, e a ordem em que aparecem é a hipótese a conferir',
+          'investigar na entrevista, com um exemplo de cada domínio ('+doms.map(d=>d.nome.toLowerCase()+' '+f1(mediaReal(d))).join(' e ')+'), a ordem em que aparecem e o que acontece depois de cada um; '+conferir54(id,a),
+          'se a entrevista mostrar que só um dos domínios se confirma, ou que o outro é só deste período; '+refutar54(id,a));
         }
       }else if(perto.length>=2&&hi.media>=0.34){
         push('Empate prático entre '+perto.map(d=>d.nome.toLowerCase()+' ('+f1(mediaReal(d))+')').join(' e ')+' por item',
-        'que não há um domínio vencedor nesta aplicação — a diferença é pequena demais para orientar a conduta sozinha',
-        'conferir os domínios empatados com um exemplo concreto de cada um e perguntar ao paciente onde pesa mais',
-        'se o relato mostrar um deles claramente dominante, a prioridade muda para ele');
+        'que não há um domínio vencedor entre '+perto.map(d=>d.nome.toLowerCase()).join(' e ')+' nesta aplicação — a diferença é pequena demais para orientar a conduta sozinha, e quem desempata é o exemplo da semana típica, não a média',
+        'conferir os domínios empatados ('+perto.map(d=>d.nome.toLowerCase()).join(' e ')+') com um exemplo concreto de cada um e perguntar ao paciente onde pesa mais; '+conferir54(id,a),
+        'se o relato mostrar um deles claramente dominante, a prioridade muda para ele; '+refutar54(id,a));
       }else if(hi.media-lo.media>=0.25){
         const itemHi=top&&top.find(x=>domDe47(id,x.i,doms)===hi.nome);
         push('O domínio '+hi.nome+' pesa mais que '+lo.nome+' nesta aplicação (médias '+f1(mediaReal(hi))+' e '+f1(mediaReal(lo))+' por item)',
@@ -5853,48 +6009,48 @@ function hip47(id,a,c,top,prev,grp){
         if(perfil47){
           push('Respostas mais marcadas do perfil: '+nomes,
           'que esse é o polo mais presente do perfil nesta aplicação'+contraste+' — traço/dimensão, não dificuldade nem transtorno; o que importa é como aparece no comportamento',
-          'pedir exemplos de onde esse polo ajuda e de onde atrapalha (trabalho, relações, decisões) e em que contextos ele muda',
-          'se os exemplos mostrarem o polo oposto no dia a dia, ou se o perfil for só deste período de vida');
+          'pedir exemplos de onde esse polo ('+nomes+') ajuda e de onde atrapalha (trabalho, relações, decisões) e em que contextos ele muda'+(contraste?'; conferir também o polo oposto citado acima':''),
+          'se os exemplos mostrarem o polo oposto no dia a dia, ou se o perfil for só deste período de vida; '+refutar54(id,a));
         }else if(bem47){
           push('O que menos sustentou o resultado: '+nomes,
           'que essas áreas/itens são onde o bem-estar relatado ficou mais baixo nesta aplicação'+padraoTxt+contraste,
-          'conferir com um exemplo concreto '+recEm47(id)+' o que pesou aí, e o que sustentou o ponto preservado — recurso a proteger, sem concluir que ali está tudo bem',
-          refutacao47(id));
+          'conferir com um exemplo concreto '+recEm47(id)+' o que pesou em '+nomes+', e o que sustentou o ponto preservado — recurso a proteger, sem concluir que ali está tudo bem',
+          refutar54(id,a));
         }else if(homogeneo47){
           push('Itens no topo dentro de um padrão difuso: '+nomes,
           'que mesmo os itens mais marcados não se destacam sozinhos — as respostas ficaram parecidas entre si'+padraoTxt+'; a leitura é do conjunto, não de um item',
-          'perguntar ao paciente, item a item do topo, qual ele reconhece mais no dia a dia e qual não reconhece — a entrevista desempata o que a média empatou',
-          refutacao47(id));
+          'perguntar ao paciente, item a item do topo ('+nomes+'), qual ele reconhece mais no dia a dia e qual não reconhece — a entrevista desempata o que a média empatou',
+          refutar54(id,a));
         }else{
           push('Os itens mais elevados são '+nomes,
           'que a dificuldade aparece mais nesses pontos'+padraoTxt+contraste+' — padrão a conferir no comportamento, não causa estabelecida',
-          'explorar na entrevista um exemplo concreto de cada item (situação, pensamento, emoção, comportamento e consequência) e o que os dispara e mantém',
-          refutacao47(id));
+          'explorar na entrevista um exemplo concreto de cada item do topo ('+nomes+'): situação, pensamento, emoção, comportamento e consequência, e o que os dispara e mantém',
+          refutar54(id,a));
         }
       }
     }else{
       push(perfil47?'Nenhuma resposta se destacou no perfil':'Nenhum item elevado nesta aplicação',
       perfil47?'perfil sem polo dominante nesta aplicação — a leitura é do conjunto das dimensões, sem coroar um traço':'ausência de endosso dos itens deste instrumento '+recEm47(id)+' — não dificuldade medida aqui',
-      perfil47?'conferir com exemplos se o perfil combina com o dia a dia ou se algum traço aparece mais em contextos específicos':'verificar se o período foi atípico, se a queixa principal está fora do alcance deste instrumento ou se outra escala do mesmo paciente mostra dificuldade',
+      perfil47?'conferir com exemplos se o perfil combina com o dia a dia ou se algum traço aparece mais em contextos específicos; '+conferir54(id,a):'verificar se o período foi atípico '+recEm47(id)+', se a queixa principal está fora do alcance deste instrumento ou se outra escala do mesmo paciente mostra dificuldade; '+conferir54(id,a),
       'se o paciente relatar dificuldade que o instrumento não captou, ou se outra escala do mesmo paciente estiver elevada');
     }
     /* 3. Diferenciais específicos (Parte D) e convergência/divergência com outras escalas. */
     if(grp&&grp.length){
       const elev=g=>{try{const e=elev47(g.s,g.a);return e||null}catch(x){return null}};
       if(id==='asrs'&&grp.some(g=>['audit','cage'].indexOf(g.s)>=0&&(elev(g)||{}).alto)){
-        push('TDAH vs. confundidores: ASRS-18 elevado com AUDIT ou CAGE elevado',
+        push('TDAH vs. confundidores: ASRS-18 elevado com '+(grp.find(g=>['audit','cage'].indexOf(g.s)>=0&&(elev(g)||{}).alto)?(SC[grp.find(g=>['audit','cage'].indexOf(g.s)>=0&&(elev(g)||{}).alto).s].n+' ('+(elev(grp.find(g=>['audit','cage'].indexOf(g.s)>=0&&(elev(g)||{}).alto))||{}).faixa+')'):'AUDIT ou CAGE elevado'),
         'que parte da desatenção pode vir de substância, humor ou sono — não só de TDAH',
         'investigar na entrevista história de uso, sono e humor, e buscar informação colateral',
         'se o uso for mínimo e a história de desatenção for anterior e persistente em vários contextos');
       }
       if(id==='cbi'&&grp.some(g=>['phq9','cesd'].indexOf(g.s)>=0&&(elev(g)||{}).alto)){
-        push('Burnout vs. depressão: CBI elevado com PHQ-9 ou CES-D elevado',
+        push('Burnout vs. depressão: CBI elevado com '+(grp.find(g=>['phq9','cesd'].indexOf(g.s)>=0&&(elev(g)||{}).alto)?(SC[grp.find(g=>['phq9','cesd'].indexOf(g.s)>=0&&(elev(g)||{}).alto).s].n+' ('+(elev(grp.find(g=>['phq9','cesd'].indexOf(g.s)>=0&&(elev(g)||{}).alto))||{}).faixa+')'):'PHQ-9 ou CES-D elevado'),
         'que exaustão e humor rebaixado se sobrepõem — o que pesa é o trabalho ou o humor em geral',
         'investigar na entrevista se a exaustão some nas férias e se há anedonia fora do trabalho',
         'se a exaustão for só do trabalho e o humor fora dele estiver preservado, ou o inverso');
       }
       if((id==='phq9'||id==='cesd')&&grp.some(g=>g.s==='isi'&&(elev(g)||{}).alto)){
-        push('Depressão com insônia: '+(SC[id]?SC[id].n:id)+' elevado com ISI elevado',
+        push('Depressão com insônia: '+(SC[id]?SC[id].n:id)+' elevado com ISI ('+((elev(grp.find(g=>g.s==='isi'))||{}).faixa||'elevado')+')',
         'que o sono ruim mantém o humor rebaixado — ou o contrário',
         'investigar na entrevista a ordem de surgimento (o que veio primeiro) e o padrão de sono com diário de sono',
         'se o sono estiver bom na entrevista (o ISI refletir só as últimas 2 semanas) ou se a insônia tiver causa médica');
@@ -5977,8 +6133,8 @@ function hip47(id,a,c,top,prev,grp){
       if(altos.length&&baixos.length&&altos[0].n-baixos[0].n>=0.4){
         push('O perfil contrasta '+altos.map(x=>itemTxt47(id,x,a)).join(' e ')+' com '+baixos.map(x=>itemTxt47(id,x,a)).join(' e '),
         'que há um polo mais marcado e um menos marcado nesta aplicação — o contraste, e não um escore único, orienta a conversa; polo menos marcado não é “preservado” nem polo alto é patologia',
-        'investigar na entrevista como os dois polos aparecem no comportamento: um exemplo de cada um, onde ajudam e onde atrapalham',
-        'se o contraste for só desta aplicação (período atípico) ou se a entrevista mostrar o inverso');
+        'investigar na entrevista como os dois polos aparecem no comportamento: um exemplo de '+altos.map(x=>itemTxt47(id,x,a)).join(' e ')+' e um de '+baixos.map(x=>itemTxt47(id,x,a)).join(' e ')+', onde ajudam e onde atrapalham',
+        'se o contraste for só desta aplicação (período atípico) ou se a entrevista mostrar o inverso; '+refutar54(id,a));
       }
     }
     /* 6. Faixa como consequência (prioridade e conduta), nunca como hipótese em si. */
@@ -5996,8 +6152,8 @@ function hip47(id,a,c,top,prev,grp){
         const isolados=nrm.map((x,k)=>({k:k,n:x.n,txt:curto47(id,k,SC[id]&&SC[id].i?SC[id].i[k]:null)})).filter(x=>x.n===1&&typeof x.txt==='string'&&x.txt.trim());
         push('Item(ns) isolado(s) no máximo, com o restante baixo: '+isolados.map(x=>itemTxt47(id,x,a)).join('; '),
         'que pode haver um foco específico dentro de um quadro geral baixo — e não sofrimento difuso; item isolado também pode ser mal-entendido do enunciado',
-        'explorar na entrevista esse(s) item(ns) com um exemplo concreto: desde quando, em que situações e o que mantém',
-        'se o item isolado for um episódio único, um mal-entendido do item ou não se reconhecer no relato');
+        'explorar na entrevista esse(s) item(ns) ('+isolados.map(x=>itemTxt47(id,x,a)).join('; ')+') com um exemplo concreto: desde quando, em que situações e o que mantém',
+        'se o item isolado for um episódio único, um mal-entendido do item ou não se reconhecer no relato; '+refutar54(id,a));
       }else if(!perfil47&&!homogeneo47&&mediaN>=0.6&&dp<=0.25){
         const ord2=nrm.map((x,k)=>({k:k,n:x.n,txt:curto47(id,k,SC[id]&&SC[id].i?SC[id].i[k]:null)})).filter(x=>typeof x.txt==='string'&&x.txt.trim());
         const altos2=ord2.slice().sort((x,y)=>y.n-x.n).slice(0,2);
@@ -6005,8 +6161,8 @@ function hip47(id,a,c,top,prev,grp){
         if(altos2.length&&baixos2.length){
           push('Contraste interno: '+(bem47?'o que menos sustentou o resultado foi ':'o que mais pesou foi ')+altos2.map(x=>itemTxt47(id,x,a)).join(' e ')+', e o relativamente preservado foi '+baixos2.map(x=>itemTxt47(id,x,a)).join(' e '),
           'que nem tudo pesa igual dentro do padrão — há pontos relativamente preservados ao lado dos que mais pesam, e o preservado pode ser recurso de trabalho',
-          'investigar na entrevista o que protege os pontos preservados (rotina, apoio, estratégia) e o que mantém os que mais pesam, com um exemplo de cada lado',
-          'se a entrevista mostrar que os pontos preservados pesam tanto quanto os outros, ou que o contraste é só deste período');
+          'investigar na entrevista o que protege '+baixos2.map(x=>itemTxt47(id,x,a)).join(' e ')+' (rotina, apoio, estratégia) e o que mantém '+altos2.map(x=>itemTxt47(id,x,a)).join(' e ')+', com um exemplo de cada lado',
+          'se a entrevista mostrar que os pontos preservados pesam tanto quanto os outros, ou que o contraste é só deste período; '+refutar54(id,a));
         }
       }
     }
@@ -6031,15 +6187,15 @@ function hip47(id,a,c,top,prev,grp){
       const altoS=ordS.slice().sort((x,y)=>y.n-x.n)[0],baixoS=ordS.slice().sort((x,y)=>x.n-y.n)[0];
       push('Forma do padrão nesta aplicação: '+(homogeneo47?'respostas parecidas entre si':'respostas bem diferentes entre si')+' (média '+f1(mediaN47*100)+'% da régua por item na direção '+(perfil47?'do perfil':bem47?'da dificuldade':'do problema')+')',
       'que '+(homogeneo47?'o padrão é difuso: nenhum item ou domínio deve ser coroado sozinho':'alguns pontos pesam mais que outros, e o total sozinho esconde essa diferença')+(altoS?'; o ponto extremo foi '+itemTxt47(id,altoS,a):'')+(baixoS&&baixoS!==altoS?' e o outro extremo, '+itemTxt47(id,baixoS,a):''),
-      'olhar na entrevista, com exemplos concretos, o que o paciente reconhece e o que ele não reconhece nesses extremos',
-      'se a entrevista mostrar um padrão bem diferente do que as respostas sugerem');
+      'olhar na entrevista, com exemplos concretos, o que o paciente reconhece e o que ele não reconhece nesses extremos; '+conferir54(id,a),
+      refutar54(id,a));
     }
     if(H.length<2){
       const tpS=top&&top[0];
       push('Leitura junto à entrevista'+(tpS?': começar por '+itemTxt47(id,tpS,a):''),
       'que o escore sozinho não basta — a entrevista, a história e o contexto decidem o que ele significa'+(tpS?', e o item do topo é a porta de entrada mais concreta':''),
-      'perguntar na entrevista o que o paciente reconhece neste resultado, com um exemplo do dia a dia, e o que ele não reconhece',
-      'se o paciente não reconhecer nada do resultado, ou se outro instrumento contar outra história');
+      'perguntar na entrevista o que o paciente reconhece neste resultado, com um exemplo do dia a dia, e o que ele não reconhece; '+conferir54(id,a),
+      'se o paciente não reconhecer nada do resultado, ou se outro instrumento contar outra história; '+refutar54(id,a));
     }
     const lis=H.slice(0,4).map(h=>'<li class="hip47"><b>'+esc(h.t)+'.</b> Sugere: '+esc(h.s)+'. Conferir na entrevista: '+esc(h.c)+'. O que refutaria: '+esc(h.r)+'.</li>').join('');
     return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões):</b></p><ol>'+lis+'</ol><p>Confronte sempre com a entrevista clínica, a história e o contexto.</p>';
@@ -6077,15 +6233,35 @@ const crit=alT.length?`Itens/alertas críticos já sinalizados pelo sistema: ${a
 const ctx47=(r&&r.n!==undefined&&r.w!==undefined)?ctx47De(r):{prev:[],grp:null};
 const doms47=dom47(id,a);
 const domTxt47=DOM47[id]?dom47Txt(id,doms47,a):(DOM47_SEM.indexOf(id)>=0?dom47Fallback(id,a):'');
-const padrao47=id==='vfq25'?vfq25PadraoTxt(a):padrao;
+const padrao47=id==='vfq25'?vfq25PadraoTxt(a):(padrao+(leituraPadrao54(id,a)?' '+leituraPadrao54(id,a):''));
+/* v54 Frente B: §4/§5 das originais e a reaplicação deixam de ser o mesmo
+   texto para qualquer paciente — passam a citar a âncora desta aplicação
+   (item do topo com a resposta e domínio à frente) e o que comparar na
+   próxima. RISCO fica fora: sem total, sem comparação por número. */
+try{
+  if(id!=='orisco'){
+    const anc54=ancora54(id,a),f54=forma54(id,a);
+    const topo54=f54&&f54.tops.length?itemTxt47(id,f54.tops[0],a):'';
+    if(S.orig&&base.tec.indexOf(ORIG_P4)>=0)base.tec=base.tec.replace(ORIG_P4,'O que este escore NÃO diz nesta aplicação: '+(anc54?anc54+' não vira':'o resultado não vira')+' faixa, ponto de corte nem diagnóstico, não equivale à escala inspiradora, não substitui a entrevista e não deve ser comparado com normas — a leitura é do padrão acima, item a item.');
+    if(S.orig&&base.tec.indexOf(ORIG_P5)>=0)base.tec=base.tec.replace(ORIG_P5,'Mudança no tempo: nesta aplicação única não há comparação temporal; ela vira a linha de base. Na reaplicação, compare o total em pontos e, item a item, '+(topo54||'os itens mais marcados')+(f54&&f54.doms.length?' e o domínio '+f54.doms[0].nome.toLowerCase():'')+' com esta aplicação — se o total ficar igual mas os itens trocarem de lugar, a composição mudou, e isso também é resultado. Sem critério estabelecido, não chamar a diferença de melhora significativa.');
+    if(base.tec.indexOf(REV_)>=0)base.tec=base.tec.split(REV_).join('Reaplicar a cada 2 a 4 semanas e comparar com esta aplicação '+(topo54?('item a item, começando por '+topo54):'o padrão de respostas')+(f54&&f54.doms.length>=2?(' e o domínio '+f54.doms[0].nome.toLowerCase()+' contra '+f54.doms[f54.doms.length-1].nome.toLowerCase()):'')+' — não só o total, porque o total pode ficar igual com os itens trocando de lugar.');
+  }
+}catch(e){}
 base.tec+=P_([`<b>Síntese qualitativa (gerada a partir do padrão de respostas — confira e edite):</b> ${padrao47}`,domTxt47,crit]);
 base.tec+=hip47(id,a,c,tops47,ctx47.prev,ctx47.grp);
 base.tec+=P_([`<b>Limitações:</b> ${lim47(id)} Rastreio não é diagnóstico; a interpretação final é do psicólogo responsável.`]);
 /* Frente D (v53): edu simples e pessoal, só para as validadas — nas originais
    a edu é o aviso interno ao profissional e nada é anexado. */
 if(!S.orig){
-  const itemSimples=tops47.length&&!perfilD?itensTop[0].replace(/ \(\d+\)$/,''):'';
-  base.edu+=P_([`Em linguagem simples: ${faixaTxt?('o resultado indica '+faixaTxt):'respondemos a um conjunto de perguntas sobre como você tem se sentido'}${itemSimples?('. Nas suas respostas, o que mais apareceu foi '+itemSimples):''}. Isso é um retrato deste momento, não um rótulo sobre você. Usamos esses resultados para acompanhar sua evolução e decidir juntos os próximos passos.`]);
+  const itemSimples=tops47.length?itensTop[0].replace(/ \(\d+\)$/,''):'';
+  const verboSimples=perfilD?'o que mais apareceu no seu jeito de ser foi':bemD?'o que menos sustentou o resultado foi':'o que mais apareceu foi';
+  let formaSimples='';
+  try{const fS=forma54(id,a);if(fS&&id!=='vfq25'){
+    if(fS.homogeneo)formaSimples=' As suas respostas ficaram parecidas entre si, sem um ponto só se destacando — o que pesa é o conjunto.';
+    else if(fS.contraste)formaSimples=perfilD?' No outro extremo ficou '+itemTxt47(id,fS.contraste,a).replace(/ \(\d+\)$/,'')+' — os dois polos juntos mostram o seu jeito, sem um ser melhor que o outro.':' Nem tudo pesou igual: em contraste, '+itemTxt47(id,fS.contraste,a).replace(/ \(\d+\)$/,'')+' ficou no outro extremo — esse ponto pode ser um apoio para o trabalho.';
+    else if(fS.nTopo>=1&&fS.nTopo<=2&&fS.media<0.5)formaSimples=' Foi um ponto bem específico dentro de um quadro geral mais leve, e vale entender esse ponto na conversa.';
+  }}catch(e){}
+  base.edu+=P_([`Em linguagem simples: ${faixaTxt?('o resultado indica '+faixaTxt):'respondemos a um conjunto de perguntas sobre como você tem se sentido'}${itemSimples?('. Nas suas respostas, '+verboSimples+' '+itemSimples):''}.${formaSimples} Isso é um retrato deste momento, não um rótulo sobre você. Usamos esses resultados para acompanhar sua evolução e decidir juntos os próximos passos.`]);
 }
 return base}catch(e){return base}};
 const _relatX=relat;relat=function(r){let h=_relatX(r);try{const P=PROF(),C=CFG2();
@@ -6093,7 +6269,9 @@ let cab='';if(P.nome)cab=`<p><small>${esc(P.nome)}${P.crp?' — CRP '+esc(P.crp)
 let extra='';const L=LS.g('rp-reg',[]).filter(x=>x.n===r.n&&x.s===r.s&&x.d<r.d).sort((x,y)=>x.d<y.d?-1:1);
 if(L.length){const prev=L[L.length-1],tot=x=>{const aa=decR(x.s,x.r);if(!aa)return null;const m=/Escore total: ([\d.,]+)/.exec(calc(x.s,aa).h);return m?m[1].replace(',','.') :null};const t0=tot(prev),t1=tot(r);
 let critTxt='';if(t0!==null&&t1!==null){const crit47=MUD47[r.s],dl47=Math.abs(+t1-+t0),dl47t=dl47%1===0?String(dl47):f1(dl47);critTxt=crit47!==undefined&&crit47!==null?` O critério de mudança confiável para o ${SC[r.s]?SC[r.s].n:r.s} é de ${String(crit47).replace('.',',')} pontos: a mudança foi de ${dl47t} ${dl47===1?'ponto':'pontos'} (${dl47>=crit47?'atinge':'não atinge'} o critério)`:' Sem critério de mudança confiável estabelecido para esta escala';}
-extra=`<h3>Comparação com aplicações anteriores</h3><p>${L.length} aplicação(ões) anterior(es) desta escala para este paciente. Mais recente anterior: ${new Date(prev.d).toLocaleDateString('pt-BR')}${t0!==null&&t1!==null?`, escore total ${String(t0).replace('.',',')} → agora ${String(t1).replace('.',',')} (${+t1>+t0?'aumento':+t1<+t0?'redução':'sem mudança no total'})`:''}${critTxt}. Interprete a variação junto ao contexto clínico e ao erro de medida do instrumento; mudanças pequenas podem não ser clinicamente significativas.</p>`}
+const dias54=Math.round((new Date(r.d)-new Date(prev.d))/864e5);
+let comp54='';try{const mc54=rqMudancaCurta(r.s,[prev,r]);if(mc54)comp54=' '+mc54+'.'}catch(e){}
+extra=`<h3>Comparação com aplicações anteriores</h3><p>${L.length} aplicação(ões) anterior(es) desta escala para este paciente. Mais recente anterior: ${new Date(prev.d).toLocaleDateString('pt-BR')}${dias54>0?' (há '+dias54+(dias54===1?' dia':' dias')+')':''}${t0!==null&&t1!==null?`, escore total ${String(t0).replace('.',',')} → agora ${String(t1).replace('.',',')} (${+t1>+t0?'aumento':+t1<+t0?'redução':'sem mudança no total'})`:''}${critTxt}.${comp54} O que conferir: o que mudou nesse intervalo (eventos, tratamento, rotina) e se a variação aparece também no relato e no dia a dia; mudanças pequenas podem ser erro de medida, e total igual com itens trocando de lugar também é mudança de composição.</p>`}
 let rod='';if(C.rodape||C.assinatura||P.nome)rod=`<p><small>${esc(C.rodape||'')}</small></p><p>____________________________________<br>${esc(C.assinatura||P.nome||'')}${P.crp?' — CRP '+esc(P.crp):''}</p>`;
 if(cab)h=h.replace(/(<article[^>]*>)/,'$1'+cab);
 if(extra||rod)h=h.replace(/<\/article>/,extra+rod+'</article>');
@@ -6300,18 +6478,37 @@ if(ln.startsWith('- ')){if(cur){cur.opcoes.push(ln.slice(2).trim());if(cur.tipo=
 if(mk){push();const tipo0=mk[1].toLowerCase();const tipo=tipo0==='varias'?'multipla':tipo0;cur={texto:mk[3]||'',tipo,opcoes:tipo==='likert'?(mk[2]?mk[2].split(/\s+a\s+|\s*-\s*/).filter(Boolean):['0','10']):[],req:true};continue}
 push();cur={texto:ln,tipo:'texto',opcoes:[],req:true}}
 push();return qs.filter(q=>q.texto)}
-/* ===== SESSÃO ÚNICA (v52) — casca da seção: 3 partes empilhadas com títulos =====
-   A seção é um painel novo ("Sessão Única"); dentro, as 3 partes aparecem
-   empilhadas, cada uma com seu h2 focável — navegável por títulos e por
-   deslize, sem mostrar/esconder (nada de redesenhar o DOM ao navegar).
+/* ===== SESSÃO ÚNICA (v54, Frente A) — casca da seção: 3 partes recolhíveis =====
+   Na v53 as 3 partes ficavam empilhadas e o profissional (leitor de tela)
+   não encontrava o botão de envio do questionário no meio dos textos.
+   Agora cada parte é uma opção recolhível (disclosure/accordion acessível):
+   - As 3 começam FECHADAS; a aba mostra só a introdução e os 3 nomes.
+   - Cada controle é um botão dentro de h2 (navegável por títulos e por
+     deslize), com aria-expanded e aria-controls para a sua região.
+   - Acordeão EXCLUSIVO: abrir uma parte fecha as outras. É a opção mais
+     navegável aqui — nunca volta a empilhar os textos e a lista de deslize
+     fica curta. Fechar não apaga nada: o DOM continua montado (só hidden),
+     então mensagem editada, checklist marcado e plano preenchido ficam
+     como estavam ao reabrir.
+   - Ao abrir, o foco vai para o título no início do conteúdo da parte
+     (primeiro h3 focável da região); ao fechar, o foco volta ao botão da
+     opção. Sem redesenhar o DOM e sem voltar ao topo da página sozinha.
+   - Sem anúncio say() ao abrir/fechar: o aria-expanded e o título focado
+     (ou o botão refocado) já são anunciados; um anúncio extra competiria
+     com a leitura do foco no Jieshuo/TalkBack.
+   - Os botões usam data-su-parte (nunca data-s, que é "Aplicar em sessão")
+     e NÃO usam data-sectoggle de propósito: o handler global das seções
+     recolhíveis só alterna e mantém o foco no botão, sem o foco no início
+     do conteúdo nem o fechamento das outras partes. A classe sec-toggle é
+     reaproveitada só pelo visual (▸/▾, alvo de 48px).
    O roteiro (parte 2) e o plano (parte 3) são só do profissional. */
 function sessaoPanelHTML(){return `<h2 tabindex='-1'>Sessão Única</h2>
 <p>Um encontro de 50 minutos em Terapia Cognitivo-Comportamental (TCC), com questionário antes e plano de cuidado depois. O questionário vai por link ao paciente; o roteiro e o plano de cuidado são só do profissional.</p>
-<nav class='irpara' aria-label='Ir para uma parte da Sessão Única'><h3>Ir para uma parte da Sessão Única</h3><ul><li><button type='button' data-su-go='su-t1'>1. Questionário pré-sessão</button></li><li><button type='button' data-su-go='su-t2'>2. Roteiro da sessão</button></li><li><button type='button' data-su-go='su-t3'>3. Plano de Cuidado</button></li></ul></nav>
-<section aria-labelledby='su-t1'><h2 id='su-t1' tabindex='-1'>1. Questionário pré-sessão</h2>${suQuestHTML()}</section>
-<section aria-labelledby='su-t2'><h2 id='su-t2' tabindex='-1'>2. Roteiro da sessão</h2>${suRoteiroHTML()}</section>
-<section aria-labelledby='su-t3'><h2 id='su-t3' tabindex='-1'>3. Plano de Cuidado</h2>${suPlanoHTML()}</section>`}
-if(!window.__suGoInit){window.__suGoInit=true;document.addEventListener('click',e=>{const b=e.target.closest('[data-su-go]');if(!b)return;const t=document.getElementById(b.dataset.suGo);if(t){t.scrollIntoView({block:'start'});if(t.focus)t.focus();say('Parte '+t.textContent.trim())}});}
+<p>Escolha uma parte: toque no nome para abrir e toque de novo para fechar. Só uma parte fica aberta por vez, para os textos não ficarem empilhados.</p>
+<section aria-labelledby='su-t1'><h2><button type='button' id='su-t1' class='sec-toggle' data-su-parte aria-expanded='false' aria-controls='su-p1'>1. Questionário pré-sessão</button></h2><div id='su-p1' role='region' aria-labelledby='su-t1' hidden>${suQuestHTML()}</div></section>
+<section aria-labelledby='su-t2'><h2><button type='button' id='su-t2' class='sec-toggle' data-su-parte aria-expanded='false' aria-controls='su-p2'>2. Roteiro da sessão</button></h2><div id='su-p2' role='region' aria-labelledby='su-t2' hidden><h3 id='su-rot-t' tabindex='-1'>Roteiro da sessão — só para o profissional</h3>${suRoteiroHTML()}</div></section>
+<section aria-labelledby='su-t3'><h2><button type='button' id='su-t3' class='sec-toggle' data-su-parte aria-expanded='false' aria-controls='su-p3'>3. Plano de Cuidado</button></h2><div id='su-p3' role='region' aria-labelledby='su-t3' hidden>${suPlanoHTML()}</div></section>`}
+if(!window.__suParteInit){window.__suParteInit=true;document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('[data-su-parte]'):null;if(!b)return;const abrir=b.getAttribute('aria-expanded')!=='true';const painel=b.closest('#pn-sessao')||document;painel.querySelectorAll('[data-su-parte]').forEach(x=>{const este=abrir&&x===b;x.setAttribute('aria-expanded',este?'true':'false');const c=document.getElementById(x.getAttribute('aria-controls'));if(c)c.hidden=!este});if(abrir){const c=document.getElementById(b.getAttribute('aria-controls'));const alvo=c?c.querySelector('h3[tabindex="-1"]'):null;if(alvo){try{alvo.scrollIntoView({block:'start'})}catch(_){}alvo.focus()}}else{try{b.scrollIntoView({block:'nearest'})}catch(_){}b.focus()}});}
 function questPanelHTML(){return `<h2 tabindex='-1'>Questionários</h2>
 <p>Crie questionários seus e receba as respostas do paciente por link.</p>
 <details><summary>Sobre questionários</summary><p>Use um modelo pronto ou monte a partir de uma lista colada. O paciente responde por link, uma pergunta por tela, de forma acessível — e as respostas voltam pela nuvem (quando configurada) ou por código no WhatsApp.</p></details>
