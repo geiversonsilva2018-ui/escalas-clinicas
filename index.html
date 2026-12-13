@@ -446,7 +446,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='v55 — 15 escalas novas completas (CATI-BR, AQ-50, ITQ, EDE-Q, SCS, MSPSS, BRS-BR, PSWQ, DOCS, ProQOL-BR, COPE Breve, SFI, FES-I Brasil, City BiTS-Br e EMPA), com relatório profissional, devolutiva, evolução e Rascunho com IA, e síntese geral do paciente na ficha (todas as escalas, evolução, convergências, divergências e hipóteses validadas); SSS-8, CSBD-19 e BPS ficaram fora porque o texto exato em português da fonte autorizada não pôde ser lido; v54 — Sessão Única em opções que abrem: Questionário pré-sessão, Roteiro e Plano de Cuidado começam fechados e cada toque abre só a parte escolhida, com foco levado ao conteúdo e devolvido à opção ao fechar; o botão Enviar questionário pelo WhatsApp é a primeira ação do Questionário; síntese e interpretações dos relatórios ainda mais pessoais, citando itens, respostas, contagens, domínios e comparações reais e nomeando o que conferir primeiro; WURS-25 pesquisada para complementar a ASRS-18, mas mantida como ficha sem itens porque não foram confirmadas validação brasileira, licença expressa de uso livre e texto exato em português brasileiro em fonte primária; v53 — Rascunho com IA em corrida paralela: todos os modelos são chamados ao mesmo tempo, vence o primeiro que responder e os demais são cancelados, com avisos de andamento; Sessão Única tudo num lugar só: botão Enviar questionário pelo WhatsApp dentro da seção, sem a lista das 8 perguntas; acessibilidade reforçada para leitores de tela em toda a plataforma, com erros ligados ao campo e foco levado ao ponto certo; interpretações mais pessoais, citando respostas, notas e domínios reais e explicando o padrão no dia a dia; v52 — Sessão Única: seção nova com questionário pré-sessão por link, roteiro da sessão em passos curtos e plano de cuidado preenchível; correções: VFQ-25 sem rótulo falso no portão de dirigir, composto decimal completo, domínios PERS e DIM, critérios de mudança de ORS, CSI-4 e ISI, e o rascunho salvo guarda o motivo da falha da IA; v51 — Rascunho com IA: modelos de reserva reordenados — gemini-3-flash e gemini-3.5-flash-lite (rápidos, ~3 s) passam a ser tentados antes dos lentos e sobrecarregados (gemini-3.8-flash e gemini-3.6-flash); modelo padrão passa a ser gemini-3-flash (o modelo configurado continua primeiro); v50 — Rascunho com IA: quando a IA não responde, o erro agora é um título (h4) focável, encontrado por navegação por títulos e por deslize, e o foco é adiado 100 ms para o navegador dispor o elemento antes de focar; o anúncio continua como reforço; v49 — Rascunho com IA: quando a IA não responde, o erro vira o próprio elemento focado (o leitor lê o erro assim que chega no rascunho, em vez de depender só do anúncio da live region, que se perdia junto com o foco no título); v48 — NEI VFQ-25 como escala completa (25 itens em português, 12 subescalas de 0 a 100 e escore composto, sem ponto de corte; texto da tradução UNIFESP/Escola Paulista de Medicina 1996, reprodução autorizada; validação brasileira Simão et al. 2008; fluxo do paciente com pulo do portão de dirigir; interpretação qualitativa e devolutiva); v47.4 — Rascunho com IA: erro anunciado de uma vez só junto com o rascunho local (um só anúncio com o erro completo, sem anúncio separado que se perdia); progresso anunciado ao trocar de modelo durante o fallback; tempo esgotado de 30 s num modelo agora tenta o próximo (só sem internet para na hora); v47.3 — Rascunho com IA tenta os modelos em ordem até um responder (primeiro o modelo configurado, depois gemini-4-hydrogen, gemini-3.8-flash e gemini-3.6-flash; em 503, 429, 500 ou 404 tenta o próximo sem ação do usuário; em 400, 401 ou 403 não tenta outro modelo); se todos falharem, avisa quais modelos foram tentados e monta o rascunho local; o rascunho mostra qual modelo respondeu e grava o modelo junto com o rascunho salvo; v47.2 — Botão Rascunho com IA corrigido: não abre mais o termo de consentimento (os botões da IA usavam a etiqueta data-s do Aplicar em sessão; agora usam data-iat e data-ias); atalho Rascunho com IA na lista de relatórios da ficha do paciente, ao lado de cada ver relatório (só nas 40 escalas, nunca nas originais e no RISCO); v47.1 — Interpretações dos relatórios aprofundadas (ASRS-18 e PSS-10: hipóteses com conteúdo, contagem de sintomas por domínio e apresentação combinada no ASRS, média pós-inversão e Lazarus aplicado na PSS-10; higiene nas 57 escalas); botão "Rascunho com IA" no fim do relatório profissional; teste da chave com 300 tokens e rascunho com 2048; erros da IA mostram a mensagem da API; seção de IA em Configurações num toque só; acessibilidade com leitor de tela (foco preservado nos polls, títulos focáveis, título da página por tela); v47 — Relatórios profissionais aprofundados nas 57 escalas: hipóteses de trabalho geradas a partir dos dados (o que sugere, o que conferir na entrevista, o que refutaria), leitura por domínio em cada escala, evidência do construto específica por escala, síntese qualitativa lida pós-inversão, limitações específicas por escala e mudança com critério nomeado (PHQ-9 6 pontos, GAD-7 4 pontos; nas demais, sem critério estabelecido); botão "Rascunho com IA" no relatório profissional das 40 escalas existentes (Gemini, só números, sem botão nas originais e no RISCO); v46 — 17 escalas originais adaptadas (só para o profissional: sem devolutiva, PDF, relatório ao paciente, WhatsApp com resultado nem "O que você respondeu"; triagem de risco em cascata, sem CVV na tela); base teórica validada nos relatórios profissionais das 40 escalas existentes; v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
+const VERSAO_SITE='v56 — 4 escalas novas completas: CSBD-19 e BPS na categoria nova Sexualidade (traduções oficiais em português do International Sex Survey, com relatório profissional, devolutiva, evolução e Rascunho com IA; culpa só por incongruência moral não basta, dito no relatório e na devolutiva) e, na categoria nova Dor e Reabilitação, Roland-Morris (RMDQ, incapacidade por dor nas costas hoje, 0 a 24, redação conferida contra o arquivo oficial em português de rmdq.org) e FSQ-Brasil (rastreio e gravidade de fibromialgia pelos critérios ACR 2016 em autorrelato, PSD 0 a 31, nunca diagnóstico pelo link); interpretações e textos dos relatórios, devolutivas e síntese geral aperfeiçoados, mais pessoais e ancorados nas respostas reais; v55 — 15 escalas novas completas (CATI-BR, AQ-50, ITQ, EDE-Q, SCS, MSPSS, BRS-BR, PSWQ, DOCS, ProQOL-BR, COPE Breve, SFI, FES-I Brasil, City BiTS-Br e EMPA), com relatório profissional, devolutiva, evolução e Rascunho com IA, e síntese geral do paciente na ficha (todas as escalas, evolução, convergências, divergências e hipóteses validadas); SSS-8, CSBD-19 e BPS ficaram fora porque o texto exato em português da fonte autorizada não pôde ser lido; v54 — Sessão Única em opções que abrem: Questionário pré-sessão, Roteiro e Plano de Cuidado começam fechados e cada toque abre só a parte escolhida, com foco levado ao conteúdo e devolvido à opção ao fechar; o botão Enviar questionário pelo WhatsApp é a primeira ação do Questionário; síntese e interpretações dos relatórios ainda mais pessoais, citando itens, respostas, contagens, domínios e comparações reais e nomeando o que conferir primeiro; WURS-25 pesquisada para complementar a ASRS-18, mas mantida como ficha sem itens porque não foram confirmadas validação brasileira, licença expressa de uso livre e texto exato em português brasileiro em fonte primária; v53 — Rascunho com IA em corrida paralela: todos os modelos são chamados ao mesmo tempo, vence o primeiro que responder e os demais são cancelados, com avisos de andamento; Sessão Única tudo num lugar só: botão Enviar questionário pelo WhatsApp dentro da seção, sem a lista das 8 perguntas; acessibilidade reforçada para leitores de tela em toda a plataforma, com erros ligados ao campo e foco levado ao ponto certo; interpretações mais pessoais, citando respostas, notas e domínios reais e explicando o padrão no dia a dia; v52 — Sessão Única: seção nova com questionário pré-sessão por link, roteiro da sessão em passos curtos e plano de cuidado preenchível; correções: VFQ-25 sem rótulo falso no portão de dirigir, composto decimal completo, domínios PERS e DIM, critérios de mudança de ORS, CSI-4 e ISI, e o rascunho salvo guarda o motivo da falha da IA; v51 — Rascunho com IA: modelos de reserva reordenados — gemini-3-flash e gemini-3.5-flash-lite (rápidos, ~3 s) passam a ser tentados antes dos lentos e sobrecarregados (gemini-3.8-flash e gemini-3.6-flash); modelo padrão passa a ser gemini-3-flash (o modelo configurado continua primeiro); v50 — Rascunho com IA: quando a IA não responde, o erro agora é um título (h4) focável, encontrado por navegação por títulos e por deslize, e o foco é adiado 100 ms para o navegador dispor o elemento antes de focar; o anúncio continua como reforço; v49 — Rascunho com IA: quando a IA não responde, o erro vira o próprio elemento focado (o leitor lê o erro assim que chega no rascunho, em vez de depender só do anúncio da live region, que se perdia junto com o foco no título); v48 — NEI VFQ-25 como escala completa (25 itens em português, 12 subescalas de 0 a 100 e escore composto, sem ponto de corte; texto da tradução UNIFESP/Escola Paulista de Medicina 1996, reprodução autorizada; validação brasileira Simão et al. 2008; fluxo do paciente com pulo do portão de dirigir; interpretação qualitativa e devolutiva); v47.4 — Rascunho com IA: erro anunciado de uma vez só junto com o rascunho local (um só anúncio com o erro completo, sem anúncio separado que se perdia); progresso anunciado ao trocar de modelo durante o fallback; tempo esgotado de 30 s num modelo agora tenta o próximo (só sem internet para na hora); v47.3 — Rascunho com IA tenta os modelos em ordem até um responder (primeiro o modelo configurado, depois gemini-4-hydrogen, gemini-3.8-flash e gemini-3.6-flash; em 503, 429, 500 ou 404 tenta o próximo sem ação do usuário; em 400, 401 ou 403 não tenta outro modelo); se todos falharem, avisa quais modelos foram tentados e monta o rascunho local; o rascunho mostra qual modelo respondeu e grava o modelo junto com o rascunho salvo; v47.2 — Botão Rascunho com IA corrigido: não abre mais o termo de consentimento (os botões da IA usavam a etiqueta data-s do Aplicar em sessão; agora usam data-iat e data-ias); atalho Rascunho com IA na lista de relatórios da ficha do paciente, ao lado de cada ver relatório (só nas 40 escalas, nunca nas originais e no RISCO); v47.1 — Interpretações dos relatórios aprofundadas (ASRS-18 e PSS-10: hipóteses com conteúdo, contagem de sintomas por domínio e apresentação combinada no ASRS, média pós-inversão e Lazarus aplicado na PSS-10; higiene nas 57 escalas); botão "Rascunho com IA" no fim do relatório profissional; teste da chave com 300 tokens e rascunho com 2048; erros da IA mostram a mensagem da API; seção de IA em Configurações num toque só; acessibilidade com leitor de tela (foco preservado nos polls, títulos focáveis, título da página por tela); v47 — Relatórios profissionais aprofundados nas 57 escalas: hipóteses de trabalho geradas a partir dos dados (o que sugere, o que conferir na entrevista, o que refutaria), leitura por domínio em cada escala, evidência do construto específica por escala, síntese qualitativa lida pós-inversão, limitações específicas por escala e mudança com critério nomeado (PHQ-9 6 pontos, GAD-7 4 pontos; nas demais, sem critério estabelecido); botão "Rascunho com IA" no relatório profissional das 40 escalas existentes (Gemini, só números, sem botão nas originais e no RISCO); v46 — 17 escalas originais adaptadas (só para o profissional: sem devolutiva, PDF, relatório ao paciente, WhatsApp com resultado nem "O que você respondeu"; triagem de risco em cascata, sem CVV na tela); base teórica validada nos relatórios profissionais das 40 escalas existentes; v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -1086,7 +1086,10 @@ function devolPassosLZ(id,a){
   if(!p2)p2=traduz(sig);
   if(!p2)p2=it1?('Observe e anote quando “'+rqMin(it1.texto)+'” aparece no seu dia a dia e o que estava acontecendo na hora.'):('Observe e anote durante a semana, no tema deste questionário ('+SC[id].n+'), o que ajudou e o que ficou difícil.');
   if(p2===p1)p2=it1?('Observe e anote quando “'+rqMin(it1.texto)+'” aparece no seu dia a dia e o que estava acontecendo na hora.'):('Observe e anote durante a semana, no tema deste questionário ('+SC[id].n+'), o que ajudou e o que ficou difícil.');
-  return devolPassos(p1,p2,'Traga essas anotações para a nossa próxima sessão, para conversarmos sobre o que ajudou e o que ficou difícil.');
+  /* v56 Frente C: o passo 3 era a mesma frase em 208 de 224 devolutivas da
+     auditoria; agora ele nomeia o ponto que mais pesou nesta aplicação. */
+  const p3=it1?('Traga essas anotações para a nossa próxima sessão, principalmente o que você notou em “'+rqMin(it1.texto)+'”: o que ajudou e o que ficou difícil.'):('Traga essas anotações para a nossa próxima sessão, para conversarmos sobre o que você notou no tema deste questionário ('+nome+') — o que ajudou e o que ficou difícil.');
+  return devolPassos(p1,p2,p3);
 }
 /* ===== v45 — Critério de mudança confiável (pesquisa 2026-12-10, §2.5).
    SÓ para PHQ-9 e GAD-7, sempre com a fonte citada. NHS Talking Therapies:
@@ -1113,9 +1116,10 @@ function devolSignificado(id,a,per,fallback,bem,comAviso){
     const nomes=[];
     const simples54={'Núcleo anedônico e de humor rebaixado':'interesse, prazer e humor','Autodesvalorização e culpa':'culpa e autocrítica','Lentificação ou agitação':'ritmo do corpo (lentidão ou agitação)','Intrusão':'lembranças que voltam','Hiperativação':'corpo em alerta','Hiperativação e reatividade':'corpo em alerta e irritação','Afeto depressivo':'tristeza e desânimo','Afeto positivo':'bem-estar e prazer','Sintomas somáticos e lentificação':'corpo, sono e cansaço','Relações interpessoais':'relações com outras pessoas','Humor e cognição negativos':'humor e pensamentos negativos','Neutralização':'rituais para aliviar a ansiedade','Obsessão':'pensamentos que insistem em voltar','Acumulação':'guardar coisas e dificuldade de descartar','Burnout pessoal':'cansaço e esgotamento na vida em geral','Burnout relacionado ao trabalho':'esgotamento ligado ao trabalho','Reavaliação cognitiva':'mudar a forma de pensar a situação','Supressão emocional':'guardar o que sente'};
     doms.forEach(d=>{if(tops.some(x=>d[1].indexOf(x.k)>=0))nomes.push(simples54[d[0]]||d[0])});
-    const art=n=>n.indexOf(' ')>=0?'o '+rqMin(n):rqMin(n);
-    if(nomes.length===1)domTxt=art(nomes[0]);
-    else if(nomes.length>1)domTxt=art(nomes[0])+', com '+nomes.slice(1).map(n=>rqMin(n)).join(' e ')+' junto';
+    /* v56 Frente C: "a parte de X" evita o artigo errado ("o preocupação
+       difícil de controlar", "foi desatenção") em qualquer domínio. */
+    if(nomes.length===1)domTxt='a parte de '+rqMin(nomes[0]);
+    else if(nomes.length>1)domTxt='a parte de '+rqMin(nomes[0])+', com '+nomes.slice(1).map(n=>rqMin(n)).join(' e ')+' junto';
   }
   const porFreq={};tops.forEach(x=>{(porFreq[x.freq]=porFreq[x.freq]||[]).push(x)});
   const grupos=Object.keys(porFreq).map(f=>porFreq[f].map(x=>'“'+rqMin(x.texto)+'”').join(' e ')+' ('+rqMin(f)+')');
@@ -1123,7 +1127,10 @@ function devolSignificado(id,a,per,fallback,bem,comAviso){
   const meio=bem?('o que está mais presente é '+(domTxt?domTxt+' — ':'')+itensTxt):('o que mais pesou foi '+(domTxt?domTxt+' — ':'')+itensTxt);
   const perTxt=per?per.charAt(0).toLowerCase()+per.slice(1):'';
   let presSimples='';
-  try{const fP=forma54(id,a);if(fP&&fP.contraste&&!fP.perfil)presSimples=' Em contraste, '+itemTxt47(id,fP.contraste,a).replace(/ \(\d+\)$/,'')+' ficou no outro extremo — um ponto relativamente preservado, que pode ser apoio para o trabalho.'}catch(e){}
+  /* v56 Frente C: o contraste não pode citar um item que já está entre os
+     mais marcados (acontecia em escalas com itens invertidos, ex.: SCS, em
+     que o mesmo item aparecia como o que pesou e como o preservado). */
+  try{const fP=forma54(id,a);if(fP&&fP.contraste&&!fP.perfil&&!tops.some(x=>x.k===fP.contraste.k))presSimples=' Em contraste, '+itemTxt47(id,fP.contraste,a).replace(/ \(\d+\)$/,'')+' ficou no outro extremo — um ponto relativamente preservado, que pode ser apoio para o trabalho.'}catch(e){}
   return'Isso quer dizer que, '+perTxt+meio+'.'+presSimples+aviso;
 }
 /* v45 — parágrafo próprio da mudança entre aplicações (B1): direção + Δ em
@@ -1195,8 +1202,9 @@ function devolPHQ9(a,R){
   const mudTxt=devolMudancaTexto('phq9',a,R);
   if(mudTxt)linhas.push(mudTxt);
   if(a[8]>0)linhas.push('Você indicou pensamentos sobre se ferir ou sobre morrer. Obrigado por ter contado: isso mostra coragem. Você merece apoio. Fale comigo sobre isso e, se a angústia ficar forte, ligue para o CVV (188) ou para o SAMU (192).');
+  const topP=rqItens('phq9',a)[0];
   linhas.push(devolPassos(
-    'Escolha uma atividade pequena que já lhe deu prazer ou sensação de realização e marque um dia e uma hora para fazê-la nesta semana, mesmo sem vontade — a vontade costuma vir depois da ação.',
+    'Escolha uma atividade pequena que já lhe deu prazer ou sensação de realização e marque um dia e uma hora para fazê-la nesta semana, mesmo sem vontade — a vontade costuma vir depois da ação.'+(topP?' Repare, ao fazer isso, como fica “'+rqMin(topP.texto)+'”, que foi um dos pontos mais marcados nas suas respostas.':''),
     'Mantenha horários regulares de sono e de refeições, e reserve um momento do dia para se movimentar um pouco.',
     'Traga para a nossa próxima sessão o que você notou ao tentar esses passos: o que ajudou e o que ficou difícil.'
   ));
@@ -1214,8 +1222,9 @@ function devolGAD7(a,R){
   else linhas.push('Você não marcou nenhum sintoma de ansiedade com frequência alta nesta aplicação.');
   const mudTxt=devolMudancaTexto('gad7',a,R);
   if(mudTxt)linhas.push(mudTxt);
+  const topG=rqItens('gad7',a)[0];
   linhas.push(devolPassos(
-    'Quando a ansiedade apertar, respire devagar pela barriga: inspire pelo nariz contando até 4 e solte pela boca contando até 6, de 5 a 10 vezes.',
+    'Quando a ansiedade apertar, respire devagar pela barriga: inspire pelo nariz contando até 4 e solte pela boca contando até 6, de 5 a 10 vezes.'+(topG?' Use isso principalmente quando aparecer “'+rqMin(topG.texto)+'”, um dos pontos mais marcados nas suas respostas.':''),
     'Anote a preocupação do dia em uma frase e pergunte a si mesmo: o que de fato pode acontecer, e o que eu faria se acontecesse?',
     'Escolha uma situação pequena que você tem evitado e enfrente-a aos poucos, um passo de cada vez, e traga o resultado para a nossa sessão.'
   ));
@@ -1238,8 +1247,8 @@ function devolDASS21(a,R){
   const maior=Object.keys(r).sort((x,y)=>r[y].i-r[x].i)[0];
   linhas.push(devolPassos(
     maior==='Depressão'?'Comece pelo desânimo: escolha uma atividade pequena com sentido ou prazer e marque um dia e uma hora para fazê-la nesta semana.':maior==='Ansiedade'?'Comece pela ansiedade: quando sentir o corpo acelerar, respire devagar pela barriga, inspirando até 4 e soltando até 6, de 5 a 10 vezes.':'Comece pela tensão: reserve pausas curtas no dia, sem telas, e anote o que mais pesa para trazer à sessão.',
-    'Observe durante a semana quando esses sintomas aparecem mais fortes e o que estava acontecendo na hora.',
-    'Traga essas anotações para a nossa próxima sessão, para escolhermos juntos o que trabalhar primeiro.'
+    'Observe durante a semana quando '+maior.toLowerCase()+' ('+r[maior].v+' de 42, a parte mais alta das suas respostas) aparece mais forte e o que estava acontecendo na hora.',
+    'Traga essas anotações para a nossa próxima sessão, para escolhermos juntos o que trabalhar primeiro — começando por '+maior.toLowerCase()+', sem deixar de olhar depressão ('+r.Depressão.v+' de 42), ansiedade ('+r.Ansiedade.v+' de 42) e estresse ('+r.Estresse.v+' de 42) juntos.'
   ));
   return linhas.join('\n\n');
 }
@@ -1407,12 +1416,14 @@ function devolGenerica(id,a,c,lz,R){
      frases fixas que se repetiriam iguais entre escalas; a faixa já está
      na abertura e o aviso vai uma só vez por mensagem. O relatório
      individual (relat) continua mostrando os dois. */
-  const edu=lz.edu?plain(lz.edu).split('\n').map(s=>s.replace(ED_,'').replace(/\s{2,}/g,' ').trim()).filter(Boolean).filter(s=>s.indexOf('Em linguagem simples:')!==0).join('\n'):'';
+  const edu=lz.edu?plain(lz.edu).split('\n').map(s=>s.replace(ED_,'').replace(/ponto de corte/gi,'valor de referência').replace(/\s{2,}/g,' ').trim()).filter(Boolean).filter(s=>s.indexOf('Em linguagem simples:')!==0).join('\n'):'';
   if(edu&&edu!=='Este questionário reúne perguntas sobre como você tem se sentido.')linhas.push(edu);
   const alertas=(c&&c.al||[]).concat(lz.al||[]);
   if(alertas.some(x=>/suicid|autoagress|se machucar|se ferir|morrer|morte|188/i.test(x)))linhas.push('Um dos seus itens pede atenção especial: se a angústia ficar forte, ligue para o CVV (188) ou para o SAMU (192), e fale comigo o quanto antes.');
   linhas.push(devolPassosLZ(id,a));
-  return linhas.join('\n\n');
+  /* v56 Frente C: jargão fora da devolutiva inteira (frase do escore, edu e
+     passos), sem tocar o rótulo de faixa no relatório profissional. */
+  return linhas.join('\n\n').replace(/ponto de corte/gi,'valor de referência');
 }
 /* Devolutiva de UMA escala (corpo, sem saudação): usada por devol() e por
    devolConsolidada(). Retorna '' quando não há como interpretar a resposta. */
@@ -1783,7 +1794,7 @@ function rqTec(id,a){
        grupos de itens) não entram na devolutiva ao paciente — como já acontece com a
        síntese e as hipóteses. Os <li> das hipóteses já não são lidos porque usam
        class="hip47" (o regex abaixo só casa <li> sem atributos). v47.1 Frente 1: os parágrafos "Contagem por domínio" (ASRS) e "Pelo modelo transacional" (PSS-10) também não entram na devolutiva. */
-    const sig=paras.map(p=>p.replace(/^Escore [^.]*\.\s*/,'').trim()).filter(p=>p&&p!==REV_&&!/^Sintomas mais frequentes/.test(p)&&!/^Cinco maiores médias/.test(p)&&!/^Frequência \d/.test(p)&&!/^Limitações:/.test(p)&&!/^Leitura por (domínio|grupos de itens)/.test(p)&&p.indexOf('Síntese qualitativa (gerada a partir do padrão')<0&&p.indexOf('Hipóteses de trabalho (hipóteses, não conclusões)')<0&&p.indexOf('Itens/alertas críticos já sinalizados pelo sistema:')<0&&p.indexOf('Nenhum alerta crítico automático foi disparado por este instrumento.')<0&&!/^Contagem por domínio/.test(p)&&!/^Pelo modelo transacional/.test(p));
+    const sig=paras.map(p=>p.replace(/^Escore [^.]*\.\s*/,'').trim()).filter(p=>p&&p!==REV_&&!/^Sintomas mais frequentes/.test(p)&&!/^Cinco maiores médias/.test(p)&&!/^Frequência \d/.test(p)&&!/^Limitações:/.test(p)&&!/^Leitura por (domínio|grupos de itens)/.test(p)&&p.indexOf('Síntese qualitativa (gerada a partir do padrão')<0&&p.indexOf('Hipóteses de trabalho (hipóteses, não conclusões)')<0&&p.indexOf('Itens/alertas críticos já sinalizados pelo sistema:')<0&&!/^Nenhum alerta crítico automático foi disparado/.test(p)&&!/^Forma do padrão:/.test(p)&&!/^Comparação entre domínios/.test(p)&&!/^Contagem por domínio/.test(p)&&!/^Pelo modelo transacional/.test(p));
     const con=itens.filter(x=>x&&x!==REV_&&!/^Reaplicar/.test(x));
     return{significado:sig.join(' '),condutas:con};
   }catch(e){return{significado:'',condutas:[]}}
@@ -2258,7 +2269,7 @@ function relatorioQuali(G){
     const ancDom=ancora54(dom.id,aDom);
     inv.push('Um exemplo concreto da semana típica de '+(RQ_NOME[dom.id]||dom.nome)+(ancDom?' — começar por '+ancDom:'')+': onde aparece primeiro, o que dispara, o que a pessoa faz depois e onde atrapalha.');
     if(al.atuais.length)inv.push('O alerta atual ('+al.atuais.map(x=>x.escala+' em '+x.data).join('; ')+') na entrevista direta, com fatores de proteção nomeados por ele.');
-    T.filter(t=>t.R.length>1).forEach(t=>{const mc=rqMudancaCurta(t.id,t.R);inv.push('O que mudou entre '+dt(t.R[0])+' e '+dt(t.R[t.R.length-1])+' em '+t.nome+(mc?': '+mc+'.':'')+' Conferir eventos, tratamento e rotina do período, e se a mudança aparece também no relato.')});
+    T.filter(t=>t.R.length>1).forEach(t=>{const mc=rqMudancaCurta(t.id,t.R);inv.push('O que mudou entre '+dt(t.R[0])+' e '+dt(t.R[t.R.length-1])+' em '+t.nome+(mc?': '+mc+'.':'')+' Conferir eventos, tratamento e rotina entre '+dt(t.R[0])+' e '+dt(t.R[t.R.length-1])+', e se a mudança em '+t.nome+' aparece também no relato e no dia a dia.')});
     const apoio=Tord.slice(1).find(t=>{const f=rqFaixa(t.id,decR(t.id,t.R[t.R.length-1].r));return(BEM_ALTO.indexOf(t.id)>=0||ALTO.indexOf(t.id)>=0)&&f.faixa&&f.melhor&&f.idx!==null&&f.n>1&&f.idx/(f.n-1)>=0.5});
     if(apoio)inv.push('O que sustenta o ponto de apoio em '+apoio.nome+' ('+rqDesc(apoio.id,RQ_NOME[apoio.id]||apoio.nome,rqFaixa(apoio.id,decR(apoio.id,apoio.R[apoio.R.length-1].r)))+'): rotina, pessoas e estratégias a proteger no plano.');
     T.filter(t=>t.R.length<2).forEach(t=>{const aT=decR(t.id,t.R[t.R.length-1].r);const ancT=ancora54(t.id,aT);inv.push('Duração e prejuízo no dia a dia de '+(RQ_NOME[t.id]||t.nome)+(ancT?' ('+ancT+')':'')+' — aplicação única em '+dt(t.R[t.R.length-1])+', ainda sem comparação temporal.')});
@@ -2277,7 +2288,7 @@ function relatorioQuali(G){
     const melhoraRec=melhoraTs.some(t=>BEM_ALTO.indexOf(t.id)>=0||ALTO.indexOf(t.id)>=0)?'os recursos que estão presentes':'a mudança no sentido de melhora';
     conv='Os instrumentos não concordam — e isso não é erro: '+pn+' no sentido de piora, enquanto '+mn+' no sentido de melhora. Os instrumentos medem dimensões diferentes, e os dois resultados podem ser verdadeiros ao mesmo tempo. Na decisão clínica, o que pesa mais é '+(RQ_NOME[dom.id]||dom.nome)+' ('+motivo+'); '+rqNomes(melhoraTs,'mostra','mostram')+' '+melhoraRec+'.';
   }else if(pioraN>=2&&!melhoraTs.length)conv='Convergência entre instrumentos no sentido de piora: '+rqNomes(pioraTs,'aponta','apontam')+' na mesma direção ('+pioraTs.map(t=>t.nome+': '+evs[t.id].resumo).join('; ')+'). A hipótese a conferir é se os instrumentos estão captando o mesmo período difícil ou frentes separadas — um exemplo de cada um na mesma semana típica separa as duas leituras.';
-  else if(melhoraN>=2&&!pioraTs.length)conv='Convergência entre instrumentos no sentido de melhora: '+rqNomes(melhoraTs,'aponta','apontam')+' na mesma direção ('+melhoraTs.map(t=>t.nome+': '+evs[t.id].resumo).join('; ')+'). O que conferir é o que sustentou essa melhora no período (rotina, apoio, tratamento), para proteger o que funcionou.';
+  else if(melhoraN>=2&&!pioraTs.length)conv='Convergência entre instrumentos no sentido de melhora: '+rqNomes(melhoraTs,'aponta','apontam')+' na mesma direção ('+melhoraTs.map(t=>t.nome+': '+evs[t.id].resumo).join('; ')+'). O que conferir é o que sustentou essa melhora em '+melhoraTs.map(t=>t.nome).join(' e ')+' entre '+d0+' e '+dL+' (rotina, apoio, tratamento), para proteger o que funcionou.';
   else if(pioraTs.length>=2)conv='Séries de um mesmo instrumento apontam no sentido de piora: '+rqNomes(pioraTs,'aponta','apontam')+'. Isso não é convergência entre instrumentos.';
   else if(melhoraTs.length>=2)conv='Séries de um mesmo instrumento apontam no sentido de melhora: '+rqNomes(melhoraTs,'aponta','apontam')+'. Isso não é convergência entre instrumentos.';
   else if(pioraTs.length===1&&T.length>1)conv='Um único instrumento aponta no sentido de piora ('+pioraTs[0].nome+'). Sem outro instrumento no mesmo sentido, não há como verificar convergência.';
@@ -3000,11 +3011,11 @@ function bfComb(v,alto,baixo){const dir=k=>v[k]===undefined?null:v[k]>=alto?'alt
    repetir duas vezes no laudo. */
 function bfCombFecho(combs,v){
   const ord54=v?Object.entries(v).sort((x,y)=>y[1]-x[1]):[];
-  const hipotese=combs.length?combs.map(c=>'Hipótese de trabalho: '+c.pro):['Hipótese de trabalho: nenhum par de traços se destacou nesta aplicação'+(ord54.length?' — o traço mais alto foi '+ord54[0][0]+' ('+f1(ord54[0][1])+') e o mais baixo, '+ord54[ord54.length-1][0]+' ('+f1(ord54[ord54.length-1][1])+'), diferença de '+f1(ord54[0][1]-ord54[ord54.length-1][1])+' ponto(s)':'')+': adaptar o estilo da intervenção a esse contraste (onde '+ (ord54.length?ord54[0][0].toLowerCase():'o polo mais alto')+' ajuda e onde atrapalha no trabalho, nas relações e nas decisões), sem presumir combinações que os dados não mostram. O que conferir: um exemplo recente de cada polo; o que refutaria: exemplos mostrando o polo oposto no dia a dia.'];
+  const hipotese=combs.length?combs.map(c=>'Hipótese de trabalho: '+c.pro):['Hipótese de trabalho: nenhum par de traços se destacou nesta aplicação'+(ord54.length?' — o traço mais alto foi '+ord54[0][0]+' ('+f1(ord54[0][1])+') e o mais baixo, '+ord54[ord54.length-1][0]+' ('+f1(ord54[ord54.length-1][1])+'), diferença de '+f1(ord54[0][1]-ord54[ord54.length-1][1])+' ponto(s)':'')+': adaptar o estilo da intervenção a esse contraste (onde '+ (ord54.length?ord54[0][0].toLowerCase():'o polo mais alto')+' ajuda e onde atrapalha no trabalho, nas relações e nas decisões), sem presumir combinações que os dados não mostram. O que conferir: um exemplo recente de '+(ord54.length?ord54[0][0].toLowerCase():'cada polo')+' e um de '+(ord54.length>1?ord54[ord54.length-1][0].toLowerCase():'o polo oposto')+'; o que refutaria: exemplos mostrando o inverso desse contraste no dia a dia.'];
   const acoes=combs.map(c=>{const ix=c.pro.indexOf(' Investigar:');const rot=c.pro.indexOf(':');const par=rot>0?c.pro.slice(0,rot):(c.t1+' '+c.d1+' + '+c.t2+' '+c.d2);return ix>=0?('Combinação de traços ('+par+'): '+c.pro.slice(ix+1)):('Combinação de traços ('+par+'): '+c.pro)});
   return{hipotese:hipotese,acoes:acoes};
 }
-const trLz=(v,alto,baixo,nome,esc)=>{const o=Object.entries(v).sort((x,y)=>y[1]-x[1]);const marcados=Object.entries(v).map(([k,x])=>x>=alto?{k,x,dir:'alta'}:x<=baixo?{k,x,dir:'baixa'}:null).filter(Boolean);const paras=marcados.map(m=>`${m.k} ${m.dir} (${f1(m.x)}): ${TR[m.k][m.dir==='alta'?0:1]}.`);const fecho=bfCombFecho(bfComb(v,alto,baixo),v);return{res:`Perfil de traços (${nome}): mais alto em ${o[0][0]} (${f1(o[0][1])}) e mais baixo em ${o[o.length-1][0]} (${f1(o[o.length-1][1])})`,al:[],tec:P_([`Médias descritivas de traços, sem normas clínicas validadas nesta ferramenta. Traços não são transtornos.`].concat(paras,fecho.hipotese))+L_(fecho.acoes),edu:P_([`Este questionário (${nome}) descreve o seu jeito habitual de ser em cinco grandes dimensões da personalidade: não mede qualidades boas ou ruins — cada jeito de ser tem pontos fortes e desafios. ${ED_}`,'Conhecer o seu perfil ('+nome+') ajuda a escolher estratégias que combinam com você.'])}};
+const trLz=(v,alto,baixo,nome,esc)=>{const o=Object.entries(v).sort((x,y)=>y[1]-x[1]);const marcados=Object.entries(v).map(([k,x])=>x>=alto?{k,x,dir:'alta'}:x<=baixo?{k,x,dir:'baixa'}:null).filter(Boolean);const paras=marcados.map(m=>`${m.k} ${m.dir} (${f1(m.x)}): ${TR[m.k][m.dir==='alta'?0:1]}.`);const fecho=bfCombFecho(bfComb(v,alto,baixo),v);return{res:`Perfil de traços (${nome}): mais alto em ${o[0][0]} (${f1(o[0][1])}) e mais baixo em ${o[o.length-1][0]} (${f1(o[o.length-1][1])})`,al:[],tec:P_([`Médias descritivas de traços do ${nome}, sem normas clínicas validadas nesta ferramenta. Traços não são transtornos, e a leitura é de como cada polo aparece no comportamento.`].concat(paras,fecho.hipotese))+L_(fecho.acoes),edu:P_([`Este questionário (${nome}) descreve o seu jeito habitual de ser em cinco grandes dimensões da personalidade: não mede qualidades boas ou ruins — cada jeito de ser tem pontos fortes e desafios. ${ED_}`,'Conhecer o seu perfil ('+nome+') ajuda a escolher estratégias que combinam com você.'])}};
 const LZ={};
 
 /* v43 — cada modo: como aparece no dia a dia, qual necessidade está por trás e
@@ -5506,7 +5517,11 @@ function lim47(id){
     if(LIM47[id])return LIM47[id];
     if(typeof LIM47O!=='undefined'&&LIM47O&&LIM47O[id])return LIM47O[id];
   }catch(e){}
-  return 'Limitação específica não localizada nas buscas de 10/12/2026 para esta escala; vale o limite geral de autorrelato e rastreio — o escore é sensível ao momento, à compreensão dos itens e às condições de aplicação.';
+  /* v56 Frente C: a limitação de reserva era a mesma frase nas 15 escalas
+     da v55; agora nomeia instrumento, período e tamanho, sem inventar
+     limitação específica que a busca não confirmou. */
+  const S56=SC[id],nome56=S56?S56.n:String(id).toUpperCase(),n56=S56&&S56.i?S56.i.length:0;
+  return 'Limitação específica do '+nome56+' não localizada nas buscas de 10/12/2026; vale o limite geral de autorrelato e rastreio neste instrumento'+(n56?' de '+n56+' itens':'')+', referente '+recEm47(id)+' — o escore é sensível ao momento, à compreensão dos itens e às condições de aplicação.';
 }
 /* norm47: valor por item na direção do problema (0–1 e na régua do item), pós-inversão —
    a mesma normalização de top47 (Frente 4), sem tocar em top47. Em escalas em que escore
@@ -5552,7 +5567,11 @@ function dom47Txt(id,doms,a){
     const todosAltos=doms.length>=2&&lo.media>=0.6;
     const empate=seg&&(hi.media-seg.media)<0.15;
     let s='<b>Leitura por domínio:</b> ';
-    s+=(bem?'médias por item da resposta (menor = menos bem-estar na área): ':'médias por item na direção do problema (maior = mais dificuldade): ')+doms.map(fmt).join('; ')+'. ';
+    s+=(bem?'médias por item da resposta (menor = menos bem-estar na área): ':'médias por item na direção do problema (maior = mais dificuldade): ')+doms.map(fmt).join('; ')+'.';
+    /* v56 Frente C: a lista de médias e a comparação entre domínios viram
+       parágrafos separados (o P_ do chamador fecha/abre o <p>), para o
+       leitor de tela não atravessar uma parede de texto de uma vez. */
+    if(doms.length>1)s+='</p><p><b>Comparação entre domínios ('+(SC[id]?SC[id].n:id)+'):</b> ';
     if(doms.length>1){
       if(empate){
         const perto=doms.filter(d=>hi.media-d.media<0.15);
@@ -6812,6 +6831,479 @@ V55SER.empa=a=>[['Escore total',sum(a),40,0],
 ['Procrastinação-desmotivação',sum([1,4,5,6].map(k=>a[k])),20,0]];
 
 
+
+/* ===== v56 — integração Frente D: A (CSBD-19+BPS) e B (RMDQ) =====
+   Rodada final: FSQ-Brasil completa entrou depois do bloco B (snippet
+   frentes/FINAL.js, itens verbatim da Figura 1 de Daltrozo et al. 2020)
+   e a trava do RMDQ foi destravada (redação conferida contra o arquivo
+   oficial em português de rmdq.org). Ordem A, B, FINAL: wrappers
+   rqFaixa/iaPayload encadeiam por delegação (cada um trata só os seus
+   ids e chama o anterior). Categorias novas guardadas: Sexualidade (A)
+   e Dor e Reabilitação (B, com RMDQ e FSQ-Brasil), uma por escala.
+   Construtos CUR47 novos: sexualidade (A), dor (B); funcional e sono
+   já existiam. */
+/* ===== v56 — Frente A: CSBD-19 + BPS =====
+   Itens, instrução e opções em PT-BR transcritos VERBATIM das traduções
+   oficiais do International Sex Survey (OSF), tradutor Marco Scanavino
+   (fontes/CSBD19-ptbr.txt e fontes/BPS-ptbr.txt) — sem corrigir grafia nem
+   pontuação. Snippet puro: inserir no bloco aditivo DEPOIS de SC/META/REF/
+   BASE40/LZ/RQ/CUR47/CUR47_NOME/NOVASCALC/NEWS/CATS, de V55SER e dos
+   wrappers SER/iaDominios, e de iaPayload/rqFaixa (funções já declaradas).
+   Sem botão novo (o "Rascunho com IA" é o iaBloco genérico, data-iat/
+   data-ias; nenhum data-s). Não toca Sessão Única, enviarNuvem, backup,
+   originais, síntese geral, iaGerar/iaRender/iaTestar/iaLocal.
+   CSBD-19: 19 itens 1-4, últimos 6 meses, total 19-76, corte >=50 = alto
+   risco (NUNCA diagnóstico). BPS: 5 itens 0-2, total 0-10, corte >=4 =
+   rastreio positivo de uso problemático de pornografia (função distinta:
+   triagem breve, não perfil CID-11). Culpa só por incongruência moral não
+   basta — explícito no relatório profissional E na devolutiva das duas. */
+if(!CATS.includes('Sexualidade'))CATS.push('Sexualidade');
+Object.assign(SC,{
+csbd:{n:'CSBD-19',t:'Comportamento sexual compulsivo — perfil CID-11 (19 a 76)',min:1,o:['Discordo totalmente','Discordo parcialmente','Concordo parcialmente','Concordo totalmente'],pre:'Sexo é definido como uma atividade ou comportamento que estimula ou excita uma pessoa com a intenção de produzir um orgasmo ou prazer sexual (ex. masturbação, utilização de pornografia, relação sexual com um(a) parceiro(a), sexo oral, sexo anal, etc.). Os comportamentos sexuais podem ou não envolver um(a) parceiro(a). Abaixo existem algumas frases que descrevem diversos pensamentos, sentimentos e comportamentos sobre sexo. Por favor, considere os últimos 6 meses e marque na escala de 1 a 4 o quanto estas afirmações correspondem a você. Não existe resposta correta ou errada.',i:['Embora o meu comportamento sexual seja irresponsável ou imprudente, tenho dificuldade em parar.','O sexo tem sido a coisa mais importante na minha vida.','Eu fui capaz de resistir por pouco tempo aos meus impulsos sexuais, até que me rendi a eles.','Eu fiz sexo mesmo quando eu não estava mais gostando.','Os meus desejos e impulsos sexuais mudaram-me de forma negativa.','Não consigo controlar a minha vontade e desejo sexual.','Preferia ter relações sexuais do que fazer qualquer outra coisa.','A tentativa de reduzir a quantidade de relações sexuais que tinha quase nunca funcionou.','Embora as relações sexuais já não fossem tão satisfatórias como antes, continuei a tê-las.','Não realizei tarefas importantes devido ao meu comportamento sexual.','Meus desejos sexuais me controlavam.','Quando eu tinha a oportunidade de fazer sexo, qualquer outra coisa se tornava irrelevante.','Não fui bem-sucedido a reduzir a quantidade de relações sexuais que tinha.','Embora a minha vida sexual não fosse tão satisfatória como antes, tive relações sexuais.','As minhas atividades sexuais interferiram com o meu trabalho e/ou educação.','Os meus comportamentos sexuais tiveram um impacto negativo nas minhas relações com os outros.','Já fiquei perturbado devido aos meus comportamentos sexuais.','As minhas atividades sexuais interferiram com a minha capacidade de experienciar relações sexuais saudáveis.','É frequente dar por mim em situações embaraçosas devido ao meu comportamento sexual.']},
+bps:{n:'BPS',t:'Rastreio breve de uso problemático de pornografia (0 a 10)',min:0,o:['Nunca','De vez em quando','Muito frequentemente'],pre:'Nos últimos seis meses, aconteceu alguma das seguintes situações com relação ao seu consumo de pornografia?',i:['Você percebeu que estava consumindo mais pornografia do que queria.','Tentou “diminuir” ou parar de consumir pornografia, mas não teve sucesso.','Achou difícil resistir a desejos intensos de consumir pornografia.','Percebeu que consumia pornografia para lidar com emoções intensas (ex. tristeza, raiva, solidão, etc.).','Continua a consumir pornografia embora se sinta culpado(a) por fazer isso.']}
+});
+Object.assign(META,{
+csbd:['Escala do Transtorno do Comportamento Sexual Compulsivo (CSBD-19)','Sexualidade','Perfil do comportamento sexual compulsivo nos últimos 6 meses, nos moldes da CID-11: controle, centralidade do sexo na vida, recaída, insatisfação e consequências negativas. Total de 19 a 76; 50 ou mais indica alto risco e pede avaliação aprofundada — não é diagnóstico.'],
+bps:['Rastreio Breve de Pornografia Problemática (BPS)','Sexualidade','Triagem ultracurta (5 itens) de uso problemático de pornografia nos últimos seis meses. Total de 0 a 10; 4 ou mais é rastreio positivo e pede avaliação mais aprofundada. É rastreio breve, não substitui o perfil da CSBD-19.']
+});
+Object.assign(REF,{
+csbd:'Bőthe B, Potenza MN, Griffiths MD, et al. The development of the Compulsive Sexual Behavior Disorder Scale (CSBD-19): An ICD-11 based screening measure across three large, diverse samples. J Behav Addict. 2020;9(2):247-258 (CC BY 4.0). Validação transcultural (International Sex Survey, 42 países, 26 línguas, Brasil incluído): Bőthe B, et al. J Behav Addict. 2023;12(2):393-407. Tradução oficial em português brasileiro do International Sex Survey (OSF), tradutor Marco Scanavino.',
+bps:'Kraus SW, Gola M, Grubbs JB, Kowalewska E, Hoff RA, Lew-Starowicz M, Martino S, Shirk SD, Potenza MN. Validation of a brief pornography screen across multiple samples. J Behav Addict. 2020;9(2):259-271 (CC BY-NC 4.0). Validação transcultural (International Sex Survey, 42 países, 26 línguas, Brasil incluído): Bőthe B, Nagy L, Koós M, Demetrovics Z, Potenza MN, International Sex Survey Consortium, Kraus SW. Problematic pornography use across countries, genders, and sexual orientations: insights from the International Sex Survey and comparison of different assessment tools. Addiction. 2024;119(5):928-950. Tradução oficial em português brasileiro do International Sex Survey (OSF), tradutor Marco Scanavino.'
+});
+Object.assign(BASE40,{
+csbd:{val:'Original: Bőthe et al. (2020, J Behav Addict 9(2):247-258), 19 itens em 5 fatores nos moldes da CID-11 — controle (itens 1, 6, 11), saliência/centralidade (2, 7, 12), recaída (3, 8, 13), insatisfação (4, 9, 14) e consequências negativas (5, 10, 15, 16, 17, 18, 19); Likert 1-4, últimos 6 meses, total 19-76.',valBR:'Validação transcultural do International Sex Survey (Bőthe et al., 2023, J Behav Addict 12(2):393-407; n=82.243, 42 países, 26 línguas, Brasil incluído), com invariância de medida; ferramentas livremente acessíveis para pesquisa e prática clínica. Tradução oficial PT-BR do ISS/OSF (Marco Scanavino). Sem normas brasileiras clínicas próprias.',corte:'Corte original >=50 = alto risco de transtorno do comportamento sexual compulsivo — rastreio, NUNCA diagnóstico (estudo brasileiro posterior usou >50; aqui vale o >=50 original). A CID-11 exige padrão persistente de falha de controle com prejuízo/sofrimento marcado; sofrimento só por incongruência moral/religiosa NÃO basta, e desejo intenso ou frequência, sozinhos, também não são transtorno.',uso:'Rastreio e perfil por fatores para formulação e acompanhamento (reaplicar comparando a pessoa consigo mesma); a entrevista clínica confirma ou afasta o quadro, separando perda de controle e prejuízo de culpa moral. '+_SAT,evid:'A CSBD-19 operacionaliza os critérios da CID-11 para o transtorno do comportamento sexual compulsivo (6C72): falha repetida de controle sobre impulsos sexuais intensos, centralidade crescente do sexo a ponto de negligenciar saúde, cuidado pessoal e responsabilidades, tentativas malsucedidas de reduzir, continuação apesar de consequências adversas e de satisfação mínima ou nula, com sofrimento ou prejuízo marcado, por período prolongado (em geral 6 meses ou mais). O modelo de fatores de Bőthe et al. (2020) espelha esses critérios: controle, saliência, recaída, insatisfação e consequências negativas. A leitura clínica é funcional — o que o comportamento regula (afeto, tédio, solidão, estresse), o que ele custa e o que acontece nas tentativas de parar — e nunca moral: a própria CID-11 exclui o sofrimento decorrente apenas de julgamento moral sobre impulsos e comportamentos sexuais.',nota:'Licença: artigo original CC BY 4.0 e traduções ISS de uso livre com crédito (tradutor Marco Scanavino). Itens verbatim da tradução oficial, inclusive grafias como "Não fui bem-sucedido" e "experienciar". Função distinta da BPS: a CSBD-19 é o perfil CID-11 do comportamento sexual em geral; a BPS é só triagem breve de pornografia.'},
+bps:{val:'Original: Kraus et al. (2020, J Behav Addict 9(2):259-271), 5 itens, últimos 6 meses, 0=nunca, 1=ocasionalmente, 2=muito frequentemente (na tradução oficial PT-BR: Nunca / De vez em quando / Muito frequentemente), total 0-10.',valBR:'Validação transcultural do International Sex Survey (Bőthe et al., 2024, Addiction 119(5):928-950; n=82.243, 42 países, 26 línguas, Brasil incluído), com invariância de medida. Tradução oficial PT-BR do ISS/OSF (Marco Scanavino). Sem normas brasileiras clínicas próprias.',corte:'Corte publicado >=4 = possível uso problemático de pornografia, merece avaliação mais aprofundada (amostra clínica do estudo original). Rastreio breve, sem valor diagnóstico; culpa isolada (item 5) não basta — separar incongruência moral de perda de controle e prejuízo.',uso:'Triagem em cerca de 1 minuto: rastreio positivo pede aprofundar (padrão de uso, controle, função emocional, prejuízo) e, se fizer sentido, aplicar a CSBD-19 para o perfil CID-11. Não somar BPS com CSBD-19 nem tratá-las como intercambiáveis. '+_SAT,evid:'A BPS (Kraus et al., 2020) foi construída como tela breve do uso problemático de pornografia, manifestação frequente do transtorno do comportamento sexual compulsivo da CID-11, cobrindo em 5 itens: uso além do desejado, tentativas malsucedidas de reduzir/parar, dificuldade de resistir a desejos intensos, uso para lidar com emoções intensas e continuação apesar da culpa. É unidimensional — não há subescalas; os agrupamentos exibidos nesta plataforma são só leitura descritiva item a item. Como na CSBD-19, a leitura é funcional e sem moralismo: frequência de uso, por si, não é transtorno, e culpa por incongruência moral, isolada, não fecha quadro algum.',nota:'Licença: artigo original CC BY-NC 4.0 — uso não comercial com crédito; se a plataforma um dia for comercializada/cobrada, a BPS exige licença comercial. Tradução oficial PT-BR do ISS/OSF (Marco Scanavino), itens verbatim.'}
+});
+const CSBD_FAT=[['Controle',[0,5,10],12],['Saliência (centralidade do sexo)',[1,6,11],12],['Recaída',[2,7,12],12],['Insatisfação',[3,8,13],12],['Consequências negativas',[4,9,14,15,16,17,18],28]];
+const CSBD_TEMA={0:'dificuldade de parar mesmo agindo de forma irresponsável ou imprudente',1:'sexo como a coisa mais importante da vida',2:'resistir por pouco tempo e depois se render aos impulsos',3:'fazer sexo mesmo sem estar gostando',4:'desejos e impulsos mudando a pessoa de forma negativa',5:'não conseguir controlar a vontade e o desejo sexual',6:'preferir relações sexuais a qualquer outra coisa',7:'tentativas de reduzir quase nunca funcionando',8:'continuar tendo relações mesmo menos satisfatórias',9:'não realizar tarefas importantes por causa do comportamento sexual',10:'desejos sexuais controlando a pessoa',11:'qualquer outra coisa se tornando irrelevante diante da oportunidade de sexo',12:'não ter sucesso ao tentar reduzir',13:'ter relações mesmo com a vida sexual menos satisfatória',14:'atividades sexuais interferindo no trabalho e/ou educação',15:'impacto negativo nas relações com os outros',16:'ficar perturbado(a) devido aos comportamentos sexuais',17:'interferência na capacidade de relações sexuais saudáveis',18:'situações embaraçosas devido ao comportamento sexual'};
+NOVASCALC.csbd=a=>{
+  const t=sum(a),fat=CSBD_FAT.map(([n,ix,mx])=>[n,sum(ix.map(i=>a[i])),mx,avg(a,ix)]);
+  const ord=fat.slice().sort((x,y)=>y[3]-x[3]);
+  const linhas=fat.map(([n,v,mx,m])=>`<tr><th scope="row">${esc(n)}</th><td>${v} de ${mx}</td><td>média ${f1(m)} de 4</td></tr>`).join('');
+  const al=t>=50?['CSBD-19 '+t+'/76, igual ou acima do corte de 50: alto risco de transtorno do comportamento sexual compulsivo (CID-11) — aprofundar na entrevista controle, centralidade, tentativas de reduzir, continuação apesar das consequências e prejuízo; separar sofrimento por incongruência moral, que sozinho não basta. Rastreio, não diagnóstico.']:[];
+  return{h:`<p><b>Escore total: ${t} de 76</b> (faixa possível de 19 a 76, últimos 6 meses). ${t>=50?'<b>Igual ou acima de 50: alto risco</b> — pede avaliação clínica aprofundada.':'Abaixo de 50, o corte de alto risco.'} É rastreio nos moldes da CID-11, <b>não é diagnóstico</b>: culpa ou sofrimento só por incongruência moral/religiosa não bastam para o transtorno.</p><table><caption>Fatores da CSBD-19 (Bőthe et al., 2020) — fator mais alto agora: ${esc(ord[0][0].toLowerCase())} (média ${f1(ord[0][3])} de 4)</caption><thead><tr><th scope="col">Fator</th><th scope="col">Soma</th><th scope="col">Média</th></tr></thead><tbody>${linhas}</tbody></table><p>Sem cortes por fator: a leitura é pelo perfil e pelos itens, comparando a pessoa consigo mesma nas reaplicações.</p>`,al};
+};
+const BPS_TEMA=['consumir mais pornografia do que queria','tentar diminuir ou parar sem sucesso','dificuldade de resistir a desejos intensos','consumir para lidar com emoções intensas','continuar consumindo apesar da culpa'];
+NOVASCALC.bps=a=>{
+  const t=sum(a),rot=['nunca','de vez em quando','muito frequentemente'];
+  const linhas=a.map((v,i)=>`<tr><th scope="row">Item ${i+1} — ${esc(BPS_TEMA[i])}</th><td>${v} de 2 (${rot[v]})</td></tr>`).join('');
+  const al=t>=4?['BPS '+t+'/10, igual ou acima do corte de 4: rastreio positivo para possível uso problemático de pornografia — aprofundar padrão de uso, controle, função emocional e prejuízo; considerar a CSBD-19 para o perfil CID-11. Separar culpa por incongruência moral, que isolada não basta. Rastreio breve, não diagnóstico.']:[];
+  return{h:`<p><b>Escore total: ${t} de 10</b> (últimos seis meses). ${t>=4?'<b>Igual ou acima de 4: rastreio positivo</b> para possível uso problemático de pornografia — pede avaliação mais aprofundada.':'Abaixo de 4, o corte do rastreio.'} É uma triagem breve de pornografia, função distinta do perfil CID-11 da CSBD-19; <b>não é diagnóstico</b>, e culpa só por incongruência moral não basta.</p><table><caption>Itens da BPS (unidimensional, sem subescalas — leitura descritiva item a item)</caption><thead><tr><th scope="col">Item</th><th scope="col">Resposta</th></tr></thead><tbody>${linhas}</tbody></table>`,al};
+};
+LZ.csbd=a=>{
+  const t=sum(a),fat=CSBD_FAT.map(([n,ix,mx])=>[n,sum(ix.map(i=>a[i])),mx,avg(a,ix)]);
+  const ord=fat.slice().sort((x,y)=>y[3]-x[3]);
+  const altos=a.map((v,i)=>[v,i]).filter(x=>x[0]>=3).sort((x,y)=>y[0]-x[0]);
+  const baixos=a.map((v,i)=>[v,i]).filter(x=>x[0]<=1);
+  const cons=fat[4],ctrl=fat[0];
+  return{res:'Comportamento sexual compulsivo '+(t>=50?'em alto risco pelo corte de 50':'abaixo do corte de alto risco (50)')+' (CSBD-19 = '+t+'/76; fator mais alto: '+ord[0][0].toLowerCase()+' média '+f1(ord[0][3])+'/4) — rastreio CID-11, não diagnóstico',
+  al:t>=50?['CSBD-19 '+t+'/76 >= 50 (alto risco): aprofundar critérios CID-11 na entrevista — duração (6 meses ou mais), falha de controle, negligência de responsabilidades, continuação apesar das consequências e prejuízo marcado; e o diferencial da incongruência moral, que sozinha não basta.']:[],
+  tec:P_(['Escore '+t+'/76, '+(t>=50?'igual ou acima do corte de alto risco (50)':'abaixo do corte de alto risco (50)')+', últimos 6 meses. Fatores: '+fat.map(x=>x[0].toLowerCase()+' '+x[1]+'/'+x[2]+' (média '+f1(x[3])+'/4)').join('; ')+'. O corte é de rastreio (Bőthe et al., 2020; ISS 2023): quem fecha ou afasta o transtorno do comportamento sexual compulsivo da CID-11 é a entrevista, com duração, prejuízo e diferencial.',
+  altos.length?('Itens em 3 ou 4 nesta aplicação: '+altos.map(x=>CSBD_TEMA[x[1]]+' (item '+(x[1]+1)+' em '+a[x[1]]+'/4)').join('; ')+'. É esse padrão concreto — e não só o total '+t+'/76 — que mostra onde o ciclo aperta: o que dispara, o que a pessoa tenta fazer para parar, o que acontece depois e o que fica para trás no dia a dia (sono, trabalho, estudo, relações, cuidado consigo).'):'Nenhum item pontuou 3 ou 4: conferir se a queixa é mais de culpa/vergonha diante do próprio desejo do que de perda de controle e prejuízo — e o que a pessoa esperava que o questionário mostrasse.',
+  'Leitura do perfil: '+ord[0][0].toLowerCase()+' lidera (média '+f1(ord[0][3])+'/4) e '+ord[ord.length-1][0].toLowerCase()+' é o fator mais baixo (média '+f1(ord[ord.length-1][3])+'/4). Controle em '+ctrl[1]+'/12 e consequências negativas em '+cons[1]+'/28 ajudam a separar as hipóteses: centralidade alta com consequências baixas pode ser desejo intenso sem prejuízo (que não é transtorno); consequências altas com controle preservado pede investigar o contexto (relação, valores, saúde, medicação, humor) antes de falar em compulsão.',
+  'Diferencial obrigatório: sofrimento só por incongruência moral/religiosa — culpa por desejar ou por práticas que conflitam com valores, sem falha de controle nem prejuízo — NÃO basta para o transtorno na CID-11, e desejo frequente ou intenso, sozinho, também não. Investigar com exemplos: houve tentativas reais de reduzir que falharam (itens 3, 8 e 13 em '+a[2]+', '+a[7]+' e '+a[12]+')? O comportamento já custou tarefas, trabalho ou relações (itens 10, 15 e 16 em '+a[9]+', '+a[14]+' e '+a[15]+')? Ou o sofrimento nasce sobretudo do julgamento sobre si?',
+  'Hipóteses a testar na entrevista (alternativas incluídas): regulação emocional pelo sexo (alívio de ansiedade, solidão, tédio, estresse), busca de novidade/intensidade, evitação de intimidade ou de conflitos, e quadros que imitam ou acompanham o padrão — episódio maníaco/hipomaníaco, TOC com obsessões sexuais, uso de substâncias, efeitos de medicação, dificuldades no relacionamento. Cada hipótese pede um exemplo recente, com antes, durante e depois.'])
+  +L_([
+  t>=50?('Alto risco ('+t+'/76): construir análise funcional do ciclo (gatilho, impulso, comportamento, alívio imediato, custo depois) e plano de redução de danos e de controle de estímulos, sem meta moral de "pureza"; avaliar segurança, saúde sexual e impacto no relacionamento.'):null,
+  ctrl[3]>=3?('Controle frágil (média '+f1(ctrl[3])+'/4; item 1 em '+a[0]+', item 6 em '+a[5]+', item 11 em '+a[10]+'): mapear os momentos de maior vulnerabilidade (horário, lugar, estado emocional, acesso) e treinar respostas alternativas concretas para esses momentos, em passos pequenos e revisáveis.'):null,
+  cons[3]>=2.5?('Consequências negativas em destaque ('+cons[1]+'/28): listar prejuízos concretos e reparáveis (tarefas, trabalho/estudo, relações, situações embaraçosas) e priorizar um por vez; prejuízo é critério central e também bússola do tratamento.'):null,
+  baixos.length?('Pontos relativamente preservados (itens em 1: '+baixos.slice(0,5).map(x=>'item '+(x[1]+1)).join(', ')+'): conferir o que sustenta esses pontos — rotina, relação, valores, estratégias que já funcionam — sem concluir que ali está tudo bem.'):null,
+  'Reaplicar em 2 a 3 meses (a janela é de 6 meses, então mudanças recentes aparecem diluídas) comparando total, fatores e itens consigo mesmo; cruzar com humor, ansiedade, sono e, se o foco for pornografia, com a BPS.']),
+  edu:P_(['Este questionário olha, nos últimos 6 meses, o quanto o comportamento sexual tem ocupado espaço, sido difícil de controlar e trazido consequências para a sua vida. A sua pontuação ficou '+t+' de 76.'+(t>=50?' Esse valor fica na faixa que pede uma conversa mais aprofundada sobre o assunto.':' Esse valor fica abaixo da faixa que costuma pedir aprofundamento.')+' '+ED_,
+  altos.length?('Pelas suas respostas, o que mais apareceu foi: '+altos.slice(0,3).map(x=>CSBD_TEMA[x[1]]).join('; ')+'. Vale conversarmos sobre como isso acontece no seu dia a dia: o que dispara, o que você já tentou fazer e o que isso tem custado para você.'):('Nenhuma afirmação foi marcada como muito verdadeira para você, e isso também é uma informação importante para a nossa conversa.'),
+  'Uma coisa importante: sentir culpa ou vergonha porque o desejo ou o comportamento sexual conflita com os seus valores (o que chamamos de incongruência moral), por si só, não significa transtorno. Desejo intenso ou frequente também não. O que a gente avalia junto é se há perda de controle de verdade e prejuízo na sua vida — sem julgamento e sem moralismo.',
+  'Se fizer sentido, o próximo passo é entender a função que o sexo tem cumprido para você (alívio, prazer, fuga do estresse, solidão) e construir, no seu ritmo, mais escolha sobre ele.'])};
+};
+LZ.bps=a=>{
+  const t=sum(a),rot=['nunca','de vez em quando','muito frequentemente'];
+  const altos=a.map((v,i)=>[v,i]).filter(x=>x[0]>=1).sort((x,y)=>y[0]-x[0]);
+  const soCulpa=a[4]>=1&&a[0]===0&&a[1]===0&&a[2]===0&&a[3]===0;
+  return{res:'Uso problemático de pornografia '+(t>=4?'com rastreio positivo pelo corte de 4':'abaixo do corte do rastreio (4)')+' (BPS = '+t+'/10) — triagem breve, não diagnóstico',
+  al:t>=4?['BPS '+t+'/10 >= 4 (rastreio positivo): aprofundar padrão de uso, controle, função emocional e prejuízo; considerar CSBD-19 para o perfil CID-11. Culpa por incongruência moral, isolada, não basta.']:[],
+  tec:P_(['Escore '+t+'/10, '+(t>=4?'igual ou acima do corte de rastreio positivo (4)':'abaixo do corte do rastreio (4)')+', últimos seis meses. A BPS é triagem ultracurta e unidimensional (Kraus et al., 2020; ISS 2024): ela decide se vale aprofundar, não fecha quadro. Para o perfil CID-11 do comportamento sexual em geral, a escala é a CSBD-19 — funções distintas, escores não somáveis.',
+  altos.length?('Itens endossados: '+altos.map(x=>BPS_TEMA[x[1]]+' (item '+(x[1]+1)+': '+rot[a[x[1]]]+', '+a[x[1]]+'/2)').join('; ')+'. No dia a dia, isso costuma aparecer como sessões mais longas ou frequentes do que o planejado, promessas de parar que não se sustentam e uso como válvula para emoções difíceis — conferir com um exemplo recente, hora a hora.'):'Nenhum item endossado: se a queixa de pornografia segue presente, conferir vergonha ao responder, janela de tempo (a escala cobre seis meses) e se o problema está mais nos valores/conflito do casal do que no padrão de uso.',
+  soCulpa?('Atenção ao padrão desta aplicação: só o item da culpa foi endossado (item 5 em '+a[4]+'/2), sem uso além do desejado, sem tentativas frustradas de parar, sem dificuldade de resistir e sem uso para lidar com emoções. Isso aponta mais para incongruência moral — culpa por consumir algo que conflita com valores — do que para perda de controle; culpa isolada não basta para uso problemático nem para transtorno.'):('Diferencial: separar perda de controle e prejuízo (itens 1 a 4) de culpa por incongruência moral (item 5 em '+a[4]+'/2). Frequência de uso, sozinha, não é transtorno; e sofrimento só pelo julgamento moral sobre o consumo não fecha quadro na CID-11.'),
+  a[3]>=1?('Função emocional presente (item 4: '+rot[a[3]]+'): hipótese de pornografia como regulação de tristeza, raiva, solidão ou estresse. Investigar que emoções disparam, o que o uso alivia na hora e o que sobra depois — é aí que alternativas de regulação entram.'):null,
+  'Hipóteses a testar: hábito/contexto (horários, dispositivos, tédio), regulação emocional, busca de novidade, conflito de valores ou de relacionamento, e quadros associados (ansiedade, depressão, TOC, uso de substâncias). Cada uma pede exemplo concreto e o que a refutaria.'].filter(Boolean))
+  +L_([
+  t>=4?('Rastreio positivo ('+t+'/10): aprofundar padrão, controle e prejuízo e considerar a CSBD-19; combinar redução de danos e controle de estímulos sem meta moral de abstinência imposta.'):null,
+  (a[1]>=1||a[2]>=1)?('Controle em questão (tentar parar sem sucesso: '+rot[a[1]]+'; resistir a desejos intensos: '+rot[a[2]]+'): mapear gatilhos e momentos de vulnerabilidade e treinar respostas alternativas concretas para esses momentos.'):null,
+  soCulpa?('Trabalhar a culpa e os valores envolvidos, sem patologizar o consumo: o alvo é o sofrimento e a coerência com os próprios valores, não um rótulo.'):null,
+  'Reaplicar em 2 a 3 meses comparando consigo mesmo (janela de seis meses dilui mudanças recentes); cruzar com CSBD-19, humor, ansiedade e sono quando fizer sentido.']),
+  edu:P_(['Este questionário rápido olha, nos últimos seis meses, se o consumo de pornografia tem passado do que você queria, sido difícil de reduzir ou servido para lidar com emoções intensas. A sua pontuação ficou '+t+' de 10.'+(t>=4?' Esse valor indica que vale conversarmos mais a fundo sobre o assunto.':' Esse valor fica abaixo do ponto que costuma pedir aprofundamento.')+' '+ED_,
+  altos.length?('Pelas suas respostas, o que apareceu foi: '+altos.slice(0,3).map(x=>BPS_TEMA[x[1]]+' ('+rot[a[x[1]]]+')').join('; ')+'. Sem julgamento: isso ajuda a gente a entender o que o consumo tem feito por você e o que tem custado.'):('Nenhuma das situações foi marcada como acontecendo, e isso também é uma informação para a nossa conversa.'),
+  'Importante: sentir culpa por consumir pornografia porque isso conflita com os seus valores (o que chamamos de incongruência moral), por si só, não significa transtorno — e a frequência do consumo, sozinha, também não. O que avaliamos junto é se há perda de controle e prejuízo na sua vida, sem moralismo.',
+  'Se fizer sentido, o próximo passo é entender em que momentos o consumo aparece e construir, no seu ritmo, mais escolha sobre ele.'])};
+};
+RQ_NOME.csbd='comportamento sexual compulsivo';RQ_DE.csbd='do comportamento sexual compulsivo';RQ_AREA.csbd='Sexualidade';
+RQ_NOME.bps='uso problemático de pornografia';RQ_DE.bps='do uso problemático de pornografia';RQ_AREA.bps='Sexualidade';
+RQ_DOM.csbd=CSBD_FAT.map(([n,ix])=>[n,ix]);
+RQ_DOM.bps=[['Uso além do desejado e tentativas de parar',[0,1]],['Desejo intenso difícil de resistir',[2]],['Uso para lidar com emoções intensas',[3]],['Uso apesar da culpa',[4]]];
+RQ_INV.csbd={idx:[],min:1,max:4};
+RQ_INV.bps={idx:[],min:0,max:2};
+CUR47.csbd=['sexualidade'];CUR47.bps=['sexualidade'];
+if(!CUR47_NOME.sexualidade)CUR47_NOME.sexualidade='sexualidade e comportamento sexual';
+/* v56 integração (Frente D): csbd/bps fora de NEWS de propósito — a redação
+   PT-BR é a tradução oficial ISS/OSF (Marco Scanavino), e NEWS só acrescenta
+   o aviso de redação a conferir no catálogo e no relatório. Rotular como a
+   conferir o que já é oficial seria desonesto. Ver merge-log.md. */
+if(typeof V55SER!=='undefined'){
+  V55SER.csbd=a=>[['Escore total',sum(a),76]].concat(CSBD_FAT.map(([n,ix,mx])=>[n,sum(ix.map(i=>a[i])),mx]));
+  V55SER.bps=a=>[['Escore total',sum(a),10]];
+}
+/* Faixas p/ evolução/síntese/devolutiva: só os cortes publicados, rotulados. */
+if(typeof rqFaixa==='function'&&!window.__rqFaixaA56){
+  window.__rqFaixaA56=true;
+  const _rqFaixaA56=rqFaixa;
+  rqFaixa=function(id,a){
+    try{
+      if(id==='csbd'||id==='bps'){
+        const T=sum(a);
+        if(id==='csbd')return{faixa:T>=50?'alto risco pelo corte de 50 (rastreio, não diagnóstico)':'abaixo do corte de alto risco (50)',idx:T>=50?1:0,n:2,melhor:false};
+        return{faixa:T>=4?'rastreio positivo pelo corte de 4 (triagem breve, não diagnóstico)':'abaixo do corte do rastreio (4)',idx:T>=4?1:0,n:2,melhor:false};
+      }
+    }catch(e){}
+    return _rqFaixaA56(id,a);
+  };
+}
+/* Extensão do iaPayload (sem tocar iaGerar/iaRender/iaTestar/iaLocal):
+   garante, para csbd/bps, total/máximo e médias dos fatores/agrupamentos
+   só com números — nunca nome/WhatsApp/idade/texto/faixa/base teórica.
+   O botão já vem do iaBloco genérico (data-iat/data-ias) e os anteriores
+   já vêm do iaPayload original via SER/V55SER. */
+if(typeof iaPayload==='function'&&!window.__iaPayloadA56){
+  window.__iaPayloadA56=true;
+  const _iaPayloadA56=iaPayload;
+  iaPayload=function(r){
+    const p=_iaPayloadA56(r);
+    if(r&&(r.s==='csbd'||r.s==='bps')){
+      const a=Array.isArray(p.itens)?p.itens:[];
+      if(a.length===(r.s==='csbd'?19:5)){
+        p.total=sum(a);p.maximo=r.s==='csbd'?76:10;
+        p.dominios=(RQ_DOM[r.s]||[]).map(([nome,ix])=>({nome,media:Math.round(avg(a,ix)*10)/10}));
+      }
+    }
+    return p;
+  };
+}
+
+/* ===== v56 Frente B — Roland-Morris (RMDQ) completo =====
+   Pressupõe SC/META/REF/BASE40/LZ/RQ_NOME/RQ_DE/RQ_AREA/RQ_DOM/CUR47/
+   CUR47_NOME/NOVASCALC/NEWS/CATS mutáveis, V55SER declarado pela integração
+   e os ajudantes sum/esc/P_/L_/ED_/_SAT já definidos. Nenhum botão novo,
+   nada de data-s. O botão "Rascunho com IA" (data-iat/data-ias) já aparece
+   sozinho via iaBloco() para toda escala não-original e diferente de
+   'orisco'; por isso nenhum botão é criado aqui.
+   FSQ-Brasil: entrou na rodada final, logo depois deste bloco (snippet
+   frentes/FINAL.js), na mesma categoria 'Dor e Reabilitação', com itens
+   verbatim da transcrição autorizada da Figura 1 (Daltrozo, Paupitz &
+   Neves 2020, CC BY 4.0; fontes/FSQ-Brasil-figura1.txt).
+   RMDQ: itens da Brazil-RM (Apêndice 1 de Nusbaum et al. 2001) conferidos
+   contra o arquivo oficial em português de rmdq.org (domínio público):
+   24/24 itens conferem; item 7 mantém "levantar" da validação publicada
+   contra o "levanter" do arquivo oficial; instrução oficial com "ler".
+   Trava de conferência destravada na rodada final (ver merge-log-final). */
+
+/* Categoria clínica principal única (nova): não havia categoria de dor no
+   CATS da v55; 'Neuropsicologia e Funcionalidade' é de cognição/função
+   geral e diluiria o nicho. RMDQ e FSQ-Brasil ficam só aqui. */
+if(!CATS.includes('Dor e Reabilitação'))CATS.push('Dor e Reabilitação');
+
+Object.assign(SC,{
+rmdq:{n:'RMDQ',t:'Questionário de Incapacidade Roland-Morris: incapacidade por dor nas costas hoje (0 a 24)',min:0,
+o:['Não','Sim'],
+pre:'Quando suas costas doem, você pode encontrar dificuldade em fazer algumas coisas que normalmente faz. Esta lista possui algumas frases que as pessoas tem utilizado para se descreverem quando sentem dores nas costas. Quando você ler estas frases pode notar que algumas se destacam por descrever você hoje. Ao ler a lista pense em você hoje. Quando você ler uma frase que descreve você hoje, responda sim. Se a frase não descreve você, então responda não e siga para a próxima frase. Lembre-se, responda sim apenas à frase que tiver certeza que descreve você hoje.',
+i:['Fico em casa a maior parte do tempo por causa de minhas costas.',
+'Mudo de posição freqüentemente tentando deixar minhas costas confortáveis.',
+'Ando mais devagar que o habitual por causa de minhas costas.',
+'Por causa de minhas costas eu não estou fazendo nenhum dos meus trabalhos que geralmente faço em casa.',
+'Por causa de minhas costas, eu uso o corrimão para subir escadas.',
+'Por causa de minhas costas, eu me deito para descansar mais freqüentemente.',
+'Por causa de minhas costas, eu tenho que me apoiar em alguma coisa para me levantar de uma cadeira normal.',
+'Por causa de minhas costas, tento conseguir com que outras pessoas façam as coisas por mim.',
+'Eu me visto mais lentamente que o habitual por causa de minhas costas.',
+'Eu somente fico em pé por períodos curtos de tempo por causa de minhas costas.',
+'Por causa de minhas costas evito me abaixar ou me ajoelhar.',
+'Encontro dificuldades em me levantar de uma cadeira por causa de minhas costas.',
+'As minhas costas doem quase que o tempo todo.',
+'Tenho dificuldade em me virar na cama por causa das minhas costas.',
+'Meu apetite não é muito bom por causa das dores em minhas costas.',
+'Tenho problemas para colocar minhas meias (ou meia calça) por causa das dores em minhas costas.',
+'Caminho apenas curtas distâncias por causa de minhas dores nas costas.',
+'Não durmo tão bem por causa de minhas costas.',
+'Por causa de minhas dores nas costas, eu me visto com ajuda de outras pessoas.',
+'Fico sentado a maior parte do dia por causa de minhas costas.',
+'Evito trabalhos pesados em casa por causa de minhas costas.',
+'Por causa das dores em minhas costas, fico mais irritado e mal humorado com as pessoas do que o habitual.',
+'Por causa de minhas costas, eu subo escadas mais vagarosamente do que o habitual.',
+'Fico na cama a maior parte do tempo por causa de minhas costas.']}
+});
+
+Object.assign(META,{
+rmdq:['Questionário de Incapacidade Roland-Morris (RMDQ)','Dor e Reabilitação','Mede, por 24 frases de sim ou não sobre hoje, o quanto a dor nas costas limita as atividades do dia a dia; total de 0 a 24. É medida de incapacidade por dor lombar, não de função geral.']
+});
+
+Object.assign(REF,{
+rmdq:'Roland MO, Morris RW. A study of the natural history of back pain. Part 1: development of a reliable and sensitive measure of disability in low back pain. Spine. 1983;8(2):141-144. Versão brasileira (Brazil-RM): Nusbaum L, Natour J, Ferraz MB, Goldenberg J. Translation, adaptation and validation of the Roland-Morris questionnaire — Brazil Roland-Morris. Braz J Med Biol Res. 2001;34(2):203-210 (itens no Apêndice 1). Propriedades psicométricas brasileiras: Costa LOP et al. Spine. 2007;32(17):1902-1907. Instrumento e traduções em domínio público, sem permissão e para qualquer fim (site oficial rmdq.org, download "Portuguese (Brazilian)"; redação conferida contra esse arquivo oficial).'
+});
+
+Object.assign(BASE40,{
+rmdq:{val:'Desenvolvimento original: Roland & Morris (1983), que selecionaram 24 frases do Sickness Impact Profile ligadas à dor nas costas. Total de 0 a 24 respostas "sim" sobre hoje; quanto maior, maior a incapacidade autorrelatada por dor lombar. O site oficial recomenda assinalar só o que descreve a pessoa hoje e contar item não aplicável como "não", mantendo o denominador 24; aqui cada frase é respondida sim/não, como na Brazil-RM.',
+valBR:'Versão brasileira (Brazil-RM): Nusbaum et al. (2001), tradução, adaptação e validação com pré-teste em 30 pacientes e confiabilidade em outros 30 com dor lombar crônica (teste-reteste ICC 0,94; interobservador ICC 0,95; correlação com escala de dor 0,79-0,80). Costa et al. (2007, Spine, n=140 com dor lombar) confirmaram consistência interna alta (alfa 0,92) e confiabilidade (ICC 0,95), com responsividade pequena no seguimento daquele estudo. Amostras de dor lombar em serviço especializado: não generalizar como norma para dor difusa, fibromialgia ou função psicológica geral.',
+corte:'Sem ponto de corte diagnóstico brasileiro. Referências de revisão brasileira (Coluna/Columna 2011;10(1):62-67, citando a literatura): valores superiores a 14 indicam incapacidade física e a diferença clinicamente importante citada é de 5 pontos. São referências para leitura e acompanhamento, não norma brasileira nem diagnóstico; mudança menor que isso pode ser variação do dia, porque as frases são sobre hoje.',
+uso:'Acompanhar incapacidade concreta por dor nas costas e metas funcionais (andar, escadas, vestir-se, trabalhos de casa) em reabilitação e TCC da dor, cruzando com sono, humor e medo do movimento sem transformar o total em medida geral de função. Dor lombar com sinais de alerta (trauma, febre, perda de força ou de controle de esfíncteres, dor que piora muito) pede avaliação médica, não só questionário. '+_SAT,
+evid:'O RMDQ mede o que a dor nas costas impede hoje, frase a frase: ficar em casa ou na cama, andar devagar e por curtas distâncias, usar corrimão, evitar abaixar-se, depender de outras pessoas, dormir e comer pior, ficar mais irritado. Por ser sobre hoje e só sobre as costas, ele é sensível ao dia e ao nicho lombar: um total alto com dor difusa não prova incapacidade geral, e um total baixo não exclui sofrimento por dor em outras regiões. Os agrupamentos por tema usados no relatório (mobilidade; postura e repouso; casa, autocuidado e dependência; dor, sono, apetite e humor) são descritivos da plataforma, para organizar a conversa; não são subescalas validadas do instrumento.',
+nota:'Itens transcritos do Apêndice 1 de Nusbaum et al. (2001), com ortografia da época preservada ("freqüentemente", "mal humorado"), e conferidos contra o arquivo oficial em português brasileiro de rmdq.org (domínio público confirmado): os 24 itens conferem; a única divergência é o item 7, em que o arquivo oficial traz "levanter" (erro de digitação) e aqui fica "levantar", da validação publicada. A instrução é a redação oficial brasileira, com "ler"; a Brazil-RM também foi aplicada em formato entrevista ("ouvir") por causa do analfabetismo da amostra de validação. Pontuação oficial: soma dos itens assinalados, 0 a 24, item não aplicável contando como "não"; o site oficial não recomenda a opção sim/não no papel, mas a instrução oficial brasileira usa sim/não, e é esse formato que a plataforma segue, preservando o denominador 24. Instrumento e traduções em domínio público, sem permissão e para qualquer fim, com citação.'}
+});
+
+/* Agrupamentos descritivos (NÃO subescalas validadas), só para organizar
+   relatório, domínios e payload. Índices 0-based; os 24 itens, sem repetir:
+   mobilidade [2,4,9,10,16,22]; postura/repouso [1,5,6,11,13,19];
+   casa/autocuidado/dependência [0,3,7,8,15,18,20,23];
+   dor/sono/apetite/humor [12,14,17,21]. */
+const RMDQ_DOM=[['Mobilidade e deslocamento',[2,4,9,10,16,22]],
+['Postura, transferências e repouso',[1,5,6,11,13,19]],
+['Casa, autocuidado e dependência',[0,3,7,8,15,18,20,23]],
+['Dor, sono, apetite e humor',[12,14,17,21]]];
+const rmdqDom=a=>RMDQ_DOM.map(([n,ix])=>[n,sum(ix.map(i=>a[i])),ix.length]);
+
+NOVASCALC.rmdq=a=>{const t=sum(a),dom=rmdqDom(a);
+const sim=a.map((v,k)=>v?[k+1,SC.rmdq.i[k]]:null).filter(Boolean);
+return{h:`<p><b>Escore total: ${t} de 24</b> frases assinaladas como verdadeiras hoje por causa das costas. ${t>14?'Acima de 14, valor que revisão brasileira cita como indicativo de incapacidade física (referência da literatura, não corte diagnóstico brasileiro).':'Até 14, abaixo do valor que revisão brasileira cita como indicativo de incapacidade física (referência da literatura, não corte diagnóstico brasileiro).'}</p><div style="overflow-x:auto"><table><caption>Agrupamentos descritivos da plataforma (não são subescalas validadas)</caption><tr><th scope="col">Agrupamento</th><th scope="col">Frases assinaladas</th></tr>${dom.map(([n,v,mx])=>`<tr><th scope="row">${n}</th><td>${v} de ${mx}</td></tr>`).join('')}</table></div><p>Frases assinaladas hoje (${sim.length} de 24): ${sim.length?sim.map(([k,txt])=>'item '+k+' — '+esc(txt.replace(/\.$/,''))).join('; ')+'.':'nenhuma.'}</p><p>Mede incapacidade por dor nas costas hoje, não função geral nem dor difusa. Sem ponto de corte diagnóstico brasileiro; a diferença clinicamente importante citada em revisão é de 5 pontos.</p>`,
+al:[...(t>14?['RMDQ acima de 14 ('+t+'/24): incapacidade física por dor nas costas pela referência de revisão brasileira; avaliar função, trabalho, sono, humor, medo do movimento e necessidade de avaliação médica/fisioterapia.']:[]),
+...(a[23]?['RMDQ item 24 assinalado (ficar na cama a maior parte do tempo por causa das costas): verificar repouso prolongado, descondicionamento, humor e sinais de alerta médicos.']:[]),
+...(a[18]?['RMDQ item 19 assinalado (vestir-se com ajuda de outras pessoas por causa das dores nas costas): dependência concreta em autocuidado; planejar apoio e reabilitação.']:[])]}};
+
+LZ.rmdq=a=>{const t=sum(a),dom=rmdqDom(a).map(([n,v,mx])=>({n,v,mx,p:mx?v/mx:0})).sort((x,y)=>y.p-x.p||y.v-x.v);
+const sim=a.map((v,k)=>v?k:null).filter(k=>k!==null),nao=a.map((v,k)=>v?null:k).filter(k=>k!==null);
+const txt=k=>esc(SC.rmdq.i[k].replace(/\.$/,'').toLowerCase());
+const forte=dom[0],fraco=dom[dom.length-1];
+return{res:`Incapacidade por dor nas costas hoje com RMDQ de ${t}/24${t>14?', acima do valor de referência de incapacidade física (>14, revisão brasileira)':', abaixo do valor de referência de incapacidade física (>14, revisão brasileira)'}; agrupamento mais atingido: ${forte.n.toLowerCase()} (${forte.v} de ${forte.mx})`,
+al:[...(t>14?['RMDQ de '+t+'/24, acima de 14: priorizar plano funcional e avaliação médica/fisioterápica da dor lombar, sem extrapolar para função geral.']:[])],
+tec:P_([`Total ${t}/24 frases verdadeiras hoje por causa das costas. ${t>14?'Está acima de 14, valor citado em revisão brasileira como indicativo de incapacidade física; é referência da literatura, não corte diagnóstico brasileiro, e o instrumento é só de dor lombar — não mede função geral, dor difusa nem fibromialgia.':'Está até 14, abaixo do valor citado em revisão brasileira como indicativo de incapacidade física; é referência da literatura, não corte diagnóstico brasileiro, e total baixo não exclui dor importante em outras regiões ou em outros dias, porque as frases são sobre hoje.'} Para evolução, a diferença clinicamente importante citada em revisão é de 5 pontos; oscilações menores pedem cautela.`,
+`Por agrupamento descritivo da plataforma (não subescalas validadas): ${dom.map(d=>d.n.toLowerCase()+' '+d.v+' de '+d.mx).join('; ')}. O contraste central é ${forte.n.toLowerCase()} (${forte.v} de ${forte.mx}) contra ${fraco.n.toLowerCase()} (${fraco.v} de ${fraco.mx}): ${forte.p>=0.5?'é ali que a dor mais trava o dia e onde uma meta funcional pequena pode ser testada primeiro.':'nenhum agrupamento está majoritariamente assinalado, então a leitura pesa mais nas frases concretas do que num perfil fechado.'}`,
+sim.length?`Frases assinaladas hoje: ${sim.map(k=>'item '+(k+1)+' ('+txt(k)+')').join('; ')}. No dia a dia, esse conjunto desenha onde a pessoa parou, evitou ou passou a depender de ajuda por causa das costas; reconstruir um dia típico a partir dessas frases mostra a sequência dor, evitação, repouso e perda de atividades melhor do que o total sozinho.`:'Nenhuma frase foi assinalada hoje: ou o dia foi bom para as costas, ou a limitação principal não é lombar. Conferir se a queixa é de outra região, de outro dia da semana ou de medo de piorar, que o RMDQ não captura.',
+nao.length?`Capacidades preservadas hoje (frases não assinaladas): ${nao.slice(0,6).map(k=>'item '+(k+1)+' ('+txt(k)+')').join('; ')}${nao.length>6?'; e mais '+(nao.length-6)+' frases não assinaladas':''}. São recursos para o plano: atividades que ainda acontecem sem serem descritas como limitadas pelas costas podem sustentar exposição gradual e metas verificáveis.`:'Todas as 24 frases foram assinaladas: incapacidade máxima neste instrumento hoje. Priorizar avaliação médica da dor lombar, segurança, apoio em casa e metas mínimas, sem concluir incapacidade permanente a partir de um único dia.',
+`${a[12]||a[17]||a[21]?`Sinais que pedem conversa além da mecânica da coluna: ${[a[12]&&'item 13, costas doem quase o tempo todo',a[17]&&'item 18, não dormir tão bem por causa das costas',a[14]&&'item 15, apetite não muito bom por causa das dores',a[21]&&'item 22, mais irritado e mal humorado com as pessoas'].filter(Boolean).join('; ')}. Sono, apetite e irritabilidade podem amplificar a percepção da dor e a evitação; cruzar com PHQ-9, GAD-7 e ISI sem somar os instrumentos como se fossem independentes.`:'Dor quase o tempo todo, sono, apetite e irritabilidade (itens 13, 15, 18 e 22) não foram assinalados hoje: a limitação relatada parece mais mecânica e situacional do que acompanhada, neste dia, de repercussão em sono e humor. Confirmar na entrevista, porque um dia bom pode esconder o padrão da semana.'}`])
++L_([a[23]&&'Item 24 assinalado (ficar na cama a maior parte do tempo): investigar repouso prolongado, descondicionamento, humor e sinais de alerta; repouso absoluto costuma piorar dor lombar comum, e a orientação de atividade deve ser combinada com avaliação médica/fisioterápica.',
+a[18]&&'Item 19 assinalado (vestir-se com ajuda de outras pessoas): dependência em autocuidado básico; mapear quem ajuda, com que frequência e o que a pessoa ainda faz sozinha, para não transformar ajuda em perda adicional de autonomia.',
+(a[0]||a[20])&&`Restrição de participação: ${[a[0]&&'item 1, ficar em casa a maior parte do tempo',a[20]&&'item 21, evitar trabalhos pesados em casa'].filter(Boolean).join(' e ')}. Investigar trabalho, papéis em casa e atividades prazerosas abandonadas, porque é essa perda que costuma sustentar humor rebaixado e medo do movimento.`,
+'Hipótese de trabalho: escolher uma frase assinalada do agrupamento mais atingido ('+forte.n.toLowerCase()+', '+forte.v+' de '+forte.mx+') e transformá-la em meta funcional pequena, com passo, frequência e registro, reaplicando o RMDQ para ver se as frases, e não só o total, se movem; mudança de 5 pontos é a referência citada de diferença clinicamente importante.']),
+edu:P_([`Este questionário mostra o quanto a dor nas suas costas limitou o seu dia de hoje, em 24 frases. Você assinalou ${t} de 24. ${ED_}`,
+`${t>14?'Esse número indica uma limitação importante hoje por causa das costas. Isso não significa que vai ser sempre assim, nem resume a sua saúde inteira: é um retrato de hoje, só das costas.':'Esse número indica que, hoje, as costas limitaram parte das suas atividades, sem atingir a faixa mais alta de limitação deste questionário. Um dia diferente pode dar um número diferente.'} A área mais atingida foi ${forte.n.toLowerCase()} (${forte.v} de ${forte.mx} frases).`,
+sim.length?`As frases que você assinalou foram: ${sim.map(k=>txt(k)).join('; ')}. É a partir delas, e não só do número, que dá para montar um plano: recuperar aos poucos o que a dor fez você evitar, com passos pequenos e seguros.`:'Você não assinalou nenhuma frase hoje. Se a dor aparece em outros dias ou em outras partes do corpo, conte na conversa, porque este questionário só pergunta das costas e só de hoje.',
+'Se a dor nas costas vier com febre, perda de força nas pernas, dificuldade para controlar urina ou fezes, ou piorar muito depois de uma queda ou batida, procure avaliação médica sem esperar. Fora esses sinais, movimentar-se aos poucos, dentro do que foi orientado para você, costuma ajudar mais do que ficar só de repouso.'])}};
+
+Object.assign(RQ_NOME,{rmdq:'incapacidade por dor nas costas'});
+Object.assign(RQ_DE,{rmdq:'da incapacidade por dor nas costas'});
+Object.assign(RQ_AREA,{rmdq:'Dor lombar'});
+Object.assign(RQ_DOM,{rmdq:RMDQ_DOM});
+/* RQ_INV: RMDQ não tem itens invertidos (sim=1, não=0). */
+
+Object.assign(CUR47,{rmdq:['dor','funcional']});
+if(!CUR47_NOME.dor)CUR47_NOME.dor='dor e incapacidade física';
+/* NEWS: rmdq fora na rodada final — redação conferida contra o arquivo
+   oficial em português de rmdq.org (24/24 itens; item 7 mantém "levantar"
+   da validação publicada, contra o "levanter" do arquivo oficial).
+   O aviso "redação a conferir" seria falso agora. */
+/* BEM_ALTO: não entra (maior = pior). */
+
+V55SER.rmdq=a=>[['Escore total',sum(a),24,0]].concat(rmdqDom(a).map(([n,v,mx])=>[n,v,mx,0]));
+
+/* Faixa para elev47/síntese/devolutiva: só a referência publicada (>14),
+   rotulada; sem inventar bandas leve/moderada/grave. */
+const _rqFaixaB=typeof rqFaixa==='function'?rqFaixa:null;
+if(_rqFaixaB){rqFaixa=function(id,a){
+  try{
+    if(id==='rmdq'){const t=sum(a);return{faixa:t>14?'acima de 14 (incapacidade física pela referência de revisão brasileira)':'até 14 (abaixo do valor de referência de incapacidade física)',idx:t>14?1:0,n:2,melhor:false}}
+  }catch(e){}
+  return _rqFaixaB(id,a);
+};}
+
+/* Extensão de iaPayload (só números; não toca iaGerar/iaRender/iaTestar/
+   iaLocal): o payload genérico já leva itens 0/1, total/máximo do SER,
+   anteriores e médias dos agrupamentos. Aqui só acrescentamos, para o
+   RMDQ, as somas numéricas dos agrupamentos e os totais anteriores em
+   vetor simples. Nunca nome, WhatsApp, idade, texto de item, faixa ou
+   teoria. Guardado para não embrulhar duas vezes. */
+if(typeof iaPayload==='function'&&!iaPayload._frenteB){
+  const _iaPayloadB=iaPayload;
+  iaPayload=function(r){
+    const p=_iaPayloadB(r);
+    try{
+      if(r&&r.s==='rmdq'){
+        const a=decR(r.s,r.r)||[];
+        p.rmdq={total:sum(a),maximo:24,
+          agrupamentos:rmdqDom(a).map(d=>d[1]),
+          agrupamentos_maximos:rmdqDom(a).map(d=>d[2]),
+          anteriores_totais:(p.anteriores||[]).map(x=>x.total)};
+      }
+    }catch(e){}
+    return p;
+  };
+  iaPayload._frenteB=true;
+}
+
+/* ===== v56 rodada final — FSQ-Brasil completa (fibromialgia) =====
+   Itens verbatim da transcrição autorizada da Figura 1 de Daltrozo,
+   Paupitz & Neves (2020), Advances in Rheumatology 60:37, artigo CC BY 4.0
+   (fontes/FSQ-Brasil-figura1.txt). Adaptações só de formato, documentadas:
+   (1) os títulos "Região N" da figura viram prefixo de cada área, para a
+   lista textual agrupada ser percebida com leitor de tela, sem mapa
+   corporal; a redação de cada área é a da figura, com o esclarecimento
+   entre parênteses juntado na mesma linha; (2) as 19 áreas e a opção
+   "Nenhuma dor em qualquer dessas áreas" viram itens Não/Sim (na figura
+   são caixas de X); (3) Perguntas 4 e 5 viram itens Não/Sim com prefixo
+   da pergunta e da janela de tempo, com os enunciados completos no "pre".
+   Pontuação (ACR 2016 / pesquisa): IDG/WPI = áreas assinaladas (0-19);
+   EGS/SSS = fadiga + sono não reparador + dificuldades de concentração
+   (0-3 cada, últimos 7 dias) + dor de cabeça, dor/cãibras no abdome
+   inferior e depressão dos últimos 6 MESES (Pergunta 4, 0/1 cada) = 0-12;
+   PSD = IDG + EGS = 0-31 (o "0-33" do artigo é erro tipográfico).
+   A Pergunta 5 (mesmos 3 sintomas nos últimos 7 dias) está na figura,
+   mas NÃO entra no EGS/PSD: é registrada e lida de forma descritiva.
+   O formulário NÃO pergunta a duração de pelo menos 3 meses do critério
+   ACR 2016: a leitura de compatibilidade é sempre condicional a essa
+   confirmação em entrevista. Rastreio/gravidade, NUNCA diagnóstico pelo
+   link. Sem botão novo (iaBloco genérico, data-iat/data-ias; nenhum
+   data-s). Não toca Sessão Única, enviarNuvem, backup, originais,
+   síntese geral, iaGerar/iaRender/iaTestar/iaLocal. */
+Object.assign(SC,{
+fsqbr:{n:'FSQ-Brasil',t:'Rastreio e gravidade de fibromialgia — critérios ACR 2016 em autorrelato (PSD 0 a 31)',min:0,o:[],
+oi:[...Array(20)].map(()=>['Não','Sim']).concat([
+['0 = Sem fadiga ou cansaço','1 = Leve ou intermitente','2 = Moderada ou presente na maioria das vezes','3 = Grave, disseminada, contínua, com problemas para a vida'],
+['0 = Sem problemas','1 = Leve ou intermitente','2 = Moderada ou presente na maioria das vezes','3 = Grave, disseminada, contínua, com problemas para a vida'],
+['0 = Sem problemas','1 = Leve ou intermitente','2 = Moderada ou presente na maioria das vezes','3 = Grave, disseminada, contínua, com problemas para a vida']]).concat([...Array(6)].map(()=>['Não','Sim'])),
+vi:[...Array(20)].map(()=>[0,1]).concat([[0,1,2,3],[0,1,2,3],[0,1,2,3]]).concat([...Array(6)].map(()=>[0,1])),
+pre:'Questionário de Pesquisa em Fibromialgia (FSQ-Brasil). Pergunta 1 (Índice de Dor Generalizada-WPI): Por favor, indique se você teve DOR OU DESCONFORTO durante os últimos 7 DIAS em cada uma das áreas descritas abaixo. Faça um X se você teve dor ou desconforto. Na tela, responda Sim para cada área com dor ou desconforto nos últimos 7 dias e Não para as demais; as áreas vêm agrupadas por região, nesta ordem: Região 1, Região 2, Região 5, Região 3 e Região 4. Depois vêm as Perguntas 2 a 5 (Escala de Gravidade dos Sintomas-SSS): fadiga, sono não reparador e dificuldades de concentração nos últimos 7 DIAS; na Pergunta 4, durante os últimos 6 MESES, você teve algum dos seguintes sintomas (dor de cabeça; dor ou cãibras na parte inferior do abdome; depressão); na Pergunta 5, marque os sintomas que você teve durante os últimos 7 DIAS (dor ou cãibras na parte inferior do abdome; depressão; dor de cabeça).',
+i:['Região 1: Lado esquerdo da mandíbula (queixo)','Região 1: Ombro esquerdo','Região 1: Braço esquerdo (entre o ombro e cotovelo esquerdo)','Região 1: Antebraço esquerdo (entre o cotovelo e a mão esquerda)',
+'Região 2: Lado direito da mandíbula (queixo)','Região 2: Ombro direito','Região 2: Braço direito (entre o ombro e cotovelo direito)','Região 2: Antebraço direito (entre o cotovelo e a mão direita)',
+'Região 5: Pescoço','Região 5: Parte superior das costas','Região 5: Parte inferior das costas','Região 5: Peito (tórax)','Região 5: Abdome',
+'Região 3: Quadril esquerdo','Região 3: Coxa esquerda','Região 3: Parte inferior da perna esquerda (entre o joelho e o pé esquerdo)',
+'Região 4: Quadril direito','Região 4: Coxa direita','Região 4: Parte inferior da perna direita (entre o joelho e o pé direito)',
+'Nenhuma dor em qualquer dessas áreas',
+'Pergunta 2: Nos últimos 7 DIAS, você sentiu FADIGA OU CANSAÇO (isso é, você se sentiu muito cansado ou exausto, mesmo quando você não fez muito esforço ou atividade física?)',
+'Pergunta 3A: Nos últimos 7 DIAS, você teve SONO NÃO REPARADOR (isso é, você acordou se sentindo cansado ou sem disposição)?',
+'Pergunta 3B: Nos últimos 7 DIAS, você sentiu que você teve DIFICULDADES DE CONCENTRAÇÃO (isso é, você teve dificuldades para focar, prestar atenção ou pensar claramente)?',
+'Pergunta 4, últimos 6 MESES: Dor de cabeça','Pergunta 4, últimos 6 MESES: Dor ou cãibras na parte inferior do abdome','Pergunta 4, últimos 6 MESES: Depressão',
+'Pergunta 5, últimos 7 DIAS: Dor ou cãibras na parte inferior do abdome','Pergunta 5, últimos 7 DIAS: Depressão','Pergunta 5, últimos 7 DIAS: Dor de cabeça']}
+});
+Object.assign(META,{
+fsqbr:['FSQ-Brasil — Rastreio e gravidade de fibromialgia (critérios ACR 2016 em autorrelato)','Dor e Reabilitação','Mapa da dor nos últimos 7 dias (19 áreas em 5 regiões) e gravidade dos sintomas (fadiga, sono não reparador, concentração e sintomas dos últimos 6 meses). PSD de 0 a 31. É rastreio e gravidade em autorrelato, nunca diagnóstico pelo link; positivo pede avaliação médica/reumatológica.']
+});
+Object.assign(REF,{
+fsqbr:'Critérios ACR 2016 e Fibromyalgia Survey Questionnaire: Wolfe F, Clauw DJ, Fitzcharles MA, et al. 2016 Revisions to the 2010/2011 fibromyalgia diagnostic criteria. Semin Arthritis Rheum. 2016;46(3):319-329. Versão brasileira (FSQ-Brasil): Daltrozo G, Paupitz A, Neves FS. Translation, cross-cultural adaptation and validation of the Fibromyalgia Survey Questionnaire into Brazilian Portuguese. Adv Rheumatol. 2020;60:37 (artigo CC BY 4.0; instrumento na Figura 1). Categorias de gravidade do PSD: Wolfe F, et al. (2015), referência internacional.'
+});
+Object.assign(BASE40,{
+fsqbr:{val:'Versão em autorrelato dos critérios ACR 2016 (Wolfe et al., 2016): Índice de Dor Generalizada (IDG/WPI), contagem de 19 áreas com dor ou desconforto nos últimos 7 dias (0-19); Escala de Gravidade dos Sintomas (EGS/SSS), fadiga, sono não reparador e dificuldades de concentração de 0 a 3 na última semana mais dor de cabeça, dor/cãibras no abdome inferior e depressão nos últimos 6 meses (0/1 cada), total 0-12; distresse polissintomático (PSD) = IDG + EGS, 0-31. Critério ACR 2016: (IDG de 7 ou mais e EGS de 5 ou mais) ou (IDG de 4 a 6 e EGS de 9 ou mais), com dor generalizada em pelo menos 4 de 5 regiões (mandíbula, peito e abdome contam no IDG, mas não para a regra das regiões) e sintomas em nível semelhante por pelo menos 3 meses.',
+valBR:'Adaptação e validação brasileira: Daltrozo, Paupitz & Neves (2020, Adv Rheumatol 60:37), após autorização do autor principal do FSQ original; pré-teste n=50 e amostra final n=100 (18 a 65 anos, 90% mulheres, 60% com ensino superior — limite de generalização), alfa de Cronbach de 0,73 a 0,94. Autoaplicação comparada aos critérios ACR 1990: kappa 0,62, sensibilidade de 66,7% e especificidade de 88,3% (por telefone, sensibilidade de 77,8% e especificidade de 88,3%, com viés pequeno para escores maiores). Ou seja: um terço de quem tinha fibromialgia pelo critério antigo não foi captado no autorrelato — resultado negativo não exclui, e positivo não fecha diagnóstico.',
+corte:'Sem corte diagnóstico brasileiro e sem diagnóstico pelo link: Wolfe et al. (2016) e os autores brasileiros alertam que o autorrelato não substitui a avaliação clínica individual. A leitura aqui é de rastreio e gravidade: compatível nos números e nas regiões pede confirmação da duração de pelo menos 3 meses (não perguntada no formulário) e avaliação médica/reumatológica. Categorias de gravidade do PSD de Wolfe et al. (2015) — 0 a 3 nenhuma, 4 a 7 leve, 8 a 11 moderada, 12 a 19 grave, 20 a 31 muito grave — são referência internacional, não normas brasileiras; o critério não se satisfaz com PSD abaixo de 12.',
+uso:'Rastreio, mapa da dor e acompanhamento da gravidade (PSD) em TCC e reabilitação da dor crônica, com linguagem comum com a reumatologia. Cruzar com PHQ-9, GAD-7, ISI e PSS-10 lendo convergências e divergências, sem somar como independentes: o EGS contém depressão, sono e fadiga em miniatura, e o item depressão da Pergunta 4 não substitui avaliação de humor. Dor nova, focal, com febre, perda de força, trauma ou piora importante pede avaliação médica, não só questionário. '+_SAT,
+evid:'O FSQ-Brasil mede duas coisas diferentes que pedem planos diferentes: a extensão da dor (onde dói, quantas áreas e regiões, se é generalizada ou concentrada) e a carga de sintomas que acompanha a fibromialgia (fadiga que não passa com descanso, sono que não repara, dificuldade de concentração — o chamado nevoeiro mental — e sintomas somáticos e depressivos de meses). Dor muito extensa com EGS baixa sugere um corpo que dói em muitos lugares com sintomas acompanhantes ainda contidos; dor moderada com EGS alta sugere que fadiga, sono e cognição pesam tanto quanto a dor e talvez sejam a alavanca do tratamento. O PSD junta as duas leituras num número de gravidade comparável ao longo do tempo, mas quem orienta a conversa é o mapa: regiões atingidas, sintomas em 3 e o que isso impede de fazer.',
+nota:'Itens verbatim da Figura 1 de Daltrozo et al. (2020), artigo CC BY 4.0 com o instrumento na figura e autorização de adaptação registrada; não há no artigo frase explícita liberando reprodução em plataforma clínica com link — confirmação escrita a Neves/UFSC e/ou Wolfe é o caminho de risco zero, e a decisão de publicar sem ela é informada. O artigo escreve PSD de "0 a 33": é erro tipográfico (19 + 12 = 31), não implementado. A Pergunta 5 da figura (mesmos 3 sintomas nos últimos 7 dias) é registrada e lida de forma descritiva, sem entrar no EGS/PSD, cuja regra usa a Pergunta 4 (6 meses). O formulário não pergunta a duração de pelo menos 3 meses do critério ACR 2016: confirmar em entrevista. Adaptações só de formato: títulos de região como prefixo de cada área, caixas de X como itens Não/Sim e enunciados das Perguntas 4 e 5 no texto de instrução e no prefixo dos itens.'}
+});
+/* Regiões na ordem da figura; terceiro vetor = áreas que contam para a
+   regra da dor generalizada (mandíbula, peito e abdome fora). */
+const FSQ_REG=[['Região 1 (superior esquerda)',[0,1,2,3],[1,2,3]],
+['Região 2 (superior direita)',[4,5,6,7],[5,6,7]],
+['Região 5 (axial)',[8,9,10,11,12],[8,9,10]],
+['Região 3 (inferior esquerda)',[13,14,15],[13,14,15]],
+['Região 4 (inferior direita)',[16,17,18],[16,17,18]]];
+const FSQ_AREA=['lado esquerdo da mandíbula (queixo)','ombro esquerdo','braço esquerdo','antebraço esquerdo','lado direito da mandíbula (queixo)','ombro direito','braço direito','antebraço direito','pescoço','parte superior das costas','parte inferior das costas','peito (tórax)','abdome','quadril esquerdo','coxa esquerda','parte inferior da perna esquerda','quadril direito','coxa direita','parte inferior da perna direita'];
+const fsqCalc=a=>{
+  const idg=sum(a.slice(0,19)),egs=a[20]+a[21]+a[22]+a[23]+a[24]+a[25],psd=idg+egs;
+  const regs=FSQ_REG.map(([n,ix,conta])=>({n,areas:ix.filter(i=>a[i]),conta:conta.some(i=>a[i])}));
+  const regioes=regs.filter(r=>r.conta).length;
+  const par=(idg>=7&&egs>=5)||(idg>=4&&idg<=6&&egs>=9);
+  const compativel=par&&regioes>=4;
+  const faixaPsd=psd<=3?0:psd<=7?1:psd<=11?2:psd<=19?3:4;
+  return{idg,egs,psd,regs,regioes,par,compativel,faixaPsd,
+    faixaNome:['nenhuma','leve','moderada','grave','muito grave'][faixaPsd]};
+};
+const FSQ_SINT=['fadiga ou cansaço','sono não reparador','dificuldades de concentração'];
+const FSQ_ROT3=['sem problema','leve ou intermitente','moderada ou presente na maioria das vezes','grave, disseminada, contínua, com problemas para a vida'];
+NOVASCALC.fsqbr=a=>{
+  const c=fsqCalc(a);
+  const areas=c.regs.map(r=>`<tr><th scope="row">${esc(r.n)}</th><td>${r.areas.length?r.areas.map(i=>esc(FSQ_AREA[i])).join('; '):'nenhuma área assinalada'} (${r.areas.length} de ${FSQ_REG.find(x=>x[0]===r.n)[1].length})</td></tr>`).join('');
+  const al=[];
+  if(c.compativel)al.push('FSQ-Brasil compatível com os critérios ACR 2016 nos números e nas regiões (IDG '+c.idg+'/19, EGS '+c.egs+'/12, PSD '+c.psd+'/31, dor em '+c.regioes+' de 5 regiões): rastreio positivo, não diagnóstico. Confirmar sintomas em nível semelhante há pelo menos 3 meses (não perguntado no formulário) e avaliação médica/reumatológica. Na validação brasileira, sensibilidade de 66,7% e especificidade de 88,3% pedem cautela nos dois sentidos.');
+  if(a[19]&&c.idg>0)al.push('FSQ-Brasil com resposta incoerente: "Nenhuma dor em qualquer dessas áreas" assinalado junto com '+c.idg+' área(s) de dor. Conferir com a pessoa o que ela quis marcar; o IDG contou as áreas assinaladas.');
+  if(a[25])al.push('FSQ-Brasil com depressão assinalada nos últimos 6 meses (Pergunta 4): é um item em miniatura dentro do EGS e não substitui avaliação de humor — cruzar com PHQ-9 e entrevista.');
+  if(c.psd>=20)al.push('PSD de '+c.psd+'/31, na faixa muito grave da referência internacional de Wolfe et al. (2015): carga de dor e sintomas muito alta; priorizar plano de cuidado, sono, função e avaliação médica.');
+  return{h:`<p><b>Escore total: ${c.psd} de 31</b> (PSD, distresse polissintomático = IDG ${c.idg} de 19 + EGS ${c.egs} de 12). Gravidade ${c.faixaNome} pela referência internacional de Wolfe et al. (2015), que não é norma brasileira. Dor em ${c.regioes} de 5 regiões pela regra da dor generalizada (mandíbula, peito e abdome não contam para essa regra). ${c.compativel?'<b>Compatível com os critérios ACR 2016 nos números e nas regiões</b> — rastreio positivo, <b>não é diagnóstico</b>: falta confirmar sintomas em nível semelhante há pelo menos 3 meses, que o formulário não pergunta, e a avaliação é médica/reumatológica.':c.par?'O par IDG/EGS atinge o limiar dos critérios ACR 2016, mas a dor não está em 4 das 5 regiões, então o conjunto não é compatível nesta aplicação. Isso não exclui fibromialgia nem outra causa de dor: é rastreio em autorrelato.':'Não compatível com os critérios ACR 2016 nesta aplicação (par IDG/EGS e/ou regiões abaixo do limiar). Isso não exclui fibromialgia nem outra causa de dor: na validação brasileira, a sensibilidade do autorrelato foi de 66,7%.'}</p><div style="overflow-x:auto"><table><caption>Áreas com dor ou desconforto nos últimos 7 dias, por região (IDG ${c.idg} de 19)</caption><tr><th scope="col">Região</th><th scope="col">Áreas assinaladas</th></tr>${areas}</table></div><p>Gravidade dos sintomas (EGS ${c.egs} de 12): fadiga ou cansaço ${a[20]} de 3 (${FSQ_ROT3[a[20]]}); sono não reparador ${a[21]} de 3 (${FSQ_ROT3[a[21]]}); dificuldades de concentração ${a[22]} de 3 (${FSQ_ROT3[a[22]]}); nos últimos 6 meses: dor de cabeça ${a[23]?'sim':'não'}, dor ou cãibras na parte inferior do abdome ${a[24]?'sim':'não'}, depressão ${a[25]?'sim':'não'}. Na Pergunta 5, últimos 7 dias (registro descritivo, fora do EGS): dor ou cãibras no abdome inferior ${a[26]?'sim':'não'}, depressão ${a[27]?'sim':'não'}, dor de cabeça ${a[28]?'sim':'não'}.</p><p>Rastreio e gravidade em autorrelato, nunca diagnóstico pelo link. Positivo pede avaliação médica/reumatológica; negativo não exclui.</p>`,al};
+};
+LZ.fsqbr=a=>{
+  const c=fsqCalc(a);
+  const sint=[20,21,22].map((ix,k)=>({n:FSQ_SINT[k],v:a[ix]}));
+  const sintOrd=sint.slice().sort((x,y)=>y.v-x.v);
+  const areasTxt=c.regs.filter(r=>r.areas.length).map(r=>r.n.toLowerCase()+': '+r.areas.map(i=>FSQ_AREA[i]).join(', ')).join('; ');
+  const semDor=c.regs.filter(r=>!r.areas.length).map(r=>r.n.toLowerCase());
+  return{res:'Fibromialgia em rastreio ACR 2016 '+(c.compativel?'compatível nos números e nas regiões (confirmar duração de 3 meses e avaliação médica)':'não compatível nesta aplicação')+' (FSQ-Brasil: PSD '+c.psd+'/31, IDG '+c.idg+'/19, EGS '+c.egs+'/12, dor em '+c.regioes+' de 5 regiões) — rastreio e gravidade, não diagnóstico',
+  al:[...(c.compativel?['FSQ-Brasil compatível nos números e nas regiões (PSD '+c.psd+'/31): confirmar duração de pelo menos 3 meses e avaliação médica/reumatológica; sensibilidade brasileira de 66,7% e especificidade de 88,3% — cautela nos dois sentidos, sem fechar nem excluir diagnóstico pelo link.']:[]),
+  ...(a[25]?['Depressão assinalada nos últimos 6 meses dentro do EGS: cruzar com PHQ-9 e entrevista de humor; o item em miniatura não substitui essa avaliação.']:[])],
+  tec:P_([`PSD ${c.psd}/31 (IDG ${c.idg}/19 áreas com dor ou desconforto nos últimos 7 dias + EGS ${c.egs}/12), gravidade ${c.faixaNome} pela referência internacional de Wolfe et al. (2015), não norma brasileira. Dor em ${c.regioes} de 5 regiões pela regra da dor generalizada. ${c.compativel?'O conjunto é compatível com os critérios ACR 2016 nos números e nas regiões: é rastreio positivo, não diagnóstico — o formulário não pergunta a duração de pelo menos 3 meses, que precisa ser confirmada, e a avaliação diagnóstica é médica/reumatológica.':c.par?'O par IDG/EGS atinge o limiar ACR 2016, mas a dor está em menos de 4 regiões, então o conjunto não fecha compatibilidade nesta aplicação; dor concentrada pede investigar causas regionais e acompanhar se o mapa se espalha.':'O conjunto não atinge os limiares ACR 2016 nesta aplicação; com sensibilidade brasileira de 66,7% no autorrelato, isso não exclui fibromialgia nem minimiza a dor relatada.'} Especificidade brasileira de 88,3%: positivo também não é certeza.`,
+  c.idg?`Mapa da dor assinalado: ${areasTxt}. ${semDor.length?'Sem dor assinalada em: '+semDor.join('; ')+'. ':''}No dia a dia, é esse mapa que a pessoa carrega: onde dói decide o que ela evita, como dorme, como trabalha e quanto do corpo ela sente como confiável. Reconstruir um dia típico a partir dessas áreas mostra a sequência dor, proteção, evitação e perda de atividades melhor do que o PSD sozinho.`:'Nenhuma das 19 áreas foi assinalada com dor ou desconforto nos últimos 7 dias'+(a[19]?', e a opção "Nenhuma dor em qualquer dessas áreas" foi marcada, de forma coerente':' (e a opção "Nenhuma dor" não foi marcada — conferir se foi esquecimento ou se a dor é de outro período)')+'. Se a queixa de dor segue presente, conferir janela de tempo, dor que vem em crises e o que a pessoa entende por dor ou desconforto.',
+  `Sintomas acompanhantes (EGS ${c.egs}/12): ${sint.map(s=>s.n+' '+s.v+'/3 ('+FSQ_ROT3[s.v]+')').join('; ')}; nos últimos 6 meses, dor de cabeça ${a[23]?'sim':'não'}, dor ou cãibras no abdome inferior ${a[24]?'sim':'não'} e depressão ${a[25]?'sim':'não'}. ${sintOrd[0].v>=2?'O sintoma que mais pesa é '+sintOrd[0].n+' ('+sintOrd[0].v+'/3): fadiga que não passa, sono que não repara e nevoeiro mental costumam custar tanto quanto a dor e são alavancas concretas de TCC e reabilitação (higiene e regularidade do sono, pacing de atividades, estratégias de atenção e memória externa).':'Fadiga, sono e concentração estão baixos nesta semana: a carga atual parece mais da dor em si do que dos sintomas acompanhantes — confirmar se a semana foi típica.'} Na Pergunta 5 (últimos 7 dias, fora do EGS): abdome inferior ${a[26]?'sim':'não'}, depressão ${a[27]?'sim':'não'}, dor de cabeça ${a[28]?'sim':'não'} — comparar com os 6 meses mostra o que é fundo e o que é desta semana.`,
+  `Padrão desta aplicação: ${c.idg>=10&&c.egs<=5?'dor muito extensa (IDG '+c.idg+'/19) com sintomas acompanhantes ainda contidos (EGS '+c.egs+'/12) — o corpo dói em muitos lugares, e o plano pode mirar função, movimento gradual e medo do movimento antes que fadiga e sono desorganizem junto.':c.egs>=8&&c.idg<10?'sintomas acompanhantes pesados (EGS '+c.egs+'/12) com dor menos extensa (IDG '+c.idg+'/19) — fadiga, sono, concentração e humor talvez pesem tanto quanto a dor e peçam entrar no plano desde o início, sem esperar a dor ceder.':'extensão da dor e carga de sintomas caminhando juntas (IDG '+c.idg+'/19, EGS '+c.egs+'/12) — ler os dois como um sistema: noite ruim piora a dor do dia seguinte, dia de dor piora a noite, e é esse ciclo, mais que um número, que o tratamento tenta afrouxar.'} Cruzar com ISI, PHQ-9, GAD-7 e PSS-10 sem somar como independentes, porque sono, fadiga e depressão aparecem nos dois lados.`,
+  `Diferencial e limites: o FSQ-Brasil não distingue fibromialgia de outras causas de dor difusa (doenças reumáticas inflamatórias, hipotireoidismo, efeitos de medicação, dor miofascial extensa) e a amostra de validação foi pequena e majoritariamente de mulheres com ensino superior. ${a[25]?'A depressão assinalada nos últimos 6 meses é um item em miniatura: avaliar humor com PHQ-9 e entrevista, incluindo risco, sem atribuir tudo à dor nem tudo ao humor.':'Depressão não foi assinalada nos últimos 6 meses dentro do EGS, o que não dispensa olhar humor na entrevista.'} Sinais que mudam a conduta — dor nova e focal, febre, perda de peso, fraqueza, trauma, piora importante — pedem avaliação médica sem esperar reaplicação.`])
+  +L_([
+  c.compativel?'Compatível nos números e nas regiões: confirmar duração de pelo menos 3 meses em nível semelhante, história da dor e avaliações médicas já feitas, e combinar encaminhamento ou conversa com médico/reumatologista, levando este mapa como linguagem comum — sem apresentar o rastreio como diagnóstico fechado.':null,
+  sintOrd[0].v>=2?'Começar pelo sintoma que mais pesa ('+sintOrd[0].n+', '+sintOrd[0].v+'/3): uma meta pequena e verificável ligada a ele (regularidade de sono, pacing, pausas programadas, apoio externo de memória), reaplicando o FSQ-Brasil para ver se EGS e PSD se movem.':null,
+  c.idg>=7?'Dor extensa (IDG '+c.idg+'/19 em '+c.regioes+' de 5 regiões): mapear atividades evitadas por região do corpo e reconstruir exposição gradual ao movimento, com registro do que foi feito e da dor no dia seguinte, para separar dano de desconforto esperado.':null,
+  a[19]&&c.idg>0?'Resposta incoerente ("Nenhuma dor" junto com áreas assinaladas): esclarecer na conversa o que a pessoa quis marcar antes de usar o IDG '+c.idg+'/19 como base.':null,
+  'Reaplicar em 4 a 8 semanas comparando PSD, IDG, EGS, regiões e sintomas consigo mesmo; a janela das áreas e dos sintomas principais é de 7 dias, então semanas atípicas (crise, viagem, infecção) devem ser anotadas junto do resultado.']),
+  edu:P_([`Este questionário desenha onde o seu corpo doeu nos últimos 7 dias e quanto sintomas como fadiga, sono que não descansa e dificuldade de concentração têm pesado. O seu resultado geral ficou ${c.psd} de 31, com dor em ${c.idg} de 19 áreas do corpo. ${ED_}`,
+  c.idg?`As áreas que você assinalou foram: ${c.regs.filter(r=>r.areas.length).map(r=>r.areas.map(i=>FSQ_AREA[i]).join(', ')).join('; ')}. E os sintomas que mais apareceram: ${sint.filter(s=>s.v>=1).map(s=>s.n+' ('+FSQ_ROT3[s.v]+')').join('; ')||'nenhum sintoma acompanhante marcado nesta semana'}. É a partir desse mapa, e não só do número, que a gente monta o plano.`:'Você não assinalou dor em nenhuma área nesta última semana. Se a dor aparece em outros períodos, conte na conversa, porque este questionário só olha os últimos 7 dias.',
+  c.compativel?'Esse conjunto de respostas é compatível com o padrão que os critérios atuais usam para rastrear fibromialgia. Isso não é um diagnóstico: quem avalia e confirma é o médico, de preferência reumatologista, junto com a sua história e exame. Vale levar este resultado para essa conversa.':'Esse conjunto de respostas não atingiu o padrão que os critérios atuais usam para rastrear fibromialgia. Isso não significa que a sua dor não seja real nem importante, e também não exclui fibromialgia ou outra causa: o questionário capta uma parte do quadro, e a avaliação completa é médica e clínica.',
+  'Se a dor vier com febre, perda de força, inchaço importante numa articulação, trauma ou piora muito diferente do habitual, procure avaliação médica sem esperar. Fora esses sinais, o cuidado costuma combinar movimento gradual, sono mais regular, ritmo de atividades com pausas e estratégias para os dias de crise — construído com você, no seu ritmo, sem invalidar o que você sente.'])};
+};
+Object.assign(RQ_NOME,{fsqbr:'dor generalizada e gravidade de sintomas de fibromialgia'});
+Object.assign(RQ_DE,{fsqbr:'da dor generalizada e da gravidade de sintomas de fibromialgia'});
+Object.assign(RQ_AREA,{fsqbr:'Fibromialgia (rastreio e gravidade)'});
+Object.assign(RQ_DOM,{fsqbr:FSQ_REG.map(([n,ix])=>[n,ix]).concat([['Fadiga, sono e concentração (0 a 3)',[20,21,22]],['Sintomas dos últimos 6 meses',[23,24,25]]])});
+/* RQ_INV: FSQ-Brasil não tem itens invertidos. */
+Object.assign(RQ_INV,{fsqbr:{idx:[],min:0,max:3}});
+Object.assign(CUR47,{fsqbr:['dor','sono']});
+/* NEWS: fora, como CSBD/BPS — a redação é a da figura oficial validada;
+   o aviso "redação a conferir" seria falso. A ressalva de licença fica
+   no BASE40.nota, para o profissional. BEM_ALTO: não entra (maior=pior). */
+if(typeof V55SER!=='undefined'){
+  V55SER.fsqbr=a=>{const c=fsqCalc(a);return[['Escore total',c.psd,31,0],['Índice de Dor Generalizada (IDG)',c.idg,19,0],['Escala de Gravidade dos Sintomas (EGS)',c.egs,12,0],['Regiões com dor (regra ACR)',c.regioes,5,0]]};
+}
+/* Faixa para elev47/síntese/devolutiva: categorias do PSD de Wolfe et al.
+   (2015), rotuladas como referência internacional, não norma brasileira. */
+if(typeof rqFaixa==='function'&&!window.__rqFaixaFinal56){
+  window.__rqFaixaFinal56=true;
+  const _rqFaixaFinal56=rqFaixa;
+  rqFaixa=function(id,a){
+    try{
+      if(id==='fsqbr'){const c=fsqCalc(a);return{faixa:'gravidade '+c.faixaNome+' do PSD pela referência internacional de Wolfe et al. (2015), não norma brasileira',idx:c.faixaPsd,n:5,melhor:false}}
+    }catch(e){}
+    return _rqFaixaFinal56(id,a);
+  };
+}
+/* Extensão de iaPayload (só números; não toca iaGerar/iaRender/iaTestar/
+   iaLocal): acrescenta IDG/EGS/PSD/regiões e totais anteriores do PSD.
+   Nunca nome, WhatsApp, idade, texto de área/item, faixa ou teoria. */
+if(typeof iaPayload==='function'&&!window.__iaPayloadFinal56){
+  window.__iaPayloadFinal56=true;
+  const _iaPayloadFinal56=iaPayload;
+  iaPayload=function(r){
+    const p=_iaPayloadFinal56(r);
+    try{
+      if(r&&r.s==='fsqbr'){
+        const a=decR(r.s,r.r)||[];
+        if(a.length===29){const c=fsqCalc(a);
+          p.fsqbr={idg:c.idg,egs:c.egs,psd:c.psd,regioes:c.regioes,
+            maximos:{idg:19,egs:12,psd:31,regioes:5},
+            anteriores_totais:(p.anteriores||[]).map(x=>x.total)};
+        }
+      }
+    }catch(e){}
+    return p;
+  };
+}
+
 /* --- Frente G --- */
 /* ===== FRENTE G (v55) — SÍNTESE GERAL DO PACIENTE =====
    Ideia do Geiverson: na ficha do paciente, uma síntese que junta TUDO já
@@ -6901,7 +7393,7 @@ function sg55Sintese(p,G){
   let al={atuais:[],antigos:[]};try{al=rqAlertas(T)}catch(e){}
   const d0=dt(G[0]),dL=dt(G[G.length-1]);
   const inst=T.map(t=>sg55Nome(t.id)+' ('+t.R.length+(t.R.length===1?' vez':' vezes')+')').join(', ');
-  const cab=nome+'. Período: '+d0+' a '+dL+'. '+G.length+(G.length===1?' aplicação':' aplicações')+' de '+T.length+(T.length===1?' instrumento':' instrumentos')+': '+inst+'. Síntese só para você (profissional): não é devolutiva ao paciente.';
+  const cab=nome+'. Período: '+d0+' a '+dL+'. '+G.length+(G.length===1?' aplicação':' aplicações')+' de '+T.length+(T.length===1?' instrumento':' instrumentos')+': '+inst+'. Síntese do quadro de '+nome+' só para você, profissional: não é devolutiva ao paciente.';
   H.push('<p>'+esc(cab)+'</p>');X.push(cab);
   /* Severidade para ordenar o quadro atual e escolher o que conferir:
      alerta atual > instrumento elevado (elev47) > resto. */
@@ -6952,8 +7444,8 @@ function sg55Sintese(p,G){
     });
   }catch(e){}
   const piora=T.filter(t=>evs[t.id].dir==='piora'),melhora=T.filter(t=>evs[t.id].dir==='melhora');
-  if(piora.length>=2)conv.push('Convergência de direção no sentido de piora: '+piora.map(t=>sg55Nome(t.id)+' ('+evs[t.id].resumo+')').join('; ')+'. Conferir se os instrumentos captam o mesmo período difícil ou frentes separadas.');
-  if(melhora.length>=2)conv.push('Convergência de direção no sentido de melhora: '+melhora.map(t=>sg55Nome(t.id)+' ('+evs[t.id].resumo+')').join('; ')+'. Conferir o que sustentou a melhora (rotina, apoio, tratamento), para proteger o que funcionou.');
+  if(piora.length>=2)conv.push('Convergência de direção no sentido de piora: '+piora.map(t=>sg55Nome(t.id)+' ('+evs[t.id].resumo+')').join('; ')+'. Conferir se '+piora.map(t=>sg55Nome(t.id)).join(' e ')+' captam o mesmo período difícil ('+d0+' a '+dL+') ou frentes separadas — um exemplo de cada um na mesma semana típica separa as duas leituras.');
+  if(melhora.length>=2)conv.push('Convergência de direção no sentido de melhora: '+melhora.map(t=>sg55Nome(t.id)+' ('+evs[t.id].resumo+')').join('; ')+'. Conferir o que sustentou a melhora em '+melhora.map(t=>sg55Nome(t.id)).join(' e ')+' entre '+d0+' e '+dL+' (rotina, apoio, tratamento), para proteger o que funcionou.');
   if(!conv.length)conv.push(T.length<2?'Só um instrumento aplicado até aqui: não há como verificar convergência entre instrumentos.':'Não há convergência clara entre os instrumentos nas aplicações registradas: a leitura fica por instrumento, sem forçar uma direção única que os dados não mostram.');
   sec('3. Convergências entre instrumentos',[conv]);
   /* 4. Divergências nomeadas. */
@@ -6963,7 +7455,7 @@ function sg55Sintese(p,G){
     const bemIds=['who5','swls','ors','csi4','apgar','ear','gses'];
     const elevados=T.filter(t=>(elevDe(t)||{}).alto&&bemIds.indexOf(t.id)<0);
     const preservados=T.filter(t=>bemIds.indexOf(t.id)>=0&&(elevDe(t)||{}).bom);
-    if(elevados.length&&preservados.length)div.push('Instrumento elevado com bem-estar preservado: '+elevados.map(t=>sg55Nome(t.id)+' ('+elevDe(t).faixa+')').join(', ')+' ao lado de '+preservados.map(t=>sg55Nome(t.id)+' ('+elevDe(t).faixa+')').join(', ')+'. Pode ser angústia situacional, recurso preservado ou estilo de resposta; conferir o que sustenta o bem-estar e o que pesa no instrumento elevado, sem concluir só pelo escore.');
+    if(elevados.length&&preservados.length)div.push('Instrumento elevado com bem-estar preservado: '+elevados.map(t=>sg55Nome(t.id)+' ('+elevDe(t).faixa+')').join(', ')+' ao lado de '+preservados.map(t=>sg55Nome(t.id)+' ('+elevDe(t).faixa+')').join(', ')+'. Pode ser angústia situacional, recurso preservado ou estilo de resposta; conferir, com um exemplo da mesma semana de '+nome+', o que sustenta um lado e o que pesa no outro, sem concluir só pelo escore.');
     const porCons2={};
     T.forEach(t=>{const e=elevDe(t);if(!e)return;(CUR47[t.id]||[]).forEach(c=>{(porCons2[c]=porCons2[c]||[]).push({t:t,e:e})})});
     Object.keys(porCons2).forEach(c=>{
@@ -6984,7 +7476,7 @@ function sg55Sintese(p,G){
   }
   let hip=null;try{hip=hipLocal(G)}catch(e){hip=null}
   if(hip&&hip.hipoteses&&hip.hipoteses.length){
-    hipParas.push('Hipóteses de trabalho montadas pelas regras da plataforma a partir de todas as aplicações (a investigar, não são diagnóstico):');
+    hipParas.push('Hipóteses de trabalho montadas pelas regras da plataforma a partir das '+G.length+' aplicações de '+nome+' ('+d0+' a '+dL+') — a investigar, não são diagnóstico:');
     hipParas.push(hip.hipoteses.map(h=>h.titulo+' (confiança '+(h.confianca||'baixa')+'): '+h.texto));
   }
   sec('5. Hipóteses de trabalho',hipParas);
@@ -6997,13 +7489,13 @@ function sg55Sintese(p,G){
     const ult=dom.R[dom.R.length-1];
     conferir.push('O que mais pesa no quadro atual: '+linhaRelatorio(ult)+sg55Orig(dom.id)+' — um exemplo concreto da semana típica: onde aparece primeiro, o que dispara, o que a pessoa faz depois e onde atrapalha.');
   }
-  if(div.length&&!/^Nenhuma divergência|^Só um instrumento/.test(div[0])&&conferir.length<5)conferir.push('A divergência nomeada acima: qual leitura combina com o relato e com o dia a dia, e qual pode ser efeito do momento ou do período que o instrumento cobre.');
+  if(div.length&&!/^Nenhuma divergência|^Só um instrumento/.test(div[0])&&conferir.length<5)conferir.push('A divergência nomeada acima: qual leitura combina com o relato e com o dia a dia de '+nome+', e qual pode ser efeito do momento ou do período que cada instrumento cobre.');
   if(val.length&&conferir.length<5)conferir.push('As hipóteses já validadas por você (seção 5): o que a entrevista e as aplicações mais recentes confirmam, e o que já não se sustenta.');
   if(unicas.length&&conferir.length<5)conferir.push('Duração e prejuízo no dia a dia de '+unicas.map(t=>sg55Nome(t.id)).join(', ')+' (aplicação única, sem comparação temporal) e quando reaplicar.');
-  if(conferir.length<5)conferir.push('A queixa que motivou a busca por ajuda, ligada ao quadro acima: o que ele reconhece nesses resultados e o que não reconhece.');
+  if(conferir.length<5)conferir.push('A queixa que motivou a busca por ajuda de '+nome+', ligada ao quadro acima: o que ele reconhece nesses resultados e o que não reconhece.');
   sec('6. O que conferir primeiro',[conferir.slice(0,5)]);
   const temOrig=T.some(t=>SC[t.id]&&SC[t.id].orig);
-  const lim='Limites desta síntese: usa só os escores de '+inst+' ('+d0+' a '+dL+'), sem entrevista, história clínica nem registros de pensamentos (RPD). Escalas de rastreio e acompanhamento não fecham diagnóstico nem substituem teste psicológico.'+(temOrig?' Há escala original (não validada) entre os instrumentos: ela entra marcada e serve só como guia de conversa e monitoramento exploratório.':'')+' Síntese só para o profissional: não enviar ao paciente.';
+  const lim='Limites desta síntese: usa só os escores de '+inst+' ('+d0+' a '+dL+'), sem entrevista, história clínica nem registros de pensamentos (RPD). Estes instrumentos são de rastreio e acompanhamento: não fecham diagnóstico nem substituem teste psicológico.'+(temOrig?' Há escala original (não validada) entre os instrumentos: ela entra marcada e serve só como guia de conversa e monitoramento exploratório.':'')+' Síntese de '+nome+' só para o profissional: não enviar ao paciente.';
   H.push('<p>'+esc(lim)+'</p>');X.push('',lim);
   return{html:H.join(''),texto:'SÍNTESE GERAL DO PACIENTE — '+nome+'\n\n'+X.join('\n')};
 }
@@ -7434,9 +7926,9 @@ function hipVFQ25(a,prev,grp){
       'se o paciente não reconhecer nada do resultado, ou se outro instrumento contar outra história');
     }
     const lis=H.slice(0,4).map(h=>'<li class="hip47"><b>'+esc(h.t)+'.</b> Sugere: '+esc(h.s)+'. Conferir na entrevista: '+esc(h.c)+'. O que refutaria: '+esc(h.r)+'.</li>').join('');
-    return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões):</b></p><ol>'+lis+'</ol><p>Confronte sempre com a entrevista clínica, a história e o contexto.</p>';
+    return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões) — NEI VFQ-25:</b></p><ol>'+lis+'</ol><p>Confronte estas hipóteses da função visual com a entrevista clínica, a história e o contexto: o que a visão tem atrapalhado no dia a dia e o que ainda sustenta a rotina.</p>';
   }catch(e){
-    return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões):</b></p><p>O padrão desta aplicação precisa de leitura junto à entrevista: o escore sozinho não basta. Confronte sempre com a entrevista clínica, a história e o contexto.</p>';
+    return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões) — NEI VFQ-25:</b></p><p>O padrão desta aplicação precisa de leitura junto à entrevista: o escore sozinho não basta. Confronte sempre com a entrevista clínica, a história e o contexto.</p>';
   }
 }
 /* ===== v54 Frente B — forma do padrão e leitura ancorada nos dados =====
@@ -7454,7 +7946,9 @@ function hipVFQ25(a,prev,grp){
    como frases dentro dos parágrafos que já existem. RISCO e VFQ-25 ficam
    fora (o primeiro não tem total/média; a segunda já lê por subescala
    recodificada e tem slots não perguntados que distorceriam as contagens). */
-const PERFIL54=['tipi','bfi44','ipip20','pid5bf','opers','odim','smi','ysq','erq','oafeto','oqv','ohab'];
+/* v56 Frente C: CATI-BR, AQ-50 (traços) e COPE Breve (estratégias) entram
+   como perfil na forma do padrão — antes saíam "na direção do problema". */
+const PERFIL54=['tipi','bfi44','ipip20','pid5bf','opers','odim','smi','ysq','erq','oafeto','oqv','ohab','cati','aq50','cope'];
 /* Onde o padrão tenderia a aparecer no dia a dia, por construto — frase
    condicional ("se aparecer, tenderia a..."), para conferir na entrevista,
    nunca como fato sobre este paciente. */
@@ -7511,9 +8005,12 @@ function leituraPadrao54(id,a){
     let forma;
     if(f.nTopo===f.n)forma='todas as '+f.n+' respostas ficaram no nível mais marcado '+dir;
     else if(f.nMin===f.n)forma='todas as '+f.n+' respostas ficaram no nível mínimo '+dir;
-    else if(f.homogeneo)forma=f.nAlto+' de '+f.n+' respostas ficaram no trecho alto e '+f.nBaixo+' no trecho baixo '+dir+', com pouca diferença entre elas (amplitude de '+f1(f.amp*100)+'% da régua)';
-    else if(f.nTopo>=1&&f.nTopo<=2&&f.media<0.5)forma='só '+f.nTopo+' de '+f.n+' respostas chegaram ao nível mais marcado '+dir+', com o restante mais baixo (média de '+f1(f.media*100)+'% da régua por item)';
-    else forma=f.nAlto+' de '+f.n+' respostas ficaram no trecho alto e '+f.nBaixo+' no trecho baixo '+dir+' (média de '+f1(f.media*100)+'% da régua por item, amplitude de '+f1(f.amp*100)+'%)';
+    /* v56 Frente C: contagens em vez de "% da régua" — o percentual da
+       régua normalizada não diz nada ao leitor e saía igual em qualquer
+       escala; o que personaliza é quantas respostas ficaram em cada trecho. */
+    else if(f.homogeneo)forma=f.nAlto+' de '+f.n+' respostas ficaram no trecho alto e '+f.nBaixo+' no trecho baixo '+dir+', com pouca diferença entre elas';
+    else if(f.nTopo>=1&&f.nTopo<=2&&f.media<0.5)forma='só '+f.nTopo+' de '+f.n+' respostas chegaram ao nível mais marcado '+dir+', e '+f.nBaixo+' de '+f.n+' ficaram no trecho baixo';
+    else forma=f.nAlto+' de '+f.n+' respostas ficaram no trecho alto e '+f.nBaixo+' no trecho baixo '+dir;
     if(f.empateTopo>=3&&f.nTopo<f.n)forma+='; '+f.empateTopo+' respostas empataram no topo, então nenhum item sozinho explica o padrão';
     let leitura;
     if(f.perfil)leitura='é a forma do perfil nesta aplicação, não um nível de dificuldade: o que importa é onde cada polo aparece, ajuda e atrapalha';
@@ -7602,8 +8099,8 @@ function hip47(id,a,c,top,prev,grp){
         r:'se as aplicações forem de períodos muito diferentes, a comparação é só descritiva'});
       }
       const lis=H.slice(0,4).map(h=>'<li class="hip47"><b>'+esc(h.t)+'.</b> Sugere: '+esc(h.s)+'. Conferir na entrevista: '+esc(h.c)+'. O que refutaria: '+esc(h.r)+'.</li>').join('');
-      return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões):</b></p><ol>'+lis+'</ol><p>Confronte sempre com a entrevista clínica, a história e o contexto.</p>';
-    }catch(e){return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões):</b></p><p>Aplicar o protocolo de risco e a entrevista direta de avaliação de risco. Confronte sempre com a história e o contexto.</p>'}
+      return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões) — RISCO:</b></p><ol>'+lis+'</ol><p>Confronte o endosso citado acima com a entrevista clínica de risco, a história e o contexto — nenhum número dimensiona esse risco.</p>';
+    }catch(e){return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões) — RISCO:</b></p><p>Aplicar o protocolo de risco e a entrevista direta de avaliação de risco. Confronte sempre com a história e o contexto.</p>'}
   }
   try{
     const H=[];
@@ -7682,31 +8179,31 @@ function hip47(id,a,c,top,prev,grp){
         const contraste=(preservado&&t0.v-preservado.n>=0.5)?'; em contraste, '+itemTxt47(id,preservado,a)+' ficou no outro polo':'';
         if(perfil47){
           push('Respostas mais marcadas do perfil: '+nomes,
-          'que esse é o polo mais presente do perfil nesta aplicação'+contraste+' — traço/dimensão, não dificuldade nem transtorno; o que importa é como aparece no comportamento',
+          'que esse é o polo mais presente do perfil no '+(SC[id]?SC[id].n:id)+' nesta aplicação'+contraste+' — traço/dimensão, não dificuldade nem transtorno; o que importa é como esse polo aparece no comportamento, onde ajuda e onde atrapalha',
           'pedir exemplos de onde esse polo ('+nomes+') ajuda e de onde atrapalha (trabalho, relações, decisões) e em que contextos ele muda'+(contraste?'; conferir também o polo oposto citado acima':''),
           'se os exemplos mostrarem o polo oposto no dia a dia, ou se o perfil for só deste período de vida; '+refutar54(id,a));
         }else if(bem47){
           push('O que menos sustentou o resultado: '+nomes,
-          'que essas áreas/itens são onde o bem-estar relatado ficou mais baixo nesta aplicação'+padraoTxt+contraste,
+          'que são os pontos onde o bem-estar relatado ficou mais baixo no '+(SC[id]?SC[id].n:id)+' nesta aplicação'+padraoTxt+contraste+' — é aí, e não no total, que a conversa sobre o que pesou deve começar',
           'conferir com um exemplo concreto '+recEm47(id)+' o que pesou em '+nomes+', e o que sustentou o ponto preservado — recurso a proteger, sem concluir que ali está tudo bem',
           refutar54(id,a));
         }else if(homogeneo47){
           push('Itens no topo dentro de um padrão difuso: '+nomes,
-          'que mesmo os itens mais marcados não se destacam sozinhos — as respostas ficaram parecidas entre si'+padraoTxt+'; a leitura é do conjunto, não de um item',
+          'que mesmo os itens mais marcados do '+(SC[id]?SC[id].n:id)+' não se destacam sozinhos — as respostas ficaram parecidas entre si'+padraoTxt+'; a leitura é do conjunto, não de um item, e quem desempata é o exemplo da semana típica',
           'perguntar ao paciente, item a item do topo ('+nomes+'), qual ele reconhece mais no dia a dia e qual não reconhece — a entrevista desempata o que a média empatou',
           refutar54(id,a));
         }else{
           push('Os itens mais elevados são '+nomes,
-          'que a dificuldade aparece mais nesses pontos'+padraoTxt+contraste+' — padrão a conferir no comportamento, não causa estabelecida',
+          'que a dificuldade aparece mais nesses pontos do '+(SC[id]?SC[id].n:id)+padraoTxt+contraste+' — padrão a conferir no comportamento (o que dispara, o que a pessoa faz depois e onde atrapalha), não causa estabelecida',
           'explorar na entrevista um exemplo concreto de cada item do topo ('+nomes+'): situação, pensamento, emoção, comportamento e consequência, e o que os dispara e mantém',
           refutar54(id,a));
         }
       }
     }else{
       push(perfil47?'Nenhuma resposta se destacou no perfil':'Nenhum item elevado nesta aplicação',
-      perfil47?'perfil sem polo dominante nesta aplicação — a leitura é do conjunto das dimensões, sem coroar um traço':'ausência de endosso dos itens deste instrumento '+recEm47(id)+' — não dificuldade medida aqui',
+      perfil47?'perfil sem polo dominante no '+(SC[id]?SC[id].n:id)+' nesta aplicação — a leitura é do conjunto das dimensões, sem coroar um traço':'ausência de endosso dos itens do '+(SC[id]?SC[id].n:id)+' '+recEm47(id)+' — não dificuldade medida neste instrumento, o que não descarta dificuldade fora do alcance dele',
       perfil47?'conferir com exemplos se o perfil combina com o dia a dia ou se algum traço aparece mais em contextos específicos; '+conferir54(id,a):'verificar se o período foi atípico '+recEm47(id)+', se a queixa principal está fora do alcance deste instrumento ou se outra escala do mesmo paciente mostra dificuldade; '+conferir54(id,a),
-      'se o paciente relatar dificuldade que o instrumento não captou, ou se outra escala do mesmo paciente estiver elevada');
+      'se o paciente relatar dificuldade que o '+(SC[id]?SC[id].n:id)+' não captou, ou se outra escala do mesmo paciente estiver elevada');
     }
     /* 3. Diferenciais específicos (Parte D) e convergência/divergência com outras escalas. */
     if(grp&&grp.length){
@@ -7806,7 +8303,7 @@ function hip47(id,a,c,top,prev,grp){
       const baixos=ord.slice().sort((x,y)=>x.n-y.n).slice(0,2);
       if(altos.length&&baixos.length&&altos[0].n-baixos[0].n>=0.4){
         push('O perfil contrasta '+altos.map(x=>itemTxt47(id,x,a)).join(' e ')+' com '+baixos.map(x=>itemTxt47(id,x,a)).join(' e '),
-        'que há um polo mais marcado e um menos marcado nesta aplicação — o contraste, e não um escore único, orienta a conversa; polo menos marcado não é “preservado” nem polo alto é patologia',
+        'que há um polo mais marcado e um menos marcado no '+(SC[id]?SC[id].n:id)+' nesta aplicação — o contraste entre eles, e não um escore único, orienta a conversa; polo menos marcado não é “preservado” nem polo alto é patologia',
         'investigar na entrevista como os dois polos aparecem no comportamento: um exemplo de '+altos.map(x=>itemTxt47(id,x,a)).join(' e ')+' e um de '+baixos.map(x=>itemTxt47(id,x,a)).join(' e ')+', onde ajudam e onde atrapalham',
         'se o contraste for só desta aplicação (período atípico) ou se a entrevista mostrar o inverso; '+refutar54(id,a));
       }
@@ -7825,7 +8322,7 @@ function hip47(id,a,c,top,prev,grp){
       if(nTopo>=1&&nTopo<=2&&mediaN<0.5){
         const isolados=nrm.map((x,k)=>({k:k,n:x.n,txt:curto47(id,k,SC[id]&&SC[id].i?SC[id].i[k]:null)})).filter(x=>x.n===1&&typeof x.txt==='string'&&x.txt.trim());
         push('Item(ns) isolado(s) no máximo, com o restante baixo: '+isolados.map(x=>itemTxt47(id,x,a)).join('; '),
-        'que pode haver um foco específico dentro de um quadro geral baixo — e não sofrimento difuso; item isolado também pode ser mal-entendido do enunciado',
+        'que pode haver um foco específico dentro de um quadro geral baixo no '+(SC[id]?SC[id].n:id)+' ('+nrm.filter(x=>x.n<=0.25).length+' de '+nrm.length+' respostas no trecho baixo) — e não sofrimento difuso; item isolado também pode ser mal-entendido do enunciado, e só o exemplo separa as duas leituras',
         'explorar na entrevista esse(s) item(ns) ('+isolados.map(x=>itemTxt47(id,x,a)).join('; ')+') com um exemplo concreto: desde quando, em que situações e o que mantém',
         'se o item isolado for um episódio único, um mal-entendido do item ou não se reconhecer no relato; '+refutar54(id,a));
       }else if(!perfil47&&!homogeneo47&&mediaN>=0.6&&dp<=0.25){
@@ -7834,7 +8331,7 @@ function hip47(id,a,c,top,prev,grp){
         const baixos2=ord2.slice().sort((x,y)=>x.n-y.n).filter(x=>x.n<mediaN).slice(0,2);
         if(altos2.length&&baixos2.length){
           push('Contraste interno: '+(bem47?'o que menos sustentou o resultado foi ':'o que mais pesou foi ')+altos2.map(x=>itemTxt47(id,x,a)).join(' e ')+', e o relativamente preservado foi '+baixos2.map(x=>itemTxt47(id,x,a)).join(' e '),
-          'que nem tudo pesa igual dentro do padrão — há pontos relativamente preservados ao lado dos que mais pesam, e o preservado pode ser recurso de trabalho',
+          'que nem tudo pesa igual dentro do padrão do '+(SC[id]?SC[id].n:id)+': há pontos relativamente preservados ao lado dos que mais pesam, e o preservado pode ser recurso de trabalho — conferir o que o sustenta',
           'investigar na entrevista o que protege '+baixos2.map(x=>itemTxt47(id,x,a)).join(' e ')+' (rotina, apoio, estratégia) e o que mantém '+altos2.map(x=>itemTxt47(id,x,a)).join(' e ')+', com um exemplo de cada lado',
           'se a entrevista mostrar que os pontos preservados pesam tanto quanto os outros, ou que o contraste é só deste período; '+refutar54(id,a));
         }
@@ -7859,7 +8356,7 @@ function hip47(id,a,c,top,prev,grp){
     if(H.length<2&&nrm.length){
       const ordS=nrm.map((x,k)=>({k:k,n:x.n,txt:curto47(id,k,SC[id]&&SC[id].i?SC[id].i[k]:null)})).filter(x=>typeof x.txt==='string'&&x.txt.trim());
       const altoS=ordS.slice().sort((x,y)=>y.n-x.n)[0],baixoS=ordS.slice().sort((x,y)=>x.n-y.n)[0];
-      push('Forma do padrão nesta aplicação: '+(homogeneo47?'respostas parecidas entre si':'respostas bem diferentes entre si')+' (média '+f1(mediaN47*100)+'% da régua por item na direção '+(perfil47?'do perfil':bem47?'da dificuldade':'do problema')+')',
+      push('Forma do padrão nesta aplicação do '+(SC[id]?SC[id].n:id)+': '+(homogeneo47?'respostas parecidas entre si':'respostas bem diferentes entre si')+' ('+ns47.filter(v=>v>=0.75).length+' de '+ns47.length+' respostas no trecho alto e '+ns47.filter(v=>v<=0.25).length+' no trecho baixo, na direção '+(perfil47?'do perfil':bem47?'da dificuldade':'do problema')+')',
       'que '+(homogeneo47?'o padrão é difuso: nenhum item ou domínio deve ser coroado sozinho':'alguns pontos pesam mais que outros, e o total sozinho esconde essa diferença')+(altoS?'; o ponto extremo foi '+itemTxt47(id,altoS,a):'')+(baixoS&&baixoS!==altoS?' e o outro extremo, '+itemTxt47(id,baixoS,a):''),
       'olhar na entrevista, com exemplos concretos, o que o paciente reconhece e o que ele não reconhece nesses extremos; '+conferir54(id,a),
       refutar54(id,a));
@@ -7867,14 +8364,17 @@ function hip47(id,a,c,top,prev,grp){
     if(H.length<2){
       const tpS=top&&top[0];
       push('Leitura junto à entrevista'+(tpS?': começar por '+itemTxt47(id,tpS,a):''),
-      'que o escore sozinho não basta — a entrevista, a história e o contexto decidem o que ele significa'+(tpS?', e o item do topo é a porta de entrada mais concreta':''),
+      'que o escore do '+(SC[id]?SC[id].n:id)+' sozinho não basta — a entrevista, a história e o contexto decidem o que ele significa'+(tpS?', e '+itemTxt47(id,tpS,a)+' é a porta de entrada mais concreta para essa conversa':''),
       'perguntar na entrevista o que o paciente reconhece neste resultado, com um exemplo do dia a dia, e o que ele não reconhece; '+conferir54(id,a),
       'se o paciente não reconhecer nada do resultado, ou se outro instrumento contar outra história; '+refutar54(id,a));
     }
     const lis=H.slice(0,4).map(h=>'<li class="hip47"><b>'+esc(h.t)+'.</b> Sugere: '+esc(h.s)+'. Conferir na entrevista: '+esc(h.c)+'. O que refutaria: '+esc(h.r)+'.</li>').join('');
-    return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões):</b></p><ol>'+lis+'</ol><p>Confronte sempre com a entrevista clínica, a história e o contexto.</p>';
+    /* v56 Frente C: título e fecho nomeiam a escala e o item do topo —
+       antes eram idênticos nos 292 relatórios da auditoria. */
+    const nomeHip=SC[id]?SC[id].n:String(id).toUpperCase();
+    return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões) — '+esc(nomeHip)+':</b></p><ol>'+lis+'</ol><p>Confronte estas hipóteses do '+esc(nomeHip)+' com a entrevista clínica, a história e o contexto.</p>';
   }catch(e){
-    return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões):</b></p><p>O padrão desta aplicação precisa de leitura junto à entrevista: o escore sozinho não basta. Confronte sempre com a entrevista clínica, a história e o contexto.</p>';
+    return '<p><b>Hipóteses de trabalho (hipóteses, não conclusões) — '+(SC[id]?esc(SC[id].n):'esta escala')+':</b></p><p>O padrão desta aplicação precisa de leitura junto à entrevista: o escore sozinho não basta. Confronte sempre com a entrevista clínica, a história e o contexto.</p>';
   }
 }
 
@@ -7903,11 +8403,13 @@ const padrao=id==='orisco'?(()=>{const tri=[0,1,2,3].filter(k=>a[k]>0);return tr
   :`${rotuloTopD}: ${itensTop.join('; ')} — ${fechoPadrao47(id,a,tops47)}${preservadoD} (Média de ${media.toFixed(1).replace('.',',')} por item${perfilD?', só como referência do conjunto — perfil não tem escore único':''}.)`;
 let alT=(c&&c.al&&c.al.length)?c.al:(base.al||[]);
 if(!alT.length){try{const cc=calc(id,a);if(cc&&cc.al&&cc.al.length)alT=cc.al}catch(e){}}
-const crit=alT.length?`Itens/alertas críticos já sinalizados pelo sistema: ${alT.join(' ')}`:(temCrit47(id)?'Nenhum alerta crítico automático foi disparado por este instrumento.':'');
+const crit=alT.length?`Itens/alertas críticos já sinalizados pelo sistema: ${alT.join(' ')}`:(temCrit47(id)?'Nenhum alerta crítico automático foi disparado pelo '+(S?S.n:id)+' nesta aplicação'+'.':'');
 const ctx47=(r&&r.n!==undefined&&r.w!==undefined)?ctx47De(r):{prev:[],grp:null};
 const doms47=dom47(id,a);
 const domTxt47=DOM47[id]?dom47Txt(id,doms47,a):(DOM47_SEM.indexOf(id)>=0?dom47Fallback(id,a):'');
-const padrao47=id==='vfq25'?vfq25PadraoTxt(a):(padrao+(leituraPadrao54(id,a)?' '+leituraPadrao54(id,a):''));
+/* v56 Frente C: síntese e forma do padrão em parágrafos separados. */
+const formaTxt56=id==='vfq25'?'':leituraPadrao54(id,a);
+const padrao47=id==='vfq25'?vfq25PadraoTxt(a):padrao;
 /* v54 Frente B: §4/§5 das originais e a reaplicação deixam de ser o mesmo
    texto para qualquer paciente — passam a citar a âncora desta aplicação
    (item do topo com a resposta e domínio à frente) e o que comparar na
@@ -7917,13 +8419,13 @@ try{
     const anc54=ancora54(id,a),f54=forma54(id,a);
     const topo54=f54&&f54.tops.length?itemTxt47(id,f54.tops[0],a):'';
     if(S.orig&&base.tec.indexOf(ORIG_P4)>=0)base.tec=base.tec.replace(ORIG_P4,'O que este escore NÃO diz nesta aplicação: '+(anc54?anc54+' não vira':'o resultado não vira')+' faixa, ponto de corte nem diagnóstico, não equivale à escala inspiradora, não substitui a entrevista e não deve ser comparado com normas — a leitura é do padrão acima, item a item.');
-    if(S.orig&&base.tec.indexOf(ORIG_P5)>=0)base.tec=base.tec.replace(ORIG_P5,'Mudança no tempo: nesta aplicação única não há comparação temporal; ela vira a linha de base. Na reaplicação, compare o total em pontos e, item a item, '+(topo54||'os itens mais marcados')+(f54&&f54.doms.length?' e o domínio '+f54.doms[0].nome.toLowerCase():'')+' com esta aplicação — se o total ficar igual mas os itens trocarem de lugar, a composição mudou, e isso também é resultado. Sem critério estabelecido, não chamar a diferença de melhora significativa.');
-    if(base.tec.indexOf(REV_)>=0)base.tec=base.tec.split(REV_).join('Reaplicar a cada 2 a 4 semanas e comparar com esta aplicação '+(topo54?('item a item, começando por '+topo54):'o padrão de respostas')+(f54&&f54.doms.length>=2?(' e o domínio '+f54.doms[0].nome.toLowerCase()+' contra '+f54.doms[f54.doms.length-1].nome.toLowerCase()):'')+' — não só o total, porque o total pode ficar igual com os itens trocando de lugar.');
+    if(S.orig&&base.tec.indexOf(ORIG_P5)>=0)base.tec=base.tec.replace(ORIG_P5,'Mudança no tempo no '+S.n+': nesta aplicação única não há comparação temporal; ela vira a linha de base. Na reaplicação, compare o total em pontos e, item a item, '+(topo54||'os itens mais marcados')+(f54&&f54.doms.length?' e o domínio '+f54.doms[0].nome.toLowerCase():'')+' com esta aplicação — se o total ficar igual mas os itens trocarem de lugar, a composição mudou, e isso também é resultado. Sem critério estabelecido para o '+S.n+', não chamar a diferença de melhora significativa.');
+    if(base.tec.indexOf(REV_)>=0)base.tec=base.tec.split(REV_).join('Reaplicar a cada 2 a 4 semanas e comparar com esta aplicação '+(topo54?('item a item, começando por '+topo54):'o padrão de respostas do '+S.n)+(f54&&f54.doms.length>=2?(' e o domínio '+f54.doms[0].nome.toLowerCase()+' contra '+f54.doms[f54.doms.length-1].nome.toLowerCase()):'')+' — não só o total, porque o total pode ficar igual com os itens trocando de lugar.');
   }
 }catch(e){}
-base.tec+=P_([`<b>Síntese qualitativa (gerada a partir do padrão de respostas — confira e edite):</b> ${padrao47}`,domTxt47,crit]);
+base.tec+=P_([`<b>Síntese qualitativa (gerada a partir do padrão de respostas — confira e edite):</b> ${padrao47}`,formaTxt56?('<b>'+esc(formaTxt56.split(':')[0])+':</b>'+esc(formaTxt56.slice(formaTxt56.indexOf(':')+1))):'',domTxt47,crit]);
 base.tec+=hip47(id,a,c,tops47,ctx47.prev,ctx47.grp);
-base.tec+=P_([`<b>Limitações:</b> ${lim47(id)} Rastreio não é diagnóstico; a interpretação final é do psicólogo responsável.`]);
+base.tec+=P_([`<b>Limitações:</b> ${lim47(id)} Este resultado do ${S?S.n:id}, sozinho, não fecha diagnóstico; a interpretação final é do psicólogo responsável, junto à entrevista e à história.`]);
 /* Frente D (v53): edu simples e pessoal, só para as validadas — nas originais
    a edu é o aviso interno ao profissional e nada é anexado. */
 if(!S.orig){
@@ -7935,7 +8437,8 @@ if(!S.orig){
     else if(fS.contraste)formaSimples=perfilD?' No outro extremo ficou '+itemTxt47(id,fS.contraste,a).replace(/ \(\d+\)$/,'')+' — os dois polos juntos mostram o seu jeito, sem um ser melhor que o outro.':' Nem tudo pesou igual: em contraste, '+itemTxt47(id,fS.contraste,a).replace(/ \(\d+\)$/,'')+' ficou no outro extremo — esse ponto pode ser um apoio para o trabalho.';
     else if(fS.nTopo>=1&&fS.nTopo<=2&&fS.media<0.5)formaSimples=' Foi um ponto bem específico dentro de um quadro geral mais leve, e vale entender esse ponto na conversa.';
   }}catch(e){}
-  base.edu+=P_([`Em linguagem simples: ${faixaTxt?('o resultado indica '+faixaTxt):'respondemos a um conjunto de perguntas sobre como você tem se sentido'}${itemSimples?('. Nas suas respostas, '+verboSimples+' '+itemSimples):''}.${formaSimples} Isso é um retrato deste momento, não um rótulo sobre você. Usamos esses resultados para acompanhar sua evolução e decidir juntos os próximos passos.`]);
+  const domSimples=(doms47.length>=2&&!perfilD)?' Isso apareceu mais na área de '+doms47[0].nome.toLowerCase()+' do que na de '+doms47[doms47.length-1].nome.toLowerCase()+'.':'';
+  base.edu+=P_([`Em linguagem simples: ${faixaTxt?('o resultado indica '+faixaTxt):'respondemos a um conjunto de perguntas sobre como você tem se sentido'}${itemSimples?('. Nas suas respostas, '+verboSimples+' '+itemSimples):''}.${domSimples}${formaSimples} Isso é um retrato deste momento, não um rótulo sobre você. Usamos esses resultados para acompanhar sua evolução e decidir juntos os próximos passos.`]);
 }
 return base}catch(e){return base}};
 const _relatX=relat;relat=function(r){let h=_relatX(r);try{const P=PROF(),C=CFG2();
