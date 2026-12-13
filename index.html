@@ -446,7 +446,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='v61 — polimento visual comercial: abas em grade compacta de largura uniforme (duas colunas no celular, quatro em tela larga), aba ativa destacada e anunciada, conteúdo começando mais cedo na tela, cor de identidade verde-azulada da logo no tema claro e alto contraste amarelo preservado; logo profissional padrão no Início, na prévia e no cabeçalho dos documentos em PDF, com tamanho contido — enviar outra logo no painel substitui a padrão e remover a enviada volta à padrão; assinatura continua só no aparelho, nunca no código; 79 escalas, 197 materiais, 14 modelos de documento; v60 — retirada dos números de emergência de toda a plataforma, com orientação de crise para o profissional e a rede de apoio; botões Inserir resumo das escalas e Inserir psicoeducação trabalhada (só o necessário, detalhe opcional recolhido) na evolução de sessão, no relatório, na devolutiva e no plano de cuidado; botão Inserir resumo das escalas na evolução de sessão, no relatório e no laudo, com escolha das aplicações, comparação com a anterior, ressalvas do CFP, bloqueios de originais fora da evolução interna e de C-SSRS/RISCO na inserção automática, destinatário, finalidade, consentimento e conferência final antes de PDF ou WhatsApp; seção Evoluções das sessões dentro da ficha de cada paciente: ao abrir, primeiro a última evolução de sessão feita (data da sessão, tema, número do documento, botões Abrir última evolução de sessão e Editar evolução de sessão), depois o botão grande Nova evolução de sessão com o nome do paciente, e por último as evoluções de sessão anteriores em ordem cronológica inversa, cada uma para abrir, editar ou reaproveitar; nova evolução de sessão já pré-preenchida com os dados do profissional, do paciente, data de hoje e, havendo sessão de hoje ou recente na Agenda, data, horário e modalidade dela, com campos de tema e relato, intervenções, resposta, risco, tarefa combinada e plano; ao salvar, numera como os demais documentos e aparece no topo das Evoluções das sessões, em Documentos já gerados e na linha do tempo; editar a última evolução de sessão atualiza o registro e a data de alteração mantendo o número; evolução de sessão antiga gerada como documento aparece na seção, sem duplicar; a aba Evolução das escalas, dos números, continua separada das Evoluções das sessões; 79 escalas, 197 materiais, 14 modelos de documento; v59 — aba Laudo e SATEPSI retirada (os modelos de laudo e relatório continuam na aba Documentos); aba principal Início redesenhada para o leitor de tela: abre no Início, primeiro o resumo de hoje em frase curta, depois 5 atalhos principais grandes nomeando destino e contexto (Agenda, Pacientes, Documentos, Financeiro e Escalas), resumo da prática e outras áreas, com o texto de versão recolhido em Versão e novidades para não enterrar as abas; documentos melhorados: modelos favoritos e mais usados primeiro, com botão Favoritar em cada modelo; numeração automática sequencial ao salvar (Documento 001, 002...) com registro de emissão de tipo, paciente e data, e número no texto do documento; orientação de assinatura digital gratuita pelo gov.br na prévia e no documento; campo de responsável legal nos modelos com paciente, para menor de idade; reaproveitar documento anterior como novo, com campos preenchidos, data de hoje e número novo ao salvar, mantendo o original; pacote de início de tratamento gerando de uma vez contrato, consentimento e anamnese salvos e numerados; busca de documentos salvos por nome do paciente, tipo ou número; área profissional editável em Configurações, sem nova versão para mudar dados: nome, título, CRP, endereço, cidade e UF, WhatsApp, e-mail e modalidades alimentando cabeçalho e rodapé de documentos e recibos; logo enviada do aparelho, reduzida automaticamente, no Início e no cabeçalho dos documentos; assinatura enviada do aparelho guardada só neste aparelho e no backup protegido por login, nunca no código do site, nunca em link ao paciente, aparecendo só nos documentos gerados acima do nome e CRP, com prévia de exemplo e PDF de teste; correções da v58.1 mantidas; 79 escalas, 197 materiais, 14 modelos de documento; v58.1 — correções da auditoria da v58: C-SSRS sem imprimir ou PDF e sem botão de rascunho com IA na ficha, e relatório qualitativo gerando com C-SSRS no grupo (mencionada sem escore, fora das séries numéricas); backup validando agenda, pagamentos, documentos, fichas e quarentena, e restauração substituindo sem mesclar (backups antigos sem uma seção mantêm aquela seção); valor da Agenda com a mesma leitura do Financeiro e valor inválido avisado sem salvar; documento e compromisso sem vínculo com nome repetido só na lista geral, com aviso para informar o WhatsApp; itens inválidos nas listas novas ignorados na leitura sem sumir abas; agenda e Financeiro reconciliados (lançamento excluído volta a poder ser gerado, editar valor atualiza o lançamento, excluir compromisso avisa da pendência); adesão contando os campos Dia 1 a Dia 7 e o campo declarado de 0 a 7; idade da ficha vinda da resposta mais recente; documento sem misturar nome novo com texto ou vínculo velho e com data de emissão editável também na aba geral; código de integridade com a data local da assinatura, aceitando também a data antiga na conferência; homônimos distinguíveis pelo WhatsApp; 79 escalas, 197 materiais; v58 — agenda de sessões em lista de texto acessível (aba Agenda logo depois do Início: hoje, próximos 7 dias e por paciente; adicionar e editar também na ficha do paciente, recorrência semanal opcional, aviso de conflito sem bloquear, status, lembrete pronto para WhatsApp com envio manual e sessões de hoje no resumo do Início); documentos também dentro de cada paciente: menuzinho Documentos na ficha com os 14 modelos pré-prontos, dados do paciente (nome, WhatsApp, idade e datas da ficha) e data de emissão já preenchidos e editáveis, só completar o que for específico; documento gerado salvo vinculado ao paciente, listado na ficha e na linha do tempo, reaproveitando os mesmos modelos da aba Documentos geral; todos os incrementos de custo zero do benchmark de plataformas brasileiras: aba nova Documentos Psicológicos com 14 modelos pré-prontos (declarações, atestado, encaminhamento, relatório e laudo na estrutura da Resolução CFP 06/2019, parecer, evolução, consentimento, contrato, recibo, alta, autorizações), só preencher os dados do paciente, já com cabeçalho, nome, CRP, telefone e rodapé no lugar, prévia editável, PDF, WhatsApp e documentos salvos no painel; abas reorganizadas na ordem aprovada (Início com indicadores em texto para ouvir, Escalas, Questionários, Psicoeducação, Cartas e Registros, Pacientes e Prontuário, Documentos, Financeiro, Sessão Única, Laudo e SATEPSI e Configurações, com as demais abas existentes depois); Financeiro com pagamentos e recibo simples interno por paciente, anamnese pré-primeira sessão e pesquisa de satisfação por link, fichas só do profissional (formulação, plano de segurança, prevenção de recaída, preparo de alta) e código de integridade verificável na assinatura de contrato por link; 34 materiais novos de psicoeducação: lacunas fechadas com domínio público e licença aberta (TOC, autismo adulto, alimentação, perinatal, burnout, cuidador e luto, com atribuição e rede brasileira), 5 conjuntos de cartas digitais acessíveis originais (emoções, valores, distorções, crise e casal), 4 registros e diários estruturados com métrica de adesão e pacote casal com 4 materiais; layout mais limpo e bonito sem perder acessibilidade, alto contraste mantido; 79 escalas, 197 materiais; v57 — seção nova Laudo e SATEPSI, só fichas de referência para laudo (nenhum item de teste restrito; parecer a reconferir no CFP antes de laudo ou compra, com bateria mínima sugerida); BAT-23 completa (burnout em 4 dimensões, médias de 1 a 5, sem corte brasileiro, ao lado do CBI); 21 materiais novos de psicoeducação de domínio público com link e resposta: dor crônica e fibromialgia, TCC-I para insônia com cautelas, trauma e substâncias; C-SSRS Lifetime/Recent completa como instrumento de entrevista só do profissional (formulário oficial em português da Columbia conferido; ideação, intensidade, comportamento e letalidade com os saltos do formulário, descrições registradas, relatório estruturado com protocolo de segurança e acionamento da rede de apoio; nunca link autônomo ao paciente, sem devolutiva e sem rascunho com IA; tradução linguisticamente validada, sem validação psicométrica brasileira localizada); 79 escalas; v56 — 4 escalas novas completas: CSBD-19 e BPS na categoria nova Sexualidade (traduções oficiais em português do International Sex Survey, com relatório profissional, devolutiva, evolução e Rascunho com IA; culpa só por incongruência moral não basta, dito no relatório e na devolutiva) e, na categoria nova Dor e Reabilitação, Roland-Morris (RMDQ, incapacidade por dor nas costas hoje, 0 a 24, redação conferida contra o arquivo oficial em português de rmdq.org) e FSQ-Brasil (rastreio e gravidade de fibromialgia pelos critérios ACR 2016 em autorrelato, PSD 0 a 31, nunca diagnóstico pelo link); interpretações e textos dos relatórios, devolutivas e síntese geral aperfeiçoados, mais pessoais e ancorados nas respostas reais; v55 — 15 escalas novas completas (CATI-BR, AQ-50, ITQ, EDE-Q, SCS, MSPSS, BRS-BR, PSWQ, DOCS, ProQOL-BR, COPE Breve, SFI, FES-I Brasil, City BiTS-Br e EMPA), com relatório profissional, devolutiva, evolução e Rascunho com IA, e síntese geral do paciente na ficha (todas as escalas, evolução, convergências, divergências e hipóteses validadas); SSS-8, CSBD-19 e BPS ficaram fora porque o texto exato em português da fonte autorizada não pôde ser lido; v54 — Sessão Única em opções que abrem: Questionário pré-sessão, Roteiro e Plano de Cuidado começam fechados e cada toque abre só a parte escolhida, com foco levado ao conteúdo e devolvido à opção ao fechar; o botão Enviar questionário pelo WhatsApp é a primeira ação do Questionário; síntese e interpretações dos relatórios ainda mais pessoais, citando itens, respostas, contagens, domínios e comparações reais e nomeando o que conferir primeiro; WURS-25 pesquisada para complementar a ASRS-18, mas mantida como ficha sem itens porque não foram confirmadas validação brasileira, licença expressa de uso livre e texto exato em português brasileiro em fonte primária; v53 — Rascunho com IA em corrida paralela: todos os modelos são chamados ao mesmo tempo, vence o primeiro que responder e os demais são cancelados, com avisos de andamento; Sessão Única tudo num lugar só: botão Enviar questionário pelo WhatsApp dentro da seção, sem a lista das 8 perguntas; acessibilidade reforçada para leitores de tela em toda a plataforma, com erros ligados ao campo e foco levado ao ponto certo; interpretações mais pessoais, citando respostas, notas e domínios reais e explicando o padrão no dia a dia; v52 — Sessão Única: seção nova com questionário pré-sessão por link, roteiro da sessão em passos curtos e plano de cuidado preenchível; correções: VFQ-25 sem rótulo falso no portão de dirigir, composto decimal completo, domínios PERS e DIM, critérios de mudança de ORS, CSI-4 e ISI, e o rascunho salvo guarda o motivo da falha da IA; v51 — Rascunho com IA: modelos de reserva reordenados — gemini-3-flash e gemini-3.5-flash-lite (rápidos, ~3 s) passam a ser tentados antes dos lentos e sobrecarregados (gemini-3.8-flash e gemini-3.6-flash); modelo padrão passa a ser gemini-3-flash (o modelo configurado continua primeiro); v50 — Rascunho com IA: quando a IA não responde, o erro agora é um título (h4) focável, encontrado por navegação por títulos e por deslize, e o foco é adiado 100 ms para o navegador dispor o elemento antes de focar; o anúncio continua como reforço; v49 — Rascunho com IA: quando a IA não responde, o erro vira o próprio elemento focado (o leitor lê o erro assim que chega no rascunho, em vez de depender só do anúncio da live region, que se perdia junto com o foco no título); v48 — NEI VFQ-25 como escala completa (25 itens em português, 12 subescalas de 0 a 100 e escore composto, sem ponto de corte; texto da tradução UNIFESP/Escola Paulista de Medicina 1996, reprodução autorizada; validação brasileira Simão et al. 2008; fluxo do paciente com pulo do portão de dirigir; interpretação qualitativa e devolutiva); v47.4 — Rascunho com IA: erro anunciado de uma vez só junto com o rascunho local (um só anúncio com o erro completo, sem anúncio separado que se perdia); progresso anunciado ao trocar de modelo durante o fallback; tempo esgotado de 30 s num modelo agora tenta o próximo (só sem internet para na hora); v47.3 — Rascunho com IA tenta os modelos em ordem até um responder (primeiro o modelo configurado, depois gemini-4-hydrogen, gemini-3.8-flash e gemini-3.6-flash; em 503, 429, 500 ou 404 tenta o próximo sem ação do usuário; em 400, 401 ou 403 não tenta outro modelo); se todos falharem, avisa quais modelos foram tentados e monta o rascunho local; o rascunho mostra qual modelo respondeu e grava o modelo junto com o rascunho salvo; v47.2 — Botão Rascunho com IA corrigido: não abre mais o termo de consentimento (os botões da IA usavam a etiqueta data-s do Aplicar em sessão; agora usam data-iat e data-ias); atalho Rascunho com IA na lista de relatórios da ficha do paciente, ao lado de cada ver relatório (só nas 40 escalas, nunca nas originais e no RISCO); v47.1 — Interpretações dos relatórios aprofundadas (ASRS-18 e PSS-10: hipóteses com conteúdo, contagem de sintomas por domínio e apresentação combinada no ASRS, média pós-inversão e Lazarus aplicado na PSS-10; higiene nas 57 escalas); botão "Rascunho com IA" no fim do relatório profissional; teste da chave com 300 tokens e rascunho com 2048; erros da IA mostram a mensagem da API; seção de IA em Configurações num toque só; acessibilidade com leitor de tela (foco preservado nos polls, títulos focáveis, título da página por tela); v47 — Relatórios profissionais aprofundados nas 57 escalas: hipóteses de trabalho geradas a partir dos dados (o que sugere, o que conferir na entrevista, o que refutaria), leitura por domínio em cada escala, evidência do construto específica por escala, síntese qualitativa lida pós-inversão, limitações específicas por escala e mudança com critério nomeado (PHQ-9 6 pontos, GAD-7 4 pontos; nas demais, sem critério estabelecido); botão "Rascunho com IA" no relatório profissional das 40 escalas existentes (Gemini, só números, sem botão nas originais e no RISCO); v46 — 17 escalas originais adaptadas (só para o profissional: sem devolutiva, PDF, relatório ao paciente, WhatsApp com resultado nem "O que você respondeu"; triagem de risco em cascata, sem número de emergência na tela); base teórica validada nos relatórios profissionais das 40 escalas existentes; v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
+const VERSAO_SITE='v62 — trava de licença para compartilhar a plataforma com colegas: seção Colegas e licenças em Configurações, só na cópia do administrador logado, com resumo em frase, gerar código para colega novo com teste de 7 dias e mensagem pronta para WhatsApp, e botões por colega para liberar 7 dias, prorrogar 7 dias, ativar mensalidade de 30 dias e cancelar acesso com confirmação em dois toques; na cópia do colega, código digitado uma única vez e guardado no aparelho fora do backup, validade consultada na nuvem ao abrir, frase de vencimento no Início, aviso com botão de WhatsApp faltando 2 dias, e vencido ou cancelado em modo de leitura, consultando e exportando sem criar registros novos e sem apagar dados; sem internet vale a última validade conhecida com tolerância de 3 dias; links de paciente não passam pela trava e a cópia do administrador nunca trava; 79 escalas, 197 materiais, 14 modelos de documento; v61 — polimento visual comercial: abas em grade compacta de largura uniforme (duas colunas no celular, quatro em tela larga), aba ativa destacada e anunciada, conteúdo começando mais cedo na tela, cor de identidade verde-azulada da logo no tema claro e alto contraste amarelo preservado; logo profissional padrão no Início, na prévia e no cabeçalho dos documentos em PDF, com tamanho contido — enviar outra logo no painel substitui a padrão e remover a enviada volta à padrão; assinatura continua só no aparelho, nunca no código; 79 escalas, 197 materiais, 14 modelos de documento; v60 — retirada dos números de emergência de toda a plataforma, com orientação de crise para o profissional e a rede de apoio; botões Inserir resumo das escalas e Inserir psicoeducação trabalhada (só o necessário, detalhe opcional recolhido) na evolução de sessão, no relatório, na devolutiva e no plano de cuidado; botão Inserir resumo das escalas na evolução de sessão, no relatório e no laudo, com escolha das aplicações, comparação com a anterior, ressalvas do CFP, bloqueios de originais fora da evolução interna e de C-SSRS/RISCO na inserção automática, destinatário, finalidade, consentimento e conferência final antes de PDF ou WhatsApp; seção Evoluções das sessões dentro da ficha de cada paciente: ao abrir, primeiro a última evolução de sessão feita (data da sessão, tema, número do documento, botões Abrir última evolução de sessão e Editar evolução de sessão), depois o botão grande Nova evolução de sessão com o nome do paciente, e por último as evoluções de sessão anteriores em ordem cronológica inversa, cada uma para abrir, editar ou reaproveitar; nova evolução de sessão já pré-preenchida com os dados do profissional, do paciente, data de hoje e, havendo sessão de hoje ou recente na Agenda, data, horário e modalidade dela, com campos de tema e relato, intervenções, resposta, risco, tarefa combinada e plano; ao salvar, numera como os demais documentos e aparece no topo das Evoluções das sessões, em Documentos já gerados e na linha do tempo; editar a última evolução de sessão atualiza o registro e a data de alteração mantendo o número; evolução de sessão antiga gerada como documento aparece na seção, sem duplicar; a aba Evolução das escalas, dos números, continua separada das Evoluções das sessões; 79 escalas, 197 materiais, 14 modelos de documento; v59 — aba Laudo e SATEPSI retirada (os modelos de laudo e relatório continuam na aba Documentos); aba principal Início redesenhada para o leitor de tela: abre no Início, primeiro o resumo de hoje em frase curta, depois 5 atalhos principais grandes nomeando destino e contexto (Agenda, Pacientes, Documentos, Financeiro e Escalas), resumo da prática e outras áreas, com o texto de versão recolhido em Versão e novidades para não enterrar as abas; documentos melhorados: modelos favoritos e mais usados primeiro, com botão Favoritar em cada modelo; numeração automática sequencial ao salvar (Documento 001, 002...) com registro de emissão de tipo, paciente e data, e número no texto do documento; orientação de assinatura digital gratuita pelo gov.br na prévia e no documento; campo de responsável legal nos modelos com paciente, para menor de idade; reaproveitar documento anterior como novo, com campos preenchidos, data de hoje e número novo ao salvar, mantendo o original; pacote de início de tratamento gerando de uma vez contrato, consentimento e anamnese salvos e numerados; busca de documentos salvos por nome do paciente, tipo ou número; área profissional editável em Configurações, sem nova versão para mudar dados: nome, título, CRP, endereço, cidade e UF, WhatsApp, e-mail e modalidades alimentando cabeçalho e rodapé de documentos e recibos; logo enviada do aparelho, reduzida automaticamente, no Início e no cabeçalho dos documentos; assinatura enviada do aparelho guardada só neste aparelho e no backup protegido por login, nunca no código do site, nunca em link ao paciente, aparecendo só nos documentos gerados acima do nome e CRP, com prévia de exemplo e PDF de teste; correções da v58.1 mantidas; 79 escalas, 197 materiais, 14 modelos de documento; v58.1 — correções da auditoria da v58: C-SSRS sem imprimir ou PDF e sem botão de rascunho com IA na ficha, e relatório qualitativo gerando com C-SSRS no grupo (mencionada sem escore, fora das séries numéricas); backup validando agenda, pagamentos, documentos, fichas e quarentena, e restauração substituindo sem mesclar (backups antigos sem uma seção mantêm aquela seção); valor da Agenda com a mesma leitura do Financeiro e valor inválido avisado sem salvar; documento e compromisso sem vínculo com nome repetido só na lista geral, com aviso para informar o WhatsApp; itens inválidos nas listas novas ignorados na leitura sem sumir abas; agenda e Financeiro reconciliados (lançamento excluído volta a poder ser gerado, editar valor atualiza o lançamento, excluir compromisso avisa da pendência); adesão contando os campos Dia 1 a Dia 7 e o campo declarado de 0 a 7; idade da ficha vinda da resposta mais recente; documento sem misturar nome novo com texto ou vínculo velho e com data de emissão editável também na aba geral; código de integridade com a data local da assinatura, aceitando também a data antiga na conferência; homônimos distinguíveis pelo WhatsApp; 79 escalas, 197 materiais; v58 — agenda de sessões em lista de texto acessível (aba Agenda logo depois do Início: hoje, próximos 7 dias e por paciente; adicionar e editar também na ficha do paciente, recorrência semanal opcional, aviso de conflito sem bloquear, status, lembrete pronto para WhatsApp com envio manual e sessões de hoje no resumo do Início); documentos também dentro de cada paciente: menuzinho Documentos na ficha com os 14 modelos pré-prontos, dados do paciente (nome, WhatsApp, idade e datas da ficha) e data de emissão já preenchidos e editáveis, só completar o que for específico; documento gerado salvo vinculado ao paciente, listado na ficha e na linha do tempo, reaproveitando os mesmos modelos da aba Documentos geral; todos os incrementos de custo zero do benchmark de plataformas brasileiras: aba nova Documentos Psicológicos com 14 modelos pré-prontos (declarações, atestado, encaminhamento, relatório e laudo na estrutura da Resolução CFP 06/2019, parecer, evolução, consentimento, contrato, recibo, alta, autorizações), só preencher os dados do paciente, já com cabeçalho, nome, CRP, telefone e rodapé no lugar, prévia editável, PDF, WhatsApp e documentos salvos no painel; abas reorganizadas na ordem aprovada (Início com indicadores em texto para ouvir, Escalas, Questionários, Psicoeducação, Cartas e Registros, Pacientes e Prontuário, Documentos, Financeiro, Sessão Única, Laudo e SATEPSI e Configurações, com as demais abas existentes depois); Financeiro com pagamentos e recibo simples interno por paciente, anamnese pré-primeira sessão e pesquisa de satisfação por link, fichas só do profissional (formulação, plano de segurança, prevenção de recaída, preparo de alta) e código de integridade verificável na assinatura de contrato por link; 34 materiais novos de psicoeducação: lacunas fechadas com domínio público e licença aberta (TOC, autismo adulto, alimentação, perinatal, burnout, cuidador e luto, com atribuição e rede brasileira), 5 conjuntos de cartas digitais acessíveis originais (emoções, valores, distorções, crise e casal), 4 registros e diários estruturados com métrica de adesão e pacote casal com 4 materiais; layout mais limpo e bonito sem perder acessibilidade, alto contraste mantido; 79 escalas, 197 materiais; v57 — seção nova Laudo e SATEPSI, só fichas de referência para laudo (nenhum item de teste restrito; parecer a reconferir no CFP antes de laudo ou compra, com bateria mínima sugerida); BAT-23 completa (burnout em 4 dimensões, médias de 1 a 5, sem corte brasileiro, ao lado do CBI); 21 materiais novos de psicoeducação de domínio público com link e resposta: dor crônica e fibromialgia, TCC-I para insônia com cautelas, trauma e substâncias; C-SSRS Lifetime/Recent completa como instrumento de entrevista só do profissional (formulário oficial em português da Columbia conferido; ideação, intensidade, comportamento e letalidade com os saltos do formulário, descrições registradas, relatório estruturado com protocolo de segurança e acionamento da rede de apoio; nunca link autônomo ao paciente, sem devolutiva e sem rascunho com IA; tradução linguisticamente validada, sem validação psicométrica brasileira localizada); 79 escalas; v56 — 4 escalas novas completas: CSBD-19 e BPS na categoria nova Sexualidade (traduções oficiais em português do International Sex Survey, com relatório profissional, devolutiva, evolução e Rascunho com IA; culpa só por incongruência moral não basta, dito no relatório e na devolutiva) e, na categoria nova Dor e Reabilitação, Roland-Morris (RMDQ, incapacidade por dor nas costas hoje, 0 a 24, redação conferida contra o arquivo oficial em português de rmdq.org) e FSQ-Brasil (rastreio e gravidade de fibromialgia pelos critérios ACR 2016 em autorrelato, PSD 0 a 31, nunca diagnóstico pelo link); interpretações e textos dos relatórios, devolutivas e síntese geral aperfeiçoados, mais pessoais e ancorados nas respostas reais; v55 — 15 escalas novas completas (CATI-BR, AQ-50, ITQ, EDE-Q, SCS, MSPSS, BRS-BR, PSWQ, DOCS, ProQOL-BR, COPE Breve, SFI, FES-I Brasil, City BiTS-Br e EMPA), com relatório profissional, devolutiva, evolução e Rascunho com IA, e síntese geral do paciente na ficha (todas as escalas, evolução, convergências, divergências e hipóteses validadas); SSS-8, CSBD-19 e BPS ficaram fora porque o texto exato em português da fonte autorizada não pôde ser lido; v54 — Sessão Única em opções que abrem: Questionário pré-sessão, Roteiro e Plano de Cuidado começam fechados e cada toque abre só a parte escolhida, com foco levado ao conteúdo e devolvido à opção ao fechar; o botão Enviar questionário pelo WhatsApp é a primeira ação do Questionário; síntese e interpretações dos relatórios ainda mais pessoais, citando itens, respostas, contagens, domínios e comparações reais e nomeando o que conferir primeiro; WURS-25 pesquisada para complementar a ASRS-18, mas mantida como ficha sem itens porque não foram confirmadas validação brasileira, licença expressa de uso livre e texto exato em português brasileiro em fonte primária; v53 — Rascunho com IA em corrida paralela: todos os modelos são chamados ao mesmo tempo, vence o primeiro que responder e os demais são cancelados, com avisos de andamento; Sessão Única tudo num lugar só: botão Enviar questionário pelo WhatsApp dentro da seção, sem a lista das 8 perguntas; acessibilidade reforçada para leitores de tela em toda a plataforma, com erros ligados ao campo e foco levado ao ponto certo; interpretações mais pessoais, citando respostas, notas e domínios reais e explicando o padrão no dia a dia; v52 — Sessão Única: seção nova com questionário pré-sessão por link, roteiro da sessão em passos curtos e plano de cuidado preenchível; correções: VFQ-25 sem rótulo falso no portão de dirigir, composto decimal completo, domínios PERS e DIM, critérios de mudança de ORS, CSI-4 e ISI, e o rascunho salvo guarda o motivo da falha da IA; v51 — Rascunho com IA: modelos de reserva reordenados — gemini-3-flash e gemini-3.5-flash-lite (rápidos, ~3 s) passam a ser tentados antes dos lentos e sobrecarregados (gemini-3.8-flash e gemini-3.6-flash); modelo padrão passa a ser gemini-3-flash (o modelo configurado continua primeiro); v50 — Rascunho com IA: quando a IA não responde, o erro agora é um título (h4) focável, encontrado por navegação por títulos e por deslize, e o foco é adiado 100 ms para o navegador dispor o elemento antes de focar; o anúncio continua como reforço; v49 — Rascunho com IA: quando a IA não responde, o erro vira o próprio elemento focado (o leitor lê o erro assim que chega no rascunho, em vez de depender só do anúncio da live region, que se perdia junto com o foco no título); v48 — NEI VFQ-25 como escala completa (25 itens em português, 12 subescalas de 0 a 100 e escore composto, sem ponto de corte; texto da tradução UNIFESP/Escola Paulista de Medicina 1996, reprodução autorizada; validação brasileira Simão et al. 2008; fluxo do paciente com pulo do portão de dirigir; interpretação qualitativa e devolutiva); v47.4 — Rascunho com IA: erro anunciado de uma vez só junto com o rascunho local (um só anúncio com o erro completo, sem anúncio separado que se perdia); progresso anunciado ao trocar de modelo durante o fallback; tempo esgotado de 30 s num modelo agora tenta o próximo (só sem internet para na hora); v47.3 — Rascunho com IA tenta os modelos em ordem até um responder (primeiro o modelo configurado, depois gemini-4-hydrogen, gemini-3.8-flash e gemini-3.6-flash; em 503, 429, 500 ou 404 tenta o próximo sem ação do usuário; em 400, 401 ou 403 não tenta outro modelo); se todos falharem, avisa quais modelos foram tentados e monta o rascunho local; o rascunho mostra qual modelo respondeu e grava o modelo junto com o rascunho salvo; v47.2 — Botão Rascunho com IA corrigido: não abre mais o termo de consentimento (os botões da IA usavam a etiqueta data-s do Aplicar em sessão; agora usam data-iat e data-ias); atalho Rascunho com IA na lista de relatórios da ficha do paciente, ao lado de cada ver relatório (só nas 40 escalas, nunca nas originais e no RISCO); v47.1 — Interpretações dos relatórios aprofundadas (ASRS-18 e PSS-10: hipóteses com conteúdo, contagem de sintomas por domínio e apresentação combinada no ASRS, média pós-inversão e Lazarus aplicado na PSS-10; higiene nas 57 escalas); botão "Rascunho com IA" no fim do relatório profissional; teste da chave com 300 tokens e rascunho com 2048; erros da IA mostram a mensagem da API; seção de IA em Configurações num toque só; acessibilidade com leitor de tela (foco preservado nos polls, títulos focáveis, título da página por tela); v47 — Relatórios profissionais aprofundados nas 57 escalas: hipóteses de trabalho geradas a partir dos dados (o que sugere, o que conferir na entrevista, o que refutaria), leitura por domínio em cada escala, evidência do construto específica por escala, síntese qualitativa lida pós-inversão, limitações específicas por escala e mudança com critério nomeado (PHQ-9 6 pontos, GAD-7 4 pontos; nas demais, sem critério estabelecido); botão "Rascunho com IA" no relatório profissional das 40 escalas existentes (Gemini, só números, sem botão nas originais e no RISCO); v46 — 17 escalas originais adaptadas (só para o profissional: sem devolutiva, PDF, relatório ao paciente, WhatsApp com resultado nem "O que você respondeu"; triagem de risco em cascata, sem número de emergência na tela); base teórica validada nos relatórios profissionais das 40 escalas existentes; v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -14875,6 +14875,535 @@ window.__v60c={enhance:enhance60c,materiais:materiais60c,texto:texto60c};
   var _enh61=enhance;
   enhance=function(){_enh61();try{v61SincronizarAbas()}catch(e){}};
   window.__v61={sincronizarAbas:v61SincronizarAbas};
+})();
+
+/* ===== v62: trava de licença — teste de 7 dias, colegas e modo leitura =====
+   Desenho aprovado pelo Geiverson:
+   - Seção "Colegas e licenças" em Configurações SÓ na cópia dele (sessão
+     Supabase Auth com o e-mail dele). Sem essa sessão, a seção não existe.
+   - Colega digita o código uma vez (guardado neste aparelho, fora do
+     backup); a validade é consultada na nuvem ao abrir o painel.
+   - Vencido/cancelado = MODO LEITURA: consulta e exporta, não cria nem
+     edita registros novos. Nunca apaga dados.
+   - Sem internet: vale a última validade conhecida, com tolerância de
+     3 dias depois do vencimento; depois disso, modo leitura com aviso.
+   - Links de paciente (escala, questionário, material, contrato) NÃO
+     passam pela trava: a trava é só do painel do profissional.
+   - A cópia do administrador nunca trava.
+   Segurança honesta: é trava comercial. O código-fonte é aberto e um
+   técnico poderia contornar; para colega comum, cumpre o papel. O código
+   do colega fica guardado na nuvem só como resumo (hash SHA-256); a
+   consulta devolve apenas nome, situação e vencimento — nenhum dado
+   clínico entra na tabela de licenças. */
+(function(){
+'use strict';
+var LIC_KEY='rp-licenca62';
+var LIC_WA='5573991869059';
+var LIC_DIA=864e5;
+var LIC_CHAVES_DADOS=['rp-reg','rp-custom','rp-mat','rp-quest','rp-qresp','rp-orfaos','rp-matresp','rp-matcat','rp-ctrdrafts','rp-assinados','rp-emitidos','rp-pagamentos','rp-fichasprof','rp-documentos','rp-agenda','rp-doc59','rp-su-plano','rp-su-check','rp-prof','rp-prof59'];
+var licSessao={verificado:false,falhaRede:false,verificando:false};
+var licListaAdmin=null;
+var licCancelPendente=null;
+
+function licAdmin(){
+  try{var a=authValido();return !!(a&&String(a.email||'').trim().toLowerCase()===String(AUTH_EMAIL_PADRAO).toLowerCase())}catch(e){return false}
+}
+function licCache(){var c=LS.g(LIC_KEY,null);return (c&&typeof c==='object'&&c.codigo)?c:null}
+function licNormalizarCodigo(c){return String(c||'').toUpperCase().replace(/\s+/g,'').trim()}
+function licDataFmt(iso){
+  var d=new Date(iso);if(isNaN(d))return 'data não informada';
+  try{return d.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d.toISOString().slice(0,10)}
+}
+function licDiasRestantes(venceEm,agora){
+  var v=Date.parse(venceEm);if(isNaN(v))return null;
+  return Math.ceil((v-(agora||Date.now()))/LIC_DIA);
+}
+/* Situação efetiva: cancelado é cancelado; teste/ativo vencido vira vencido. */
+function licSituacaoEfetiva(reg,agora){
+  if(!reg)return 'sem-codigo';
+  if(reg.situacao==='cancelado')return 'cancelado';
+  var v=Date.parse(reg.vence_em);
+  if(!isNaN(v)&&(agora||Date.now())>v)return 'vencido';
+  return reg.situacao==='ativo'?'ativo':'teste';
+}
+/* Modo atual: admin | ativacao | ativo | leitura.
+   Vencido há até 3 dias e ainda sem confirmação da nuvem (ou sem
+   internet): continua ativo na tolerância. Com a nuvem confirmando o
+   vencimento, entra em leitura na hora. */
+function licModo(agora){
+  agora=agora||Date.now();
+  if(licAdmin())return 'admin';
+  var c=licCache();if(!c)return 'ativacao';
+  var sit=licSituacaoEfetiva(c,agora);
+  if(sit==='teste'||sit==='ativo')return 'ativo';
+  if(sit==='vencido'&&!licSessao.verificado){
+    var v=Date.parse(c.vence_em);
+    if(!isNaN(v)&&agora<=v+3*LIC_DIA)return 'ativo';
+  }
+  return 'leitura';
+}
+function licEstado(agora){
+  var c=licCache();
+  return {modo:licModo(agora),admin:licAdmin(),cache:c,
+    situacao:c?licSituacaoEfetiva(c,agora):'sem-codigo',
+    dias:c?licDiasRestantes(c.vence_em,agora):null,
+    verificado:licSessao.verificado,falhaRede:licSessao.falhaRede};
+}
+function licFraseInicio(){
+  var e=licEstado();if(e.modo==='admin'||e.modo==='ativacao'||!e.cache)return '';
+  var nome=e.cache.nome?(' de '+e.cache.nome):'';
+  var data=licDataFmt(e.cache.vence_em);
+  if(e.modo==='leitura'){
+    if(e.situacao==='cancelado')return 'Acesso cancelado. Você está em modo de leitura: pode consultar e exportar seus dados, mas não criar registros novos. Fale com o Geiverson para reativar.';
+    return 'Seu acesso venceu em '+data+'. Você está em modo de leitura: pode consultar e exportar seus dados, mas não criar registros novos. Fale com o Geiverson para renovar.';
+  }
+  var rotulo=e.situacao==='ativo'?'Assinatura ativa':'Teste gratuito';
+  var dias=e.dias===null?'':(e.dias<=0?'. Vence hoje':(e.dias===1?'. Falta 1 dia':'. Faltam '+e.dias+' dias'));
+  var off=licSessao.falhaRede?' Sem internet agora: vale a última validade conhecida, com tolerância de 3 dias.':'';
+  return rotulo+nome+' até '+data+dias+'.'+off;
+}
+function licPrecisaAvisoWhats(){
+  var e=licEstado();
+  return e.modo==='leitura'||(e.modo==='ativo'&&e.dias!==null&&e.dias<=2);
+}
+function licLinkWhats(){
+  var e=licEstado();
+  var msg=e.modo==='leitura'
+    ?'Olá, Geiverson! Meu acesso ao PsicoEscala venceu e estou em modo de leitura. Quero renovar.'
+    :'Olá, Geiverson! Meu acesso ao PsicoEscala está perto de vencer. Quero renovar.';
+  return 'https://wa.me/'+LIC_WA+'?text='+encodeURIComponent(msg);
+}
+
+/* ---------- SHA-256 (resumo do código; mesmo cálculo do SQL) ---------- */
+function licSha256(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a))}
+  var maxWord=Math.pow(2,32),result='';
+  var words=[],bitLen=ascii.length*8;
+  var hash=licSha256.h=licSha256.h||[],k=licSha256.k=licSha256.k||[];
+  var primeCounter=k.length,isComposite={};
+  for(var candidate=2;primeCounter<64;candidate++){
+    if(!isComposite[candidate]){
+      for(var i=0;i<313;i+=candidate)isComposite[i]=candidate;
+      hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
+      k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;
+    }
+  }
+  ascii+='\x80';
+  while(ascii.length%64-56)ascii+='\x00';
+  for(i=0;i<ascii.length;i++){
+    var j=ascii.charCodeAt(i);if(j>>8)return '';
+    words[i>>2]|=j<<((3-i)%4)*8;
+  }
+  words[words.length]=(bitLen/maxWord)|0;
+  words[words.length]=bitLen;
+  for(j=0;j<words.length;){
+    var w=words.slice(j,j+=16),oldHash=hash;
+    hash=hash.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15],w2=w[i-2];
+      var a=hash[0],e=hash[4];
+      var temp1=hash[7]
+        +(rr(e,6)^rr(e,11)^rr(e,25))
+        +((e&hash[5])^((~e)&hash[6]))
+        +k[i]
+        +(w[i]=(i<16)?w[i]:(w[i-16]
+          +(rr(w15,7)^rr(w15,18)^(w15>>>3))
+          +w[i-7]
+          +(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var temp2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(temp1+temp2)|0].concat(hash);
+      hash[4]=(hash[4]+temp1)|0;
+    }
+    for(i=0;i<8;i++)hash[i]=(hash[i]+oldHash[i])|0;
+  }
+  for(i=0;i<8;i++){
+    for(j=3;j+1;j--){
+      var b=(hash[i]>>(j*8))&255;
+      result+=((b<16)?'0':'')+b.toString(16);
+    }
+  }
+  return result;
+}
+function licHashCodigo(codigo){return licSha256(licNormalizarCodigo(codigo))}
+function licGerarCodigo(){
+  var alfabeto='ABCDEFGHJKMNPQRSTUVWXYZ23456789',chars=[];
+  try{
+    var buf=new Uint8Array(16);crypto.getRandomValues(buf);
+    for(var i=0;i<16;i++)chars.push(alfabeto[buf[i]%alfabeto.length]);
+  }catch(e){
+    for(var j=0;j<16;j++)chars.push(alfabeto[Math.floor(Math.random()*alfabeto.length)]);
+  }
+  return 'PSI-'+chars.slice(0,4).join('')+'-'+chars.slice(4,8).join('')+'-'+chars.slice(8,12).join('')+'-'+chars.slice(12,16).join('');
+}
+
+/* ---------- nuvem ---------- */
+function licBase(){var c=CL();return {url:String(c.url||'').replace(/\/$/,''),key:c.key||''}}
+function licHeaders(extra){
+  var c=licBase(),h={apikey:c.key,'Content-Type':'application/json'};
+  if(/^eyJ/.test(c.key))h.Authorization='Bearer '+c.key;
+  if(extra)for(var k in extra)h[k]=extra[k];
+  return h;
+}
+function licHeadersAdmin(){
+  var a=authValido();var h=licHeaders();
+  if(a&&a.access_token)h.Authorization='Bearer '+a.access_token;
+  h.Prefer='return=representation';
+  return h;
+}
+async function licConsultar(codigo){
+  var c=licBase();if(!c.url||!c.key)throw new Error('sem-nuvem');
+  var r=await fetchComTimeout(c.url+'/rest/v1/rpc/consultar_licenca',{
+    method:'POST',headers:licHeaders(),
+    body:JSON.stringify({p_codigo:licNormalizarCodigo(codigo)})
+  },15000);
+  if(!r.ok)throw new Error('consulta-'+r.status);
+  var d=await r.json();
+  var reg=Array.isArray(d)?d[0]:d;
+  return (reg&&reg.situacao)?reg:null;
+}
+async function licAdminListar(){
+  var c=licBase();
+  var r=await fetchComTimeout(c.url+'/rest/v1/licencas?select=id,nome,situacao,vence_em,criado_em,atualizado_em&order=criado_em.asc',{
+    method:'GET',headers:licHeadersAdmin()
+  },15000);
+  if(!r.ok)throw new Error('listar-'+r.status);
+  var d=await r.json();return Array.isArray(d)?d:[];
+}
+async function licAdminCriar(nome){
+  var c=licBase(),codigo=licGerarCodigo();
+  var vence=new Date(Date.now()+7*LIC_DIA).toISOString();
+  var r=await fetchComTimeout(c.url+'/rest/v1/licencas',{
+    method:'POST',headers:licHeadersAdmin(),
+    body:JSON.stringify({codigo_hash:licHashCodigo(codigo),nome:nome,situacao:'teste',vence_em:vence})
+  },15000);
+  if(!r.ok)throw new Error('criar-'+r.status);
+  var d=await r.json();var reg=Array.isArray(d)?d[0]:d;
+  return {codigo:codigo,registro:reg||{nome:nome,situacao:'teste',vence_em:vence}};
+}
+async function licAdminAtualizar(id,campos){
+  var c=licBase();
+  var r=await fetchComTimeout(c.url+'/rest/v1/licencas?id=eq.'+encodeURIComponent(id),{
+    method:'PATCH',headers:licHeadersAdmin(),body:JSON.stringify(campos)
+  },15000);
+  if(!r.ok)throw new Error('atualizar-'+r.status);
+  var d=await r.json();return Array.isArray(d)?d[0]:d;
+}
+
+/* ---------- verificação ao abrir o painel ---------- */
+async function licVerificar(){
+  if(licAdmin()||licSessao.verificando)return licEstado();
+  var cache=licCache();if(!cache)return licEstado();
+  licSessao.verificando=true;
+  var modoAntes=licModo();
+  try{
+    var reg=await licConsultar(cache.codigo);
+    licSessao.verificado=true;licSessao.falhaRede=false;
+    if(reg){
+      LS.s(LIC_KEY,{codigo:cache.codigo,nome:reg.nome||cache.nome||'',
+        situacao:reg.situacao,vence_em:reg.vence_em,verificado_em:new Date().toISOString()});
+    }else{
+      /* Código não existe mais na nuvem: trata como cancelado. */
+      LS.s(LIC_KEY,{codigo:cache.codigo,nome:cache.nome||'',situacao:'cancelado',
+        vence_em:cache.vence_em||new Date().toISOString(),verificado_em:new Date().toISOString()});
+    }
+  }catch(e){
+    licSessao.falhaRede=true;
+  }finally{licSessao.verificando=false}
+  var modoDepois=licModo();
+  licPintarBanner();
+  if(modoAntes!==modoDepois){
+    say(modoDepois==='leitura'
+      ?'Seu acesso ao PsicoEscala venceu. Você entrou em modo de leitura: pode consultar e exportar, mas não criar registros novos. Seus dados estão guardados.'
+      :'Seu acesso ao PsicoEscala foi renovado. Uso liberado.',true);
+    try{panel()}catch(e){}
+  }
+  return licEstado();
+}
+
+/* ---------- modo leitura: bloqueio de criar/editar ---------- */
+var LIC_PERMITIDO=/backup|exportar|baixar|copiar|imprimir|pdf|whatsapp|renovar|falar com|ver\b|abrir|fechar|voltar|buscar|pesquisar|filtrar|atualizar resumo|entrar|sair|tema|tamanho do texto|ouvir|ler\b/i;
+var LIC_BLOQUEADO=/^(novo|nova|adicionar|criar|cadastrar|salvar|editar|excluir|apagar|remover|registrar|gerar documento|enviar link|aplicar|agendar|remarcar|importar|restaurar|favoritar|reaproveitar|inserir|assinar|emitir|lançar|marcar como|confirmar|atualizar respostas|gerar link|enviar questionário|enviar material|enviar escala)/i;
+var LIC_BLOQUEADO_CONTEM=/nova evolução|novo paciente|aplicar em sessão|salvar documento|salvar evolução|salvar compromisso|salvar pagamento|registrar pagamento|gerar recibo|enviar pelo whatsapp.*link|criar registro|editar registro/i;
+function licAcaoBloqueada(rotulo){
+  var t=String(rotulo||'').replace(/\s+/g,' ').trim();
+  if(!t)return false;
+  if(/salvar backup|exportar|baixar backup|copiar|gerar pdf|baixar pdf|imprimir/i.test(t))return false;
+  if(LIC_BLOQUEADO_CONTEM.test(t))return true;
+  if(LIC_BLOQUEADO.test(t))return true;
+  return false;
+}
+function licAvisarLeitura(){
+  var msg='Modo de leitura: seu acesso venceu, então criar ou editar registros está bloqueado. Você pode consultar e exportar seus dados. Para renovar, fale com o Geiverson pelo botão no Início.';
+  say(msg,true);
+  var b=document.getElementById('lic62-banner');
+  if(b){b.setAttribute('tabindex','-1');try{b.focus()}catch(e){}}
+}
+document.addEventListener('click',function(e){
+  if(licModo()!=='leitura')return;
+  var t=e.target;if(!t||!t.closest)return;
+  var el=t.closest('button,a,[role="button"],input[type="submit"]');
+  if(!el||el.closest('#lic62-banner,#lic62-ativacao'))return;
+  var rotulo=el.getAttribute('aria-label')||el.textContent||el.value||'';
+  if(el.hasAttribute('data-s')||licAcaoBloqueada(rotulo)){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    licAvisarLeitura();
+  }
+},true);
+document.addEventListener('submit',function(e){
+  if(licModo()!=='leitura')return;
+  var f=e.target;if(!f||f.id==='lic62-form-ativar'||f.id==='lic62-form-admin')return;
+  var rotulo=(f.getAttribute&&f.getAttribute('aria-label'))||'';
+  if(/backup|exportar|busca|pesquisa|login|entrar/i.test(rotulo))return;
+  e.preventDefault();e.stopPropagation();licAvisarLeitura();
+},true);
+/* Segunda trava: gravações de dados clínicos não persistem em leitura.
+   Exportar/backup só lê, então continua funcionando. */
+var _licLSs=LS.s;
+LS.s=function(k,v){
+  if(licModo()==='leitura'&&LIC_CHAVES_DADOS.indexOf(k)>=0)return;
+  return _licLSs(k,v);
+};
+
+/* ---------- banner no Início ---------- */
+function licPintarBanner(){
+  var ini=document.getElementById('pn-inicio');if(!ini)return;
+  var frase=licFraseInicio();
+  var b=document.getElementById('lic62-banner');
+  if(!frase){if(b)b.remove();return}
+  if(!b){
+    b=document.createElement('div');b.id='lic62-banner';
+    ini.insertBefore(b,ini.firstChild);
+  }
+  var leitura=licModo()==='leitura';
+  b.className=leitura?'alert':'card';
+  if(leitura)b.setAttribute('role','alert');else b.removeAttribute('role');
+  var html='<p>'+esc(frase)+'</p>';
+  if(licPrecisaAvisoWhats())
+    html+='<p><a class="btn" href="'+licLinkWhats()+'" target="_blank" rel="noopener">Falar com o Geiverson no WhatsApp para renovar</a></p>';
+  if(b.innerHTML!==html)b.innerHTML=html;
+}
+
+/* ---------- tela de ativação (sem código e sem admin) ---------- */
+function licTelaAtivacao(){
+  try{f3Titulo('Ativar o PsicoEscala')}catch(e){}
+  app.innerHTML='<header><h1 tabindex="-1" id="lic62-h1">PsicoEscala</h1><p>Ativação de acesso.</p></header>'
+    +'<main id="lic62-ativacao"><h2 tabindex="-1" id="lic62-h2">Digite seu código de acesso</h2>'
+    +'<p>Se você recebeu um código do Geiverson, digite ou cole o código abaixo. Ele fica guardado neste aparelho e você só digita uma vez. Seus dados de pacientes não aparecem antes da ativação.</p>'
+    +'<div id="lic62-erro" class="alert" role="alert" hidden></div>'
+    +'<form id="lic62-form-ativar" novalidate aria-label="Ativar com código de acesso">'
+    +'<label for="lic62-codigo">Código de acesso</label>'
+    +'<input id="lic62-codigo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-required="true" aria-describedby="lic62-erro" placeholder="PSI-XXXX-XXXX-XXXX-XXXX">'
+    +'<p><button type="submit" id="lic62-ativar">Ativar e abrir a plataforma</button></p></form>'
+    +'<div id="lic62-st" role="status" aria-live="polite"></div>'
+    +'<h3>Você é o administrador?</h3>'
+    +'<p>Se esta é a cópia do Geiverson, entre com o login de administrador para abrir sem código.</p>'
+    +'<form id="lic62-form-admin" novalidate aria-label="Entrar como administrador">'
+    +'<label for="lic62-email">E-mail de administrador</label>'
+    +'<input id="lic62-email" type="email" autocomplete="username" value="'+esc(AUTH_EMAIL_PADRAO)+'">'
+    +'<label for="lic62-senha">Senha</label>'
+    +'<input id="lic62-senha" type="password" autocomplete="current-password">'
+    +'<p><button type="submit" class="sec">Entrar como administrador</button></p></form>'
+    +'<p>Não tem código? <a href="'+licLinkWhats()+'" target="_blank" rel="noopener">Falar com o Geiverson no WhatsApp</a>.</p>'
+    +'</main>';
+  var h=document.getElementById('lic62-h2');if(h)h.focus();
+  say('Ativação do PsicoEscala. Digite seu código de acesso para abrir a plataforma.');
+  var erro=function(m){var e=document.getElementById('lic62-erro');if(e){e.hidden=false;e.textContent=m}say(m,true)};
+  var st=function(m){var e=document.getElementById('lic62-st');if(e)e.textContent=m;say(m)};
+  document.getElementById('lic62-form-ativar').addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var codigo=licNormalizarCodigo(document.getElementById('lic62-codigo').value);
+    if(codigo.length<8){erro('Digite o código de acesso completo, como você recebeu.');document.getElementById('lic62-codigo').focus();return}
+    st('Conferindo seu código. Aguarde.');
+    try{
+      var reg=await licConsultar(codigo);
+      if(!reg){erro('Código não reconhecido. Confira se digitou igual ao que recebeu, sem trocar letras, e tente de novo.');return}
+      LS.s(LIC_KEY,{codigo:codigo,nome:reg.nome||'',situacao:reg.situacao,
+        vence_em:reg.vence_em,verificado_em:new Date().toISOString()});
+      licSessao.verificado=true;licSessao.falhaRede=false;
+      say(licModo()==='leitura'
+        ?'Código reconhecido, mas o acesso está vencido ou cancelado. Abrindo em modo de leitura: você pode consultar e exportar seus dados.'
+        :'Código reconhecido. Acesso liberado. Abrindo a plataforma.',true);
+      panel();
+    }catch(e){
+      erro('Não consegui conferir o código agora. Confira sua internet e tente de novo. Se continuar, fale com o Geiverson.');
+    }
+  });
+  document.getElementById('lic62-form-admin').addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    st('Entrando como administrador. Aguarde.');
+    try{
+      var a=await authLogin(document.getElementById('lic62-email').value,
+        document.getElementById('lic62-senha').value);
+      if(String(a.email||'').trim().toLowerCase()!==String(AUTH_EMAIL_PADRAO).toLowerCase()){
+        erro('Esta conta não é a do administrador. Use o código de acesso recebido.');return;
+      }
+      say('Login de administrador reconhecido. Abrindo a plataforma.',true);
+      panel();
+    }catch(e){erro(e&&e.message?e.message:'Não foi possível entrar. Confira e-mail, senha e internet.')}
+  });
+}
+
+/* ---------- seção do administrador em Configurações ---------- */
+function licResumoAdmin(lista){
+  if(!lista||!lista.length)return 'Nenhum colega com código ainda. Gere o primeiro código abaixo.';
+  var c={teste:0,ativo:0,vencido:0,cancelado:0,vencendo:0};
+  lista.forEach(function(r){
+    var s=licSituacaoEfetiva(r);c[s]=(c[s]||0)+1;
+    var d=licDiasRestantes(r.vence_em);
+    if((s==='teste'||s==='ativo')&&d!==null&&d<=2)c.vencendo++;
+  });
+  var partes=['Você tem '+lista.length+(lista.length===1?' colega':' colegas')];
+  if(c.teste)partes.push(c.teste+' em teste');
+  if(c.ativo)partes.push(c.ativo+(c.ativo===1?' ativo':' ativos'));
+  if(c.vencido)partes.push(c.vencido+(c.vencido===1?' vencido':' vencidos'));
+  if(c.cancelado)partes.push(c.cancelado+(c.cancelado===1?' cancelado':' cancelados'));
+  if(c.vencendo)partes.push(c.vencendo+' vencendo em até 2 dias');
+  return partes.join(', ')+'.';
+}
+function licCartaoAdmin(r){
+  var sit=licSituacaoEfetiva(r),dias=licDiasRestantes(r.vence_em);
+  var rotulo={teste:'em teste',ativo:'ativo',vencido:'vencido',cancelado:'cancelado'}[sit]||sit;
+  var diasTxt='';
+  if(sit==='teste'||sit==='ativo')
+    diasTxt=dias===null?'':(dias<=0?', vence hoje':(dias===1?', falta 1 dia':', faltam '+dias+' dias'));
+  var nome=esc(r.nome||'Colega sem nome');
+  var btn=function(acao,texto,classe){
+    return '<button type="button" class="'+(classe||'sec')+'" data-lic62-acao="'+acao+'" data-lic62-id="'+esc(r.id)+'" data-lic62-nome="'+nome+'">'+texto+'</button>';
+  };
+  return '<article class="card" aria-label="Licença de '+nome+'"><h4>'+nome+'</h4>'
+    +'<p>'+nome+', '+rotulo+', vence em '+esc(licDataFmt(r.vence_em))+diasTxt+'.</p>'
+    +'<p>'+btn('liberar','Liberar 7 dias para '+nome)
+    +btn('prorrogar','Prorrogar 7 dias de '+nome)
+    +btn('ativar','Ativar mensalidade de 30 dias de '+nome)
+    +(sit==='cancelado'?'':btn('cancelar','Cancelar acesso de '+nome))
+    +'</p></article>';
+}
+function licPintarAdmin(){
+  var box=document.getElementById('lic62-admin-corpo');if(!box)return;
+  var resumo=document.getElementById('lic62-resumo');
+  var lista=document.getElementById('lic62-lista');
+  if(resumo)resumo.textContent=licListaAdmin===null?'Carregando colegas e licenças.':licResumoAdmin(licListaAdmin);
+  if(lista&&licListaAdmin!==null)
+    lista.innerHTML=licListaAdmin.length?licListaAdmin.map(licCartaoAdmin).join(''):'<p>Nenhum colega cadastrado ainda.</p>';
+}
+async function licCarregarAdmin(anunciar){
+  try{
+    licListaAdmin=await licAdminListar();
+    licPintarAdmin();
+    if(anunciar)say(licResumoAdmin(licListaAdmin));
+  }catch(e){
+    var resumo=document.getElementById('lic62-resumo');
+    var msg='Não consegui carregar as licenças. Confira se o SQL de instalação das licenças já foi executado no Supabase e se você está logado como administrador.';
+    if(resumo)resumo.textContent=msg;
+    if(anunciar)say(msg,true);
+  }
+}
+function licMensagemConvite(nome,codigo,venceEm){
+  var link='';try{link=BASEURL()}catch(e){link=location.href.split('#')[0]}
+  return 'Olá, '+nome+'! Segue seu acesso de teste ao PsicoEscala, válido por 7 dias, até '+licDataFmt(venceEm)+'.\n\n'
+    +'1. Abra este link no Chrome do celular: '+link+'\n'
+    +'2. Digite este código de acesso (só uma vez): '+codigo+'\n\n'
+    +'Pronto: a plataforma abre com escalas, prontuário, agenda, documentos e financeiro. '
+    +'Se gostar, me chama aqui para ativar a mensalidade. Qualquer dúvida no teste, é só falar comigo.';
+}
+function licMontarAdmin(){
+  if(!licAdmin())return;
+  var pn4=document.getElementById('pn4');if(!pn4||document.getElementById('lic62-admin'))return;
+  var sec=document.createElement('details');sec.id='lic62-admin';
+  sec.innerHTML='<summary>Colegas e licenças</summary>'
+    +'<p id="lic62-resumo" role="status">Carregando colegas e licenças.</p>'
+    +'<form id="lic62-form-novo" novalidate aria-label="Gerar código para colega novo">'
+    +'<label for="lic62-nome">Nome do colega</label>'
+    +'<input id="lic62-nome" type="text" autocomplete="off" aria-required="true">'
+    +'<p><button type="submit" id="lic62-gerar">Gerar código para colega novo, com teste de 7 dias</button></p></form>'
+    +'<div id="lic62-novo-msg"></div>'
+    +'<p><button type="button" class="sec" id="lic62-atualizar">Atualizar lista de colegas e licenças</button></p>'
+    +'<div id="lic62-admin-corpo"><div id="lic62-lista"></div></div>'
+    +'<p><small>O código aparece uma única vez, na mensagem pronta acima. Na nuvem fica só o resumo do código. Se o colega perder o código, cancele o acesso dele e gere um código novo.</small></p>';
+  pn4.appendChild(sec);
+  document.getElementById('lic62-form-novo').addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var nome=document.getElementById('lic62-nome').value.trim();
+    if(!nome){say('Digite o nome do colega antes de gerar o código.',true);document.getElementById('lic62-nome').focus();return}
+    say('Gerando código de teste de 7 dias para '+nome+'. Aguarde.');
+    try{
+      var r=await licAdminCriar(nome);
+      var msg=licMensagemConvite(nome,r.codigo,r.registro.vence_em);
+      var box=document.getElementById('lic62-novo-msg');
+      box.innerHTML='<h4 tabindex="-1" id="lic62-novo-h">Código gerado para '+esc(nome)+'</h4>'
+        +'<p>Teste de 7 dias, até '+esc(licDataFmt(r.registro.vence_em))+'. Mensagem pronta para enviar:</p>'
+        +'<label for="lic62-msg">Mensagem para '+esc(nome)+'</label>'
+        +'<textarea id="lic62-msg" rows="8" readonly>'+esc(msg)+'</textarea>'
+        +'<p><a class="btn" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enviar mensagem para '+esc(nome)+' pelo WhatsApp</a>'
+        +'<button type="button" class="sec" id="lic62-copiar">Copiar mensagem para '+esc(nome)+'</button></p>';
+      var h=document.getElementById('lic62-novo-h');if(h)h.focus();
+      say('Código gerado para '+nome+', teste de 7 dias até '+licDataFmt(r.registro.vence_em)+'. A mensagem pronta está logo abaixo, com botão para enviar pelo WhatsApp.',true);
+      document.getElementById('lic62-copiar').addEventListener('click',function(){
+        var ta=document.getElementById('lic62-msg');ta.select();
+        var feito=function(){say('Mensagem copiada. Cole no WhatsApp de '+nome+'.')};
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(feito).catch(function(){try{document.execCommand('copy')}catch(e){}feito()});
+        else{try{document.execCommand('copy')}catch(e){}feito()}
+      });
+      await licCarregarAdmin(false);
+    }catch(e){
+      say('Não consegui gerar o código. Confira se o SQL de instalação das licenças já foi executado no Supabase, sua internet e o login de administrador.',true);
+    }
+  });
+  document.getElementById('lic62-atualizar').addEventListener('click',function(){licCarregarAdmin(true)});
+  sec.addEventListener('click',async function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('[data-lic62-acao]'):null;
+    if(!b)return;
+    var acao=b.getAttribute('data-lic62-acao'),id=b.getAttribute('data-lic62-id'),nome=b.getAttribute('data-lic62-nome');
+    var reg=(licListaAdmin||[]).filter(function(r){return String(r.id)===String(id)})[0];
+    if(!reg)return;
+    if(acao==='cancelar'&&licCancelPendente!==id){
+      licCancelPendente=id;
+      b.textContent='Confirmar cancelamento do acesso de '+nome;
+      say('Toque de novo no mesmo botão para confirmar o cancelamento do acesso de '+nome+'. Os dados dele não são apagados; ele entra em modo de leitura.',true);
+      setTimeout(function(){if(licCancelPendente===id){licCancelPendente=null;licPintarAdmin()}},12000);
+      return;
+    }
+    licCancelPendente=null;
+    var agora=Date.now(),venceAtual=Date.parse(reg.vence_em)||agora;
+    var campos=null,feito='';
+    if(acao==='liberar'){campos={situacao:'teste',vence_em:new Date(agora+7*LIC_DIA).toISOString()};feito='Teste de 7 dias liberado para '+nome+', até '+licDataFmt(campos.vence_em)+'.'}
+    else if(acao==='prorrogar'){campos={situacao:reg.situacao==='cancelado'?'teste':reg.situacao,vence_em:new Date(Math.max(agora,venceAtual)+7*LIC_DIA).toISOString()};feito='Acesso de '+nome+' prorrogado por 7 dias, até '+licDataFmt(campos.vence_em)+'.'}
+    else if(acao==='ativar'){campos={situacao:'ativo',vence_em:new Date(Math.max(agora,venceAtual)+30*LIC_DIA).toISOString()};feito='Mensalidade de '+nome+' ativada por 30 dias, até '+licDataFmt(campos.vence_em)+'.'}
+    else if(acao==='cancelar'){campos={situacao:'cancelado'};feito='Acesso de '+nome+' cancelado. Ele entra em modo de leitura e os dados dele ficam guardados.'}
+    if(!campos)return;
+    b.setAttribute('aria-busy','true');
+    try{
+      await licAdminAtualizar(id,campos);
+      say(feito,true);
+      await licCarregarAdmin(false);
+    }catch(e){
+      say('Não consegui atualizar a licença de '+nome+'. Confira sua internet e o login de administrador.',true);
+      licPintarAdmin();
+    }
+  });
+  licCarregarAdmin(false);
+}
+
+/* ---------- integração com o painel ---------- */
+function licPosPainel(){
+  try{licPintarBanner()}catch(e){}
+  try{licMontarAdmin()}catch(e){}
+}
+var _enh62=enhance;
+enhance=function(){_enh62();try{licPosPainel()}catch(e){}};
+var _panel62=panel;
+panel=function(){
+  if(licModo()==='ativacao'){licTelaAtivacao();return}
+  _panel62();
+  licPosPainel();
+  if(!licAdmin())licVerificar();
+};
+window.__v62={estado:licEstado,modo:licModo,admin:licAdmin,
+  acaoBloqueada:licAcaoBloqueada,gerarCodigo:licGerarCodigo,hashCodigo:licHashCodigo,
+  sha256:licSha256,verificar:licVerificar,situacaoEfetiva:licSituacaoEfetiva,
+  diasRestantes:licDiasRestantes,resumoAdmin:licResumoAdmin,
+  fraseInicio:licFraseInicio,chave:LIC_KEY,
+  _sessao:licSessao,_listaAdmin:function(){return licListaAdmin}};
 })();
 
 /* ===== ROTA ===== */
