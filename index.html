@@ -446,7 +446,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='v58 — agenda de sessões em lista de texto acessível (aba Agenda logo depois do Início: hoje, próximos 7 dias e por paciente; adicionar e editar também na ficha do paciente, recorrência semanal opcional, aviso de conflito sem bloquear, status, lembrete pronto para WhatsApp com envio manual e sessões de hoje no resumo do Início); documentos também dentro de cada paciente: menuzinho Documentos na ficha com os 14 modelos pré-prontos, dados do paciente (nome, WhatsApp, idade e datas da ficha) e data de emissão já preenchidos e editáveis, só completar o que for específico; documento gerado salvo vinculado ao paciente, listado na ficha e na linha do tempo, reaproveitando os mesmos modelos da aba Documentos geral; todos os incrementos de custo zero do benchmark de plataformas brasileiras: aba nova Documentos Psicológicos com 14 modelos pré-prontos (declarações, atestado, encaminhamento, relatório e laudo na estrutura da Resolução CFP 06/2019, parecer, evolução, consentimento, contrato, recibo, alta, autorizações), só preencher os dados do paciente, já com cabeçalho, nome, CRP, telefone e rodapé no lugar, prévia editável, PDF, WhatsApp e documentos salvos no painel; abas reorganizadas na ordem aprovada (Início com indicadores em texto para ouvir, Escalas, Questionários, Psicoeducação, Cartas e Registros, Pacientes e Prontuário, Documentos, Financeiro, Sessão Única, Laudo e SATEPSI e Configurações, com as demais abas existentes depois); Financeiro com pagamentos e recibo simples interno por paciente, anamnese pré-primeira sessão e pesquisa de satisfação por link, fichas só do profissional (formulação, plano de segurança, prevenção de recaída, preparo de alta) e código de integridade verificável na assinatura de contrato por link; 34 materiais novos de psicoeducação: lacunas fechadas com domínio público e licença aberta (TOC, autismo adulto, alimentação, perinatal, burnout, cuidador e luto, com atribuição e rede brasileira), 5 conjuntos de cartas digitais acessíveis originais (emoções, valores, distorções, crise e casal), 4 registros e diários estruturados com métrica de adesão e pacote casal com 4 materiais; layout mais limpo e bonito sem perder acessibilidade, alto contraste mantido; 79 escalas, 197 materiais; v57 — seção nova Laudo e SATEPSI, só fichas de referência para laudo (nenhum item de teste restrito; parecer a reconferir no CFP antes de laudo ou compra, com bateria mínima sugerida); BAT-23 completa (burnout em 4 dimensões, médias de 1 a 5, sem corte brasileiro, ao lado do CBI); 21 materiais novos de psicoeducação de domínio público com link e resposta: dor crônica e fibromialgia, TCC-I para insônia com cautelas, trauma e substâncias; C-SSRS Lifetime/Recent completa como instrumento de entrevista só do profissional (formulário oficial em português da Columbia conferido; ideação, intensidade, comportamento e letalidade com os saltos do formulário, descrições registradas, relatório estruturado com protocolo de segurança, CVV 188 e SAMU 192; nunca link autônomo ao paciente, sem devolutiva e sem rascunho com IA; tradução linguisticamente validada, sem validação psicométrica brasileira localizada); 79 escalas; v56 — 4 escalas novas completas: CSBD-19 e BPS na categoria nova Sexualidade (traduções oficiais em português do International Sex Survey, com relatório profissional, devolutiva, evolução e Rascunho com IA; culpa só por incongruência moral não basta, dito no relatório e na devolutiva) e, na categoria nova Dor e Reabilitação, Roland-Morris (RMDQ, incapacidade por dor nas costas hoje, 0 a 24, redação conferida contra o arquivo oficial em português de rmdq.org) e FSQ-Brasil (rastreio e gravidade de fibromialgia pelos critérios ACR 2016 em autorrelato, PSD 0 a 31, nunca diagnóstico pelo link); interpretações e textos dos relatórios, devolutivas e síntese geral aperfeiçoados, mais pessoais e ancorados nas respostas reais; v55 — 15 escalas novas completas (CATI-BR, AQ-50, ITQ, EDE-Q, SCS, MSPSS, BRS-BR, PSWQ, DOCS, ProQOL-BR, COPE Breve, SFI, FES-I Brasil, City BiTS-Br e EMPA), com relatório profissional, devolutiva, evolução e Rascunho com IA, e síntese geral do paciente na ficha (todas as escalas, evolução, convergências, divergências e hipóteses validadas); SSS-8, CSBD-19 e BPS ficaram fora porque o texto exato em português da fonte autorizada não pôde ser lido; v54 — Sessão Única em opções que abrem: Questionário pré-sessão, Roteiro e Plano de Cuidado começam fechados e cada toque abre só a parte escolhida, com foco levado ao conteúdo e devolvido à opção ao fechar; o botão Enviar questionário pelo WhatsApp é a primeira ação do Questionário; síntese e interpretações dos relatórios ainda mais pessoais, citando itens, respostas, contagens, domínios e comparações reais e nomeando o que conferir primeiro; WURS-25 pesquisada para complementar a ASRS-18, mas mantida como ficha sem itens porque não foram confirmadas validação brasileira, licença expressa de uso livre e texto exato em português brasileiro em fonte primária; v53 — Rascunho com IA em corrida paralela: todos os modelos são chamados ao mesmo tempo, vence o primeiro que responder e os demais são cancelados, com avisos de andamento; Sessão Única tudo num lugar só: botão Enviar questionário pelo WhatsApp dentro da seção, sem a lista das 8 perguntas; acessibilidade reforçada para leitores de tela em toda a plataforma, com erros ligados ao campo e foco levado ao ponto certo; interpretações mais pessoais, citando respostas, notas e domínios reais e explicando o padrão no dia a dia; v52 — Sessão Única: seção nova com questionário pré-sessão por link, roteiro da sessão em passos curtos e plano de cuidado preenchível; correções: VFQ-25 sem rótulo falso no portão de dirigir, composto decimal completo, domínios PERS e DIM, critérios de mudança de ORS, CSI-4 e ISI, e o rascunho salvo guarda o motivo da falha da IA; v51 — Rascunho com IA: modelos de reserva reordenados — gemini-3-flash e gemini-3.5-flash-lite (rápidos, ~3 s) passam a ser tentados antes dos lentos e sobrecarregados (gemini-3.8-flash e gemini-3.6-flash); modelo padrão passa a ser gemini-3-flash (o modelo configurado continua primeiro); v50 — Rascunho com IA: quando a IA não responde, o erro agora é um título (h4) focável, encontrado por navegação por títulos e por deslize, e o foco é adiado 100 ms para o navegador dispor o elemento antes de focar; o anúncio continua como reforço; v49 — Rascunho com IA: quando a IA não responde, o erro vira o próprio elemento focado (o leitor lê o erro assim que chega no rascunho, em vez de depender só do anúncio da live region, que se perdia junto com o foco no título); v48 — NEI VFQ-25 como escala completa (25 itens em português, 12 subescalas de 0 a 100 e escore composto, sem ponto de corte; texto da tradução UNIFESP/Escola Paulista de Medicina 1996, reprodução autorizada; validação brasileira Simão et al. 2008; fluxo do paciente com pulo do portão de dirigir; interpretação qualitativa e devolutiva); v47.4 — Rascunho com IA: erro anunciado de uma vez só junto com o rascunho local (um só anúncio com o erro completo, sem anúncio separado que se perdia); progresso anunciado ao trocar de modelo durante o fallback; tempo esgotado de 30 s num modelo agora tenta o próximo (só sem internet para na hora); v47.3 — Rascunho com IA tenta os modelos em ordem até um responder (primeiro o modelo configurado, depois gemini-4-hydrogen, gemini-3.8-flash e gemini-3.6-flash; em 503, 429, 500 ou 404 tenta o próximo sem ação do usuário; em 400, 401 ou 403 não tenta outro modelo); se todos falharem, avisa quais modelos foram tentados e monta o rascunho local; o rascunho mostra qual modelo respondeu e grava o modelo junto com o rascunho salvo; v47.2 — Botão Rascunho com IA corrigido: não abre mais o termo de consentimento (os botões da IA usavam a etiqueta data-s do Aplicar em sessão; agora usam data-iat e data-ias); atalho Rascunho com IA na lista de relatórios da ficha do paciente, ao lado de cada ver relatório (só nas 40 escalas, nunca nas originais e no RISCO); v47.1 — Interpretações dos relatórios aprofundadas (ASRS-18 e PSS-10: hipóteses com conteúdo, contagem de sintomas por domínio e apresentação combinada no ASRS, média pós-inversão e Lazarus aplicado na PSS-10; higiene nas 57 escalas); botão "Rascunho com IA" no fim do relatório profissional; teste da chave com 300 tokens e rascunho com 2048; erros da IA mostram a mensagem da API; seção de IA em Configurações num toque só; acessibilidade com leitor de tela (foco preservado nos polls, títulos focáveis, título da página por tela); v47 — Relatórios profissionais aprofundados nas 57 escalas: hipóteses de trabalho geradas a partir dos dados (o que sugere, o que conferir na entrevista, o que refutaria), leitura por domínio em cada escala, evidência do construto específica por escala, síntese qualitativa lida pós-inversão, limitações específicas por escala e mudança com critério nomeado (PHQ-9 6 pontos, GAD-7 4 pontos; nas demais, sem critério estabelecido); botão "Rascunho com IA" no relatório profissional das 40 escalas existentes (Gemini, só números, sem botão nas originais e no RISCO); v46 — 17 escalas originais adaptadas (só para o profissional: sem devolutiva, PDF, relatório ao paciente, WhatsApp com resultado nem "O que você respondeu"; triagem de risco em cascata, sem CVV na tela); base teórica validada nos relatórios profissionais das 40 escalas existentes; v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
+const VERSAO_SITE='v59 — aba Laudo e SATEPSI retirada (os modelos de laudo e relatório continuam na aba Documentos); aba principal Início redesenhada para o leitor de tela: abre no Início, primeiro o resumo de hoje em frase curta, depois 5 atalhos principais grandes nomeando destino e contexto (Agenda, Pacientes, Documentos, Financeiro e Escalas), resumo da prática e outras áreas, com o texto de versão recolhido em Versão e novidades para não enterrar as abas; documentos melhorados: modelos favoritos e mais usados primeiro, com botão Favoritar em cada modelo; numeração automática sequencial ao salvar (Documento 001, 002...) com registro de emissão de tipo, paciente e data, e número no texto do documento; orientação de assinatura digital gratuita pelo gov.br na prévia e no documento; campo de responsável legal nos modelos com paciente, para menor de idade; reaproveitar documento anterior como novo, com campos preenchidos, data de hoje e número novo ao salvar, mantendo o original; pacote de início de tratamento gerando de uma vez contrato, consentimento e anamnese salvos e numerados; busca de documentos salvos por nome do paciente, tipo ou número; área profissional editável em Configurações, sem nova versão para mudar dados: nome, título, CRP, endereço, cidade e UF, WhatsApp, e-mail e modalidades alimentando cabeçalho e rodapé de documentos e recibos; logo enviada do aparelho, reduzida automaticamente, no Início e no cabeçalho dos documentos; assinatura enviada do aparelho guardada só neste aparelho e no backup protegido por login, nunca no código do site, nunca em link ao paciente, aparecendo só nos documentos gerados acima do nome e CRP, com prévia de exemplo e PDF de teste; correções da v58.1 mantidas; 79 escalas, 197 materiais, 14 modelos de documento; v58.1 — correções da auditoria da v58: C-SSRS sem imprimir ou PDF e sem botão de rascunho com IA na ficha, e relatório qualitativo gerando com C-SSRS no grupo (mencionada sem escore, fora das séries numéricas); backup validando agenda, pagamentos, documentos, fichas e quarentena, e restauração substituindo sem mesclar (backups antigos sem uma seção mantêm aquela seção); valor da Agenda com a mesma leitura do Financeiro e valor inválido avisado sem salvar; documento e compromisso sem vínculo com nome repetido só na lista geral, com aviso para informar o WhatsApp; itens inválidos nas listas novas ignorados na leitura sem sumir abas; agenda e Financeiro reconciliados (lançamento excluído volta a poder ser gerado, editar valor atualiza o lançamento, excluir compromisso avisa da pendência); adesão contando os campos Dia 1 a Dia 7 e o campo declarado de 0 a 7; idade da ficha vinda da resposta mais recente; documento sem misturar nome novo com texto ou vínculo velho e com data de emissão editável também na aba geral; código de integridade com a data local da assinatura, aceitando também a data antiga na conferência; homônimos distinguíveis pelo WhatsApp; 79 escalas, 197 materiais; v58 — agenda de sessões em lista de texto acessível (aba Agenda logo depois do Início: hoje, próximos 7 dias e por paciente; adicionar e editar também na ficha do paciente, recorrência semanal opcional, aviso de conflito sem bloquear, status, lembrete pronto para WhatsApp com envio manual e sessões de hoje no resumo do Início); documentos também dentro de cada paciente: menuzinho Documentos na ficha com os 14 modelos pré-prontos, dados do paciente (nome, WhatsApp, idade e datas da ficha) e data de emissão já preenchidos e editáveis, só completar o que for específico; documento gerado salvo vinculado ao paciente, listado na ficha e na linha do tempo, reaproveitando os mesmos modelos da aba Documentos geral; todos os incrementos de custo zero do benchmark de plataformas brasileiras: aba nova Documentos Psicológicos com 14 modelos pré-prontos (declarações, atestado, encaminhamento, relatório e laudo na estrutura da Resolução CFP 06/2019, parecer, evolução, consentimento, contrato, recibo, alta, autorizações), só preencher os dados do paciente, já com cabeçalho, nome, CRP, telefone e rodapé no lugar, prévia editável, PDF, WhatsApp e documentos salvos no painel; abas reorganizadas na ordem aprovada (Início com indicadores em texto para ouvir, Escalas, Questionários, Psicoeducação, Cartas e Registros, Pacientes e Prontuário, Documentos, Financeiro, Sessão Única, Laudo e SATEPSI e Configurações, com as demais abas existentes depois); Financeiro com pagamentos e recibo simples interno por paciente, anamnese pré-primeira sessão e pesquisa de satisfação por link, fichas só do profissional (formulação, plano de segurança, prevenção de recaída, preparo de alta) e código de integridade verificável na assinatura de contrato por link; 34 materiais novos de psicoeducação: lacunas fechadas com domínio público e licença aberta (TOC, autismo adulto, alimentação, perinatal, burnout, cuidador e luto, com atribuição e rede brasileira), 5 conjuntos de cartas digitais acessíveis originais (emoções, valores, distorções, crise e casal), 4 registros e diários estruturados com métrica de adesão e pacote casal com 4 materiais; layout mais limpo e bonito sem perder acessibilidade, alto contraste mantido; 79 escalas, 197 materiais; v57 — seção nova Laudo e SATEPSI, só fichas de referência para laudo (nenhum item de teste restrito; parecer a reconferir no CFP antes de laudo ou compra, com bateria mínima sugerida); BAT-23 completa (burnout em 4 dimensões, médias de 1 a 5, sem corte brasileiro, ao lado do CBI); 21 materiais novos de psicoeducação de domínio público com link e resposta: dor crônica e fibromialgia, TCC-I para insônia com cautelas, trauma e substâncias; C-SSRS Lifetime/Recent completa como instrumento de entrevista só do profissional (formulário oficial em português da Columbia conferido; ideação, intensidade, comportamento e letalidade com os saltos do formulário, descrições registradas, relatório estruturado com protocolo de segurança, CVV 188 e SAMU 192; nunca link autônomo ao paciente, sem devolutiva e sem rascunho com IA; tradução linguisticamente validada, sem validação psicométrica brasileira localizada); 79 escalas; v56 — 4 escalas novas completas: CSBD-19 e BPS na categoria nova Sexualidade (traduções oficiais em português do International Sex Survey, com relatório profissional, devolutiva, evolução e Rascunho com IA; culpa só por incongruência moral não basta, dito no relatório e na devolutiva) e, na categoria nova Dor e Reabilitação, Roland-Morris (RMDQ, incapacidade por dor nas costas hoje, 0 a 24, redação conferida contra o arquivo oficial em português de rmdq.org) e FSQ-Brasil (rastreio e gravidade de fibromialgia pelos critérios ACR 2016 em autorrelato, PSD 0 a 31, nunca diagnóstico pelo link); interpretações e textos dos relatórios, devolutivas e síntese geral aperfeiçoados, mais pessoais e ancorados nas respostas reais; v55 — 15 escalas novas completas (CATI-BR, AQ-50, ITQ, EDE-Q, SCS, MSPSS, BRS-BR, PSWQ, DOCS, ProQOL-BR, COPE Breve, SFI, FES-I Brasil, City BiTS-Br e EMPA), com relatório profissional, devolutiva, evolução e Rascunho com IA, e síntese geral do paciente na ficha (todas as escalas, evolução, convergências, divergências e hipóteses validadas); SSS-8, CSBD-19 e BPS ficaram fora porque o texto exato em português da fonte autorizada não pôde ser lido; v54 — Sessão Única em opções que abrem: Questionário pré-sessão, Roteiro e Plano de Cuidado começam fechados e cada toque abre só a parte escolhida, com foco levado ao conteúdo e devolvido à opção ao fechar; o botão Enviar questionário pelo WhatsApp é a primeira ação do Questionário; síntese e interpretações dos relatórios ainda mais pessoais, citando itens, respostas, contagens, domínios e comparações reais e nomeando o que conferir primeiro; WURS-25 pesquisada para complementar a ASRS-18, mas mantida como ficha sem itens porque não foram confirmadas validação brasileira, licença expressa de uso livre e texto exato em português brasileiro em fonte primária; v53 — Rascunho com IA em corrida paralela: todos os modelos são chamados ao mesmo tempo, vence o primeiro que responder e os demais são cancelados, com avisos de andamento; Sessão Única tudo num lugar só: botão Enviar questionário pelo WhatsApp dentro da seção, sem a lista das 8 perguntas; acessibilidade reforçada para leitores de tela em toda a plataforma, com erros ligados ao campo e foco levado ao ponto certo; interpretações mais pessoais, citando respostas, notas e domínios reais e explicando o padrão no dia a dia; v52 — Sessão Única: seção nova com questionário pré-sessão por link, roteiro da sessão em passos curtos e plano de cuidado preenchível; correções: VFQ-25 sem rótulo falso no portão de dirigir, composto decimal completo, domínios PERS e DIM, critérios de mudança de ORS, CSI-4 e ISI, e o rascunho salvo guarda o motivo da falha da IA; v51 — Rascunho com IA: modelos de reserva reordenados — gemini-3-flash e gemini-3.5-flash-lite (rápidos, ~3 s) passam a ser tentados antes dos lentos e sobrecarregados (gemini-3.8-flash e gemini-3.6-flash); modelo padrão passa a ser gemini-3-flash (o modelo configurado continua primeiro); v50 — Rascunho com IA: quando a IA não responde, o erro agora é um título (h4) focável, encontrado por navegação por títulos e por deslize, e o foco é adiado 100 ms para o navegador dispor o elemento antes de focar; o anúncio continua como reforço; v49 — Rascunho com IA: quando a IA não responde, o erro vira o próprio elemento focado (o leitor lê o erro assim que chega no rascunho, em vez de depender só do anúncio da live region, que se perdia junto com o foco no título); v48 — NEI VFQ-25 como escala completa (25 itens em português, 12 subescalas de 0 a 100 e escore composto, sem ponto de corte; texto da tradução UNIFESP/Escola Paulista de Medicina 1996, reprodução autorizada; validação brasileira Simão et al. 2008; fluxo do paciente com pulo do portão de dirigir; interpretação qualitativa e devolutiva); v47.4 — Rascunho com IA: erro anunciado de uma vez só junto com o rascunho local (um só anúncio com o erro completo, sem anúncio separado que se perdia); progresso anunciado ao trocar de modelo durante o fallback; tempo esgotado de 30 s num modelo agora tenta o próximo (só sem internet para na hora); v47.3 — Rascunho com IA tenta os modelos em ordem até um responder (primeiro o modelo configurado, depois gemini-4-hydrogen, gemini-3.8-flash e gemini-3.6-flash; em 503, 429, 500 ou 404 tenta o próximo sem ação do usuário; em 400, 401 ou 403 não tenta outro modelo); se todos falharem, avisa quais modelos foram tentados e monta o rascunho local; o rascunho mostra qual modelo respondeu e grava o modelo junto com o rascunho salvo; v47.2 — Botão Rascunho com IA corrigido: não abre mais o termo de consentimento (os botões da IA usavam a etiqueta data-s do Aplicar em sessão; agora usam data-iat e data-ias); atalho Rascunho com IA na lista de relatórios da ficha do paciente, ao lado de cada ver relatório (só nas 40 escalas, nunca nas originais e no RISCO); v47.1 — Interpretações dos relatórios aprofundadas (ASRS-18 e PSS-10: hipóteses com conteúdo, contagem de sintomas por domínio e apresentação combinada no ASRS, média pós-inversão e Lazarus aplicado na PSS-10; higiene nas 57 escalas); botão "Rascunho com IA" no fim do relatório profissional; teste da chave com 300 tokens e rascunho com 2048; erros da IA mostram a mensagem da API; seção de IA em Configurações num toque só; acessibilidade com leitor de tela (foco preservado nos polls, títulos focáveis, título da página por tela); v47 — Relatórios profissionais aprofundados nas 57 escalas: hipóteses de trabalho geradas a partir dos dados (o que sugere, o que conferir na entrevista, o que refutaria), leitura por domínio em cada escala, evidência do construto específica por escala, síntese qualitativa lida pós-inversão, limitações específicas por escala e mudança com critério nomeado (PHQ-9 6 pontos, GAD-7 4 pontos; nas demais, sem critério estabelecido); botão "Rascunho com IA" no relatório profissional das 40 escalas existentes (Gemini, só números, sem botão nas originais e no RISCO); v46 — 17 escalas originais adaptadas (só para o profissional: sem devolutiva, PDF, relatório ao paciente, WhatsApp com resultado nem "O que você respondeu"; triagem de risco em cascata, sem CVV na tela); base teórica validada nos relatórios profissionais das 40 escalas existentes; v45 — Página individual do paciente: a lista mostra só nome, contagens e última data, e cada paciente abre a sua página com as abas Relatório, Evolução, Devolutiva e Respostas; relatório com a estrutura da v43 restaurada (parágrafos curtos, Itens que mais mudaram como parágrafo próprio, âncora primeiro na devolutiva) e interpretação intensificada (faixas de volta, julgamento de composição e de velocidade, divergência nomeada, mudança confiável citada só para PHQ-9/GAD-7 com fonte); leitura das respostas em questionários e materiais; v44 — Linha do tempo recolhida: a ficha do paciente mostra só o nome e o resumo, com 4 opções dentro (Ver testes, Ver questionários, Ver relatório e Ver linha do tempo); interpretação mais profunda nos relatórios, sem texto genérico — cada parágrafo cita dados reais da resposta; layout com cartões recolhíveis em todas as abas; envio à nuvem corrigido — as respostas dos pacientes passam a chegar direto no painel; v43 — Linha do tempo do paciente: questionários, materiais e contratos agora aparecem na ficha do paciente, com busca por paciente; relatório mais humano e interpretação mais aprofundada, explicando no comportamento o que cada traço significa; correções da auditoria: envio com limite de tempo, backup protegido, códigos de link maiores e exclusão que limpa a fila; v42 — Correção do CBI: o item 13 estava com a pontuação invertida e os rótulos das respostas apareciam trocados; relatório do paciente melhorado: mostra o que ele respondeu, devolutiva com escore e próximos passos, e comparação com aplicações anteriores; v41 — A plataforma agora se chama PsicoEscala (só o nome na tela; o endereço continua o mesmo); v40 — Seções de Questionários e Configurações agora começam fechadas, abrindo só quando você toca; v39 — Baixar em PDF agora baixa o arquivo direto, como o .doc (sem janela de impressão); v38 — Enviar por WhatsApp agora abre direto no WhatsApp, sem mostrar o cartão da mensagem antes; v37 — Baixar em PDF agora existe em contratos, relatórios e respostas de questionários (abre a janela de impressão — escolha Salvar como PDF); v36 — Botão do WhatsApp agora abre direto no WhatsApp (whatsapp://) para escolher o contato, sem a aba de compartilhamento; v35 — O botão de voltar do celular agora volta para a tela anterior dentro do painel (aba, diálogo ou cartão) em vez de sair da página; v34 — Links de escala, questionário, material e contrato agora sempre carregam a nuvem ativa, mesmo quando a configuração da nuvem está vazia neste navegador; a busca manual de respostas agora busca escalas, questionários, materiais e contratos assinados e avisa quando há respostas na nuvem de links gerados em outro navegador ou quando falta login; v33 — Botão do WhatsApp agora sempre funciona: tenta o compartilhamento do sistema e, se não abrir, copia a mensagem e avisa para colar no WhatsApp; nenhum toque fica sem efeito; v32 — Botão do WhatsApp agora usa o compartilhamento do sistema (abre o menu do Android para escolher o WhatsApp) no lugar do link intent://, que não abria o aplicativo no Chrome; sem compartilhamento, o botão usa o link intent:// como alternativa; v31 — Botão do WhatsApp usa o link nativo do Android (intent://, pacote com.whatsapp) no lugar do whatsapp://, que não abria o aplicativo no Chrome; foco do leitor de tela restaurado ao voltar para a aba (ao voltar do WhatsApp, o foco volta para o botão usado); v30 — Botão do WhatsApp abre o aplicativo direto (link whatsapp://, sem a página intermediária); foco do leitor de tela preservado: a lista de escalas só é redesenhada quando o conteúdo muda (antes, a sincronização da nuvem a cada 30 segundos a remontava e o foco voltava para o topo); v29 — Botão do WhatsApp agora é link direto (abre o aplicativo ao tocar, sem passar por janela); busca global no topo do painel (escalas, materiais, questionários, exercícios e contratos, com resultados agrupados por aba) e Favoritos (Recentes removido); Lote 3 — TCC/Leahy: 58 itens (57 fichas — 47 TCC + 10 Leahy — e 1 modelo de questionário, a anamnese completa CETCC; fichas/resumo por licença; R1, R36 e Leahy nº 11 fora por duplicata); Lote 2 — reabilitação: 135 exercícios originais (134 novos em 3 novos domínios e Memória ampliada, mais a substituição do caça-números em Atenção), 49 roteiros de sessão, ficha de sessão com rastreio cognitivo, campo como aplicar em cada exercício e marcador dos resumos corrigido; Última atualização do site: 08/12/2026 — acessibilidade por toque: botões com o nome do item, foco devolvido após cada ação, cartões agrupados, anúncios corrigidos e alvos de 48 px; correção total da auditoria: ORS/SRS com suporte completo (resposta com item 10, cortes ORS <25 e SRS <36, registros antigos como legado), importação sem perda e backup na nuvem protegido contra sobrescrita, endereço do site validado, respostas de materiais e assinaturas com reenvio, textos de leitura dos 17 materiais novos; aba Questionários reorganizada (Opção A: enxuta e acessível), ficha de cadastro do paciente e 38 materiais novos; Evolução com o relatório qualitativo primeiro e sem gráfico; subdivisões da aba Psicoeducação (13 categorias, filtro por chips e busca); chip Todas da Psicoeducação limpa a busca; Lote 1 — respiração: 22 protocolos originais de respiração em 5 fichas (ansiedade, foco, autocompaixão, sono, crises); Passe final: nomes duplicados em Memória renomeados e sincronização da nuvem endurecida contra a corrida da primeira carga (a primeira puxada agora aguarda a restauração da sessão antes de desistir; campo como aplicar estendido aos 19 exercícios originais); correção: contador de modelos de Questionários agora acompanha a lista (20 modelos)';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -458,7 +458,7 @@ const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','C
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
 window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão 08/12/2026.</p><p>${VERSAO_SITE}</p></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão 08/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE}</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
@@ -472,7 +472,7 @@ app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário
 <section aria-labelledby="ph0"><h3 id="ph0">Respostas recebidas pela nuvem</h3><button id="cl-pull">Atualizar respostas recebidas</button><div id="cl-st2" role="status" aria-live="polite"></div></section><section aria-labelledby="ih-tit"><h3 id="ih-tit">Importar resultado recebido pelo WhatsApp (modo sem nuvem)</h3><label for="im">Cole aqui a mensagem enviada pelo paciente (contém RP:)</label><textarea id="im" rows="4"></textarea><button id="ib">Importar resultado</button><div id="ms" role="status"></div></section>
 <section aria-labelledby="ph" id="pls-sec"><h3 id="ph" tabindex="-1">Pacientes</h3><div role="search"><label for="pbq">Buscar paciente por nome ou WhatsApp</label><input id="pbq" type="search" autocomplete="off" placeholder="Ex.: Maria Silva ou 73991869059"><button type="button" id="pblimpar" class="sec">Limpar busca</button></div><div id="pls-cont" role="status" aria-live="polite"></div><div id="pls"></div></section><section id="rv" aria-label="Relatório aberto"></section><section id="ppg" aria-label="Ficha do paciente" hidden></section><section aria-labelledby="bh"><h3 id="bh">Backup e exportação</h3><p>Os dados ficam apenas neste navegador e podem ser perdidos se ele for limpo. Gere backups com frequência e guarde em local seguro e protegido: o conteúdo é sensível.</p><button id="bx">Gerar backup completo (JSON)</button><button id="bc" class="sec">Gerar planilha de respostas (CSV)</button><label for="bo">Conteúdo gerado</label><textarea id="bo" rows="6" readonly></textarea><button id="bcp" class="sec">Copiar conteúdo</button><label for="br">Restaurar: cole aqui o JSON de um backup</label><textarea id="br" rows="4"></textarea><button id="brs" class="sec">Restaurar backup</button><div id="bm" role="status"></div></section></section>
 <section role="tabpanel" id="pn4" aria-labelledby="tab4" hidden><h2 id="cfg-h2" tabindex="-1">Configurações</h2><p><button type="button" id="cfg-ia-go">Ir para a seção de IA</button></p>
-<p>${VERSAO_SITE}</p>
+<details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE}</p></details>
 <fieldset><legend>Tema</legend><label class="opt" for="tm-claro"><input type="radio" name="tema" id="tm-claro" value="claro" aria-label="Tema: Modo claro" title="Tema: Modo claro"><span aria-hidden="true">Modo claro</span></label><label class="opt" for="tm-escuro"><input type="radio" name="tema" id="tm-escuro" value="escuro" aria-label="Tema: Modo escuro (preto OLED, alto contraste)" title="Tema: Modo escuro (preto OLED, alto contraste)"><span aria-hidden="true">Modo escuro (preto OLED, alto contraste)</span></label><label class="opt" for="tm-amarelo"><input type="radio" name="tema" id="tm-amarelo" value="amarelo" aria-label="Tema: Alto contraste: amarelo sobre preto" title="Tema: Alto contraste: amarelo sobre preto"><span aria-hidden="true">Alto contraste: amarelo sobre preto</span></label></fieldset>
 <fieldset><legend>Tamanho do texto</legend><label class="opt" for="fn-padrao"><input type="radio" name="fonte" id="fn-padrao" value="1" aria-label="Tamanho do texto: Padrão" title="Tamanho do texto: Padrão"><span aria-hidden="true">Padrão</span></label><label class="opt" for="fn-grande"><input type="radio" name="fonte" id="fn-grande" value="1.25" aria-label="Tamanho do texto: Grande" title="Tamanho do texto: Grande"><span aria-hidden="true">Grande</span></label><label class="opt" for="fn-extra"><input type="radio" name="fonte" id="fn-extra" value="1.5" aria-label="Tamanho do texto: Extragrande" title="Tamanho do texto: Extragrande"><span aria-hidden="true">Extragrande</span></label></fieldset>
 <fieldset><legend>Configurações de envio</legend><label for="cu">Endereço (URL) desta página</label><input id="cu" type="text" inputmode="url"><p id="cu-aviso" role="alert" hidden></p><button type="button" id="cu-fix" class="sec" hidden>Usar o endereço atual</button><label for="ct">Seu WhatsApp com DDD, para receber os resultados</label><input id="ct" type="tel" inputmode="tel" autocomplete="tel" placeholder="11999999999"></fieldset>
@@ -498,7 +498,7 @@ if(b.dataset.gbfav!==undefined){const _r=gbResolver(b.dataset.gbfav);if(_r)gbAlt
 if(b.dataset.g){gbRegistrar('Escalas','esc:'+b.dataset.g,SC[b.dataset.g]?nomeC(b.dataset.g):b.dataset.g);tab($('#tab0'));return gen(b.dataset.g)}
 if(b.id==='ib')return impAll();
 if(b.dataset.v!==undefined)return view(+b.dataset.v,b);
-if(b.id==='pr'){const r=LS.g('rp-reg',[])[+b.dataset.i];if(r&&SC[r.s]){if(SC[r.s].orig)say('Este relatório é só para o profissional e não pode ser impresso ou enviado ao paciente.');else printTxt(plain(relat(r)))}return}
+if(b.id==='pr'){const r=LS.g('rp-reg',[])[+b.dataset.i];if(r&&SC[r.s]){if(SC[r.s].orig||SC[r.s].prof)say('Este relatório é só para o profissional e não pode ser impresso ou enviado ao paciente.');else printTxt(plain(relat(r)))}return}
 if(b.id==='xv'||b.id==='xv2'){$('#rv').innerHTML='';if(viewOpener&&document.contains(viewOpener))viewOpener.focus();else focoPaciente(viewPaciente||null);viewOpener=null;hstRebaixar('visao','tab2');return}
 if(b.id==='dl')return del(b)})}}
 /* v35 — histórico do painel: o botão de voltar do celular volta para a tela
@@ -630,7 +630,7 @@ if(Array.isArray(_docs58))_docs58.forEach(d=>{
   if(alvo)alvo.itens.push({tipo:'documento',d:d.d||'',r:d});
 });
 const todos=Object.values(g);
-todos.forEach(p=>{p.itens.sort((a,b)=>String(a.d||'').localeCompare(String(b.d||'')));const cN=p.itens.map(x=>x.r).find(x=>x.n&&String(x.n).trim());if(cN)p.nome=cN.n;const cI=p.itens.map(x=>x.r).find(x=>x.a!==undefined&&x.a!==null&&x.a!=='');if(cI)p.idade=cI.a});
+todos.forEach(p=>{p.itens.sort((a,b)=>String(a.d||'').localeCompare(String(b.d||'')));const cN=p.itens.map(x=>x.r).find(x=>x.n&&String(x.n).trim());if(cN)p.nome=cN.n;const cI=[...p.itens].reverse().map(x=>x.r).find(x=>x&&((x.a!==undefined&&x.a!==null&&x.a!=='')||(x.idade!==undefined&&x.idade!==null&&x.idade!=='')));if(cI)p.idade=(cI.a!==undefined&&cI.a!==null&&cI.a!=='')?cI.a:cI.idade});
 todos.sort((a,b)=>normNome(a.nome).localeCompare(normNome(b.nome))||normTel(a.w).localeCompare(normTel(b.w)));
 return todos}
 /* Um item da linha do tempo. A escala mostra escore/faixa (reusa o laudo
@@ -655,8 +655,9 @@ const cont=$('#pls-cont');if(cont)cont.textContent=q?(vis.length+(vis.length===1
 /* Frente 1 (v45): a lista é só nome + contagens + última data, com um botão
    "Abrir ficha de [nome]" por paciente. Nada expande na lista: idade e
    WhatsApp foram para o cabeçalho da página do paciente. */
-const corpo=vis.map(p=>{const nIt=p.itens.length;const res=resumoPac(p);const resumoTxt=nIt?res.partes.join(', ')+(res.ult?`. Última resposta em ${res.ult}.`:''):'Nenhum item na linha do tempo.';const rotulo=`${p.nome}, ${resumoTxt} Abrir ficha.`;
-return `<div class="card" role="group" aria-label="${escA(rotulo)}"><h4 tabindex="-1">${esc(p.nome)}</h4><p>${esc(resumoTxt)}</p><button type="button" data-ppabrir="${escA(p.chave)}" aria-label="Abrir ficha de ${escA(p.nome)}, ${escA(resumoTxt)}">Abrir ficha de ${esc(p.nome)}</button></div>`}).join('')||(q?'<p>Nenhum paciente encontrado para esta busca.</p>':'<p>Nenhum resultado importado ainda.</p>');const _f3html=bkAviso(LS.g('rp-reg',[]).length)+corpo;if(f3Mudou('pls',_f3html)){pls.innerHTML=_f3html;if(_f3cap)f3RestaurarFoco(_f3cap,'#pn2 h2','Lista de pacientes atualizada: '+vis.length+(vis.length===1?' paciente.':' pacientes.'))}
+const _hom={};todos.forEach(p=>{_hom[normNome(p.nome)]=(_hom[normNome(p.nome)]||0)+1});
+const corpo=vis.map(p=>{const nIt=p.itens.length;const res=resumoPac(p);const resumoTxt=nIt?res.partes.join(', ')+(res.ult?`. Última resposta em ${res.ult}.`:''):'Nenhum item na linha do tempo.';const desamb=_hom[normNome(p.nome)]>1&&p.w?`, WhatsApp final ${normTel(p.w).slice(-4)}`:'';const rotulo=`${p.nome}${desamb}, ${resumoTxt} Abrir ficha.`;
+return `<div class="card" role="group" aria-label="${escA(rotulo)}"><h4 tabindex="-1">${esc(p.nome)}</h4><p>${esc(resumoTxt)}</p><button type="button" data-ppabrir="${escA(p.chave)}" aria-label="Abrir ficha de ${escA(p.nome+desamb)}, ${escA(resumoTxt)}">Abrir ficha de ${esc(p.nome+desamb)}</button></div>`}).join('')||(q?'<p>Nenhum paciente encontrado para esta busca.</p>':'<p>Nenhum resultado importado ainda.</p>');const _f3html=bkAviso(LS.g('rp-reg',[]).length)+corpo;if(f3Mudou('pls',_f3html)){pls.innerHTML=_f3html;if(_f3cap)f3RestaurarFoco(_f3cap,'#pn2 h2','Lista de pacientes atualizada: '+vis.length+(vis.length===1?' paciente.':' pacientes.'))}
 if(q)say(vis.length+(vis.length===1?' paciente encontrado.':' pacientes encontrados.'));
 /* Frente 1 (v45): com a página do paciente aberta, manter o conteúdo dela em
    dia quando os dados mudam (nova importação, exclusão, sincronização). */
@@ -703,7 +704,7 @@ function ppRelatorioHTML(p,G){
   let h=`<h2 id="pp-pn-rel-h" tabindex="-1">Relatório de ${esc(p.nome)}</h2><div id="pp-rel-lista">`;
   if(!escIt.length){h+='<p>Nenhum teste ainda.</p>'}
   else{
-    h+='<ul>'+escIt.map(x=>{const r=x.r,ia=(SC[r.s]&&!SC[r.s].orig&&r.s!=='orisco')?` <button type="button" class="sec" data-vp-ia="${x.i}" aria-label="Rascunho com IA do relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)}, ${escA(dt(r))}">Rascunho com IA</button>`:'';return `<li><button type="button" class="sec" data-vp="${x.i}">${esc(linhaRelatorio(r))} — ver relatório</button>${ia}</li>`}).join('')+'</ul>';
+    h+='<ul>'+escIt.map(x=>{const r=x.r,ia=(SC[r.s]&&!SC[r.s].orig&&!SC[r.s].prof&&r.s!=='orisco')?` <button type="button" class="sec" data-vp-ia="${x.i}" aria-label="Rascunho com IA do relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)}, ${escA(dt(r))}">Rascunho com IA</button>`:'';return `<li><button type="button" class="sec" data-vp="${x.i}">${esc(linhaRelatorio(r))} — ver relatório</button>${ia}</li>`}).join('')+'</ul>';
     if(G.length){
       const d0=dt(G[0]),dL=dt(G[G.length-1]);
       h+=`<p><button type="button" class="sec" data-vpq="1">Relatório qualitativo — ${d0===dL?d0:d0+' a '+dL}</button></p>`;
@@ -840,7 +841,7 @@ function ppAbrirRel(tipo,i,btn,opts){
     const r=LS.g('rp-reg',[])[i];
     if(!r){lis.hidden=false;det.innerHTML='';PPG.rel=null;return}
     const dv=devol(i);
-    det.innerHTML=`<button type="button" class="sec" id="pp-rel-voltar">Voltar para a lista de relatórios</button>`+relat(r)+`<div class="np">${SC[r.s].orig?'':`<button id="pr" data-i="${i}" aria-label="Imprimir relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} ou salvar em PDF">Imprimir ou salvar em PDF</button>`}${dv?`<a class="btn" href="whatsapp://send?text=${encodeURIComponent(dv)}" aria-label="Enviar devolutiva de ${escA(nomeEsc(r.s))} de ${escA(r.n)} por WhatsApp">Enviar devolutiva por WhatsApp</a>`:''}</div>`;
+    det.innerHTML=`<button type="button" class="sec" id="pp-rel-voltar">Voltar para a lista de relatórios</button>`+relat(r)+`<div class="np">${(SC[r.s].orig||SC[r.s].prof)?'':`<button id="pr" data-i="${i}" aria-label="Imprimir relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} ou salvar em PDF">Imprimir ou salvar em PDF</button>`}${dv?`<a class="btn" href="whatsapp://send?text=${encodeURIComponent(dv)}" aria-label="Enviar devolutiva de ${escA(nomeEsc(r.s))} de ${escA(r.n)} por WhatsApp">Enviar devolutiva por WhatsApp</a>`:''}</div>`;
     if(opts.foco!==false){const rt=det.querySelector('#rt');if(rt)rt.focus()}
   }
   if(opts.foco!==false)say(tipo==='quali'?'Relatório qualitativo aberto.':'Relatório aberto.');
@@ -878,7 +879,7 @@ function ppIrRelatorioQuali(btn){
    (sem data-s/data-t), para não cair no ouvinte "Aplicar em sessão". */
 function ppIrRelatorioIA(i,btn){
   const L=LS.g('rp-reg',[]),r=L[i];
-  if(!r||!SC[r.s]||SC[r.s].orig||r.s==='orisco')return;
+  if(!r||!SC[r.s]||SC[r.s].orig||SC[r.s].prof||r.s==='orisco'){say('Este instrumento é só do profissional e não tem rascunho com IA.');return}
   ppIrRelatorio(i,btn);
   const iar=document.getElementById('iar');
   if(document.getElementById('iar-sec'))iaGerar(r.t,r.s,iar||btn);
@@ -896,7 +897,7 @@ document.addEventListener('click',e=>{
    focar o h4 do paciente (tabindex="-1"), o primeiro paciente restante, ou o h3#ph. */
 function focoPaciente(nome){const hs=[...document.querySelectorAll('#pls h4')];let h=nome?hs.find(x=>x.textContent.trim().startsWith(nome)):null;if(!h)h=hs[0];if(h){h.focus();return}const ph=$('#ph');if(ph)ph.focus()}
 let viewOpener=null,viewPaciente='';
-function view(i,btn){const r=LS.g('rp-reg',[])[i];if(!r)return;hstPush({tela:'visao',i:i});viewOpener=(btn&&document.contains(btn))?btn:document.activeElement;viewPaciente=r.n||'';if(!SC[r.s]){$('#rv').innerHTML=`<article class="card"><h3 id="rt" tabindex="-1">Relatório indisponível</h3><p>Esta resposta é da escala ${esc(r.s.toUpperCase())}, que não existe mais neste sistema. É um registro legado: as respostas não podem ser interpretadas. Você pode excluí-lo na lista de pacientes.</p></article><div class="np"><button id="xv2" class="sec" aria-label="Fechar relatório de ${escA(r.s.toUpperCase())} de ${escA(r.n||'')}">Fechar</button></div>`;f3Titulo('Relatório '+r.s.toUpperCase()+' de '+(r.n||''));$('#rt').focus();return}$('#rv').innerHTML=relat(r)+`<div class="np">${SC[r.s].orig?'':`<button id="pr" data-i="${i}" aria-label="Imprimir relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} ou salvar em PDF">Imprimir ou salvar em PDF</button>`}${(()=>{const u=devol(i);return u?`<a class="btn" href="whatsapp://send?text=${encodeURIComponent(u)}" aria-label="Enviar devolutiva de ${escA(nomeEsc(r.s))} de ${escA(r.n)} por WhatsApp">Enviar devolutiva por WhatsApp</a>`:''})()}<button id="dl" class="sec" data-i="${i}" aria-label="Excluir este registro de ${escA(nomeEsc(r.s))} de ${escA(r.n)}">Excluir este registro</button><button id="xv" class="sec" aria-label="Fechar relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)}">Fechar relatório</button></div>`;f3Titulo('Relatório '+nomeEsc(r.s)+' de '+(r.n||''));$('#rt').focus()}
+function view(i,btn){const r=LS.g('rp-reg',[])[i];if(!r)return;hstPush({tela:'visao',i:i});viewOpener=(btn&&document.contains(btn))?btn:document.activeElement;viewPaciente=r.n||'';if(!SC[r.s]){$('#rv').innerHTML=`<article class="card"><h3 id="rt" tabindex="-1">Relatório indisponível</h3><p>Esta resposta é da escala ${esc(r.s.toUpperCase())}, que não existe mais neste sistema. É um registro legado: as respostas não podem ser interpretadas. Você pode excluí-lo na lista de pacientes.</p></article><div class="np"><button id="xv2" class="sec" aria-label="Fechar relatório de ${escA(r.s.toUpperCase())} de ${escA(r.n||'')}">Fechar</button></div>`;f3Titulo('Relatório '+r.s.toUpperCase()+' de '+(r.n||''));$('#rt').focus();return}$('#rv').innerHTML=relat(r)+`<div class="np">${(SC[r.s].orig||SC[r.s].prof)?'':`<button id="pr" data-i="${i}" aria-label="Imprimir relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)} ou salvar em PDF">Imprimir ou salvar em PDF</button>`}${(()=>{const u=devol(i);return u?`<a class="btn" href="whatsapp://send?text=${encodeURIComponent(u)}" aria-label="Enviar devolutiva de ${escA(nomeEsc(r.s))} de ${escA(r.n)} por WhatsApp">Enviar devolutiva por WhatsApp</a>`:''})()}<button id="dl" class="sec" data-i="${i}" aria-label="Excluir este registro de ${escA(nomeEsc(r.s))} de ${escA(r.n)}">Excluir este registro</button><button id="xv" class="sec" aria-label="Fechar relatório de ${escA(nomeEsc(r.s))} de ${escA(r.n)}">Fechar relatório</button></div>`;f3Titulo('Relatório '+nomeEsc(r.s)+' de '+(r.n||''));$('#rt').focus()}
 /* ===== DEVOLUTIVA AO PACIENTE (v42 — Frente B; v44 — Frente 2) =====
    A devolutiva por escala é escrita em linguagem simples, em segunda pessoa,
    e nunca fecha diagnóstico: escalas de rastreio só orientam a conversa.
@@ -2096,10 +2097,26 @@ function rqLeituraGeral(Tord,evs,al){
 }
 function relatorioQuali(G){
   if(!G||!G.length)return{html:'',texto:''};
-  const T=tendencias(G),p=G[0],H=[],X=[];
+  /* v58.1 (A3): instrumento só do profissional (prof:1, ex.: C-SSRS) não tem
+     escore único nem série numérica: sai das séries do qualitativo e entra
+     como menção qualitativa, sem quebrar o relatório inteiro. */
+  const profItens=G.filter(x=>SC[x.s]&&SC[x.s].prof);
+  const Gnum=G.filter(x=>!(SC[x.s]&&SC[x.s].prof));
+  const profTxt=profItens.length?('Instrumento só do profissional registrado no período: '+[...new Set(profItens.map(x=>nomeEsc(x.s)))].join(', ')+' ('+profItens.length+(profItens.length===1?' aplicação':' aplicações')+', '+profItens.map(x=>dt(x)).join(', ')+'). Sem escore único: a leitura dele está no relatório estruturado do instrumento, fora das séries numéricas deste relatório qualitativo.'):'';
+  if(!Gnum.length){
+    const cab0='Relatório qualitativo — '+G[0].n+'. Período: '+dt(G[0])+' a '+dt(G[G.length-1])+'.';
+    const alertas0=[];profItens.forEach(x=>{try{calc(x.s,decR(x.s,x.r)).al.forEach(a=>{if(!alertas0.includes(a))alertas0.push(a)})}catch(e){}});
+    const H0=[`<section aria-labelledby='aq-t'><h3 id='aq-t'>Relatório qualitativo</h3><p>${esc(cab0)}</p><p>${esc(profTxt)}</p>`];
+    const X0=['RELATÓRIO QUALITATIVO',cab0,'',profTxt];
+    if(alertas0.length){H0.push('<h4>Alertas registrados</h4><ul>'+alertas0.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>');X0.push('','Alertas registrados');alertas0.forEach(a=>X0.push('- '+a))}
+    H0.push(`<div class='np'><button id='aqc' class='sec'>Copiar relatório</button><button id='aqp' class='sec'>Imprimir relatório</button><button id='aqpdf' class='sec'>Baixar em PDF</button></div><p id='aqm' role='status'></p></section>`);
+    return{html:H0.join(''),texto:X0.join('\n')};
+  }
+  const T=tendencias(Gnum),p=G[0],H=[],X=[];
   const d0=dt(G[0]),dL=dt(G[G.length-1]);
   const evs={};T.forEach(t=>evs[t.id]=rqEvolucao(t));
   const al=rqAlertas(T);
+  if(profItens.length){const ultProf=profItens[profItens.length-1];try{calc(ultProf.s,decR(ultProf.s,ultProf.r)).al.forEach(a=>{if(!al.atuais.some(o=>o.txt===a))al.atuais.push({escala:nomeEsc(ultProf.s),id:ultProf.s,data:dt(ultProf),txt:a,novo:false})})}catch(e){}}
   const peso=t=>{
     const aL=decR(t.id,t.R[t.R.length-1].r),f=rqFaixa(t.id,aL),ev=evs[t.id];
     let sev=0.3;
@@ -2114,6 +2131,7 @@ function relatorioQuali(G){
   const cab='Relatório qualitativo — '+p.n+(p.a?(', '+p.a+' anos'):'')+'. Período: '+d0+' a '+dL+'. Instrumentos: '+inst+'.';
   H.push(`<section aria-labelledby='aq-t'><h3 id='aq-t'>Relatório qualitativo</h3><p>${esc(cab)}</p>`);
   X.push('RELATÓRIO QUALITATIVO',cab,'');
+  if(profTxt){H.push('<p>'+esc(profTxt)+'</p>');X.push(profTxt,'')}
   let n=0;
   n++;
   const pioraTs=Tord.filter(t=>evs[t.id].dir==='piora'),melhoraTs=Tord.filter(t=>evs[t.id].dir==='melhora');
@@ -2130,8 +2148,8 @@ function relatorioQuali(G){
     H.push('<h4>'+esc(titulo)+'</h4>');X.push('',titulo);
     try{
       const fL=rqFaixa(id,aL),f0=rqFaixa(id,a0),ev=evs[id];
-      const S=SER(id,aL),vL=S?S[0][1]:null,mxL=S?S[0][2]:null;
-      const S0=SER(id,a0),v0=S0?S0[0][1]:null;
+      const S=SER(id,aL),vL=(S&&S.length)?S[0][1]:null,mxL=(S&&S.length)?S[0][2]:null;
+      const S0=SER(id,a0),v0=(S0&&S0.length)?S0[0][1]:null;
       const lead=rqResLimpo(id,aL);
       const faixaDisp=f=>f.faixa+(f.num&&f.num!==f.faixa?', '+f.num:'');
       let p1='';
@@ -2321,7 +2339,7 @@ function relatorioQuali(G){
   Tord.forEach(t=>{
     const linhas=t.R.map(x=>{
       const a=decR(t.id,x.r),Sv=SER(t.id,a);
-      if(!Sv)return dt(x)+' — sem escore calculado';
+      if(!Sv||!Sv.length)return dt(x)+' — sem escore calculado';
       if(t.series.length>1)return dt(x)+' — '+t.series.map((s,j)=>s.nome+' '+fm(Sv[j][1])+' de '+Sv[j][2]+(rqFaixaSerie(t.id,s.nome,Sv[j][1])?' ('+rqFaixaSerie(t.id,s.nome,Sv[j][1]).faixa+')':'')).join('; ');
       const f=rqFaixa(t.id,a);
       return dt(x)+' — '+fm(Sv[0][1])+' de '+Sv[0][2]+' ('+(f.faixa?(f.num||f.faixa):(f.semFaixa||'sem faixa interpretativa cadastrada'))+')';
@@ -2465,7 +2483,7 @@ function evoNumerico(G){
 if(!G||!G.length)return'';
 const ids=[...new Set(G.map(x=>x.s))];
 let num=`<section aria-labelledby='dn-t'><h3 id='dn-t'>Dados numéricos (para conferência)</h3><section aria-label='Sumário executivo'><p>${G.length} aplicações de ${ids.length} instrumento(s), de ${dt(G[0])} a ${dt(G[G.length-1])}.</p></section>`;
-ids.forEach(id=>{const R=G.filter(x=>x.s===id),S=R.map(x=>SER(id,decR(id,x.r)));if(!S[0]){num+=`<section aria-labelledby='e-${id}'><h3 id='e-${id}'>${nomeEsc(id)}: ${R.length} aplicaç${R.length>1?'ões':'ão'}</h3><p>Sem escore de evolução calculado para esta escala (perfil de traços/dimensões, sem escore total único).</p></section>`;return;}
+ids.forEach(id=>{const R=G.filter(x=>x.s===id),S=R.map(x=>SER(id,decR(id,x.r)));if(!S[0]||!S[0].length){num+=`<section aria-labelledby='e-${id}'><h3 id='e-${id}'>${nomeEsc(id)}: ${R.length} aplicaç${R.length>1?'ões':'ão'}</h3><p>Sem escore de evolução calculado para esta escala (perfil de traços/dimensões, sem escore total único).</p></section>`;return;}
 const names=S[0].map(x=>x[0]),alto=ALTO.includes(id)||BEM_ALTO.includes(id);
 num+=`<section aria-labelledby='e-${id}'><h3 id='e-${id}'>${nomeEsc(id)}: ${R.length} aplicaç${R.length>1?'ões':'ão'}</h3>`;
 if(R.length>1){names.forEach((nm,j)=>{const f=S[0][j][1],l=S[S.length-1][j][1],dl=l-f,pc=f?Math.round(dl/f*100):null,mel=(alto||S[0][j][3]===1)?dl>0:dl<0;
@@ -2499,10 +2517,10 @@ if(b.id==='rp'){$('#prt').textContent=txtR();try{window.print()}catch(x){m('A im
 
 /* ===== BATERIAS ===== */
 function bat(){const ks=Object.keys(SC).filter(k=>!CU[k]&&SC[k].i.length);$('#bt').innerHTML=`<fieldset><legend>Bateria em link único</legend><p>Marque duas ou mais escalas. O paciente se identifica uma vez e responde em sequência.</p><button type='button' class='sec' data-bp='phq9,gad7,ear'>Pré-seleção: rastreio de humor (PHQ-9, GAD-7, EAR)</button>${ks.map(k=>`<label class='opt' for='bc${k}'><input type='checkbox' id='bc${k}' value='${k}' class='bcx' aria-label='${AV(nomeC(k))}' title='${AV(nomeC(k))}'><span aria-hidden='true'>${SC[k].n}: ${SC[k].t}</span></label>`).join('')}<button id='btg'>Gerar link da bateria</button></fieldset>`}
-function impAll(){const m=$('#ms'),ts=[...$('#im').value.matchAll(/RP:([A-Za-z0-9+\/=]+)/g)].map(x=>x[1]);let ok=0,L=LS.g('rp-reg',[]);
-ts.forEach(t=>{try{const r=b64d(t);if(!rpValido(r))throw 0;L=L.filter(x=>!(x.t===r.t&&x.s===r.s));L.push(r);ok++}catch(e){}});
-if(!ok){m.innerHTML=`<div class='alert'>Código não reconhecido. Cole a mensagem completa, incluindo as linhas que começam com RP:.</div>`;say('Código não reconhecido');return}
-LS.s('rp-reg',L);$('#im').value='';m.textContent=ok+' resultado(s) importado(s) de '+ts.length+' código(s) encontrado(s).';say(m.textContent);lista()}
+function impAll(){const m=$('#ms'),ts=[...$('#im').value.matchAll(/RP:([A-Za-z0-9+\/=]+)/g)].map(x=>x[1]);let ok=0,semW=0,L=LS.g('rp-reg',[]);
+ts.forEach(t=>{try{const r=b64d(t);if(!rpValido(r)){if(r&&typeof r==='object'&&(!r.w||String(r.w).replace(/\D/g,'').length<10))semW++;throw 0}L=L.filter(x=>!(x.t===r.t&&x.s===r.s));L.push(r);ok++}catch(e){}});
+if(!ok){const msg=semW?'O código foi lido, mas está sem o WhatsApp do paciente (ou com o WhatsApp incompleto), por isso não foi importado. Peça ao paciente para responder de novo pelo link, informando o WhatsApp com DDD, e cole aqui a mensagem completa, incluindo as linhas que começam com RP:.':'Código não reconhecido. Cole a mensagem completa, incluindo as linhas que começam com RP:.';m.innerHTML=`<div class='alert'>${msg}</div>`;say(msg);return}
+LS.s('rp-reg',L);$('#im').value='';m.textContent=ok+' resultado(s) importado(s) de '+ts.length+' código(s) encontrado(s).'+(semW?' '+semW+' código(s) não importado(s) por estar(em) sem o WhatsApp do paciente (ou com WhatsApp incompleto): peça para responder de novo pelo link, informando o WhatsApp com DDD.':'');say(m.textContent);lista()}
 const TCLE=`<section aria-labelledby='th'><h2 id='th'>Termo de Consentimento Livre e Esclarecido</h2><p>Estas escalas são instrumentos de rastreio e acompanhamento psicológico. Elas não fazem diagnóstico.</p><p>Sua participação é voluntária. Você pode parar a qualquer momento, sem prejuízo ao seu atendimento.</p><p>Suas respostas ficam salvas temporariamente neste celular e só serão enviadas ao seu psicólogo, por WhatsApp, quando você tocar em enviar. Os dados são tratados com sigilo profissional e conforme a LGPD.</p><p>Seus resultados, sem nome nem contato, poderão ser analisados por uma ferramenta de inteligência artificial apenas como rascunho para o seu psicólogo, que revisa e decide tudo.</p><p>Em caso de sofrimento intenso ou risco, ligue para o CVV (188) ou para o SAMU (192).</p></section>`;
 function bpatient(ids,tok,tel){f3Titulo('Bateria de '+ids.length+' escalas');const key='rp-bat-'+tok;let st=LS.g(key,{p:0,s:0,k:0,a:{},n:'',g:'',w:''});const sv=()=>LS.s(key,st);
 const head=`<header><h1>Bateria de ${ids.length} escalas</h1></header>`,tot=ids.reduce((s,x)=>s+SC[x].i.length,0),before=si=>ids.slice(0,si).reduce((s,x)=>s+SC[x].i.length,0);
@@ -2900,7 +2918,7 @@ if(b.id==='sc'){const t=$('#sx').value+'\n\nPARECER DO SUPERVISOR\n'+$('#sup-par
 if(b.id==='bx'){LS.s('rp-bk',Date.now());const L=LS.g('rp-reg',[]);$('#bo').value=JSON.stringify(montarBackup(),null,1);bmsg('Backup completo gerado: '+L.length+' registro(s) de escalas, mais questionários, contratos, materiais e configurações. Toque em Copiar conteúdo e guarde em local seguro.');return}
 if(b.id==='bc'){const L=LS.g('rp-reg',[]),rows=L.map(r=>{const a=decR(r.s,r.r),s=a?SER(r.s,a):null;return [csvq(r.n),r.a,csvq(r.w),csvq(SC[r.s]?SC[r.s].n:r.s),dt(r),csvq(s?s.map(y=>y[0]+'='+fm(y[1])).join(' / '):''),csvq(a?a.join(','):'')].join(';')});$('#bo').value=['paciente;idade;whatsapp;escala;data;escore;respostas_por_item'].concat(rows).join('\n');bmsg('Planilha gerada com '+L.length+' linha(s). Copie e cole em uma planilha.');return}
 if(b.id==='bcp'){try{navigator.clipboard.writeText($('#bo').value).then(()=>bmsg('Conteúdo copiado.'),()=>bmsg('Não foi possível copiar.'))}catch(x){bmsg('Não foi possível copiar.')}return}
-if(b.id==='brs'){try{const j=JSON.parse($('#br').value);if(j&&j.dados&&typeof j.dados==='object'&&!Array.isArray(j.dados)){if(!await confirma('Restaurar este backup?','Ele substitui os dados presentes no backup (registros, questionários, contratos, materiais e configurações); os dados de outras seções que não estão no backup são mantidos.','Restaurar backup')){bmsg('Restauração cancelada. Nada foi alterado.');return}if(!aplicarBackup(j)){bmsg('O backup está inválido ou incompleto. Nada foi alterado.');return}bmsg('Backup restaurado: os dados presentes no backup voltaram ao estado dele; os demais dados deste aparelho foram mantidos. A página será recarregada para concluir.');setTimeout(()=>{try{location.reload()}catch(x){}},1500);return}if(!Array.isArray(j.registros))throw 0;let L=LS.g('rp-reg',[]),n=0,c=0;const EC=j.escalas_cadastradas||{};
+if(b.id==='brs'){try{const j=JSON.parse($('#br').value);if(j&&j.dados&&typeof j.dados==='object'&&!Array.isArray(j.dados)){if(!await confirma('Restaurar este backup?','Ele substitui os dados deste aparelho pelos do backup nas seções presentes nele. Backup novo traz todas as seções: seção vazia no backup apaga a daqui. Backup antigo, sem alguma seção, mantém os dados daqui naquela seção.','Restaurar backup')){bmsg('Restauração cancelada. Nada foi alterado.');return}if(!aplicarBackup(j)){bmsg('O backup está inválido ou incompleto. Nada foi alterado.');return}bmsg('Backup restaurado: as seções presentes no backup voltaram ao estado dele (seção vazia no backup novo apaga a daqui; seção ausente em backup antigo foi mantida). A página será recarregada para concluir.');setTimeout(()=>{try{location.reload()}catch(x){}},1500);return}if(!Array.isArray(j.registros))throw 0;let L=LS.g('rp-reg',[]),n=0,c=0;const EC=j.escalas_cadastradas||{};
 Object.keys(EC).forEach(k=>{const d=EC[k];if(d&&d.sigla&&['tipo_opcoes_json','itens','regras_corte_json','alertas_criticos_json','subescalas_json'].every(x=>Array.isArray(d[x]))&&/^[A-Za-z0-9]+$/.test(d.sigla)){const k2=d.sigla.toLowerCase(),antiga=CU[k2];if(!SC[k2]){regCustom(d);c++}else if(antiga&&novaEscVence(d,antiga)){regCustom(d);c++}}});LS.s('rp-custom',CU);try{const mm=MAT();(j.materiais||[]).forEach(x=>{if(x&&x.t&&x.x){const k=mm.findIndex(y=>normTit(y.t)===normTit(x.t));if(k<0)mm.push(x);else if((x.x||'').length>=(mm[k].x||'').length)mm[k]=x}});LS.s('rp-mat',mm)}catch(e){}
 j.registros.forEach(r=>{if(r&&SC[r.s]&&rValidoPara(r.s,r.r)&&!L.some(x=>x.t===r.t&&x.s===r.s)){L.push(r);n++}});LS.s('rp-reg',L);lista();cat();bmsg(n+' registro(s) e '+c+' escala(s) cadastrada(s) restaurados. Itens já existentes foram mantidos.')}catch(x){bmsg('Backup inválido. Cole o JSON completo gerado por esta página.')}}});
 
@@ -10275,11 +10293,11 @@ const _panelGate=panel;panel=function(){if(LS.g('rp-login-obr',0)&&!authValido()
    Gatilhos: qualquer gravação de uma chave de dados agenda um salvamento em 15 s;
    ao abrir o painel logado, confere e salva se algo mudou; e há os botões manuais
    em Configurações → Backup. Se os dados não mudaram (mesma assinatura), não envia. */
-const BK_KEYS=['rp-reg','rp-custom','rp-mat','rp-quest','rp-qresp','rp-orfaos','rp-matresp','rp-matcat','rp-ctrdrafts','rp-assinados','rp-emitidos','rp-prof','rp-cfg','rp-cfg2','rp-ui','rp-areas-off','rp-hid','rp-login-obr','rp-favoritos','rp-su-plano','rp-su-check','rp-pagamentos','rp-fichasprof','rp-documentos','rp-agenda'];
-function montarBackup(){const dados={};BK_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null){try{dados[k]=JSON.parse(v)}catch(e){}}});
+const BK_KEYS=['rp-reg','rp-custom','rp-mat','rp-quest','rp-qresp','rp-orfaos','rp-matresp','rp-matcat','rp-ctrdrafts','rp-assinados','rp-emitidos','rp-prof','rp-cfg','rp-cfg2','rp-ui','rp-areas-off','rp-hid','rp-login-obr','rp-favoritos','rp-su-plano','rp-su-check','rp-pagamentos','rp-fichasprof','rp-documentos','rp-agenda','rp-doc59','rp-prof59'];
+function montarBackup(){const dados={};BK_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v===null)dados[k]=null;else{try{dados[k]=JSON.parse(v)}catch(e){}}});
 const L=Array.isArray(dados['rp-reg'])?dados['rp-reg']:[];
 return {versao:2,gerado:new Date().toISOString(),registros:L,escalas_cadastradas:dados['rp-custom']||{},materiais:Array.isArray(dados['rp-mat'])?dados['rp-mat']:[],dados}}
-function validarBackup(j){/* P2-C4: valida o snapshot ANTES de restaurar — estrutura mínima por chave. Se qualquer chave presente tiver tipo ou forma inválida, a restauração é abortada inteira, sem aplicar nada parcial. Chaves desconhecidas são ignoradas (aplicarBackup também as ignora); null/undefined numa chave significa remover a chave, como antes. */const d=(j&&j.dados&&typeof j.dados==='object'&&!Array.isArray(j.dados))?j.dados:null;if(!d)return false;const ehObj=v=>v&&typeof v==='object'&&!Array.isArray(v);const ehArrObj=(v,extra)=>Array.isArray(v)&&v.every(x=>x&&typeof x==='object'&&(!extra||extra(x)));const ehArrStr=v=>Array.isArray(v)&&v.every(x=>typeof x==='string');const regras={'rp-reg':v=>ehArrObj(v,x=>typeof x.t==='string'&&typeof x.s==='string'),'rp-custom':ehObj,'rp-mat':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-quest':v=>ehArrObj(v,x=>typeof x.id==='string'||typeof x.titulo==='string'),'rp-qresp':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-matresp':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-matcat':ehObj,'rp-ctrdrafts':v=>ehArrObj(v,x=>typeof x.tipo==='string'),'rp-assinados':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-emitidos':ehArrStr,'rp-prof':ehObj,'rp-cfg':ehObj,'rp-cfg2':ehObj,'rp-ui':ehObj,'rp-areas-off':ehArrStr,'rp-hid':ehArrStr,'rp-login-obr':v=>typeof v==='number','rp-favoritos':v=>Array.isArray(v),'rp-su-plano':ehObj,'rp-su-check':v=>Array.isArray(v)&&v.every(x=>typeof x==='number')};for(const k of Object.keys(d)){const checa=regras[k];if(!checa)continue;const v=d[k];if(v===null||v===undefined)continue;if(!checa(v))return false}return true}
+function validarBackup(j){/* P2-C4: valida o snapshot ANTES de restaurar — estrutura mínima por chave. Se qualquer chave presente tiver tipo ou forma inválida, a restauração é abortada inteira, sem aplicar nada parcial. Chaves desconhecidas são ignoradas (aplicarBackup também as ignora); null/undefined numa chave significa remover a chave, como antes. */const d=(j&&j.dados&&typeof j.dados==='object'&&!Array.isArray(j.dados))?j.dados:null;if(!d)return false;const ehObj=v=>v&&typeof v==='object'&&!Array.isArray(v);const ehArrObj=(v,extra)=>Array.isArray(v)&&v.every(x=>x&&typeof x==='object'&&(!extra||extra(x)));const ehArrStr=v=>Array.isArray(v)&&v.every(x=>typeof x==='string');const regras={'rp-reg':v=>ehArrObj(v,x=>typeof x.t==='string'&&typeof x.s==='string'),'rp-custom':ehObj,'rp-mat':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-quest':v=>ehArrObj(v,x=>typeof x.id==='string'||typeof x.titulo==='string'),'rp-qresp':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-matresp':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-matcat':ehObj,'rp-ctrdrafts':v=>ehArrObj(v,x=>typeof x.tipo==='string'),'rp-assinados':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-emitidos':ehArrStr,'rp-prof':ehObj,'rp-cfg':ehObj,'rp-cfg2':ehObj,'rp-ui':ehObj,'rp-areas-off':ehArrStr,'rp-hid':ehArrStr,'rp-login-obr':v=>typeof v==='number','rp-favoritos':v=>Array.isArray(v),'rp-su-plano':ehObj,'rp-su-check':v=>Array.isArray(v)&&v.every(x=>typeof x==='number'),'rp-orfaos':v=>ehArrObj(v),'rp-pagamentos':v=>ehArrObj(v,x=>typeof x.nome==='string'||typeof x.paciente==='string'),'rp-fichasprof':v=>ehArrObj(v,x=>typeof x.paciente==='string'),'rp-documentos':v=>ehArrObj(v,x=>typeof x.paciente==='string'),'rp-agenda':v=>ehArrObj(v,x=>typeof x.paciente==='string'),'rp-doc59':ehObj,'rp-prof59':ehObj};for(const k of Object.keys(d)){const checa=regras[k];if(!checa)continue;const v=d[k];if(v===null||v===undefined)continue;if(!checa(v))return false}return true}
 function aplicarBackup(j){if(!validarBackup(j))return false;const d=j.dados;BK_KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(d,k)){if(d[k]===null||d[k]===undefined)LS.r(k);else LS.s(k,d[k])}});return true}
 function hashBackup(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)+'-'+s.length}
 const SQL_BACKUP=`-- ============================================================
@@ -10346,7 +10364,7 @@ try{const r=await fetch(c.url.replace(/\/$/,'')+'/rest/v1/backups?select=dados,a
 if(!r.ok){let det='';try{det=await r.text()}catch(e){}if(r.status===404||/42P01|PGRST205/.test(det)){bknSt('A tabela de backup ainda não existe na nuvem. Toque em "Copiar SQL do backup", cole no SQL Editor do Supabase e execute (Run).');say('A tabela de backup ainda não existe na nuvem. Execute o SQL do backup no Supabase.')}else{bknSt('Não foi possível buscar o backup na nuvem (código '+r.status+').');say('Não foi possível buscar o backup na nuvem.')}return}
 const rows=await r.json();if(!rows.length||!rows[0].dados){bknSt('Ainda não há backup salvo na nuvem para a sua conta.');say('Ainda não há backup salvo na nuvem.');return}
 const bk=rows[0],quando=bk.atualizado_em?new Date(bk.atualizado_em).toLocaleString('pt-BR'):'data desconhecida';
-if(!await confirma('Restaurar o backup da nuvem?','Backup de '+quando+'. Ele substitui os dados presentes no backup (registros, questionários, contratos, materiais e configurações); os dados de outras seções que não estão no backup são mantidos.','Restaurar backup')){bknSt('Restauração cancelada. Nada foi alterado.');say('Restauração cancelada. Nada foi alterado.');return}
+if(!await confirma('Restaurar o backup da nuvem?','Backup de '+quando+'. Ele substitui os dados deste aparelho pelos do backup nas seções presentes nele. Backup novo traz todas as seções: seção vazia no backup apaga a daqui. Backup antigo, sem alguma seção, mantém os dados daqui naquela seção.','Restaurar backup')){bknSt('Restauração cancelada. Nada foi alterado.');say('Restauração cancelada. Nada foi alterado.');return}
 if(!aplicarBackup(bk.dados)){bknSt('O backup encontrado na nuvem está incompleto e não pôde ser aplicado.');say('O backup da nuvem está incompleto.');return}
 const agora=Date.now();LS.s('rp-bknuvem',agora);LS.s('rp-bk',agora);if(bk.dados&&bk.dados.dados)LS.s('rp-bknuvem-hash',hashBackup(JSON.stringify(bk.dados.dados)));
 bknSt('Backup da nuvem restaurado (backup de '+quando+'). A página será recarregada para concluir.');say('Backup restaurado. A página será recarregada.');
@@ -11180,7 +11198,7 @@ evolucao:function(c,m,p){var V=function(k){return doc58V(c,m,k)};return{titulo:'
 'Registro integrante do prontuário psicológico, de acesso restrito ao profissional responsável e guardado pelo prazo legal mínimo de 5 anos (Resoluções CFP nº 01/2009 e nº 06/2019), sob sigilo profissional.'}},
 consentimento:function(c,m,p){var V=function(k){return doc58V(c,m,k)};return{titulo:'TERMO DE CONSENTIMENTO INFORMADO — RESUMO',corpo:
 '[Nota interna — apagar antes de entregar: este é um resumo. O documento completo para assinatura é o "Consentimento informado para psicoterapia", acompanhado do "Termo de esclarecimento ao paciente", na aba Contratos do PsicoEscala.]\n\n'+
-'Eu, '+V('paciente')+', CPF '+V('cpf')+', declaro que fui esclarecido(a), em linguagem clara, por '+p.nome+', psicólogo, CRP '+p.crp+', sobre o atendimento psicológico que se inicia em '+V('dataInicio')+', na modalidade '+doc58Min(V('modalidade'))+', com sessões de frequência '+V('frequencia')+' e valor de R$ '+V('valor')+' por sessão, e que consinto livremente com o início do processo.\n\n'+
+'Eu, '+V('paciente')+', CPF '+V('cpf')+', declaro que fui esclarecido(a), em linguagem clara, por '+p.nome+', psicólogo, CRP '+p.crp+', sobre o atendimento psicológico que se inicia em '+V('dataInicio')+', na modalidade '+doc58Min(V('modalidade'))+', com sessões de frequência '+V('frequencia')+' e valor de '+(doc58ValorTxt(c&&c.valor)||V('valor'))+' por sessão, e que consinto livremente com o início do processo.\n\n'+
 'Compreendo que: (1) a psicoterapia não admite garantia de resultados, de prazo de melhora ou de cura (Resolução CFP nº 13/2022); (2) o conteúdo das sessões é protegido por sigilo, com os limites previstos em lei e nas resoluções do CFP (Código de Ética Profissional do Psicólogo, artigos 9º e 10); (3) será mantido prontuário sigiloso, guardado pelo prazo legal mínimo de 5 anos, ao qual tenho direito de acesso; (4) posso interromper o processo a qualquer momento e revogar este consentimento por escrito; (5) a psicoterapia não é serviço de urgência — em crise, devo acionar o CVV (188), o SAMU (192) ou o pronto-socorro mais próximo.\n\n'+
 'Declaro que pude fazer perguntas, que minhas dúvidas foram respondidas e que recebi cópia deste termo.',
 assinaturas:['______________________________',V('paciente'),'Paciente (ou responsável legal)','','______________________________',p.nome,'Psicólogo — CRP '+p.crp]}},
@@ -11191,7 +11209,7 @@ contrato:function(c,m,p){var V=function(k){return doc58V(c,m,k)};return{titulo:'
 'Caminho: abra a aba Contratos, escolha o modelo correspondente, preencha os campos, gere o texto, revise e envie o link de assinatura ao paciente ou colha a assinatura presencialmente.'}},
 recibo:function(c,m,p){var V=function(k){return doc58V(c,m,k)};
   var valor=String(c&&c.valor||'').trim();
-  var valorTxt=valor?(/^R\$/.test(valor)?valor:'R$ '+valor):V('valor');
+  var valorTxt=valor?doc58ValorTxt(valor):V('valor');
   return{titulo:'RECIBO',corpo:
 'Recebi de '+V('pagador')+', CPF '+V('cpfPagador')+', a importância de '+valorTxt+' ('+V('valorExtenso')+'), referente a '+V('referente')+', pelos serviços psicológicos prestados a '+V('paciente')+'.\n\n'+
 'Forma de pagamento: '+doc58Min(V('formaPagamento'))+', em '+V('dataPagamento')+'.\n\n'+
@@ -11220,6 +11238,16 @@ solicitacaoInfo:function(c,m,p){var V=function(k){return doc58V(c,m,k)};return{t
    extenso, assinaturas e rodapé. Sem tocar no DOM — testável fora da
    página. campos._prof e campos._dataEmissao ('AAAA-MM-DD') permitem
    fixar profissional e data em teste; sem eles, usa PROF() e hoje. */
+function doc58ValorTxt(v){
+  var t=String(v==null?'':v).trim().replace(/^R\$\s*/i,'').trim();
+  if(!t)return '';
+  var num;
+  if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t))num=parseFloat(t.replace(/\./g,'').replace(',','.'));
+  else if(/^\d+,\d{1,2}$/.test(t))num=parseFloat(t.replace(',','.'));
+  else if(/^\d+(\.\d{1,2})?$/.test(t))num=parseFloat(t);
+  else return 'R$ '+t;
+  try{return 'R$ '+num.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}catch(e){return 'R$ '+num.toFixed(2).replace('.',',')}
+}
 function doc58Texto(modeloId,campos){
   campos=campos||{};
   var modelo=doc58Modelo(modeloId);
@@ -11269,7 +11297,7 @@ function doc58ValoresPaciente(modelo,p){
 function doc58ModeloHTML(modelo,indice,ctx){
   ctx=ctx||{};
   var prefixo=ctx.prefixo||'doc58',p=ctx.paciente||null;
-  var valores=p?doc58ValoresPaciente(modelo,p):{};
+  var valores=p?doc58ValoresPaciente(modelo,p):{_dataEmissao:doc58HojeISO(null),_whatsPaciente:''};
   var tituloBotao=p?(modelo.titulo+' de '+p.nome):modelo.titulo;
   var h='<section aria-labelledby="'+prefixo+'-t-'+modelo.id+'">'+
   '<h3><button type="button" id="'+prefixo+'-t-'+modelo.id+'" class="sec-toggle" data-doc58-abrir="'+modelo.id+'" data-doc58-prefixo="'+prefixo+'" aria-expanded="false" aria-controls="'+prefixo+'-p-'+modelo.id+'">'+(indice+1)+'. '+doc58Esc(tituloBotao)+'</button></h3>'+
@@ -11285,8 +11313,8 @@ function doc58ModeloHTML(modelo,indice,ctx){
   }
   if(modelo.id==='laudo')h+='<p class="alert" role="note"><b>Aviso antes de emitir:</b> reconfira, na lista oficial do SATEPSI no site do Conselho Federal de Psicologia, se cada instrumento citado mantém parecer favorável, na edição e na modalidade de aplicação utilizadas. A prévia traz uma nota interna com esse lembrete, para apagar antes de emitir.</p>';
   if(modelo.id==='consentimento'||modelo.id==='contrato')h+='<div class="qnav"><button type="button" data-doc58-contratos="'+modelo.id+'" data-doc58-prefixo="'+prefixo+'">Abrir a aba Contratos'+(modelo.id==='consentimento'?' (consentimento completo)':' (contrato completo)')+'</button></div>';
-  if(p)h+=doc58CampoHTML(modelo,['_dataEmissao','Data de emissão do documento','data'],prefixo,valores)+
-          doc58CampoHTML(modelo,['_whatsPaciente','WhatsApp do paciente (da ficha, para conferência antes de enviar)','texto'],prefixo,valores);
+  h+=doc58CampoHTML(modelo,['_dataEmissao','Data de emissão do documento','data'],prefixo,valores)+
+     doc58CampoHTML(modelo,['_whatsPaciente',p?'WhatsApp do paciente (da ficha, para conferência antes de enviar)':'WhatsApp do paciente (para vincular à ficha; informe se houver pacientes com o mesmo nome)','texto'],prefixo,valores);
   h+=modelo.campos.map(function(campo){return doc58CampoHTML(modelo,campo,prefixo,valores)}).join('')+
   '<div class="qnav"><button type="button" data-doc58-gerar="'+modelo.id+'" data-doc58-prefixo="'+prefixo+'" aria-label="Gerar prévia: '+doc58EscA(tituloBotao)+'">Gerar prévia</button></div>'+
   '<p id="'+prefixo+'-st-'+modelo.id+'" role="status"></p>'+
@@ -11303,19 +11331,41 @@ function doc58ModeloHTML(modelo,indice,ctx){
   '</div></div></div></section>';
   return h;
 }
-function doc58Salvos(){var L=doc58LSg('rp-documentos',[]);return Array.isArray(L)?L:[]}
+function doc58Salvos(){var L=doc58LSg('rp-documentos',[]);return Array.isArray(L)?L.filter(function(x){return x&&typeof x==='object'&&!Array.isArray(x)}):[]}
 function doc58DataCurta(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('pt-BR')}
-function doc58DocDoPaciente(d,p){
+function doc58NomesUnicos(){
+  var cont={};
+  try{pacientes().forEach(function(p){var k=normNome(p.nome);cont[k]=(cont[k]||0)+1})}catch(e){}
+  return cont;
+}
+function doc58ContagemNome(nome){
+  try{return pacientes().filter(function(p){return normNome(p.nome)===normNome(nome)}).length}catch(e){return 0}
+}
+function doc58VinculoPorWhats(nome,w){
+  var dig=String(w||'').replace(/\D/g,'');
+  if(dig.length<10)return null;
+  try{
+    var matches=pacientes().filter(function(p){return p.w&&normTel(p.w)===normTel(dig)&&(!nome||normNome(p.nome)===normNome(nome))});
+    if(matches.length===1)return{chave:matches[0].chave,w:matches[0].w||'',nome:matches[0].nome,idade:matches[0].idade};
+  }catch(e){}
+  return null;
+}
+function doc58DocDoPaciente(d,p,contNomes){
   if(!d||!p)return false;
   if(d.chave&&p.chave&&d.chave===p.chave)return true;
   if(d.w&&p.w&&normTel(d.w)===normTel(p.w)&&normNome(d.paciente||p.nome)===normNome(p.nome))return true;
-  if(!d.chave&&!d.w&&normNome(d.paciente)===normNome(p.nome))return true;
+  /* v58.1 (B2/C4): sem chave nem WhatsApp, só vincula pelo nome quando há
+     UM paciente com esse nome; com homônimos fica só na lista geral. */
+  if(!d.chave&&!d.w&&normNome(d.paciente)===normNome(p.nome)){
+    var cont=contNomes||doc58NomesUnicos();
+    return cont[normNome(d.paciente)]===1;
+  }
   return false;
 }
 function doc58SalvosHTML(prefixo,paciente){
   prefixo=prefixo||'doc58';
   var L=doc58Salvos().slice().reverse();
-  if(paciente)L=L.filter(function(d){return doc58DocDoPaciente(d,paciente)});
+  if(paciente){var contNomes=doc58NomesUnicos();L=L.filter(function(d){return doc58DocDoPaciente(d,paciente,contNomes)})}
   if(!L.length)return paciente?('<p>Nenhum documento salvo ainda para '+doc58Esc(paciente.nome)+'. Abra um modelo acima, gere a prévia e toque em Salvar no painel.</p>'):'<p>Nenhum documento salvo ainda. Gere a prévia de um modelo e toque em Salvar no painel.</p>';
   return L.map(function(d){
     var rotulo=(d.titulo||'Documento')+(d.paciente?' — '+d.paciente:'')+', salvo em '+doc58DataCurta(d.d);
@@ -11494,10 +11544,11 @@ function doc58Wire(){
       var modeloId=b.getAttribute('data-doc58-gerar'),modelo=doc58Modelo(modeloId);
       var regG=document.getElementById(prefixo+'-p-'+modeloId);
       var nomeCtx=regG?regG.getAttribute('data-doc58-paciente-nome'):'';
-      var texto=doc58Texto(modeloId,doc58CamposDaTela(modeloId,prefixo));
+      var camposG=doc58CamposDaTela(modeloId,prefixo);
+      var texto=doc58Texto(modeloId,camposG);
       var out=document.getElementById(prefixo+'-out-'+modeloId);
       var prev=document.getElementById(prefixo+'-prev-'+modeloId);
-      if(out)out.value=texto;
+      if(out){out.value=texto;out.setAttribute('data-doc58-campos',JSON.stringify(camposG))}
       if(prev)prev.hidden=false;
       var lacunas=(texto.match(/\[preencher:/g)||[]).length;
       doc58Status(modeloId,'Prévia gerada: '+(modelo?modelo.titulo:modeloId)+(nomeCtx?' de '+nomeCtx:'')+'. '+(lacunas?('Faltam '+lacunas+(lacunas===1?' campo':' campos')+' marcados como [preencher: ...]. '):'Sem lacunas. ')+'Revise o texto antes de copiar, baixar, enviar ou salvar.',prefixo);
@@ -11514,24 +11565,43 @@ function doc58Wire(){
       var txt=area?area.value.trim():'';
       if(!txt){doc58Status(de,'Gere a prévia primeiro, tocando em Gerar prévia.',prefixoA);return}
       var campos=doc58CamposDaTela(de,prefixoA);
+      /* v58.1 (B6): campo mudado depois da prévia regenera o texto na ação,
+         para nunca salvar/enviar nome novo com texto velho. */
+      var regenerou=false;
+      var snap=area?area.getAttribute('data-doc58-campos'):null;
+      if(snap&&snap!==JSON.stringify(campos)){
+        txt=doc58Texto(de,campos).trim();
+        if(area){area.value=txt;area.setAttribute('data-doc58-campos',JSON.stringify(campos))}
+        regenerou=true;
+      }
+      var notaRegen=regenerou?' A prévia foi regenerada com os campos atuais antes desta ação, porque algum campo mudou depois da prévia anterior.':'';
       var regA=document.getElementById(prefixoA+'-p-'+de);
       var ctxChave=regA?regA.getAttribute('data-doc58-chave'):'';
       var ctxNome=regA?regA.getAttribute('data-doc58-paciente-nome'):'';
       var ctxW=regA?regA.getAttribute('data-doc58-w'):'';
       var ctxIdade=regA?regA.getAttribute('data-doc58-idade'):'';
       var paciente=String(campos.paciente||campos.pagador||campos.autorizante||ctxNome||'').trim();
-      if(acao==='copiar')doc58Copiar(txt,'Texto copiado: '+(mod?mod.titulo:de)+(paciente?' — '+paciente:'')+'.');
+      if(acao==='copiar')doc58Copiar(txt,'Texto copiado: '+(mod?mod.titulo:de)+(paciente?' — '+paciente:'')+'.'+notaRegen);
       else if(acao==='pdf')doc58PDF(doc58NomeArquivo(mod?mod.titulo:de,paciente),txt);
       else if(acao==='whatsapp')doc58Whats(txt);
       else if(acao==='salvar'){
-        var vinculo=ctxChave?{chave:ctxChave,w:ctxW||'',nome:ctxNome||paciente,idade:ctxIdade}:doc58VinculoPorNome(paciente);
+        var whatsCampo=String(campos._whatsPaciente||'').trim();
+        var divergente=!!ctxChave&&((paciente&&ctxNome&&normNome(paciente)!==normNome(ctxNome))||(whatsCampo.replace(/\D/g,'').length>=10&&ctxW&&normTel(whatsCampo)!==normTel(ctxW)));
+        var vinculo=(ctxChave&&!divergente)?{chave:ctxChave,w:ctxW||whatsCampo||'',nome:ctxNome||paciente,idade:ctxIdade}:(doc58VinculoPorWhats(paciente,whatsCampo)||doc58VinculoPorNome(paciente));
         var L=doc58Salvos();
         var rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),modelo:de,titulo:mod?mod.titulo:de,paciente:paciente,
           chave:vinculo?vinculo.chave:'',w:vinculo?(vinculo.w||''):'',idade:vinculo?(vinculo.idade==null?'':vinculo.idade):'',
           d:new Date().toISOString(),texto:txt,campos:campos};
         L.push(rec);doc58LSs('rp-documentos',L);doc58RenderSalvos();doc58AtualizarSigPaciente();doc58AtualizarLinhaTempo();
         try{window.dispatchEvent(new CustomEvent('doc58-salvo',{detail:rec}))}catch(_){}
-        doc58Status(de,'Documento salvo no painel: '+rec.titulo+(paciente?' — '+paciente:'')+'. '+(prefixoA==='ppdoc'?('Ele está na lista Documentos já gerados para '+paciente+', nesta ficha, e na linha do tempo.'):(vinculo?('Ele está na lista Documentos salvos, no fim desta aba, e vinculado à ficha de '+vinculo.nome+'.'):'Ele está na lista Documentos salvos, no fim desta aba.')),prefixoA);
+        var nMesmoNome=paciente?doc58ContagemNome(paciente):0;
+        var ondeDoc;
+        if(vinculo&&ctxChave&&vinculo.chave===ctxChave)ondeDoc='Ele está na lista Documentos já gerados para '+paciente+', nesta ficha, e na linha do tempo.';
+        else if(vinculo)ondeDoc='Ele está na lista Documentos salvos e vinculado à ficha de '+vinculo.nome+(divergente?' (o nome informado é diferente do paciente desta ficha, então não ficou arquivado nela)':'')+'.';
+        else if(nMesmoNome>1)ondeDoc='Atenção: há '+nMesmoNome+' pacientes com esse nome, então o documento ficou só na lista geral de documentos salvos, sem vínculo a nenhuma ficha. Para vincular à ficha certa, informe o WhatsApp do paciente no campo WhatsApp e salve de novo.';
+        else if(divergente)ondeDoc='O nome informado é diferente do paciente desta ficha, então o documento ficou só na lista geral de documentos salvos, sem vínculo a esta ficha.';
+        else ondeDoc='Ele está na lista Documentos salvos, no fim desta aba.';
+        doc58Status(de,'Documento salvo no painel: '+rec.titulo+(paciente?' — '+paciente:'')+'. '+ondeDoc+notaRegen,prefixoA);
       }
       return;
     }
@@ -11642,7 +11712,17 @@ function g58DataBR(v){if(!v)return 'sem data';var s=String(v);var m=s.match(/^(\
 function g58HojeISO(){var d=new Date();var p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 function g58Id(p){return (p||'g58')+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function g58Moeda(v){var n=Number(v)||0;try{return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}catch(e){return 'R$ '+n.toFixed(2).replace('.',',')}}
-function g58ParseValor(s){if(typeof s==='number')return s;var t=String(s||'').replace(/[R$\s]/g,'');if(!t)return NaN;if(t.indexOf(',')>=0)t=t.replace(/\./g,'').replace(',','.');var n=parseFloat(t);return isNaN(n)?NaN:n}
+function g58ParseValor(s){
+  if(typeof s==='number')return s;
+  var t=String(s||'').replace(/[R$\s]/g,'');
+  if(!t)return NaN;
+  /* v58.1 (B10): "1.500" é milhar (1500), "150.00" é decimal (150),
+     "1,50" é 1.5 e "1.500,00" é 1500; formato fora disso é inválido. */
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t))t=t.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d+,\d+$/.test(t))t=t.replace(',','.');
+  else if(!/^-?\d+(\.\d+)?$/.test(t))return NaN;
+  var n=parseFloat(t);return isNaN(n)?NaN:n;
+}
 function g58Num(v){if(typeof v==='number')return v;if(Array.isArray(v))v=v[0];var t=String(v==null?'':v).trim().replace(',','.');if(!/^-?\d+(\.\d+)?$/.test(t))return NaN;return parseFloat(t)}
 function g58Copiar(txt,rotulo){function ok(){g58Say((rotulo||'Texto')+' copiado.')}function falhou(){g58Say('Não foi possível copiar automaticamente. O texto está no campo de saída: selecione tudo e copie.')}try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,falhou);return}}catch(e){}try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();var feito=document.execCommand&&document.execCommand('copy');ta.remove();if(feito)ok();else falhou()}catch(e){falhou()}}
 function g58PDF(nome,txt){try{if(typeof baixarPDF==='function'){baixarPDF(nome,txt);return true}}catch(e){}g58Say('Não foi possível gerar o PDF. Use Copiar texto.');return false}
@@ -11653,11 +11733,19 @@ function g58NomeArq(s){var t=g58Norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|
    FNV-1a + djb2 + FNV-1a invertido sobre texto|nome|data(AAAA-MM-DD),
    12 hex agrupados XXXX-XXXX-XXXX. É conferência de integridade
    (detectar alteração), NÃO assinatura criptográfica nem prova de autoria. */
+function g58DataLocalISO(v){
+  var d=g58DataValida(v);if(!d)return '';
+  var p=function(x){return String(x).padStart(2,'0')};
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
 function g58CodigoIntegridade(texto,nome,dataISO){
   var txt=String(texto==null?'':texto).replace(/\r\n?/g,'\n').trim();
   var nm=String(nome==null?'':nome).replace(/\s+/g,' ').trim().toLowerCase();
-  var dt='';var s=String(dataISO==null?'':dataISO);var m=s.match(/^(\d{4}-\d{2}-\d{2})/);
-  if(m)dt=m[1];else{var d=g58DataValida(dataISO);if(d)dt=d.toISOString().slice(0,10)}
+  /* v58.1 (B8): data com hora (ISO completo) vira a data LOCAL impressa no
+     documento; data só AAAA-MM-DD (campo de conferência) fica como está. */
+  var dt='';var s=String(dataISO==null?'':dataISO);
+  if(s.indexOf('T')>=0)dt=g58DataLocalISO(s);
+  else{var m=s.match(/^(\d{4}-\d{2}-\d{2})/);if(m)dt=m[1];else dt=g58DataLocalISO(dataISO)}
   var base=txt+'|'+nm+'|'+dt;
   function fnv(str,seed){var h=seed>>>0;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i)&0xff;h=Math.imul(h,0x01000193)>>>0;h^=(str.charCodeAt(i)>>8)&0xff;h=Math.imul(h,0x01000193)>>>0}return h>>>0}
   function djb(str){var h=5381;for(var i=0;i<str.length;i++)h=((Math.imul(h,33)^str.charCodeAt(i))>>>0);return h>>>0}
@@ -11667,9 +11755,21 @@ function g58CodigoIntegridade(texto,nome,dataISO){
   return tudo.slice(0,4)+'-'+tudo.slice(4,8)+'-'+tudo.slice(8,12);
 }
 function g58ConferirCodigo(texto,nome,dataISO,codigo){
-  var esperado=g58CodigoIntegridade(texto,nome,dataISO);
   var dado=String(codigo||'').toUpperCase().replace(/[^0-9A-F]/g,'');
-  return dado.length===12&&dado===esperado.replace(/-/g,'');
+  if(dado.length!==12)return false;
+  if(dado===g58CodigoIntegridade(texto,nome,dataISO).replace(/-/g,''))return true;
+  /* Compatibilidade v58.1 (B8): documentos assinados antes da correção entre
+     21h e 24h tiveram o código calculado com a data UTC (dia seguinte ao da
+     data local impressa). Conferir pela data impressa também aceita esse
+     código antigo. */
+  var m=String(dataISO||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m){
+    var seg=new Date(+m[1],+m[2]-1,+m[3]+1);
+    var p=function(x){return String(x).padStart(2,'0')};
+    var isoSeg=seg.getFullYear()+'-'+p(seg.getMonth()+1)+'-'+p(seg.getDate());
+    if(dado===g58CodigoIntegridade(texto,nome,isoSeg).replace(/-/g,''))return true;
+  }
+  return false;
 }
 
 /* ---------- adesão a diários/registros (puro com injeção opcional) ---------- */
@@ -11691,22 +11791,37 @@ function g58Adesao(registros){
     var w=String(r.w||'').replace(/\D/g,'');
     var material=String(r.titulo||r.mat||'Diário/registro');
     var k=g58Norm(nome)+'|'+w+'|'+g58Norm(material);
-    if(!grupos[k])grupos[k]={paciente:nome,whatsapp:w,material:material,respostas:0,diasSet:{},ultimaResposta:'',notas:[]};
+    if(!grupos[k])grupos[k]={paciente:nome,whatsapp:w,material:material,respostas:0,diasSet:{},diasPreenchidos:0,declarados:[],ultimaResposta:'',notas:[]};
     var g=grupos[k];g.respostas++;
     var d=g58DataValida(r.d);
     if(d){g.diasSet[d.toISOString().slice(0,10)]=1;if(!g.ultimaResposta||d>new Date(g.ultimaResposta))g.ultimaResposta=d.toISOString()}
     var resps=Array.isArray(r.respostas)?r.respostas:(Array.isArray(r.itens)?r.itens:[]);
+    /* v58.1 (B4): adesão é quantos campos Dia 1 a Dia 7 vieram preenchidos
+       (e o campo declarado de 0 a 7), não o dia do envio. */
+    var diasResp={};
     resps.forEach(function(x){
       if(!x)return;var p=g58Norm(x.p||'');
+      var md=p.match(/^dia\s*([1-7])\b/);
+      if(md&&String(x.r==null?'':x.r).trim()!=='')diasResp[md[1]]=1;
+      if(/em quantos dias/.test(p)&&/0 a 7/.test(p)){
+        var vd=g58Num(x.r);
+        if(!isNaN(vd)&&vd>=0&&vd<=7)g.declarados.push({campo:String(x.p||''),valor:vd});
+        return;
+      }
       if(!/(nota|intensidade|humor|ansiedade|sono|dor|escala|0 a 10|0-10|confianca|concentracao)/.test(p))return;
       var v=g58Num(x.r);if(!isNaN(v)&&v>=0&&v<=10)g.notas.push(v);
     });
+    g.diasPreenchidos+=Object.keys(diasResp).length;
   });
   return Object.keys(grupos).map(function(k){
     var g=grupos[k];
     var media=g.notas.length?Math.round((g.notas.reduce(function(a,b){return a+b},0)/g.notas.length)*10)/10:null;
     return{paciente:g.paciente,whatsapp:g.whatsapp,material:g.material,respostas:g.respostas,
-      dias:Object.keys(g.diasSet).length,ultimaResposta:g.ultimaResposta,
+      dias:g.diasPreenchidos>0?g.diasPreenchidos:Object.keys(g.diasSet).length,
+      diasPreenchidos:g.diasPreenchidos,diasEnvio:Object.keys(g.diasSet).length,
+      declarados:g.declarados,
+      declarado:g.declarados.length?g.declarados[g.declarados.length-1].valor:null,
+      ultimaResposta:g.ultimaResposta,
       mediaNotas:media,quantidadeNotas:g.notas.length};
   }).sort(function(a,b){return String(b.ultimaResposta).localeCompare(String(a.ultimaResposta))||a.paciente.localeCompare(b.paciente)});
 }
@@ -11714,15 +11829,24 @@ function g58AdesaoFrases(){
   var L=g58Adesao();
   if(!L.length)return['Nenhuma resposta de diário ou registro recebida ainda.'];
   return L.map(function(g){
-    var f=g.paciente+' — '+g.material+': '+g.respostas+(g.respostas===1?' resposta':' respostas')+
-      ' em '+g.dias+(g.dias===1?' dia':' dias')+'; última em '+g58DataBR(g.ultimaResposta)+'.';
+    var f=g.paciente+' — '+g.material+': '+g.respostas+(g.respostas===1?' resposta':' respostas');
+    if(g.diasPreenchidos>0){
+      f+=g.respostas===1?('; preencheu '+g.diasPreenchidos+' de 7 dias no registro')
+        :('; preencheu '+g.diasPreenchidos+' campos de dia (Dia 1 a Dia 7) somando as respostas');
+    }else{
+      f+=' em '+g.dias+(g.dias===1?' dia':' dias');
+    }
+    if(g.declarados&&g.declarados.length){
+      f+='; declarou '+g.declarados.map(function(d){return d.valor+(d.valor===1?' dia':' dias')}).join(' e ')+' no campo de 0 a 7';
+    }
+    f+='; última em '+g58DataBR(g.ultimaResposta)+'.';
     if(g.mediaNotas!==null)f+=' Média das notas registradas: '+String(g.mediaNotas).replace('.',',')+' de 10 ('+g.quantidadeNotas+(g.quantidadeNotas===1?' nota':' notas')+').';
     return f;
   });
 }
 
 /* ---------- pagamentos ---------- */
-function g58Pagamentos(){var L=g58LSg('rp-pagamentos',[]);return Array.isArray(L)?L:[]}
+function g58Pagamentos(){var L=g58LSg('rp-pagamentos',[]);return Array.isArray(L)?L.filter(function(x){return x&&typeof x==='object'&&!Array.isArray(x)}):[]}
 function g58SalvarPagamentos(L){g58LSs('rp-pagamentos',L)}
 function g58CabecalhoProf(){
   var p={};try{if(typeof PROF==='function')p=PROF()||{}}catch(e){}
@@ -11776,7 +11900,7 @@ function g58Indicadores(dados){
   }
   var DIA=86400000,ativos=[],semResponder=[];
   pacs.forEach(function(p){
-    var datas=(p.itens||[]).map(function(it){return g58DataValida(it.d||(it.r&&it.r.d))}).filter(Boolean);
+    var datas=(p.itens||[]).filter(function(it){return !it.tipo||it.tipo==='escala'||it.tipo==='quest'||it.tipo==='mat'}).map(function(it){return g58DataValida(it.d||(it.r&&it.r.d))}).filter(Boolean);
     if(!datas.length)return;
     var ultima=new Date(Math.max.apply(null,datas.map(function(d){return d.getTime()})));
     var dias=Math.floor((agora-ultima)/DIA);
@@ -11806,11 +11930,12 @@ function g58Indicadores(dados){
   frases.push(pend.length?('Pendências de pagamento: '+pend.length+(pend.length===1?' lançamento pendente':' lançamentos pendentes')+
     ', somando '+g58Moeda(totPend)+'.')
     :'Nenhuma pendência de pagamento registrada.');
-  var nDocs=Array.isArray(docs)?docs.length:(docs&&typeof docs==='object'?Object.keys(docs).length:0);
+  var nDocs=Array.isArray(docs)?docs.filter(function(d){return d&&typeof d==='object'}).length:(docs&&typeof docs==='object'?Object.keys(docs).length:0);
   frases.push('Documentos salvos neste aparelho: '+nDocs+'. Rascunhos de contrato salvos: '+(Array.isArray(rasc)?rasc.length:0)+'.');
   var adesao=g58Adesao(mat);
-  if(adesao.length)frases.push('Diários e registros: '+adesao.reduce(function(a,g){return a+g.respostas},0)+
-    ' respostas de '+adesao.length+(adesao.length===1?' paciente/material':' combinações de paciente e material')+
+  var totAdesao=adesao.reduce(function(a,g){return a+g.respostas},0);
+  if(adesao.length)frases.push('Diários e registros: '+totAdesao+
+    (totAdesao===1?' resposta':' respostas')+' de '+adesao.length+(adesao.length===1?' paciente/material':' combinações de paciente e material')+
     '. O detalhe por paciente está logo abaixo, em Adesão a diários e registros.');
   try{frases.unshift(ag58FraseHoje(agora))}catch(e){}
   return frases;
@@ -11951,7 +12076,7 @@ var G58_FICHAS={
     ['combinados','Combinados finais']]}
 };
 var g58FichaTipoAtual='formulacao',g58FichaEditId=null,g58FichaTextoAtual='';
-function g58Fichas(){var L=g58LSg('rp-fichasprof',[]);return Array.isArray(L)?L:[]}
+function g58Fichas(){var L=g58LSg('rp-fichasprof',[]);return Array.isArray(L)?L.filter(function(x){return x&&typeof x==='object'&&!Array.isArray(x)}):[]}
 function g58FichaCamposHTML(tipo,valores){
   var def=G58_FICHAS[tipo]||G58_FICHAS.formulacao;valores=valores||{};
   return def.campos.map(function(c){
@@ -11982,9 +12107,11 @@ function g58RenderFichasLista(){
   var o=g58El('g58-fichas-lista');if(!o)return;
   var L=g58Fichas().slice().sort(function(a,b){return String(b.atualizadoEm||b.data).localeCompare(String(a.atualizadoEm||a.data))});
   if(!L.length){o.innerHTML='<p>Nenhuma ficha salva ainda.</p>';return}
+  var contNomeFicha={};L.forEach(function(f){var nn=g58Norm(f.paciente||'');contNomeFicha[nn]=(contNomeFicha[nn]||0)+1});
   o.innerHTML='<ul>'+L.map(function(f){
     var def=G58_FICHAS[f.tipo]||{titulo:f.tipo};
-    var rot=def.titulo+' de '+(f.paciente||'paciente não informado')+', '+g58DataBR(f.data);
+    var desambFicha=contNomeFicha[g58Norm(f.paciente||'')]>1&&f.w?' (WhatsApp '+f.w+')':'';
+    var rot=def.titulo+' de '+(f.paciente||'paciente não informado')+desambFicha+', '+g58DataBR(f.data);
     return '<li>'+g58Esc(rot)+
       ' <button type="button" class="sec" data-g58-acao="ficha-carregar" data-g58-id="'+g58EscA(f.id)+'" aria-label="Carregar ficha: '+g58EscA(rot)+'">Carregar: '+g58Esc(rot)+'</button>'+
       ' <button type="button" class="sec" data-g58-acao="ficha-excluir" data-g58-id="'+g58EscA(f.id)+'" aria-label="Excluir ficha: '+g58EscA(rot)+'">Excluir ficha: '+g58Esc(rot)+'</button></li>';
@@ -12005,20 +12132,23 @@ function g58RenderPagamentos(){
   if(!L.length){o.innerHTML='<p>Nenhum pagamento registrado ainda.</p>';return}
   var porPac={};
   L.forEach(function(p){var k=g58Norm(p.nome)+'|'+String(p.w||'').replace(/\D/g,'');
-    if(!porPac[k])porPac[k]={nome:p.nome||'Paciente',itens:[],pago:0,pendente:0};
+    if(!porPac[k])porPac[k]={nome:p.nome||'Paciente',w:String(p.w||''),itens:[],pago:0,pendente:0};
     porPac[k].itens.push(p);
     if(p.situacao==='pendente')porPac[k].pendente+=Number(p.valor)||0;else porPac[k].pago+=Number(p.valor)||0;});
   var forma={pix:'Pix',dinheiro:'dinheiro',cartao:'cartão',transferencia:'transferência'};
+  var contNomePag={};Object.keys(porPac).forEach(function(k){var nn=g58Norm(porPac[k].nome);contNomePag[nn]=(contNomePag[nn]||0)+1});
   o.innerHTML=Object.keys(porPac).sort(function(a,b){return porPac[a].nome.localeCompare(porPac[b].nome)}).map(function(k){
     var g=porPac[k];
+    var desambPag=contNomePag[g58Norm(g.nome)]>1&&g.w?' — WhatsApp '+g.w:'';
+    var nomeRot=g.nome+desambPag;
     var itens=g.itens.slice().sort(function(a,b){return String(b.data).localeCompare(String(a.data))}).map(function(p){
       var rot=g58Moeda(p.valor)+', '+(p.referente||'atendimento')+', '+g58DataBR(p.data)+', '+(forma[p.forma]||p.forma||'')+', '+(p.situacao==='pendente'?'pendente':'pago');
       return '<li>'+g58Esc(rot)+
-        (p.situacao==='pendente'?' <button type="button" class="sec" data-g58-acao="pag-pago" data-g58-id="'+g58EscA(p.id)+'" aria-label="Marcar como pago: '+g58EscA(g.nome+', '+rot)+'">Marcar como pago: '+g58Esc(rot)+'</button>':'')+
-        ' <button type="button" class="sec" data-g58-acao="pag-recibo" data-g58-id="'+g58EscA(p.id)+'" aria-label="Gerar recibo: '+g58EscA(g.nome+', '+rot)+'">Gerar recibo: '+g58Esc(rot)+'</button>'+
-        ' <button type="button" class="sec" data-g58-acao="pag-excluir" data-g58-id="'+g58EscA(p.id)+'" aria-label="Excluir lançamento: '+g58EscA(g.nome+', '+rot)+'">Excluir lançamento: '+g58Esc(rot)+'</button></li>';
+        (p.situacao==='pendente'?' <button type="button" class="sec" data-g58-acao="pag-pago" data-g58-id="'+g58EscA(p.id)+'" aria-label="Marcar como pago: '+g58EscA(nomeRot+', '+rot)+'">Marcar como pago: '+g58Esc(rot)+'</button>':'')+
+        ' <button type="button" class="sec" data-g58-acao="pag-recibo" data-g58-id="'+g58EscA(p.id)+'" aria-label="Gerar recibo: '+g58EscA(nomeRot+', '+rot)+'">Gerar recibo: '+g58Esc(rot)+'</button>'+
+        ' <button type="button" class="sec" data-g58-acao="pag-excluir" data-g58-id="'+g58EscA(p.id)+'" aria-label="Excluir lançamento: '+g58EscA(nomeRot+', '+rot)+'">Excluir lançamento: '+g58Esc(rot)+'</button></li>';
     }).join('');
-    return '<article class="card"><h4>'+g58Esc(g.nome)+'</h4><p>Total pago: '+g58Moeda(g.pago)+
+    return '<article class="card"><h4>'+g58Esc(nomeRot)+'</h4><p>Total pago: '+g58Moeda(g.pago)+
       '. Total pendente: '+g58Moeda(g.pendente)+'.</p><ul>'+itens+'</ul></article>';
   }).join('');
 }
@@ -12110,7 +12240,7 @@ function g58InstalarWraps(){
       assinTexto=function(a){
         var base=assinOrig(a);
         try{
-          var dataISO=new Date(a&&a.d).toISOString().slice(0,10);
+          var dataISO=g58DataLocalISO(a&&a.d);
           var cod=g58CodigoIntegridade((a&&a.texto)||'',(a&&a.n)||'',dataISO);
           return base+'\nCódigo de integridade: '+cod+
             '\nComo conferir: na aba Gestão, seção Integridade da assinatura, cole o texto original deste documento (sem este bloco de assinatura), o nome de quem assinou e a data da assinatura ('+dataISO+'). Se o código calculado for igual a este, o texto não foi alterado.';
@@ -12124,7 +12254,7 @@ function g58InstalarWraps(){
           o.querySelectorAll('article').forEach(function(art){
             var btn=art.querySelector('[data-asver]');if(!btn)return; /* ignora quarentena */
             var i=parseInt(btn.getAttribute('data-asver'),10);var a=L[i];if(!a)return;
-            var dataISO=new Date(a.d).toISOString().slice(0,10);
+            var dataISO=g58DataLocalISO(a.d);
             var cod=g58CodigoIntegridade(a.texto||'',a.n||'',dataISO);
             var p=art.querySelector('[data-g58-cod]');
             if(!p){p=document.createElement('p');p.setAttribute('data-g58-cod','');art.appendChild(p)}
@@ -12265,7 +12395,9 @@ function g58Acao(acao,btn){
       if(ist)ist.textContent=falta;g58Say(falta);return}
     var ok=g58ConferirCodigo(texto,nomeI,dataI,codI);
     var calc=g58CodigoIntegridade(texto,nomeI,dataI);
-    var res=ok?('Confere. O código calculado é '+calc+', igual ao informado: o texto não foi alterado.')
+    var res=ok?(calc.replace(/-/g,'')===String(codI).toUpperCase().replace(/[^0-9A-F]/g,'')
+      ?('Confere. O código calculado é '+calc+', igual ao informado: o texto não foi alterado.')
+      :'Confere. O código informado foi calculado com a data antiga do sistema (assinatura no fim da noite, antes da correção da v58.1); conferindo pela data impressa no documento, o texto não foi alterado.')
       :('Não confere. O código calculado a partir do texto, nome e data informados é '+calc+
         ', diferente do código informado. Confira se o texto é o original, sem o bloco de assinatura, e se nome e data estão certos.');
     if(ist)ist.textContent=res;g58Say(res);return;
@@ -12320,7 +12452,7 @@ var AG58_DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-f
 function ag58Esc(s){return doc58Esc(s)}
 function ag58EscA(s){return doc58EscA(s)}
 function ag58Say(m){doc58Say(m)}
-function ag58Lista(){var L=doc58LSg('rp-agenda',[]);return Array.isArray(L)?L:[]}
+function ag58Lista(){var L=doc58LSg('rp-agenda',[]);return Array.isArray(L)?L.filter(function(x){return x&&typeof x==='object'&&!Array.isArray(x)}):[]}
 function ag58SalvarLista(L){doc58LSs('rp-agenda',L)}
 function ag58ISO(d){var p=function(n){return(n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 function ag58Hoje(){return ag58ISO(new Date())}
@@ -12356,31 +12488,55 @@ function ag58LembreteTexto(x){
   var local=x.tipo==='online'?'online, por videochamada':'presencial, no Edifício Módulo Center, Centro, Itabuna';
   return 'Olá, '+primeiro+'! Passando para confirmar nossa sessão de '+ag58DataTexto(x.data)+', às '+ag58HoraTexto(x.hora)+', '+local+'. Duração prevista de '+(x.duracao||50)+' minutos. Se precisar remarcar, me avise por aqui. Obrigado!';
 }
-function ag58ItemHTML(x,prefixo,lista){
+var _ag58PagsCache={raw:null,L:[]};
+function ag58Pagamentos(){
+  var raw=null;try{raw=localStorage.getItem('rp-pagamentos')}catch(e){}
+  if(raw===_ag58PagsCache.raw)return _ag58PagsCache.L;
+  var L=(typeof g58Pagamentos==='function')?g58Pagamentos():doc58LSg('rp-pagamentos',[]);
+  if(!Array.isArray(L))L=[];
+  L=L.filter(function(p){return p&&typeof p==='object'});
+  _ag58PagsCache={raw:raw,L:L};
+  return L;
+}
+function ag58PagamentoDoItem(x,pags){
+  pags=pags||ag58Pagamentos();
+  return pags.find(function(pg){return (x.pagamentoId&&String(pg.id)===String(x.pagamentoId))||pg.agendaId===x.id})||null;
+}
+function ag58ItemHTML(x,prefixo,lista,pags){
   var rot=ag58Rotulo(x);
   function btn(acao,texto,extra){return '<button type="button" class="sec" data-ag58-acao="'+acao+'" data-ag58-prefixo="'+prefixo+'" data-ag58-id="'+ag58EscA(x.id)+'"'+(extra||'')+' aria-label="'+texto+': '+ag58EscA(rot)+'">'+texto+'</button>'}
   var h='<article class="card" role="group" aria-label="'+ag58EscA(rot)+'"><h4 id="'+prefixo+'-'+(lista||'lista')+'-item-'+ag58EscA(x.id)+'-h" data-ag58-item-h="'+ag58EscA(x.id)+'" data-ag58-prefixo="'+prefixo+'" tabindex="-1">'+ag58Esc(rot)+'</h4>';
   if(x.obs)h+='<p>Observações: '+ag58Esc(x.obs)+'</p>';
-  if(+x.valor>0)h+='<p>Valor registrado: R$ '+ag58Esc(String(x.valor).replace('.',','))+(x.pagamentoId?'. Lançamento pendente já gerado no Financeiro.':'')+'</p>';
+  var pagItem=ag58PagamentoDoItem(x,pags);
+  if(+x.valor>0)h+='<p>Valor registrado: '+ag58Esc(typeof g58Moeda==='function'?g58Moeda(x.valor):('R$ '+String(x.valor).replace('.',',')))+(pagItem?'. Lançamento já gerado no Financeiro ('+(pagItem.situacao==='pendente'?'pendente':'pago')+').':(x.pagamentoId?'. O lançamento que estava ligado a este compromisso não está mais no Financeiro; você pode gerar um novo pelo botão abaixo.':''))+'</p>';
+  if(x.status==='realizado'&&!(+x.valor>0))h+='<p>Sessão realizada sem valor registrado: toque em Editar compromisso, informe o valor e salve, para poder gerar o lançamento pendente no Financeiro.</p>';
   h+='<div class="qnav">'+
     btn('editar','Editar compromisso')+
     btn('lembrete','Montar lembrete de WhatsApp')+
     btn('status','Marcar confirmado',' data-ag58-status="confirmado"')+
     btn('status','Marcar realizado',' data-ag58-status="realizado"')+
     btn('status','Marcar faltou',' data-ag58-status="faltou"')+
-    btn('status','Marcar cancelado',' data-ag58-status="cancelado"');
-  if(x.status==='realizado'&&+x.valor>0&&!x.pagamentoId)h+=btn('financeiro','Gerar lançamento pendente no Financeiro');
+    btn('status','Marcar remarcado',' data-ag58-status="remarcado"')+
+    btn('status','Marcar cancelado',' data-ag58-status="cancelado"')+
+    btn('status','Voltar para agendado',' data-ag58-status="agendado"');
+  if(x.status==='realizado'&&+x.valor>0&&!pagItem)h+=btn('financeiro','Gerar lançamento pendente no Financeiro');
   h+=btn('excluir','Excluir compromisso')+'</div></article>';
   return h;
 }
 function ag58ListaHTML(L,prefixo,vazio,lista){
   L=ag58Ordenar(L);
   if(!L.length)return '<p>'+ag58Esc(vazio)+'</p>';
-  return L.map(function(x){return ag58ItemHTML(x,prefixo,lista)}).join('');
+  var pags=ag58Pagamentos();
+  return L.map(function(x){return ag58ItemHTML(x,prefixo,lista,pags)}).join('');
 }
 function ag58HojeHTML(){
   var hoje=ag58Hoje();
-  return ag58ListaHTML(ag58Lista().filter(function(x){return x.data===hoje}),'ag','Nenhum compromisso hoje, '+ag58DataTexto(hoje)+'.','hoje');
+  var doDia=ag58Lista().filter(function(x){return x.data===hoje});
+  var ativos=doDia.filter(function(x){return ag58Ativo(x)});
+  var inativos=doDia.filter(function(x){return !ag58Ativo(x)});
+  var h=ag58ListaHTML(ativos,'ag','Nenhuma sessão ativa hoje, '+ag58DataTexto(hoje)+'.','hoje');
+  if(inativos.length)h+='<h4>Cancelados ou remarcados de hoje</h4>'+ag58ListaHTML(inativos,'ag','','hoje-inativos');
+  return h;
 }
 function ag58SemanaHTML(){
   var hoje=ag58Hoje(),fim=ag58SomarDias(hoje,7);
@@ -12395,15 +12551,16 @@ function ag58PorPacienteHTML(){
   ordem.sort(function(a,b){return grupos[a].nome.localeCompare(grupos[b].nome)});
   return ordem.map(function(k){
     return '<section aria-label="Compromissos de '+ag58EscA(grupos[k].nome)+'"><h4>'+ag58Esc(grupos[k].nome)+'</h4>'+
-      grupos[k].itens.map(function(x){return ag58ItemHTML(x,'ag','porpaciente')}).join('')+'</section>';
+      grupos[k].itens.map(function(x){return ag58ItemHTML(x,'ag','porpaciente',ag58Pagamentos())}).join('')+'</section>';
   }).join('');
 }
 function ag58PacienteListaHTML(p){
   var hoje=ag58Hoje();
+  var contNomes=doc58NomesUnicos();
   var L=ag58Lista().filter(function(x){
     return (x.chave&&p.chave&&x.chave===p.chave)||
       (x.w&&p.w&&normTel(x.w)===normTel(p.w)&&normNome(x.paciente)===normNome(p.nome))||
-      (!x.chave&&!x.w&&normNome(x.paciente)===normNome(p.nome));
+      (!x.chave&&!x.w&&normNome(x.paciente)===normNome(p.nome)&&contNomes[normNome(x.paciente)]===1);
   });
   var futuros=ag58Ordenar(L.filter(function(x){return x.data>=hoje}));
   var passados=ag58Ordenar(L.filter(function(x){return x.data<hoje})).reverse().slice(0,10);
@@ -12520,30 +12677,62 @@ function ag58Wire(){
       if(ag58Minutos(hora)===null){ag58StatusMsg(prefixo,'Informe o horário de início da sessão.');var e3=document.getElementById(prefixo+'-hora');if(e3)e3.focus();return}
       var editId=ag58Val(prefixo,'edit-id');
       var chaveCtx=ag58Val(prefixo,'chave');
-      var vinculo=chaveCtx?{chave:chaveCtx,w:ag58Val(prefixo,'w'),nome:paciente}:doc58VinculoPorNome(paciente);
-      var valorTxt=ag58Val(prefixo,'valor').replace(/\./g,'').replace(',','.');
+      var wCampo=ag58Val(prefixo,'w');
+      var ctxPac=null;
+      if(chaveCtx){try{ctxPac=pacientes().find(function(p){return p.chave===chaveCtx})||null}catch(e){}}
+      var divergenteAg=!!(ctxPac&&normNome(paciente)!==normNome(ctxPac.nome));
+      var vinculo=(chaveCtx&&!divergenteAg)?{chave:chaveCtx,w:wCampo||(ctxPac?ctxPac.w||'':''),nome:paciente}:(doc58VinculoPorWhats(paciente,wCampo)||doc58VinculoPorNome(paciente));
+      /* v58.1 (B1): mesmo parsing do Financeiro; valor inválido não salva. */
+      var valorBruto=ag58Val(prefixo,'valor');
+      var valorNum=valorBruto?g58ParseValor(valorBruto):0;
+      if(valorBruto&&(isNaN(valorNum)||valorNum<=0)){
+        ag58StatusMsg(prefixo,'Informe um valor válido, por exemplo 150,00, ou deixe o campo de valor em branco. O compromisso não foi salvo.');
+        var eVal=document.getElementById(prefixo+'-valor');if(eVal)eVal.focus();return;
+      }
       var base={
         chave:vinculo?vinculo.chave:'',paciente:paciente,
-        w:ag58Val(prefixo,'w')||(vinculo?vinculo.w||'':''),
+        w:wCampo||(vinculo?vinculo.w||'':''),
         data:data,hora:hora,duracao:+ag58Val(prefixo,'duracao')||50,
         tipo:ag58Val(prefixo,'tipo')==='online'?'online':'presencial',
         status:AG58_STATUS[ag58Val(prefixo,'status')]?ag58Val(prefixo,'status'):'agendado',
-        valor:isNaN(parseFloat(valorTxt))?0:Math.round(parseFloat(valorTxt)*100)/100,
+        valor:Math.round(valorNum*100)/100,
         obs:ag58Val(prefixo,'obs'),atualizadoEm:new Date().toISOString()
       };
       var avisos=[];
+      var avisosExtra=[];
+      if(!vinculo&&doc58ContagemNome(paciente)>1)avisosExtra.push('Atenção: há '+doc58ContagemNome(paciente)+' pacientes com esse nome, então o compromisso ficou só na aba Agenda, sem vínculo a nenhuma ficha. Para vincular à ficha certa, informe o WhatsApp do paciente e salve de novo.');
+      else if(divergenteAg&&!vinculo)avisosExtra.push('O nome informado é diferente do paciente desta ficha, então o compromisso ficou sem vínculo a esta ficha.');
       if(editId){
         var ix=lista.findIndex(function(x){return String(x.id)===String(editId)});
         if(ix<0){ag58StatusMsg(prefixo,'Compromisso não encontrado para editar. A lista foi atualizada.');ag58RenderTudo();return}
         var editado=Object.assign({},lista[ix],base);
         ag58Conflitos(editado,lista,editId).forEach(function(c){avisos.push('conflito com '+ag58Rotulo(c))});
+        var pagsEdit=ag58Pagamentos().slice();
+        var pagEdit=ag58PagamentoDoItem(lista[ix],pagsEdit);
+        if(pagEdit){
+          editado.pagamentoId=pagEdit.id;
+          if(base.valor>0&&Math.round((+pagEdit.valor||0)*100)!==Math.round(base.valor*100)){
+            pagEdit.valor=base.valor;
+            if(typeof g58SalvarPagamentos==='function')g58SalvarPagamentos(pagsEdit);else doc58LSs('rp-pagamentos',pagsEdit);
+            try{if(typeof g58RenderPagamentos==='function')g58RenderPagamentos()}catch(_){}
+            avisosExtra.push('O lançamento '+(pagEdit.situacao==='pendente'?'pendente':'pago')+' no Financeiro foi atualizado para '+g58Moeda(base.valor)+'.');
+          }else if(!(base.valor>0)){
+            avisosExtra.push('O lançamento no Financeiro ('+g58Moeda(pagEdit.valor)+', '+(pagEdit.situacao==='pendente'?'pendente':'pago')+') foi mantido como estava, porque o valor do compromisso ficou em branco.');
+          }
+        }else if(lista[ix].pagamentoId){
+          editado.pagamentoId='';
+          avisosExtra.push('O lançamento que estava ligado a este compromisso não está mais no Financeiro; se a sessão estiver realizada e com valor, você pode gerar um novo pelo botão do compromisso.');
+        }
         lista[ix]=editado;
         ag58SalvarLista(lista);ag58RenderTudo();
-        ag58StatusMsg(prefixo,'Compromisso atualizado: '+ag58Rotulo(editado)+'.'+(avisos.length?' Aviso de horário: '+avisos.join('; ')+'. Salvei mesmo assim, sem bloquear.':' Sem conflito de horário.'));
+        ag58StatusMsg(prefixo,'Compromisso atualizado: '+ag58Rotulo(editado)+'.'+(avisos.length?' Aviso de horário: '+avisos.join('; ')+'. Salvei mesmo assim, sem bloquear.':' Sem conflito de horário.')+(avisosExtra.length?' '+avisosExtra.join(' '):''));
         ag58LimparForm(prefixo,prefixo==='ppag');
         return;
       }
-      var semanas=Math.max(1,Math.min(52,parseInt(ag58Val(prefixo,'semanas'),10)||1));
+      var semanasBruto=ag58Val(prefixo,'semanas');
+      var semanasNum=parseInt(semanasBruto,10);
+      var semanas=Math.max(1,Math.min(52,semanasNum||1));
+      if(semanasBruto!==''&&(isNaN(semanasNum)||semanasNum<1||semanasNum>52))avisosExtra.push('A repetição semanal foi ajustada para '+semanas+(semanas===1?' semana':' semanas')+' (mínimo 1, máximo 52).');
       var serieId=semanas>1?('serie'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)):'';
       var criados=[];
       for(var i=0;i<semanas;i++){
@@ -12557,7 +12746,7 @@ function ag58Wire(){
       }
       ag58SalvarLista(lista.concat(criados));ag58RenderTudo();
       ag58StatusMsg(prefixo,(semanas>1?('Compromissos criados: '+semanas+' sessões semanais de '+paciente+', começando em '+ag58DataTexto(data)+', às '+ag58HoraTexto(hora)+'.'):('Compromisso criado: '+ag58Rotulo(criados[0])+'.'))+
-        (avisos.length?' Aviso de horário: '+avisos.join('; ')+'. Salvei mesmo assim, sem bloquear.':' Sem conflito de horário.'));
+        (avisos.length?' Aviso de horário: '+avisos.join('; ')+'. Salvei mesmo assim, sem bloquear.':' Sem conflito de horário.')+(avisosExtra.length?' '+avisosExtra.join(' '):''));
       ag58LimparForm(prefixo,prefixo==='ppag');
       return;
     }
@@ -12581,7 +12770,7 @@ function ag58Wire(){
       if(!AG58_STATUS[novoStatus])return;
       item.status=novoStatus;item.atualizadoEm=new Date().toISOString();
       ag58SalvarLista(lista);ag58RenderTudo();
-      ag58Say('Status atualizado: '+ag58Rotulo(item)+'.'+(novoStatus==='realizado'&&+item.valor>0&&!item.pagamentoId?' Se quiser, gere o lançamento pendente no Financeiro pelo botão do compromisso.':''));
+      ag58Say('Status atualizado: '+ag58Rotulo(item)+'.'+(novoStatus==='realizado'&&+item.valor>0&&!ag58PagamentoDoItem(item)?' Se quiser, gere o lançamento pendente no Financeiro pelo botão do compromisso.':(novoStatus==='realizado'&&!(+item.valor>0)?' Para gerar o lançamento no Financeiro, toque em Editar compromisso, informe o valor e salve.':'')));
       if(!ag58FocarItem(prefixo,item.id)){
         var listaH=document.getElementById(prefixo==='ppag'?'pp-pn-ag-h':'ag-hoje-h');if(listaH)listaH.focus();
       }
@@ -12592,7 +12781,8 @@ function ag58Wire(){
         b.setAttribute('data-ag58-confirmando','1');
         b.textContent='Toque de novo para excluir';
         b.setAttribute('aria-label','Confirmar exclusão do compromisso: '+ag58Rotulo(item));
-        ag58Say('Para excluir de vez o compromisso '+ag58Rotulo(item)+', toque de novo no mesmo botão. Se não quiser excluir, não toque.');
+        var pagEx=ag58PagamentoDoItem(item);
+        ag58Say('Para excluir de vez o compromisso '+ag58Rotulo(item)+', toque de novo no mesmo botão. Se não quiser excluir, não toque.'+(pagEx?' Atenção: este compromisso tem lançamento '+(pagEx.situacao==='pendente'?'pendente':'pago')+' de '+g58Moeda(pagEx.valor)+' no Financeiro; excluir o compromisso não exclui o lançamento, que continua lá.':''));
         setTimeout(function(){if(b.isConnected&&b.getAttribute('data-ag58-confirmando')==='1'){b.removeAttribute('data-ag58-confirmando');b.textContent='Excluir compromisso'}},10000);
         return;
       }
@@ -12618,12 +12808,14 @@ function ag58Wire(){
     if(acao==='financeiro'){
       var pags=typeof g58Pagamentos==='function'?g58Pagamentos():doc58LSg('rp-pagamentos',[]);
       if(!Array.isArray(pags))pags=[];
-      var ja=pags.find(function(pg){return pg.agendaId===item.id});
-      if(item.pagamentoId||ja){
-        if(!item.pagamentoId&&ja){item.pagamentoId=ja.id;ag58SalvarLista(lista)}
+      pags=pags.filter(function(pg){return pg&&typeof pg==='object'});
+      var ja=ag58PagamentoDoItem(item,pags);
+      if(ja){
+        if(item.pagamentoId!==ja.id){item.pagamentoId=ja.id;ag58SalvarLista(lista)}
         ag58Say('Este compromisso já tem lançamento no Financeiro. Não dupliquei.');
         ag58RenderTudo();ag58FocarItem(prefixo,item.id);return;
       }
+      if(item.pagamentoId)item.pagamentoId='';
       if(!( +item.valor>0)){ag58Say('Informe o valor da sessão editando o compromisso antes de gerar o lançamento.');return}
       var pg={id:'pg'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
         nome:item.paciente,w:item.w||'',valor:Math.round(+item.valor*100)/100,
@@ -12720,6 +12912,708 @@ function g58Mount(){
 function v58Mount(){try{doc58Mount()}catch(e){}try{g58Mount()}catch(e){}try{ag58Wire()}catch(e){}}
 if(typeof enhance==='function'&&!window.__v58Enhance){window.__v58Enhance=true;const _enh58=enhance;enhance=function(){_enh58();v58Mount()}}
 try{v58Mount()}catch(e){}
+
+
+/* ===== v59: Início acessível + Documentos melhorados + sem aba Laudo =====
+   Pedidos do Geiverson: retirar a aba Laudo e SATEPSI (os modelos de
+   laudo/relatório da aba Documentos continuam); documentos com recentes
+   e favoritos, numeração sequencial com registro de emissão, orientação
+   de assinatura pelo gov.br, campo de responsável legal, reaproveitar
+   documento anterior, pacote de início de tratamento e busca; e aba
+   principal (Início) mais fácil no leitor de tela. */
+(function(){
+var style59=document.createElement('style');style59.textContent=
+'.v59-atalho{display:block;width:100%;min-height:64px;text-align:left;font-size:1.1rem;margin:8px 0;padding:14px 16px}'
++'.v59-hoje{font-size:1.12rem;line-height:1.5}'
++'.v59-fav{min-height:52px}'
++'.v59-num{font-weight:bold}'
++'header details,section details{margin:8px 0}'
++'header summary,section summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:bold}';
+document.head.appendChild(style59);
+
+/* ---------- estado de documentos v59 (favoritos, uso, contador) ---------- */
+function v59Cfg(){var c=doc58LSg('rp-doc59',{});if(!c||typeof c!=='object'||Array.isArray(c))c={};
+  c.favoritos=Array.isArray(c.favoritos)?c.favoritos.filter(function(x){return typeof x==='string'}):[];
+  c.uso=(c.uso&&typeof c.uso==='object'&&!Array.isArray(c.uso))?c.uso:{};
+  c.contador=+c.contador||0;return c}
+function v59CfgSalvar(c){doc58LSs('rp-doc59',c)}
+function v59NumFmt(n){n=String(+n||0);while(n.length<3)n='0'+n;return n}
+function v59ProximoNumero(){var c=v59Cfg(),max=c.contador;
+  doc58Salvos().forEach(function(d){if(+d.numero>max)max=+d.numero});
+  c.contador=max+1;v59CfgSalvar(c);return c.contador}
+function v59RegistrarUso(modeloId){if(!modeloId)return;var c=v59Cfg();c.uso[modeloId]=(+c.uso[modeloId]||0)+1;v59CfgSalvar(c)}
+function v59OrdenarModelos(){var c=v59Cfg();
+  DOC58_MODELOS.sort(function(a,b){
+    var fa=c.favoritos.indexOf(a.id)>=0?0:1,fb=c.favoritos.indexOf(b.id)>=0?0:1;
+    if(fa!==fb)return fa-fb;
+    return (+c.uso[b.id]||0)-(+c.uso[a.id]||0)});}
+/* Campo de responsável legal em todo modelo com paciente (menor de idade). */
+DOC58_MODELOS.forEach(function(m){
+  var temPac=m.campos.some(function(c){return c[0]==='paciente'});
+  var temResp=m.campos.some(function(c){return c[0]==='responsavelLegal'});
+  if(temPac&&!temResp){
+    var i=m.campos.findIndex(function(c){return c[0]==='paciente'});
+    m.campos.splice(i+1,0,['responsavelLegal','Responsável legal (só se o paciente for menor de idade: nome e vínculo, ex.: Maria Silva, mãe)','texto']);
+  }});
+v59OrdenarModelos();
+
+/* Texto do documento: número, responsável legal e orientação gov.br. */
+var _doc58Texto59=doc58Texto;
+doc58Texto=function(modeloId,campos){
+  campos=campos||{};
+  var t=_doc58Texto59(modeloId,campos);
+  var extra=[];
+  if(campos._numero)extra.push('Documento nº '+v59NumFmt(campos._numero));
+  if(String(campos.responsavelLegal||'').trim())extra.push('Responsável legal: '+String(campos.responsavelLegal).trim());
+  if(extra.length){
+    var i=t.indexOf('\n\n'),j=i>=0?t.indexOf('\n\n',i+2):-1;
+    if(j>0)t=t.slice(0,j)+'\n'+extra.join('\n')+t.slice(j);
+  }
+  if(t.indexOf('gov.br')<0){
+    var sep='\n----------------------------------------\n',k=t.lastIndexOf(sep);
+    var gov='\nAssinatura: documento do profissional identificado acima. Se for assinado digitalmente, pode ser assinado gratuitamente pelo gov.br, com validade jurídica.';
+    if(k>0)t=t.slice(0,k)+gov+'\n'+t.slice(k);
+  }
+  return t;
+};
+
+/* Botão de favorito + uso + notas de numeração/gov.br em cada modelo. */
+var _doc58ModeloHTML59=doc58ModeloHTML;
+doc58ModeloHTML=function(modelo,indice,ctx){
+  var h=_doc58ModeloHTML59(modelo,indice,ctx);
+  var prefixo=(ctx&&ctx.prefixo)||'doc58',c=v59Cfg();
+  var fav=c.favoritos.indexOf(modelo.id)>=0,uso=+c.uso[modelo.id]||0;
+  var btn='<div class="qnav"><button type="button" class="sec v59-fav" id="'+prefixo+'-fav-'+modelo.id+
+    '" data-doc59-fav="'+modelo.id+'" data-doc58-prefixo="'+prefixo+'" aria-pressed="'+fav+
+    '" aria-label="'+(fav?'Desfavoritar':'Favoritar')+' modelo '+doc58EscA(modelo.titulo)+'">'+
+    (fav?'Favorito — tocar para desfavoritar':'Favoritar este modelo')+'</button>'+
+    (uso?'<span>Usado '+uso+(uso===1?' vez':' vezes')+'</span>':'')+'</div>';
+  h=h.replace('</h3>','</h3>'+btn);
+  h=h.replace('<p>Revise o texto',
+    '<p>Numeração e registro: ao tocar em Salvar no painel, o documento recebe o próximo número sequencial (Documento 001, 002...) e fica registrado com tipo, paciente e data de emissão. Assinatura digital gratuita, com validade jurídica: pelo gov.br.</p><p>Revise o texto');
+  return h;
+};
+
+function v59PacoteHTML(prefixo,paciente){
+  var nome=paciente?paciente.nome:'';
+  return '<section aria-labelledby="'+prefixo+'-pacote-h"><h3 id="'+prefixo+'-pacote-h" tabindex="-1">Pacote de início de tratamento'+(nome?' de '+doc58Esc(nome):'')+'</h3>'+
+  '<p>Gera de uma vez, já salvos e numerados: contrato terapêutico (resumo do pacote), termo de consentimento informado e anamnese com as perguntas para o paciente responder. O contrato completo com assinatura pelo link continua na aba Contratos, e a anamnese por link continua em Questionários.</p>'+
+  (paciente?'':'<label for="'+prefixo+'-pacote-nome">Nome completo do paciente</label><input id="'+prefixo+'-pacote-nome" type="text" autocomplete="off" list="doc58-pacientes-list">'+
+  '<label for="'+prefixo+'-pacote-w">WhatsApp do paciente (para vincular à ficha)</label><input id="'+prefixo+'-pacote-w" type="text" autocomplete="off">')+
+  '<div class="qnav"><button type="button" data-doc59-pacote="1" data-doc58-prefixo="'+prefixo+'"'+
+  (paciente?' data-doc59-nome="'+doc58EscA(paciente.nome||'')+'" data-doc59-w="'+doc58EscA(paciente.w||'')+'"':'')+
+  ' aria-label="Gerar pacote de início de tratamento'+(nome?' de '+doc58EscA(nome):'')+'">Gerar pacote de início de tratamento</button></div>'+
+  '<p id="'+prefixo+'-pacote-st" role="status"></p></section>';
+}
+function v59BuscaHTML(prefixo){
+  return '<section aria-labelledby="'+prefixo+'-busca-h"><h3 id="'+prefixo+'-busca-h" tabindex="-1">Buscar documento salvo</h3>'+
+  '<label for="'+prefixo+'-busca">Buscar por nome do paciente, tipo de documento ou número</label>'+
+  '<input id="'+prefixo+'-busca" type="search" autocomplete="off" data-doc59-busca="'+prefixo+'" placeholder="Ex.: Maria, declaração, 001">'+
+  '<div class="qnav"><button type="button" class="sec" data-doc59-busca-limpar="'+prefixo+'">Limpar busca de documentos</button></div>'+
+  '<p id="'+prefixo+'-busca-st" role="status"></p></section>';
+}
+var _doc58PanelHTML59=doc58PanelHTML;
+doc58PanelHTML=function(){
+  var h=_doc58PanelHTML59();
+  h=h.replace('<p>Escolha um modelo:',
+    '<p>Modelos favoritos e mais usados aparecem primeiro. Toque em Favoritar este modelo para deixar um modelo no topo.</p><p>Escolha um modelo:');
+  h=h.replace('<section aria-labelledby="doc58-salvos-h">',
+    v59PacoteHTML('doc58',null)+v59BuscaHTML('doc58')+'<section aria-labelledby="doc58-salvos-h">');
+  return h;
+};
+var _ppDocumentosHTML59=ppDocumentosHTML;
+ppDocumentosHTML=function(p){
+  var h=_ppDocumentosHTML59(p);
+  h=h.replace('<section aria-labelledby="ppdoc-salvos-h">',
+    v59PacoteHTML('ppdoc',p)+v59BuscaHTML('ppdoc')+'<section aria-labelledby="ppdoc-salvos-h">');
+  return h;
+};
+
+/* Número/registro e botão Reaproveitar nos documentos salvos já renderizados. */
+function v59EnhanceSalvos(){
+  ['doc58','ppdoc'].forEach(function(prefixo){
+    var cont=document.getElementById(prefixo+'-salvos');if(!cont)return;
+    cont.querySelectorAll('article').forEach(function(art){
+      var b=art.querySelector('[data-doc58-salvo-id]');if(!b)return;
+      var id=b.getAttribute('data-doc58-salvo-id');
+      var rec=null;doc58Salvos().forEach(function(d){if(String(d.id)===String(id))rec=d});
+      if(rec&&rec.numero&&!art.querySelector('.v59-num')){
+        var p=document.createElement('p');p.className='v59-num';
+        p.textContent='Documento nº '+v59NumFmt(rec.numero)+' — registro de emissão: '+(rec.titulo||'Documento')+
+          (rec.paciente?', paciente '+rec.paciente:'')+', emitido em '+doc58DataCurta(rec.d)+'.';
+        var h4=art.querySelector('h4');if(h4&&h4.nextSibling)art.insertBefore(p,h4.nextSibling);else art.appendChild(p);
+      }
+      var q=art.querySelector('.qnav');
+      if(q&&!q.querySelector('[data-doc59-reaproveitar]')){
+        var rb=document.createElement('button');rb.type='button';rb.className='sec';
+        rb.setAttribute('data-doc59-reaproveitar',id);
+        rb.setAttribute('data-doc58-prefixo',prefixo);
+        rb.setAttribute('aria-label','Reaproveitar como novo documento: '+((rec&&rec.titulo)||'Documento')+((rec&&rec.paciente)?' de '+rec.paciente:''));
+        rb.textContent='Reaproveitar como novo';
+        q.appendChild(rb);
+      }
+    });
+  });
+}
+var _doc58RenderSalvos59=doc58RenderSalvos;
+doc58RenderSalvos=function(){_doc58RenderSalvos59();try{v59EnhanceSalvos()}catch(e){}};
+
+/* Re-render dos painéis de documentos preservando campos e prévias. */
+function v59ReRenderDocs(focoId){
+  var valores={};
+  document.querySelectorAll('#pn-doc58 [data-doc58-campo],#pp-pn-doc [data-doc58-campo],#pn-doc58 textarea[id^="doc58-out-"],#pp-pn-doc textarea[id^="ppdoc-out-"]').forEach(function(el){if(el.id)valores[el.id]=el.value});
+  var pn=document.getElementById('pn-doc58');if(pn)pn.innerHTML=doc58PanelHTML();
+  var pp=document.getElementById('pp-pn-doc');
+  if(pp){var p=null;try{if(typeof PPG!=='undefined'&&PPG.chave)p=pacientes().find(function(x){return x.chave===PPG.chave})}catch(e){}
+    if(p)pp.innerHTML=ppDocumentosHTML(p)}
+  Object.keys(valores).forEach(function(id){var el=document.getElementById(id);if(el)el.value=valores[id]});
+  try{doc58RenderSalvos()}catch(e){}
+  if(focoId){var f=document.getElementById(focoId);if(f)f.focus()}
+}
+function v59Norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function v59CabecalhoTexto(titulo,corpo,campos){
+  var prof=doc58Prof(campos||{});
+  var cab=[prof.nome,'Psicólogo — CRP '+prof.crp,prof.end,'WhatsApp '+prof.tel+' — atendimento presencial e online'];
+  if(prof.email)cab.push('E-mail: '+prof.email);
+  var extra=[];
+  if(campos&&campos._numero)extra.push('Documento nº '+v59NumFmt(campos._numero));
+  if(campos&&String(campos.responsavelLegal||'').trim())extra.push('Responsável legal: '+String(campos.responsavelLegal).trim());
+  return cab.join('\n')+'\n----------------------------------------\n\n'+titulo+
+    (extra.length?'\n'+extra.join('\n'):'')+'\n\n'+corpo+'\n\nItabuna/BA, '+
+    doc58DataExtenso(doc58HojeISO(campos||{}))+'.\n\n'+doc58AssinProf(prof).join('\n')+
+    '\n\nAssinatura: documento do profissional identificado acima. Se for assinado digitalmente, pode ser assinado gratuitamente pelo gov.br, com validade jurídica.'+
+    '\n\n----------------------------------------\n'+prof.nome+' — Psicólogo — CRP '+prof.crp+' — WhatsApp '+prof.tel;
+}
+function v59GerarPacote(prefixo,nome,w){
+  nome=String(nome||'').trim();w=String(w||'').trim();
+  var st=document.getElementById(prefixo+'-pacote-st');
+  function avisa(m){if(st)st.textContent=m;doc58Say(m)}
+  if(nome.length<3){avisa('Informe o nome completo do paciente para gerar o pacote de início de tratamento.');
+    var inp=document.getElementById(prefixo+'-pacote-nome');if(inp)inp.focus();return}
+  var hoje=doc58HojeISO(null);
+  var base={paciente:nome,_whatsPaciente:w,_dataEmissao:hoje,dataInicio:hoje,
+    modalidade:'Presencial e online',frequencia:'semanal'};
+  var vinculo=doc58VinculoPorWhats(nome,w)||doc58VinculoPorNome(nome);
+  var perguntas=[];
+  try{var tpl=(typeof QTPL!=='undefined'?QTPL:[]).find(function(t){return t&&t.titulo===G58_TIT_ANAMNESE});
+    if(tpl)perguntas=tpl.perguntas.map(function(q){return q[0]})}catch(e){}
+  if(!perguntas.length)perguntas=['O que te traz à terapia agora?','Desde quando isso acontece?','Como isso afeta seu dia a dia?','Como estão sono, saúde e medicação?','Quem faz parte da sua rede de apoio?','O que você espera da terapia?'];
+  var itens=[
+    {modelo:'contrato',titulo:'Contrato terapêutico — pacote de início de tratamento',
+     campos:Object.assign({},base,{modalidadeContrato:'Adulto individual'}),
+     texto:function(c){return v59CabecalhoTexto('CONTRATO TERAPÊUTICO — PACOTE DE INÍCIO DE TRATAMENTO',
+       'Contrato de prestação de serviços psicológicos entre Geiverson da Silva Santana, Psicólogo, CRP 03/15335, e '+nome+
+       '.\n\nO atendimento será em sessões de psicoterapia, com frequência e valor combinados entre as partes e registrados no contrato completo. '+
+       'O conteúdo das sessões é protegido por sigilo profissional, com os limites previstos em lei e nas resoluções do Conselho Federal de Psicologia. '+
+       'A psicoterapia não admite garantia de resultados, de prazo de melhora ou de cura. Faltas e remarcações seguem o combinado entre as partes.\n\n'+
+       'Este resumo faz parte do pacote de início de tratamento. O contrato completo, com todas as cláusulas e assinatura pelo link, é gerado na aba Contratos do PsicoEscala e vale como documento principal do acordo.\n\n'+
+       'Frequência combinada: [preencher: frequência das sessões]. Valor por sessão: [preencher: valor por sessão].',c)}},
+    {modelo:'consentimento',titulo:'Termo de consentimento informado (resumo)',
+     campos:Object.assign({},base),texto:function(c){return doc58Texto('consentimento',c)}},
+    {modelo:'anamnese-inicio',titulo:'Anamnese — pacote de início de tratamento',
+     campos:Object.assign({},base),
+     texto:function(c){return v59CabecalhoTexto('ANAMNESE — PACOTE DE INÍCIO DE TRATAMENTO',
+       'Paciente: '+nome+'.\n\nResponda com calma, do seu jeito; não há resposta certa. Você também pode responder pelo link da anamnese em Questionários, se o profissional enviar. '+
+       'O profissional confere suas respostas antes da sessão, inclusive a pergunta sobre pensamentos de se machucar.\n\n'+
+       perguntas.map(function(q,i){return (i+1)+'. '+q+'\nResposta: '}).join('\n\n'),c)}}
+  ];
+  var L=doc58Salvos(),numeros=[];
+  itens.forEach(function(it){
+    var numero=v59ProximoNumero();numeros.push(v59NumFmt(numero));
+    var campos=Object.assign({},it.campos,{_numero:numero});
+    L.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),
+      modelo:it.modelo,titulo:it.titulo,paciente:nome,
+      chave:vinculo?vinculo.chave:'',w:vinculo?(vinculo.w||w):w,
+      idade:vinculo?(vinculo.idade==null?'':vinculo.idade):'',
+      d:new Date().toISOString(),texto:it.texto(campos),campos:campos,
+      numero:numero,registroEmissao:{numero:numero,tipo:it.titulo,paciente:nome,data:new Date().toISOString()}});
+    v59RegistrarUso(it.modelo);
+  });
+  doc58LSs('rp-documentos',L);
+  try{doc58RenderSalvos();doc58AtualizarSigPaciente();doc58AtualizarLinhaTempo()}catch(e){}
+  avisa('Pacote de início de tratamento gerado para '+nome+': contrato, consentimento e anamnese salvos e numerados como Documentos '+numeros.join(', ')+
+    '. Eles estão na lista de documentos salvos'+(vinculo?' e vinculados à ficha do paciente.':'.')+
+    ' Confira os campos marcados como [preencher: ...] antes de enviar.');
+  var sh=document.getElementById(prefixo+'-salvos-h');if(sh)sh.focus();
+}
+
+/* ---------- Início redesenhado ---------- */
+function v59InicioHTML(){
+  var frases=[];try{frases=g58Indicadores()}catch(e){}
+  var hoje=frases.length?frases[0]:'Sessões de hoje: nenhuma informação de agenda ainda.';
+  var resto=frases.slice(1);
+  var principais=[['tab-agenda','Abrir Agenda — sessões de hoje e próximos dias'],
+    ['tab2','Abrir Pacientes e Prontuário — fichas e relatórios'],
+    ['tab-doc58','Abrir Documentos — declarações, atestados, laudos e recibos'],
+    ['tab-gestao','Abrir Financeiro — pagamentos e pendências'],
+    ['tab0','Abrir Escalas — aplicar ou enviar link ao paciente']];
+  var outras=[['tab-qst','Abrir Questionários'],['tab1','Abrir Psicoeducação'],
+    ['tab-cartas','Abrir Cartas e Registros'],['tab-sessao','Abrir Sessão Única'],
+    ['tab-ctr','Abrir Contratos'],['tab4','Abrir Configurações']];
+  function botoes(lista,classe){return lista.map(function(a){
+    return "<button type='button' class='"+classe+"' data-v58-ir='"+a[0]+"'>"+a[1]+"</button>"}).join('')}
+  return "<h2 tabindex='-1'>Início</h2>"+
+  "<p>Primeiro, o resumo de hoje. Depois, os atalhos que você mais usa. Por último, o resumo da prática.</p>"+
+  "<section aria-labelledby='v59-hoje-h'><h3 id='v59-hoje-h' tabindex='-1'>Hoje</h3>"+
+  "<p class='card v59-hoje' id='v59-hoje'>"+esc(hoje)+"</p>"+
+  "<div class='qnav'><button type='button' id='v59-atualizar'>Atualizar resumo do Início</button></div></section>"+
+  "<section aria-labelledby='v59-atalhos-h'><h3 id='v59-atalhos-h' tabindex='-1'>Atalhos principais</h3>"+
+  botoes(principais,'v59-atalho')+"</section>"+
+  "<section aria-labelledby='v59-resumo-h'><h3 id='v59-resumo-h' tabindex='-1'>Resumo da prática</h3>"+
+  "<ul id='v58-ind-lista'>"+resto.map(function(f){return "<li class='card'>"+esc(f)+"</li>"}).join('')+"</ul></section>"+
+  "<section aria-labelledby='v59-outras-h'><h3 id='v59-outras-h' tabindex='-1'>Outras áreas</h3>"+
+  botoes(outras,'sec v59-atalho')+"</section>";
+}
+v58InicioHTML=v59InicioHTML;
+
+/* ---------- retirar aba Laudo e SATEPSI ---------- */
+laudoMount=function(){};
+var _tab59=tab;
+tab=function(b){
+  if(b&&(b.id==='tab-laudo'||b.getAttribute&&b.getAttribute('aria-controls')==='pn-laudo')){
+    var ini=document.getElementById('tab-inicio');
+    doc58Say('A aba Laudo e SATEPSI foi retirada da plataforma. Você foi levado para o Início. Os modelos de laudo e relatório continuam na aba Documentos.');
+    if(ini&&ini!==b)return _tab59(ini);
+    return;
+  }
+  return _tab59(b);
+};
+function v59Mount(){
+  var t=document.getElementById('tab-laudo');if(t)t.remove();
+  var pn=document.getElementById('pn-laudo');if(pn)pn.remove();
+  try{v59EnhanceSalvos()}catch(e){}
+  var ini=document.getElementById('tab-inicio'),pnIni=document.getElementById('pn-inicio');
+  if(ini&&pnIni&&!pnIni.dataset.v59sel){
+    pnIni.dataset.v59sel='1';
+    /* Início é a primeira tela ao abrir o painel. */
+    var selecionada=document.querySelector('nav [role=tab][aria-selected="true"]');
+    if(!selecionada||selecionada.id==='tab0'){
+      _tab59(ini);
+      var h=pnIni.querySelector('h2');if(h)h.focus();
+      if(/laudo/i.test(location.hash||''))
+        doc58Say('A aba Laudo e SATEPSI foi retirada da plataforma. Você está no Início. Os modelos de laudo e relatório continuam na aba Documentos.');
+    }
+  }
+}
+var _enh59=enhance;
+enhance=function(){_enh59();try{v59Mount()}catch(e){}};
+
+/* ---------- interações v59 ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;var b;
+  b=t.closest('#v59-atualizar');
+  if(b){var pn=document.getElementById('pn-inicio');
+    if(pn){var sel=pn.dataset.v59sel;pn.innerHTML=v59InicioHTML();pn.dataset.v59sel=sel||'1';
+      var h=pn.querySelector('h2');if(h)h.focus()}
+    doc58Say('Resumo do Início atualizado.');return}
+  b=t.closest('[data-doc59-fav]');
+  if(b){var id=b.getAttribute('data-doc59-fav'),prefixo=b.getAttribute('data-doc58-prefixo')||'doc58';
+    var c=v59Cfg(),i=c.favoritos.indexOf(id),modelo=doc58Modelo(id);
+    if(i>=0)c.favoritos.splice(i,1);else c.favoritos.push(id);
+    v59CfgSalvar(c);v59OrdenarModelos();
+    v59ReRenderDocs(prefixo+'-fav-'+id);
+    doc58Say((i>=0?'Modelo desfavoritado: ':'Modelo favoritado e colocado entre os primeiros: ')+(modelo?modelo.titulo:id)+'.');
+    return}
+  b=t.closest('[data-doc58-gerar]');
+  if(b){v59RegistrarUso(b.getAttribute('data-doc58-gerar'));return}
+  b=t.closest('[data-doc58-acao="salvar"]');
+  if(b){/* Adia para depois do ouvinte original de salvar (registrado na
+       montagem do painel, depois deste bloco): numera o recém-salvo. */
+    var btnSalvar=b;
+    setTimeout(function(){v59NumerarSalvo(btnSalvar)},0);
+    return}
+  function v59NumerarSalvo(b){var prefixoS=b.getAttribute('data-doc58-prefixo')||'doc58';
+    var de=b.getAttribute('data-doc58-de');
+    var L=doc58Salvos(),rec=L[L.length-1];
+    /* Só numera o documento recém-salvo por este toque. */
+    if(rec&&!rec.numero&&rec.modelo===de&&(Date.now()-Date.parse(rec.d))<15000){
+      rec.numero=v59ProximoNumero();
+      rec.registroEmissao={numero:rec.numero,tipo:rec.titulo,paciente:rec.paciente,data:rec.d};
+      if(rec.campos)rec.campos._numero=rec.numero;
+      if(rec.texto&&rec.texto.indexOf('Documento nº')<0){
+        var i2=rec.texto.indexOf('\n\n'),j2=i2>=0?rec.texto.indexOf('\n\n',i2+2):-1;
+        if(j2>0)rec.texto=rec.texto.slice(0,j2)+'\nDocumento nº '+v59NumFmt(rec.numero)+rec.texto.slice(j2);
+      }
+      doc58LSs('rp-documentos',L);
+      var area=document.getElementById(prefixoS+'-out-'+de);
+      if(area)area.value=rec.texto;
+      try{doc58RenderSalvos()}catch(err){}
+      doc58Say('Documento numerado e registrado: Documento '+v59NumFmt(rec.numero)+
+        ', '+(rec.titulo||'documento')+(rec.paciente?', paciente '+rec.paciente:'')+
+        ', emitido em '+doc58DataCurta(rec.d)+'.');
+    }
+    v59RegistrarUso(de)}
+  b=t.closest('[data-doc59-reaproveitar]');
+  if(b){var prefixoR=b.getAttribute('data-doc58-prefixo')||'doc58';
+    var sid=b.getAttribute('data-doc59-reaproveitar'),doc=null;
+    doc58Salvos().forEach(function(d){if(String(d.id)===String(sid))doc=d});
+    if(!doc){doc58Say('Documento salvo não encontrado. A lista foi atualizada.');doc58RenderSalvos();return}
+    var mod=doc58Modelo(doc.modelo);
+    if(!mod){doc58Say('Este documento é de um modelo que não existe mais aqui ('+(doc.titulo||doc.modelo)+'). O texto salvo continua disponível para ler e copiar.');return}
+    var abrirBtn=document.querySelector('#'+(prefixoR==='ppdoc'?'pp-pn-doc':'pn-doc58')+' [data-doc58-abrir="'+doc.modelo+'"]');
+    if(abrirBtn&&abrirBtn.getAttribute('aria-expanded')!=='true')abrirBtn.click();
+    var campos=Object.assign({},doc.campos||{});
+    campos._dataEmissao=doc58HojeISO(null);delete campos._numero;
+    if(!campos.paciente&&doc.paciente)campos.paciente=doc.paciente;
+    Object.keys(campos).forEach(function(k){
+      var el=document.getElementById(prefixoR+'-f-'+doc.modelo+'-'+k);
+      if(el)el.value=campos[k]==null?'':campos[k]});
+    var gerar=document.querySelector('#'+(prefixoR==='ppdoc'?'pp-pn-doc':'pn-doc58')+' [data-doc58-gerar="'+doc.modelo+'"]');
+    if(gerar)gerar.click();
+    doc58Say('Documento reaproveitado como novo: '+(doc.titulo||mod.titulo)+
+      (doc.paciente?', de '+doc.paciente:'')+
+      '. Os campos vieram preenchidos e a data de emissão é a de hoje. Troque o que for específico, como data ou finalidade, revise a prévia e salve: ele recebe um número novo e o documento original continua guardado.');
+    return}
+  b=t.closest('[data-doc59-pacote]');
+  if(b){var prefixoP=b.getAttribute('data-doc58-prefixo')||'doc58';
+    var nome=b.getAttribute('data-doc59-nome')||'',w=b.getAttribute('data-doc59-w')||'';
+    if(!nome){var inN=document.getElementById(prefixoP+'-pacote-nome');
+      var inW=document.getElementById(prefixoP+'-pacote-w');
+      nome=inN?inN.value:'';w=inW?inW.value:''}
+    v59GerarPacote(prefixoP,nome,w);return}
+  b=t.closest('[data-doc59-busca-limpar]');
+  if(b){var prefixoB=b.getAttribute('data-doc59-busca-limpar');
+    var inp=document.getElementById(prefixoB+'-busca');
+    if(inp){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()}
+    return}
+});
+document.addEventListener('input',function(e){
+  var inp=e.target&&e.target.closest?e.target.closest('[data-doc59-busca]'):null;
+  if(!inp)return;
+  var prefixo=inp.getAttribute('data-doc59-busca');
+  var cont=document.getElementById(prefixo+'-salvos');if(!cont)return;
+  var q=v59Norm(inp.value).trim(),visiveis=0,total=0;
+  cont.querySelectorAll('article').forEach(function(art){
+    total++;
+    var mostra=!q||v59Norm(art.textContent).indexOf(q)>=0;
+    art.hidden=!mostra;if(mostra)visiveis++;
+  });
+  var st=document.getElementById(prefixo+'-busca-st');
+  if(st)st.textContent=q?('Busca de documentos: '+visiveis+' de '+total+' documento(s) encontrado(s) para "'+inp.value+'".')
+    :'Busca de documentos limpa: todos os '+total+' documento(s) visíveis.';
+});
+try{v59Mount()}catch(e){}
+})();
+
+
+/* ===== v59b: Área profissional editável (dados, logo e assinatura locais) =====
+   A assinatura NUNCA está no código publicado: fica só no aparelho dele
+   (rp-prof59) e no backup protegido por login; aparece só na prévia e no
+   PDF dos documentos gerados aqui. Nunca vai para link ao paciente,
+   WhatsApp em texto nem payload de IA. */
+(function(){
+var LIMITE_ORIGINAL=8*1024*1024, LIMITE_FINAL=350*1024;
+function v59pExtra(){var c=doc58LSg('rp-prof59',{});return (c&&typeof c==='object'&&!Array.isArray(c))?c:{}}
+function v59pLer(){
+  var base={};try{base=PROF()||{}}catch(e){}
+  var x=v59pExtra();
+  function v(k,padrao){var s=String((x[k]!=null&&String(x[k]).trim())?x[k]:(base[k]!=null?base[k]:'')).trim();return s||padrao||''}
+  return{nome:v('nome','Geiverson da Silva Santana'),titulo:v('titulo','Psicólogo'),
+    crp:v('crp','03/15335'),end:v('end','Edifício Módulo Center, Centro, Itabuna/BA'),
+    cidade:v('cidade','Itabuna/BA'),tel:v('tel','(73) 99186-9059'),email:v('email',''),
+    modalidades:v('modalidades','atendimento presencial e online'),
+    logo:(typeof x.logo==='string'&&x.logo.indexOf('data:image/')===0)?x.logo:'',
+    logoW:+x.logoW||0,logoH:+x.logoH||0,
+    assinaturaImg:(typeof x.assinaturaImg==='string'&&x.assinaturaImg.indexOf('data:image/')===0)?x.assinaturaImg:'',
+    assinaturaW:+x.assinaturaW||0,assinaturaH:+x.assinaturaH||0};
+}
+function v59pSalvar(dados){
+  var x=v59pExtra();
+  ['titulo','cidade','modalidades'].forEach(function(k){x[k]=String(dados[k]||'').trim()});
+  doc58LSs('rp-prof59',x);
+  var base={};try{base=PROF()||{}}catch(e){}
+  doc58LSs('rp-prof',{nome:String(dados.nome||'').trim(),crp:String(dados.crp||'').trim(),
+    end:String(dados.end||'').trim(),tel:String(dados.tel||'').trim(),email:String(dados.email||'').trim()});
+  /* Rodapé de materiais gerados no painel, só se ainda estiver vazio. */
+  try{var c2=CFG2();if(!c2.rodape){var p=v59pLer();
+    LS.s('rp-cfg2',Object.assign({},c2,{rodape:p.nome+' — '+p.titulo+' — CRP '+p.crp+' — WhatsApp '+p.tel}))}}catch(e){}
+  ['pf-nome','pf-crp','pf-end','pf-tel','pf-email'].forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    el.value={ 'pf-nome':dados.nome,'pf-crp':dados.crp,'pf-end':dados.end,'pf-tel':dados.tel,'pf-email':dados.email }[id]||''});
+}
+function v59pDefinirImagem(tipo,dataUrl,w,h){
+  var x=v59pExtra();
+  if(typeof dataUrl!=='string'||dataUrl.indexOf('data:image/')!==0)
+    return{ok:false,msg:'Arquivo de imagem inválido. Escolha uma imagem JPG ou PNG do aparelho.'};
+  if(dataUrl.length>LIMITE_FINAL)
+    return{ok:false,msg:'A imagem ficou grande demais mesmo depois de reduzir (limite de 350 KB guardados). Escolha uma imagem menor ou recortada e tente de novo. Nada foi salvo.'};
+  if(tipo==='logo'){x.logo=dataUrl;x.logoW=+w||0;x.logoH=+h||0}
+  else{x.assinaturaImg=dataUrl;x.assinaturaW=+w||0;x.assinaturaH=+h||0}
+  doc58LSs('rp-prof59',x);
+  return{ok:true,msg:(tipo==='logo'?'Logo salva neste aparelho. Ela aparece no Início e no cabeçalho dos documentos gerados.'
+    :'Assinatura salva só neste aparelho e no backup protegido por login. Ela não vai para o site público, não vai em link ao paciente e aparece só nos documentos gerados aqui, acima do seu nome e CRP.')};
+}
+function v59pRemoverImagem(tipo){
+  var x=v59pExtra();
+  if(tipo==='logo'){delete x.logo;delete x.logoW;delete x.logoH}
+  else{delete x.assinaturaImg;delete x.assinaturaW;delete x.assinaturaH}
+  doc58LSs('rp-prof59',x);
+}
+/* Redimensiona/comprime no aparelho antes de guardar (JPEG, fundo branco). */
+function v59pProcessarArquivo(tipo,file,cb){
+  if(!file){cb({ok:false,msg:'Nenhum arquivo escolhido.'});return}
+  if(file.type&&file.type.indexOf('image/')!==0){cb({ok:false,msg:'O arquivo escolhido não é uma imagem. Escolha uma imagem JPG ou PNG.'});return}
+  if(file.size>LIMITE_ORIGINAL){cb({ok:false,msg:'A imagem original é grande demais (limite de 8 MB para processar). Escolha uma imagem menor. Nada foi salvo.'});return}
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+    try{
+      var maxL=tipo==='logo'?600:800,maxA=tipo==='logo'?600:300;
+      var escala=Math.min(1,maxL/img.naturalWidth,maxA/img.naturalHeight);
+      var w=Math.max(1,Math.round(img.naturalWidth*escala)),h=Math.max(1,Math.round(img.naturalHeight*escala));
+      var dataUrl='';
+      for(var q=0.88;q>=0.5;q-=0.12){
+        var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        var ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        dataUrl=cv.toDataURL('image/jpeg',q);
+        if(dataUrl.length<=LIMITE_FINAL)break;
+        w=Math.round(w*0.8);h=Math.round(h*0.8);
+      }
+      URL.revokeObjectURL(url);
+      cb(v59pDefinirImagem(tipo,dataUrl,w,h));
+    }catch(e){URL.revokeObjectURL(url);cb({ok:false,msg:'Não foi possível processar esta imagem neste aparelho. Tente outra imagem JPG ou PNG.'})}
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);cb({ok:false,msg:'Não foi possível ler esta imagem. Escolha uma imagem JPG ou PNG.'})};
+  img.src=url;
+}
+/* doc58Prof passa a trazer título, cidade, modalidades, logo e assinatura. */
+var _doc58Prof59=doc58Prof;
+doc58Prof=function(campos){
+  var p=_doc58Prof59(campos),x=v59pLer();
+  if(campos&&campos._prof){p.titulo=campos._prof.titulo||x.titulo;p.cidade=campos._prof.cidade||x.cidade;
+    p.modalidades=campos._prof.modalidades||x.modalidades}
+  else{p.titulo=x.titulo;p.cidade=x.cidade;p.modalidades=x.modalidades}
+  p.logo=x.logo;p.logoW=x.logoW;p.logoH=x.logoH;
+  p.assinaturaImg=x.assinaturaImg;p.assinaturaW=x.assinaturaW;p.assinaturaH=x.assinaturaH;
+  return p;
+};
+/* Texto usa título/modalidades/cidade editáveis (padrão atual se vazio). */
+var _doc58Texto59b=doc58Texto;
+doc58Texto=function(modeloId,campos){
+  var t=_doc58Texto59b(modeloId,campos),p=doc58Prof(campos||{});
+  if(p.titulo&&p.titulo!=='Psicólogo')t=t.split('Psicólogo — CRP').join(p.titulo+' — CRP');
+  if(p.modalidades&&p.modalidades!=='atendimento presencial e online')
+    t=t.split('atendimento presencial e online').join(p.modalidades);
+  if(p.cidade&&p.cidade!=='Itabuna/BA')t=t.split('Itabuna/BA, ').join(p.cidade+', ');
+  return t;
+};
+function v59pVisualHTML(){
+  var p=v59pLer(),h='';
+  if(p.logo)h+='<p><img src="'+p.logo+'" alt="Logo profissional de '+doc58EscA(p.nome)+'" style="max-width:180px;max-height:120px"></p>'+
+    '<p>Descrição: logo profissional exibida no cabeçalho, acima do nome.</p>';
+  if(p.assinaturaImg)h+='<p><img src="'+p.assinaturaImg+'" alt="Assinatura de '+doc58EscA(p.nome)+'" style="max-width:260px;max-height:90px"></p>'+
+    '<p>Descrição: imagem da sua assinatura, exibida acima do nome e do CRP no documento gerado. Ela fica só neste aparelho e no backup protegido.</p>';
+  return h;
+}
+/* Logo também no Início. */
+var _v58InicioHTML59=v58InicioHTML;
+v58InicioHTML=function(){
+  var h=_v58InicioHTML59(),p=v59pLer();
+  if(p.logo)h=h.replace("<h2 tabindex='-1'>Início</h2>",
+    "<h2 tabindex='-1'>Início</h2><p><img src=\""+p.logo+"\" alt=\"Logo profissional de "+doc58EscA(p.nome)+"\" style=\"max-width:180px;max-height:120px\"></p>"+
+    "<p>"+doc58Esc(p.nome)+" — "+doc58Esc(p.titulo)+" — CRP "+doc58Esc(p.crp)+"</p>");
+  return h;
+};
+/* PDF de documento com logo no cabeçalho e assinatura acima do nome.
+   Só JPEG embutido (o upload converte para JPEG); sem imagem, PDF comum. */
+function v59pJpegBytes(dataUrl){
+  if(!dataUrl||dataUrl.indexOf('data:image/jpeg;base64,')!==0)return null;
+  try{var bin=atob(dataUrl.split(',')[1]),u=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}catch(e){return null}
+}
+function v59pPdfGerar(texto){
+  var p=v59pLer();
+  var logo=v59pJpegBytes(p.logo),assin=v59pJpegBytes(p.assinaturaImg);
+  if(!logo&&!assin)return pdfGerar(texto);
+  var W=595.28,H=841.89,M=54;
+  var linhas=[];
+  String(texto||'').replace(/\r\n?/g,'\n').split('\n').forEach(function(ln){
+    if(!ln.trim()){linhas.push('');return}
+    pdfQuebra(ln,false,11,W-2*M).forEach(function(f){linhas.push(f)});
+  });
+  var porPagina=42,paginas=[];
+  for(var i=0;i<linhas.length;i+=porPagina)paginas.push(linhas.slice(i,i+porPagina));
+  if(!paginas.length)paginas=[[]];
+  var objs=[],next=5,kids=[],conteudos=[];
+  var logoObj=logo?next++:0,assinObj=assin?next++:0;
+  paginas.forEach(function(pg,pi){
+    var pageObj=next++,contObj=next++;kids.push(pageObj);
+    var cs='',y=H-64;
+    if(pi===0&&logo){var lw=130,lh=p.logoW?Math.min(70,130*(p.logoH||1)/p.logoW):50;
+      cs+='q '+lw+' 0 0 '+lh.toFixed(2)+' '+M+' '+(H-40-lh).toFixed(2)+' cm /ImLogo Do Q\n';y=H-56-lh}
+    pg.forEach(function(ln){if(ln)cs+='BT /F1 11 Tf 1 0 0 1 '+M+' '+y.toFixed(2)+' Tm ('+pdfEscapa(pdfCodifica(ln))+') Tj ET\n';y-=15});
+    if(pi===paginas.length-1&&assin){var aw=190,ah=p.assinaturaW?Math.min(70,190*(p.assinaturaH||1)/p.assinaturaW):55;
+      var ay=Math.max(70,y-ah-6);
+      cs+='q '+aw+' 0 0 '+ah.toFixed(2)+' '+M+' '+ay.toFixed(2)+' cm /ImAssin Do Q\n'}
+    var rodape='Página '+(pi+1)+' de '+paginas.length;
+    cs+='BT /F1 9 Tf 0.45 g 1 0 0 1 '+M+' 36 Tm ('+pdfEscapa(pdfCodifica(rodape))+') Tj ET\n';
+    conteudos.push({pageObj:pageObj,contObj:contObj,cs:cs});
+  });
+  var partes=[],offsets=[0],tam=0;
+  function push(s){var u=typeof s==='string'?new Uint8Array(Array.from(s).map(function(ch){return ch.charCodeAt(0)&255})):s;
+    partes.push(u);tam+=u.length}
+  function addObj(num,corpo){offsets[num]=tam;push(num+' 0 obj\n');push(corpo);push('\nendobj\n')}
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  addObj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  addObj(2,'<< /Type /Pages /Kids ['+kids.map(function(k){return k+' 0 R'}).join(' ')+'] /Count '+paginas.length+' >>');
+  addObj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  addObj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  function imgObj(num,bytes,w,h){
+    offsets[num]=tam;
+    push(num+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+(w||600)+' /Height '+(h||300)+
+      ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');
+    push(bytes);push('\nendstream\nendobj\n');
+  }
+  if(logo)imgObj(logoObj,logo,p.logoW,p.logoH);
+  if(assin)imgObj(assinObj,assin,p.assinaturaW,p.assinaturaH);
+  var xobj='/XObject <<'+(logo?' /ImLogo '+logoObj+' 0 R':'')+(assin?' /ImAssin '+assinObj+' 0 R':'')+' >>';
+  conteudos.forEach(function(c){
+    addObj(c.pageObj,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> '+xobj+' >> /Contents '+c.contObj+' 0 R >>');
+    addObj(c.contObj,'<< /Length '+c.cs.length+' >>\nstream\n'+c.cs+'endstream');
+  });
+  var xref=tam,total=next-1;
+  var tail='xref\n0 '+(total+1)+'\n0000000000 65535 f \n';
+  for(var i=1;i<=total;i++)tail+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+  tail+='trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  push(tail);
+  var out=new Uint8Array(tam),pos=0;
+  partes.forEach(function(u){out.set(u,pos);pos+=u.length});
+  return out;
+}
+var _doc58PDF59=doc58PDF;
+doc58PDF=function(nome,texto){
+  var p=v59pLer();
+  if(v59pJpegBytes(p.logo)||v59pJpegBytes(p.assinaturaImg)){
+    try{dlArq(nome,v59pPdfGerar(texto),'application/pdf');
+      doc58Say('Baixando o PDF do documento, com '+(p.logo?'logo no cabeçalho':'')+(p.logo&&p.assinaturaImg?' e ':'')+(p.assinaturaImg?'assinatura acima do nome e CRP':'')+'.');return}
+    catch(e){}
+  }
+  _doc58PDF59(nome,texto);
+};
+/* ---------- seção em Configurações ---------- */
+function v59pCampo(id,rotulo,valor,tipo){
+  return '<label for="'+id+'">'+rotulo+'</label><input id="'+id+'" type="'+(tipo||'text')+
+    '" autocomplete="off" value="'+doc58EscA(valor||'')+'">';
+}
+function v59pSecaoHTML(){
+  var p=v59pLer();
+  return '<details id="v59-prof"><summary>Área profissional — seus dados, logo e assinatura</summary>'+
+  '<p>Estes dados alimentam o cabeçalho e o rodapé dos documentos e recibos gerados, sem precisar de nova versão da plataforma. Campo vazio usa o padrão atual.</p>'+
+  v59pCampo('v59p-nome','Nome completo',p.nome)+
+  v59pCampo('v59p-titulo','Título ou profissão (ex.: Psicólogo)',p.titulo)+
+  v59pCampo('v59p-crp','CRP',p.crp)+
+  v59pCampo('v59p-end','Endereço do consultório',p.end)+
+  v59pCampo('v59p-cidade','Cidade e UF (ex.: Itabuna/BA)',p.cidade)+
+  v59pCampo('v59p-tel','WhatsApp profissional',p.tel,'tel')+
+  v59pCampo('v59p-email','E-mail profissional',p.email,'email')+
+  '<label for="v59p-modalidades">Modalidades de atendimento</label>'+
+  '<select id="v59p-modalidades">'+
+  ['atendimento presencial e online','atendimento presencial','atendimento online'].map(function(o){
+    return '<option value="'+o+'"'+(o===p.modalidades?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'+
+  '<div class="qnav"><button type="button" id="v59p-salvar">Salvar dados profissionais</button></div>'+
+  '<h3>Logo</h3>'+
+  '<p>'+(p.logo?'Você já tem uma logo salva neste aparelho. Ela aparece no Início e no cabeçalho dos documentos gerados.'
+    :'Nenhuma logo salva ainda. Escolha uma imagem do aparelho; ela é reduzida automaticamente e aparece no Início e no cabeçalho dos documentos gerados.')+'</p>'+
+  '<label for="v59p-logo-file">Enviar ou trocar a logo (imagem JPG ou PNG)</label>'+
+  '<input id="v59p-logo-file" type="file" accept="image/*">'+
+  (p.logo?'<div class="qnav"><button type="button" class="sec" id="v59p-logo-remover">Remover logo</button></div>':'')+
+  '<h3>Assinatura</h3>'+
+  '<p class="alert" role="note"><b>Aviso importante:</b> a imagem da sua assinatura fica só neste aparelho e no seu backup protegido por login. Ela nunca entra no código do site público, nunca vai em link ao paciente nem em mensagem de texto, e aparece só nos documentos gerados aqui, acima do seu nome e CRP.</p>'+
+  '<p>'+(p.assinaturaImg?'Você já tem uma assinatura salva neste aparelho.':'Nenhuma assinatura salva ainda. Escolha uma imagem da sua assinatura, de preferência com fundo branco.')+'</p>'+
+  '<label for="v59p-assin-file">Enviar ou trocar a assinatura (imagem JPG ou PNG)</label>'+
+  '<input id="v59p-assin-file" type="file" accept="image/*">'+
+  (p.assinaturaImg?'<div class="qnav"><button type="button" class="sec" id="v59p-assin-remover">Remover assinatura</button></div>':'')+
+  '<h3>Prévia de documento de exemplo</h3>'+
+  '<p>Confira ouvindo a descrição e gerando o PDF de teste: cabeçalho com logo, texto, assinatura acima do nome e CRP e rodapé.</p>'+
+  '<div id="v59p-previa">'+v59pPreviaHTML()+'</div>'+
+  '<div class="qnav"><button type="button" id="v59p-previa-atualizar">Atualizar prévia de exemplo</button>'+
+  '<button type="button" class="sec" id="v59p-pdf-teste">Baixar PDF de teste do exemplo</button></div>'+
+  '<p id="v59p-st" role="status"></p></details>';
+}
+function v59pTextoExemplo(){
+  return doc58Texto('comparecimento',{paciente:'Paciente Exemplo',
+    dataAtendimento:doc58HojeISO(null),horarioInicio:'14h',horarioFim:'14h50',
+    modalidade:'Presencial',destinatario:'a quem interessar',_dataEmissao:doc58HojeISO(null)});
+}
+function v59pPreviaHTML(){
+  var p=v59pLer();
+  return v59pVisualHTML()+
+  '<label for="v59p-exemplo-txt">Texto do documento de exemplo</label>'+
+  '<textarea id="v59p-exemplo-txt" rows="16" readonly>'+doc58Esc(v59pTextoExemplo())+'</textarea>'+
+  '<p>Descrição da prévia: '+(p.logo?'logo no topo, ':'sem logo, ')+
+  'cabeçalho com '+doc58Esc(p.nome)+', '+doc58Esc(p.titulo)+', CRP '+doc58Esc(p.crp)+', '+doc58Esc(p.end)+
+  ', WhatsApp '+doc58Esc(p.tel)+'; declaração de comparecimento de exemplo; '+
+  (p.assinaturaImg?'imagem da assinatura acima do nome e CRP; ':'sem imagem de assinatura, só a linha para assinar; ')+
+  'rodapé com nome, CRP e WhatsApp.</p>';
+}
+function v59pStatus(m){var st=document.getElementById('v59p-st');if(st)st.textContent=m;doc58Say(m)}
+function v59pMount(){
+  var pn4=document.getElementById('pn4');if(!pn4||document.getElementById('v59-prof'))return;
+  var div=document.createElement('div');div.innerHTML=v59pSecaoHTML();
+  var cfgH=document.getElementById('cfg-h2');
+  if(cfgH&&cfgH.parentNode===pn4&&cfgH.nextSibling)pn4.insertBefore(div,cfgH.nextSibling);
+  else pn4.appendChild(div);
+}
+var _enh59b=enhance;
+enhance=function(){_enh59b();try{v59pMount()}catch(e){}};
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t||!t.closest)return;var b;
+  b=t.closest('#v59p-salvar');
+  if(b){var g=function(id){var el=document.getElementById(id);return el?el.value:''};
+    v59pSalvar({nome:g('v59p-nome'),titulo:g('v59p-titulo'),crp:g('v59p-crp'),end:g('v59p-end'),
+      cidade:g('v59p-cidade'),tel:g('v59p-tel'),email:g('v59p-email'),modalidades:g('v59p-modalidades')});
+    var pv=document.getElementById('v59p-previa');if(pv)pv.innerHTML=v59pPreviaHTML();
+    v59pStatus('Dados profissionais salvos. Documentos e recibos gerados a partir de agora usam estes dados no cabeçalho e no rodapé.');
+    return}
+  b=t.closest('#v59p-previa-atualizar');
+  if(b){var pv2=document.getElementById('v59p-previa');if(pv2)pv2.innerHTML=v59pPreviaHTML();
+    v59pStatus('Prévia de exemplo atualizada com os dados, logo e assinatura atuais.');return}
+  b=t.closest('#v59p-pdf-teste');
+  if(b){doc58PDF('documento-exemplo-area-profissional.pdf',v59pTextoExemplo());return}
+  b=t.closest('#v59p-logo-remover,#v59p-assin-remover');
+  if(b){var tipo=b.id==='v59p-logo-remover'?'logo':'assinatura';
+    if(b.getAttribute('data-confirmando')!=='1'){
+      b.setAttribute('data-confirmando','1');
+      b.textContent='Toque de novo para remover a '+tipo+' de vez';
+      v59pStatus('Para remover a '+tipo+' deste aparelho, toque de novo no mesmo botão. Se não quiser remover, não toque.');
+      setTimeout(function(){if(b.isConnected){b.removeAttribute('data-confirmando');
+        b.textContent=tipo==='logo'?'Remover logo':'Remover assinatura'}},10000);
+      return}
+    v59pRemoverImagem(tipo);
+    var sec=document.getElementById('v59-prof');
+    if(sec){var aberto=sec.open;sec.outerHTML=v59pSecaoHTML();
+      var nova=document.getElementById('v59-prof');if(nova)nova.open=aberto}
+    v59pStatus((tipo==='logo'?'Logo removida deste aparelho.':'Assinatura removida deste aparelho. Ela não aparece mais nos documentos gerados.'));
+    return}
+  /* Prévia visual (logo/assinatura) dentro da prévia de cada documento. */
+  b=t.closest('[data-doc58-gerar]');
+  if(b){var prefixo=b.getAttribute('data-doc58-prefixo')||'doc58';
+    var modeloId=b.getAttribute('data-doc58-gerar');
+    var prev=document.getElementById(prefixo+'-prev-'+modeloId);
+    if(prev){var visual=prev.querySelector('.v59-doc-visual');
+      if(!visual){visual=document.createElement('div');visual.className='v59-doc-visual';
+        prev.insertBefore(visual,prev.firstChild)}
+      visual.innerHTML=v59pVisualHTML()}
+    return}
+});
+document.addEventListener('change',function(e){
+  var inp=e.target;if(!inp||(inp.id!=='v59p-logo-file'&&inp.id!=='v59p-assin-file'))return;
+  var tipo=inp.id==='v59p-logo-file'?'logo':'assinatura';
+  var file=inp.files&&inp.files[0];
+  v59pStatus('Processando a imagem da '+(tipo==='logo'?'logo':'assinatura')+', reduzindo para guardar neste aparelho...');
+  v59pProcessarArquivo(tipo,file,function(r){
+    v59pStatus(r.msg);
+    if(r.ok){var sec=document.getElementById('v59-prof');
+      if(sec){var aberto=sec.open;sec.outerHTML=v59pSecaoHTML();
+        var nova=document.getElementById('v59-prof');if(nova){nova.open=aberto;
+          var st=document.getElementById('v59p-st');if(st)st.textContent=r.msg}}}
+  });
+});
+try{v59pMount()}catch(e){}
+window.__v59prof={ler:v59pLer,salvar:v59pSalvar,definirImagem:v59pDefinirImagem,
+  removerImagem:v59pRemoverImagem,pdfGerar:v59pPdfGerar,textoExemplo:v59pTextoExemplo,
+  limiteFinal:LIMITE_FINAL,limiteOriginal:LIMITE_ORIGINAL,mount:v59pMount,secaoHTML:v59pSecaoHTML};
+})();
 
 /* ===== ROTA ===== */
 function route(){const raw=location.hash.slice(1);if(/^(app|qh[1-4]|m-todos-h|mpsi-h|mresp-h|cfg-[a-z]+(-h)?)$/.test(raw)){/* P2-A1: '#app' sempre reconstrói o painel. Antes só reconstruía quando não havia <main>, então a navegação manual para #app com a tela de paciente aberta (relatório em #rv ou fluxo de paciente) não fazia nada. Os demais hashes são âncoras dentro do painel e mantêm o comportamento antigo. */if(raw==='app'){panel();return}if(!document.querySelector('#app main'))panel();return}const h=raw.split('-');let cfg=null;if(/^c[0-9a-z]{60,}$/.test(h[h.length-1]))cfg=cfgDec(h.pop());CLOUDCFG=cfg;if(h[0]==='bat'&&h.length>=5&&/^\d{10,15}$/.test(h[h.length-1])&&h.slice(2,-1).every(x=>SC[x]&&!SC[x].prof))bpatient(h.slice(2,-1),h[1],h[h.length-1]);else if(h[0]==='bat'&&h.length>=5&&/^\d{10,15}$/.test(h[h.length-1]))linkInvalido();else if(SC[h[0]]&&h[1]&&/^\d{10,15}$/.test(h[2]||'')&&(!SC[h[0]].prof||(()=>{let d=(LS.g('rp-cfg',{}).t||'').replace(/\D/g,'');if(d.length<=11)d='55'+d;return d===h[2]})()))patient(h[0],h[1],h[2]);else if(h[0]&&h[1]&&/^\d{10,15}$/.test(h[2]||''))linkInvalido();else panel()}
