@@ -482,7 +482,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v169: 26 escalas completas com prova, 91 escalas B/C/D só como ficha de catálogo sem itens, 34 fichas de referência e materiais B/C/D sem conteúdo integral. Gestão e trava de teste preservadas.';
+const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v170: 26 escalas completas com prova, 91 escalas B/C/D só como ficha de catálogo sem itens, 34 fichas de referência e materiais B/C/D sem conteúdo integral. Gestão e trava de teste preservadas.';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -494,7 +494,7 @@ const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','C
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
 window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v169 — 27/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v170 — 27/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
@@ -8510,7 +8510,7 @@ ${CATS.slice(1).map(c=>`<label class='opt'><input type='checkbox' data-area='${e
 </fieldset>
 <button type='button' id='cfgx-save'>Salvar configurações ampliadas</button><div id='cfgx-st' role='status' aria-live='polite'></div></section>`}
 function enhance(){try{
-const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v169 — 27/12/2026.';
+const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v170 — 27/12/2026.';
 const tl=document.querySelector('[role=tablist]'),main=document.querySelector('main');if(!tl||!main||$('#pn-sim'))return;
 const tSim=mkTab('tab-sim','Simulações');tSim.setAttribute('aria-controls','pn-sim');
 const tQ=mkTab('tab-qst','Questionários');tQ.setAttribute('aria-controls','pn-qst');
@@ -9796,7 +9796,7 @@ const _panelGate=panel;panel=function(){if(LS.g('rp-login-obr',0)&&!authValido()
    Gatilhos: qualquer gravação de uma chave de dados agenda um salvamento em 15 s;
    ao abrir o painel logado, confere e salva se algo mudou; e há os botões manuais
    em Configurações → Backup. Se os dados não mudaram (mesma assinatura), não envia. */
-const BK_KEYS=['rp-reg','rp-custom','rp-mat','rp-quest','rp-qresp','rp-orfaos','rp-matresp','rp-matcat','rp-ctrdrafts','rp-assinados','rp-emitidos','rp-prof','rp-cfg','rp-cfg2','rp-ui','rp-areas-off','rp-hid','rp-login-obr','rp-favoritos','rp-su-plano','rp-su-check','rp-pagamentos','rp-fichasprof','rp-documentos','rp-agenda','rp-doc59','rp-prof59','rp-grav149'];
+const BK_KEYS=['rp-reg','rp-custom','rp-mat','rp-quest','rp-qresp','rp-orfaos','rp-matresp','rp-matcat','rp-ctrdrafts','rp-assinados','rp-emitidos','rp-prof','rp-cfg','rp-cfg2','rp-ui','rp-areas-off','rp-hid','rp-login-obr','rp-favoritos','rp-su-plano','rp-su-check','rp-pagamentos','rp-fichasprof','rp-documentos','rp-assin-emitidos170','rp-agenda','rp-doc59','rp-prof59','rp-grav149'];
 function semFict168(v){if(Array.isArray(v))return v.filter(x=>!(x&&typeof x==='object'&&(x.ficticio164===true||x.id==='ficticio164'||x.pacienteId==='ficticio164'))).map(semFict168);if(v&&typeof v==='object'){const o={};Object.keys(v).forEach(k=>{if(k!=='ficticio164')o[k]=semFict168(v[k])});return o}return v}
 function montarBackup(){const dados={};BK_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v===null)dados[k]=null;else{try{dados[k]=semFict168(JSON.parse(v))}catch(e){}}});
 const L=Array.isArray(dados['rp-reg'])?dados['rp-reg']:[];
@@ -37454,7 +37454,7 @@ function decorar133(){
   var sec=secao133();if(!sec)return;
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v133/.test(versao.textContent))
-    versao.textContent='Versão v169. Se você não ouvir v169, recarregue a página.';
+    versao.textContent='Versão v170. Se você não ouvir v170, recarregue a página.';
   if(abertoId){
     /* lista reconstruída por ação: traz cartão novo para o detalhe */
     moverCartao133();
@@ -37784,7 +37784,7 @@ window.addEventListener('popstate',function(e){
 function decorar134(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v134/.test(versao.textContent))
-    versao.textContent='Versão v169. Se você não ouvir v169, recarregue a página.';
+    versao.textContent='Versão v170. Se você não ouvir v170, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD=false;
@@ -38921,7 +38921,7 @@ try{
 function decorar141(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v141/.test(versao.textContent))
-    versao.textContent='Versão v169. Se você não ouvir v169, recarregue a página.';
+    versao.textContent='Versão v170. Se você não ouvir v170, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD141=false;
@@ -40380,12 +40380,12 @@ window.__v144extra={canon:canon144,codigoUrl:codigoUrl144,aplicarConvite:aplicar
 function say146(m){try{if(typeof say==='function')say(m,true)}catch(e){}}
 function cabecalho146(){
   var hdr=document.querySelector('header p');
-  var certo='Escalas, prontuário e acompanhamento. Versão v169 — 27/12/2026.';
+  var certo='Escalas, prontuário e acompanhamento. Versão v170 — 27/12/2026.';
   if(hdr&&hdr.textContent!==certo)hdr.textContent=certo;
   document.querySelectorAll('#pn4 p, #pn4 h3').forEach(function(el){
     var t=el.textContent||'';
     if(/^Versão v(133|145|148) —/.test(t))
-      el.textContent='Versão v169. Se você não ouvir v169, recarregue a página.';
+      el.textContent='Versão v170. Se você não ouvir v170, recarregue a página.';
   });
 }
 function status146(m){
@@ -43979,7 +43979,7 @@ window.__v161={allowlist:A161.slice(),classe:classe161,iaOk:iaOk161,
 (function(){
 'use strict';
 /* segredos: nunca em backup/nuvem/saida/cofre */
-var SEGREDOS162=['rp-auth','rp-cloud','rp-ia','rp-groq149','rp-groq-uso153',
+var SEGREDOS162=['rp-pix169-pendente','rp-auth','rp-cloud','rp-ia','rp-groq149','rp-groq-uso153',
  'rp-sala154','rp-pin','rp-licenca62','rp-convite143','rp-convites76',
  'rp-mapa-backend','rp-unlock','rp-emitidos'];
 /* estado do aparelho/pessoa atual: nunca em backup/nuvem/saida/cofre */
@@ -46107,6 +46107,531 @@ _fichasEnxuto.forEach(function(f){if(!FICHAS.some(function(x){return x.n===f.n})
 function route(){try{const _mt=(window.__mapaReal&&__mapaReal.tokenDaUrl())||'';if(_mt){__mapaReal.abrirPublico(_mt);return}}catch(e){}const raw=location.hash.slice(1);if(/^(app|qh[1-4]|m-todos-h|mpsi-h|mresp-h|cfg-[a-z]+(-h)?)$/.test(raw)){/* P2-A1: '#app' sempre reconstrói o painel. Antes só reconstruía quando não havia <main>, então a navegação manual para #app com a tela de paciente aberta (relatório em #rv ou fluxo de paciente) não fazia nada. Os demais hashes são âncoras dentro do painel e mantêm o comportamento antigo. */if(raw==='app'){panel();return}if(!document.querySelector('#app main'))panel();return}const h=raw.split('-');let cfg=null;if(/^c[0-9a-z]{60,}$/.test(h[h.length-1]))cfg=cfgDec(h.pop());CLOUDCFG=cfg;if(h[0]==='bat'&&h.length>=5&&/^\d{10,15}$/.test(h[h.length-1])&&h.slice(2,-1).every(x=>SC[x]&&!SC[x].prof&&!SC[x].orig))bpatient(h.slice(2,-1),h[1],h[h.length-1]);else if(h[0]==='bat'&&h.length>=5&&/^\d{10,15}$/.test(h[h.length-1]))linkInvalido();else if(SC[h[0]]&&h[1]&&/^\d{10,15}$/.test(h[2]||'')&&((!SC[h[0]].orig&&!SC[h[0]].prof)||(window.__provaSessao163&&__provaSessao163(h[0],h[1],h[2]))))patient(h[0],h[1],h[2]);else if(h[0]&&h[1]&&/^\d{10,15}$/.test(h[2]||''))linkInvalido();else panel()}
 function linkInvalido(){app.innerHTML='<main><p role="alert">Link inválido: esta escala não existe mais neste sistema. Peça um novo link ao seu psicólogo.</p></main>';say('Link inválido: esta escala não existe mais. Peça um novo link ao seu psicólogo.')}
 aplicaUI();window.addEventListener('hashchange',route);window.addEventListener('popstate',hstPop);route();if(!location.hash||/^(app|qh[1-4]|m-todos-h|mpsi-h|mresp-h|cfg-[a-z]+(-h)?)$/.test(location.hash.slice(1)))hstSeed();reenviarPend();
+
+/* ===== v170: assinatura vinculada, integridade, homônimo, saída declarada, PDF marcado ===== */
+(function(){
+'use strict';
+function canon170(v){if(v===undefined)return 'null';if(v===null||typeof v!=='object')return JSON.stringify(v);if(Array.isArray(v))return '['+v.map(canon170).join(',')+']';return '{'+Object.keys(v).filter(function(k){return v[k]!==undefined}).sort().map(function(k){return JSON.stringify(k)+':'+canon170(v[k])}).join(',')+'}'}
+async function sha170(txt){if(!crypto||!crypto.subtle)throw new Error('WebCrypto indisponível');var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(txt)));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function tok170(){var a=crypto.getRandomValues(new Uint8Array(16));return Array.from(a).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function reg170(){try{return LS.g('rp-assin-emitidos170',{})||{}}catch(e){return{}}}
+function salvarReg170(r){LS.s('rp-assin-emitidos170',r)}
+async function conferirRA170(p){
+ if(!p||p.v!==2||!p.tok||!p.docHash||p.concordo!==true)return{ok:false,motivo:'formato-antigo-ou-forjado'};
+ var th=await sha170(p.tok),r=reg170()[th];
+ if(!r)return{ok:false,motivo:'token-nao-emitido-neste-painel'};
+ if(r.docHash!==p.docHash)return{ok:false,motivo:'documento-divergente'};
+ if(r.status==='usado')return{ok:false,motivo:'duplicada',registro:r};
+ var nome=String(p.nome||'').trim();
+ if(!temIdentidade(nome,''))return{ok:false,motivo:'sem-identidade',registro:r};
+ var fora=r.expiraEm&&Date.now()>Date.parse(r.expiraEm)+7*864e5;
+ return{ok:true,registro:r,tokenHash:th,nome:nome,foraDoPrazo:!!fora};
+}
+async function aceitarRA170(p,origem){
+ var c=await conferirRA170(p);
+ if(!c.ok){
+   try{porOrfao('assin',{t:'q170-'+(p&&p.tok?String(p.tok).slice(0,12):Date.now()),titulo:(p&&p.titulo)||'Documento',d:new Date().toISOString(),n:(p&&p.nome)||'',texto:'QUARENTENA v170: '+c.motivo+'. Assinatura não verificada; não entrou como assinada.'})}catch(e){}
+   return c;
+ }
+ var r=c.registro,L=ASSIN();
+ if(L.some(function(x){return x.tokenHash170===c.tokenHash}))return{ok:false,motivo:'duplicada'};
+ L.push({t:'ra170-'+c.tokenHash.slice(0,16),tokenHash170:c.tokenHash,titulo:r.titulo,n:c.nome,d:new Date().toISOString(),dataDeclarada:p.dataCliente||'',texto:r.texto,verificacao170:'vinculada-a-emissao'+(c.foraDoPrazo?'; fora do prazo':''),origem:origem||'RA2'});
+ LS.s('rp-assinados',L);var todos=reg170();todos[c.tokenHash].status='usado';todos[c.tokenHash].usadoEm=new Date().toISOString();salvarReg170(todos);
+ try{renderAssin();lista()}catch(e){}
+ return{ok:true,foraDoPrazo:c.foraDoPrazo};
+}
+window.__v170={canon:canon170,sha:sha170,conferirRA:conferirRA170,aceitarRA:aceitarRA170,registro:reg170};
+
+/* emissão vinculada */
+if(typeof genSignLink==='function'){
+ genSignLink=async function(){
+  var kv=ctrVals(),k=kv.k,vals=kv.vals,texto=$('#ctr-out').value.trim();
+  if(!texto){texto=ctrFill(CTR[k].corpo,vals);$('#ctr-out').value=texto}
+  var tel=telProf(),out=$('#ctr-sign-out');
+  if(!tel){out.innerHTML="<div class='alert' role='alert'>Informe seu WhatsApp nas Configurações para gerar o link.</div>";return}
+  try{
+   var tok=tok170(),emitidoEm=new Date().toISOString(),expiraEm=new Date(Date.now()+15*864e5).toISOString();
+   var prof=PROF(),base={titulo:CTR[k].n,texto:texto,profissional:prof.nome||'',crp:prof.crp||'',emitidoEm:emitidoEm,expiraEm:expiraEm};
+   var docHash=await sha170(canon170(base)),th=await sha170(tok),r=reg170();
+   r[th]={docHash:docHash,titulo:base.titulo,texto:texto,emitidoEm:emitidoEm,expiraEm:expiraEm,status:'emitido'};
+   salvarReg170(r);try{emitir(tok)}catch(e){}
+   var c=LS.g('rp-cfg',{}),def={titulo:base.titulo,texto:texto,docHash:docHash,expiraEm:expiraEm,v:2};
+   var link=(__basePaciente167(c.u))+'#a-'+tok+'-'+tel+'-'+b64e(def)+(cfgCod()?'-'+cfgCod():'');
+   waAbrir('Olá! Segue o link para você ler e assinar o documento "'+CTR[k].n+'":\n'+link+'\nÉ só abrir no celular, ler com calma, marcar "Li e concordo" e digitar seu nome completo para assinar. Não precisa de cadastro.');
+  }catch(e){out.innerHTML="<div class='alert' role='alert'>Não foi possível gerar link verificado neste aparelho. Nada foi enviado.</div>";say('Não foi possível gerar o link verificado. Nada foi enviado.')}
+ };
+}
+/* tela do paciente RA2: retorno sem texto */
+if(typeof aPatient==='function'){
+ aPatient=function(){
+  var parts=parseHashX(),tok=parts[1],tel=parts[2],def;
+  try{def=b64d(parts.slice(3).join('-'))}catch(e){def=null}
+  if(!def||!def.texto){app.innerHTML='<main><p role="alert">Link inválido. Peça um novo link ao seu psicólogo.</p></main>';return}
+  var key='rp-aa-'+tok,st=LS.g(key,{n:'',ok:false}),sv=function(){LS.s(key,st)};
+  f3Titulo(def.titulo||'Documento para assinatura');
+  app.innerHTML='<header><h1>'+esc(def.titulo||'Documento para assinatura')+'</h1></header><main><h2>Leia e assine</h2><p>Leia o texto completo com calma. Para assinar, marque “Li e concordo” e digite seu nome completo. Isto é assinatura eletrônica simples: registra que quem tinha este link concordou com este texto; não é assinatura gov.br.</p><div class="card" tabindex="0" aria-label="Texto completo do documento"><p style="white-space:pre-wrap">'+esc(def.texto)+'</p></div><form id="fa170" novalidate aria-label="Assinatura do documento"><div id="er-a170" class="alert" role="alert"></div><label class="opt" for="cc170"><input type="checkbox" id="cc170" aria-required="true"'+(st.ok?' checked':'')+'><span>Li e concordo com o documento acima</span></label><label for="nm-a170">Assine digitando seu nome completo</label><input id="nm-a170" type="text" autocomplete="name" aria-required="true" value="'+esc(st.n)+'"><button type="submit">Assinar documento</button></form></main>';
+  $('#nm-a170').oninput=function(e){st.n=e.target.value;sv()};$('#cc170').onchange=function(e){st.ok=e.target.checked;sv()};
+  $('#fa170').onsubmit=async function(e){e.preventDefault();var nome=st.n.trim();
+   if(!st.ok){$('#er-a170').textContent='Marque "Li e concordo" para assinar.';say('Marque Li e concordo.');return}
+   if(nome.length<5||nome.indexOf(' ')<0){$('#er-a170').textContent='Digite seu nome completo (nome e sobrenome).';say('Digite seu nome completo.');return}
+   var agora=new Date().toISOString(),p={v:2,tok:tok,docHash:def.docHash||'',nome:nome,concordo:true,dataCliente:agora},payload=b64e(p),ok=false;
+   if(CLOUDCFG&&def.docHash){ok=await enviarNuvem(CLOUDCFG,{t:tok,s:'assin',n:nome,a:0,w:'',r:payload,d:agora}).catch(function(){return false});
+    if(!ok){var P=LS.g('rp-pendassin',[]).filter(function(x){return !(x.o&&x.o.t===tok)});P.push({cfg:CLOUDCFG,o:{t:tok,s:'assin',n:nome,a:0,w:'',r:payload,d:agora}});LS.s('rp-pendassin',P)}}
+   LS.r(key);
+   var msg='Olá! Li e assinei o documento "'+def.titulo+'".\nCódigo da assinatura (não apague):\nRA2:'+payload;
+   app.innerHTML='<main><h2 id="dn-a170" tabindex="-1">Documento assinado</h2><p>Obrigado, '+esc(nome.split(' ')[0])+'! '+(ok?'Sua assinatura foi enviada ao seu psicólogo.':'Envie o código ao seu psicólogo pelo WhatsApp no botão abaixo; ela também ficou guardada neste celular para reenvio.')+'</p>'+(ok?'':'<a class="btn" href="https://wa.me/'+tel+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>')+'</main>';
+   $('#dn-a170').focus();
+  };
+ };
+}
+/* importação RA/RA2 em captura: legado nunca vira assinado */
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('#a-impb'):null;if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ var v=$('#a-imp').value,m=v.match(/RA2:([A-Za-z0-9+/=]+)/),legado=v.match(/(^|[^2])RA:([A-Za-z0-9+/=]+)/);
+ (async function(){
+  if(!m){say(legado?'Código antigo não verificado: não importado como assinado. Peça nova assinatura pelo link atual.':'Código RA2 não encontrado.');return}
+  var p;try{p=b64d(m[1])}catch(x){say('Código inválido.');return}
+  var r=await aceitarRA170(p,'RA2');
+  if(r.ok){$('#a-imp').value='';say('Assinatura verificada e importada.'+(r.foraDoPrazo?' Recebida fora do prazo e marcada assim.':''))}
+  else say('Assinatura não aceita como assinada: '+r.motivo+'. Foi para a quarentena visível.');
+ })();
+},true);
+/* nuvem: mesmo conferidor, texto reconstruído da emissão */
+if(typeof puxarAssin==='function'){
+ var puxarOrig170=puxarAssin;
+ puxarAssin=async function(manual){
+  var c=CL();
+  if(c.url&&c.key&&!c.pro&&!authValido()){await ensureAuth();if(window.__authRedeFalhou)return{n:0,presas:0,quarentena:[],erro:'rede'}}
+  if(!c.url||!c.key||(!c.pro&&!authValido()))return{n:0,presas:0,quarentena:[],erro:'sem-login'};
+  try{
+   var resp=await getRowsProf(c,'?importado=eq.false&escala=eq.assin&select=*&order=criado_em');
+   if(!resp.H)return{n:0,presas:0,quarentena:[],erro:resp.erro?'rede':'sem-autorizacao'};
+   var n=0,presas=0,ok=[],quar=[];
+   for(var i=0;i<resp.rows.length;i++){var w=resp.rows[i],p=null;try{p=b64d(w.respostas)}catch(e){}
+    if(!p||p.v!==2){presas++;quar.push('assinatura antiga ou inválida não importada como assinada');ok.push(w.id);try{porOrfao('assin',{t:'q170-'+String(w.token||i).slice(0,12),titulo:'Documento',d:w.criado_em||new Date().toISOString(),n:w.nome||'',texto:'QUARENTENA v170: formato antigo ou inválido.'})}catch(e){}continue}
+    if(p.tok!==w.token){presas++;quar.push('token divergente');ok.push(w.id);continue}
+    var r=await aceitarRA170(p,'nuvem');
+    if(r.ok)n++;else{presas++;quar.push(r.motivo)}
+    ok.push(w.id);
+   }
+   var marcacao=true;if(ok.length)marcacao=await patchImportado(c,resp.H,ok);
+   if(n||presas)say((n?n+' contrato(s) assinado(s) verificado(s) recebido(s). ':'')+(presas?presas+' assinatura(s) não verificada(s) foi(ram) para quarentena.':''));
+   return{n:n,presas:presas,orf:presas,quarentena:quar,marcacao:marcacao,erro:null};
+  }catch(e){return{n:0,presas:0,quarentena:[],erro:'rede'}}
+ };
+}
+
+/* verificação não circular: recalcula do texto colado */
+if(typeof telaVerificar114==='function'){
+ telaVerificar114=function(dados){
+  var hashEsperado=String((dados&&dados.hash)||'').toLowerCase();
+  tela114('Verificar documento','<p>Documento: <b>'+esc114(dados.titulo||'Documento')+'</b>'+(dados.dataEmissao?', emitido em '+esc114(dados.dataEmissao):'')+(dados.profissional?', por '+esc114(dados.profissional):'')+'.</p><p>Cole abaixo o texto exato do documento que você tem em mãos. A página recalcula a impressão digital SHA-256 desse texto e compara com a registrada no link. Isso confere que o texto é o mesmo; sozinho, não prova quem emitiu — a origem se prova pelo código ter vindo do profissional por canal confiável.</p><form id="v170-verif"><label for="v170-texto">Texto exato do documento</label><textarea id="v170-texto" rows="10" required></textarea><button type="submit">Conferir texto</button></form><div id="v170-res" role="status" aria-live="polite"></div>');
+  document.getElementById('v170-verif').addEventListener('submit',async function(ev){ev.preventDefault();
+   var txt=document.getElementById('v170-texto').value,res=document.getElementById('v170-res');
+   try{var h=await sha170(txt);res.innerHTML=h===hashEsperado?'<p><b>Confere:</b> este texto produz a mesma impressão digital registrada.</p>':'<p><b>Não confere:</b> este texto é diferente do registrado, ou foi colado com alteração de espaços/quebras.</p>'}catch(e){res.textContent='Este aparelho não permite conferir agora.'}
+  });
+ };
+}
+
+/* backup: envelope com hash canônico + restauração cifrado */
+async function envelopeBackup170(){
+ var b=montarBackup(),manifesto={chaves:Object.keys(b.dados||{}).sort(),registros:(b.registros||[]).length};
+ var nucleo={formato:'psicoescala-backup-v170',criadoEm:b.gerado,manifesto:manifesto,dados:b.dados,registros:b.registros,escalas_cadastradas:b.escalas_cadastradas,materiais:b.materiais,versao:b.versao};
+ nucleo.integridade={alg:'SHA-256',hash:await sha170(canon170(nucleo))};
+ nucleo.aviso='Backup em texto legível por quem tiver o arquivo. Para sigilo, use backup com senha. Não inclui áudio/vídeo nem anexos binários; transcrições e referências incluídas.';
+ return nucleo;
+}
+async function conferirEnvelope170(j){
+ if(!j||j.formato!=='psicoescala-backup-v170'||!j.integridade)return{ok:false,legado:true,motivo:'sem integridade v170'};
+ var copia=Object.assign({},j);delete copia.integridade;delete copia.aviso;
+ var h=await sha170(canon170(copia));
+ return{ok:h===j.integridade.hash,motivo:h===j.integridade.hash?'':'hash divergente: arquivo alterado ou corrompido'};
+}
+window.__v170.envelopeBackup=envelopeBackup170;window.__v170.conferirEnvelope=conferirEnvelope170;
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('#bx'):null;if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ envelopeBackup170().then(function(env){LS.s('rp-bk',Date.now());$('#bo').value=JSON.stringify(env,null,1);
+  bmsg('Backup completo gerado com conferência de integridade SHA-256: '+env.manifesto.registros+' registro(s). É texto legível por quem tiver o arquivo; para sigilo use backup com senha. Não inclui áudio/vídeo nem anexos binários.');
+ }).catch(function(){bmsg('Não foi possível gerar backup com integridade neste aparelho. Nada foi gerado.')});
+},true);
+/* restauração: intercepta aplicarBackup para conferir envelope quando presente */
+if(typeof aplicarBackup==='function'){
+ var aplicarOrig170=aplicarBackup;
+ aplicarBackup=function(j){
+  if(j&&j.formato==='psicoescala-backup-v170'){
+   if(!j.__integridadeConferida170){say('Backup v170 ainda não conferido. Use Restaurar backup para conferir antes de aplicar.');return false}
+  }
+  return aplicarOrig170(j);
+ };
+ window.__v170.aplicarConferido=async function(j){
+  var c=await conferirEnvelope170(j);if(!c.ok)return c;
+  j.__integridadeConferida170=true;var ok=aplicarBackup(j);delete j.__integridadeConferida170;
+  return{ok:ok,motivo:ok?'':'estrutura inválida'};
+ };
+}
+/* cifrado: função de restaurar de verdade, reutilizável pela interface existente */
+window.__v170.restaurarCifrado=async function(obj,segredo,confirmar){
+ var texto=await descriptografar91(obj,segredo),j=JSON.parse(texto);
+ if(j&&j.formato==='psicoescala-backup-v170'){var c=await conferirEnvelope170(j);if(!c.ok)return c}
+ var previa={registros:Array.isArray(j.registros)?j.registros.length:0,chaves:j.dados?Object.keys(j.dados).length:0,gerado:j.criadoEm||j.gerado||'',integridade:!!(j&&j.formato==='psicoescala-backup-v170'),legado:!(j&&j.formato==='psicoescala-backup-v170')};
+ if(confirmar&&!(await confirmar(previa)))return{ok:false,motivo:'cancelado na prévia',previa:previa};
+ if(j&&j.formato==='psicoescala-backup-v170')return Object.assign(await window.__v170.aplicarConferido(j),{previa:previa});
+ return{ok:aplicarBackup(j),previa:previa,legado:true,aviso:'Backup antigo, sem conferência de integridade v170.'};
+};
+
+/* exportação paciente por chave: homônimo nunca mistura */
+function chaveDe170(x){
+ if(!x||typeof x!=='object')return'';
+ if(x.chave)return String(x.chave);
+ var n=x.n||x.nome||x.paciente||x.pacient||'',w=x.w||x.whatsapp||x.telefone||x.tel||'';
+ if(!n||!w)return'';
+ try{return chavePac(n,w)}catch(e){return''}
+}
+if(typeof exportarPaciente119==='function'){
+ exportarPaciente119=function(alvo){
+  var lista=[];try{lista=pacientes()}catch(e){}
+  var candidatos=lista.filter(function(p){return p.chave===alvo||norm119(p.nome)===norm119(alvo)});
+  var exato=lista.filter(function(p){return p.chave===alvo});
+  if(!exato.length&&candidatos.length!==1){
+   return{paciente:alvo,erro170:candidatos.length?'homônimo: escolha pelo WhatsApp final, exportação bloqueada sem misturar':'paciente não encontrado por chave única',candidatos:candidatos.map(function(p){return{nome:p.nome,chave:p.chave,whatsappFinal:String(p.w||'').slice(-4)}}),ambiguosNaoIncluidos:[]};
+  }
+  var pac=exato[0]||candidatos[0],chave=pac.chave,ambiguos=[];
+  var out={paciente:pac.nome,chave:chave,whatsappFinal:String(pac.w||'').slice(-4),geradoEm:new Date().toISOString(),aviso:'Exportação local sanitizada por chave nome+WhatsApp. Homônimos não misturados; ambíguos listados sem conteúdo. Sem tokens, senhas, chaves, Pix, logo, assinatura ou carimbo. Áudio/vídeo e anexos binários não incluídos.'};
+  var ex=dadosExportaveis119();
+  Object.keys(ex.dados).sort().forEach(function(k){
+   var achados=[];
+   (function busca(x){
+    if(Array.isArray(x)){x.forEach(busca);return}
+    if(x&&typeof x==='object'){
+     var ck=chaveDe170(x),nome=x.n||x.nome||x.paciente||x.pacient||'';
+     if(ck&&ck===chave){achados.push(x);return}
+     if(nome&&norm119(nome)===norm119(pac.nome)&&!ck){ambiguos.push({colecao:k,motivo:'nome igual sem WhatsApp/chave'});return}
+     Object.keys(x).forEach(function(kk){busca(x[kk])});
+    }
+   })(ex.dados[k]);
+   if(achados.length)out[k]=achados;
+  });
+  out.ambiguosNaoIncluidos=ambiguos;
+  if(window.__v162){out=__v162.sanitizar(out,'paciente');__v162.EXCLUIR.forEach(function(k){delete out[k]})}
+  return out;
+ };
+}
+/* saída completa: declaração verdadeira no manifesto/aviso */
+if(typeof pacoteSaida162==='function'){
+ var pacoteOrig170=pacoteSaida162;
+ pacoteSaida162=function(backup,meta,storage){
+  var p=pacoteOrig170(backup,meta,storage);
+  var grav=p.dados&&p.dados['rp-grav149'],sessoes=grav&&Array.isArray(grav.sessoes)?grav.sessoes:[];
+  var transc=sessoes.filter(function(s){return s&&(s.transcricao||s.texto)}).length;
+  var anexos=0;try{anexos=(JSON.stringify(p.dados).match(/Anexo enviado:/g)||[]).length}catch(e){}
+  p.tipo='psicoescala-saida-dados-locais';p.versaoPacote=170;
+  p.manifesto=p.manifesto||{};p.manifesto.naoInclui={audioVideo:'guardados só neste aparelho, fora deste arquivo',anexosBinarios:anexos,servidor:'dados que vivem só no servidor',segredos:'senhas, chaves, logo, assinatura e carimbo'};
+  p.manifesto.transcricoesIncluidas=transc;p.manifesto.sessoesGravacao=sessoes.length;
+  p.aviso='Saída dos dados locais em JSON, restaurável em aparelho limpo. NÃO inclui áudio/vídeo guardado só neste aparelho (transcrições e consentimentos incluídos: '+transc+'), nem '+anexos+' anexo(s) binário(s) da nuvem (só a referência vai), nem dados só do servidor, senhas/chaves, logo, assinatura ou carimbo. Restaurar este arquivo não traz áudio nem anexo de volta. Contém dados clínicos sigilosos: guarde em local seguro.';
+  return p;
+ };
+}
+
+/* PDF marcado (tagged, pt-BR; não promete PDF/UA sem fonte embutida) */
+function pdfEsc170(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x20-\xFF]/g,'?')}
+function pdfMarcado170(texto,imgs){
+ imgs=imgs||{};
+ var W=595.28,H=841.89,M=54,US=W-2*M;
+ var linhas=String(texto||'').replace(/\r\n?/g,'\n').split('\n'),itens=[];
+ linhas.forEach(function(ln,i){
+  if(!ln.trim()){itens.push({gap:7});return}
+  var titulo=i===0||(ln.length<=90&&/[A-ZÀ-Ý]/.test(ln)&&ln===ln.toUpperCase());
+  var size=i===0?13:(titulo?12:11),bold=titulo;
+  var partes=(typeof pdfQuebra==='function')?pdfQuebra(ln,bold,size,US):[ln];
+  partes.forEach(function(f,j){itens.push({txt:f,bold:bold,size:size,lead:size===13?17:15,tipo:i===0?'H1':(titulo?'H2':'P')})});
+ });
+ if(imgs.assinatura)itens.push({figura:imgs.assinatura,alt:'Assinatura do profissional',h:70});
+ if(imgs.carimbo)itens.push({figura:imgs.carimbo,alt:'Carimbo profissional',h:70});
+ if(imgs.logo)itens.unshift({figura:imgs.logo,alt:'Logotipo do profissional',h:50});
+ var paginas=[[]],y=48;
+ itens.forEach(function(it){var h=it.gap||it.h||it.lead;if(y+h>H-58&&paginas[paginas.length-1].length){paginas.push([]);y=48}it.y=y;paginas[paginas.length-1].push(it);y+=h});
+ var objetos=[];function obj(corpo){objetos.push(corpo);return objetos.length}
+ var catalogo=obj(''),paginasObj=obj(''),fonte=obj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),fonteB=obj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ var imgObjs={};['logo','assinatura','carimbo'].forEach(function(k){if(imgs[k])imgObjs[k]=obj({img:imgs[k]})});
+ var structRoot=obj(''),docElem=obj(''),info=obj('<< /Title (Documento PsicoEscala) /Creator (PsicoEscala) /Producer (PsicoEscala v170 PDF marcado) >>');
+ var pageObjs=[],contentObjs=[],elemObjs=[],parentTree=[];
+ paginas.forEach(function(pg,pi){
+  var pageObj=obj(''),contObj=obj('');pageObjs.push(pageObj);contentObjs.push(contObj);
+  var cs='',mcid=0,elems=[];
+  pg.forEach(function(it){
+   if(it.gap)return;
+   var elem=obj('');elemObjs.push({obj:elem,tipo:it.figura?'Figure':it.tipo,page:pageObj,mcid:mcid,alt:it.alt||''});elems.push(elem);
+   if(it.figura){
+    var nome=it.alt.indexOf('Assinatura')===0?'ImAssin170':(it.alt.indexOf('Carimbo')===0?'ImCarimbo170':'ImLogo170');
+    var w=Math.min(240,it.figura.w||240),h=it.h;
+    cs+='/Figure << /MCID '+mcid+' >> BDC q '+w+' 0 0 '+h+' '+M+' '+(H-it.y-h).toFixed(2)+' cm /'+nome+' Do Q EMC\n';
+   }else{
+    cs+='/'+it.tipo+' << /MCID '+mcid+' >> BDC BT '+(it.bold?'/F2':'/F1')+' '+it.size+' Tf 1 0 0 1 '+M+' '+(H-it.y-it.size).toFixed(2)+' Tm ('+pdfEsc170(it.txt)+') Tj ET EMC\n';
+   }
+   mcid++;
+  });
+  var rodape='Pagina '+(pi+1)+' de '+paginas.length;
+  cs+='/Artifact << /Type /Pagination >> BDC BT /F1 9 Tf 0.45 g 1 0 0 1 260 34 Tm ('+rodape+') Tj ET EMC\n';
+  objetos[contObj-1]='<< /Length '+cs.length+' >>\nstream\n'+cs+'endstream';
+  var xobj=Object.keys(imgObjs).length?' /XObject <<'+(imgObjs.logo?' /ImLogo170 '+imgObjs.logo+' 0 R':'')+(imgObjs.assinatura?' /ImAssin170 '+imgObjs.assinatura+' 0 R':'')+(imgObjs.carimbo?' /ImCarimbo170 '+imgObjs.carimbo+' 0 R':'')+' >>':'';
+  objetos[pageObj-1]='<< /Type /Page /Parent '+paginasObj+' 0 R /MediaBox [0 0 '+W+' '+H+'] /StructParents '+pi+' /Resources << /Font << /F1 '+fonte+' 0 R /F2 '+fonteB+' 0 R >>'+xobj+' >> /Contents '+contObj+' 0 R >>';
+  parentTree.push(pi+' ['+elems.map(function(e){return e+' 0 R'}).join(' ')+']');
+ });
+ elemObjs.forEach(function(e){objetos[e.obj-1]='<< /Type /StructElem /S /'+e.tipo+' /P '+docElem+' 0 R /Pg '+e.page+' 0 R /K '+e.mcid+(e.alt?' /Alt ('+pdfEsc170(e.alt)+')':'')+' >>'});
+ objetos[docElem-1]='<< /Type /StructElem /S /Document /P '+structRoot+' 0 R /K ['+elemObjs.map(function(e){return e.obj+' 0 R'}).join(' ')+'] >>';
+ objetos[structRoot-1]='<< /Type /StructTreeRoot /K '+docElem+' 0 R /ParentTree << /Nums ['+parentTree.join(' ')+'] >> /ParentTreeNextKey '+paginas.length+' >>';
+ objetos[paginasObj-1]='<< /Type /Pages /Kids ['+pageObjs.map(function(p){return p+' 0 R'}).join(' ')+'] /Count '+paginas.length+' >>';
+ objetos[catalogo-1]='<< /Type /Catalog /Pages '+paginasObj+' 0 R /MarkInfo << /Marked true >> /Lang (pt-BR) /StructTreeRoot '+structRoot+' 0 R /ViewerPreferences << /DisplayDocTitle true >> >>';
+ var partes=[],offsets=[0],tam=0;
+ function push(s){var u=typeof s==='string'?new Uint8Array(Array.from(s).map(function(ch){return ch.charCodeAt(0)&255})):s;partes.push(u);tam+=u.length}
+ push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+ objetos.forEach(function(corpo,i){offsets[i+1]=tam;push((i+1)+' 0 obj\n');
+  if(corpo&&corpo.img){var im=corpo.img;push('<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.bytes.length+' >>\nstream\n');push(im.bytes);push('\nendstream')}
+  else push(String(corpo));
+  push('\nendobj\n')});
+ var xref=tam,tail='xref\n0 '+(objetos.length+1)+'\n0000000000 65535 f \n';
+ for(var i=1;i<=objetos.length;i++)tail+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ tail+='trailer\n<< /Size '+(objetos.length+1)+' /Root '+catalogo+' 0 R /Info '+info+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ push(tail);
+ var out=new Uint8Array(tam),pos=0;partes.forEach(function(u){out.set(u,pos);pos+=u.length});return out;
+}
+window.__v170.pdfMarcado=pdfMarcado170;
+if(typeof pdfGerar==='function')pdfGerar=function(texto){return pdfMarcado170(texto,{})};
+if(typeof pdf117==='function')pdf117=function(texto,incluir){var imgs={};try{imgs=imagens117(incluir)}catch(e){}return pdfMarcado170(texto117(texto,{assinatura:!!imgs.assinatura,carimbo:!!imgs.carimbo}),imgs)};
+
+/* ===== v170b: exclusão de paciente POR CHAVE (homônimo nunca mistura) ===== */
+function nomeItem170(x){return x&&(x.n||x.nome||x.paciente||'')}
+function telItem170(x){return x&&(x.w||x.whatsapp||x.telefone||x.tel||'')}
+function chaveItem170(x){
+ if(!x||typeof x!=='object')return'';
+ if(x.chave)return String(x.chave);
+ var n=nomeItem170(x);if(!n)return'';
+ try{return chavePac(n,telItem170(x))}catch(e){return String(n).toLowerCase()+'|'+String(telItem170(x)||'').replace(/\D/g,'')}
+}
+var COLECOES170=[
+ ['rp-reg','escala(s)'],['rp-qresp','questionário(s)'],['rp-matresp','material(is)'],
+ ['rp-assinados','contrato(s)'],['rp-testagem101','testagem(ns)'],['rp-documentos','documento(s)/evolução(ões)'],
+ ['rp-agenda','compromisso(s) da agenda'],['rp-pagamentos','pagamento(s)'],['rp-fichasprof','ficha(s) profissional(is)'],
+ ['rp-pacotes78','pacote(s) de sessões'],['rp-orfaos','item(ns) em quarentena']];
+var FILAS170=['rp-pend','rp-pendq','rp-pendm','rp-pendassin'];
+function planoExclusao170(k){
+ k=String(k||'');var corte=k.lastIndexOf('|'),nomeNorm=corte>=0?k.slice(0,corte):k,tel=corte>=0?k.slice(corte+1):'';
+ var chavesNome={};COLECOES170.forEach(function(c){(LS.g(c[0],[])||[]).forEach(function(x){var ck=chaveItem170(x);if(ck&&ck.slice(0,ck.lastIndexOf('|'))===nomeNorm)chavesNome[ck]=1})});
+ var homonimos=Object.keys(chavesNome).filter(function(ck){return ck!==k&&ck.slice(ck.lastIndexOf('|')+1)});
+ /* sem WhatsApp só entra se for ficha sem telefone, ou se não houver homônimo com telefone
+    (mesma regra de agrupamento da ficha: não se adivinha identidade). */
+ var incluirSemTel=!tel||!homonimos.length;
+ var pertence=function(x){var ck=chaveItem170(x);if(ck===k)return true;return incluirSemTel&&ck===nomeNorm+'|'};
+ var ambiguo=function(x){return !pertence(x)&&chaveItem170(x)===nomeNorm+'|'};
+ var plano={chave:k,nome:'',telFinal:tel?tel.slice(-4):'',homonimos:homonimos.length,incluirSemTel:incluirSemTel,colecoes:{},total:0,ambiguosPreservados:0,regNuvem:[]};
+ COLECOES170.forEach(function(c){
+  var L=LS.g(c[0],[]);if(!Array.isArray(L))L=[];
+  var tirar=L.filter(pertence);
+  plano.colecoes[c[0]]={rotulo:c[1],tirar:tirar.length,restam:L.length-tirar.length};
+  plano.total+=tirar.length;plano.ambiguosPreservados+=L.filter(ambiguo).length;
+  if(!plano.nome){var a=tirar.find(function(x){return nomeItem170(x)});if(a)plano.nome=nomeItem170(a)}
+  if(c[0]==='rp-reg')plano.regNuvem=tirar.map(function(x){return{t:x.t,s:x.s}});
+ });
+ FILAS170.forEach(function(ch){
+  var L=LS.g(ch,[]);if(!Array.isArray(L))L=[];
+  var inner=function(x){return x&&(x.o||x.resp||x)};
+  var tirar=L.filter(function(x){return pertence(inner(x))});
+  plano.colecoes[ch]={rotulo:'envio(s) pendente(s)',tirar:tirar.length,restam:L.length-tirar.length};
+  plano.total+=tirar.length;
+ });
+ var grav=LS.g('rp-grav149',null);
+ if(grav&&typeof grav==='object'){
+  ['sessoes','fila'].forEach(function(campo){
+   var L=Array.isArray(grav[campo])?grav[campo]:[];
+   var tirar=L.filter(pertence);
+   plano.colecoes['rp-grav149.'+campo]={rotulo:campo==='sessoes'?'sessão(ões) gravada(s)/transcrição(ões)':'item(ns) da fila de transcrição',tirar:tirar.length,restam:L.length-tirar.length};
+   plano.total+=tirar.length;plano.ambiguosPreservados+=L.filter(ambiguo).length;
+  });
+ }
+ var dsm=LS.g('rp-v118-dsm',null);
+ if(dsm&&typeof dsm==='object'&&!Array.isArray(dsm)){
+  var tirarDsm=Object.keys(dsm).filter(function(ch){return ch===k||(incluirSemTel&&ch===nomeNorm)}).length;
+  plano.colecoes['rp-v118-dsm']={rotulo:'seleção(ões) DSM',tirar:tirarDsm,restam:Object.keys(dsm).length-tirarDsm};
+  plano.total+=tirarDsm;
+ }
+ plano._pertence=pertence;
+ return plano;
+}
+async function excluirCadastro170(k){
+ var plano=planoExclusao170(k);
+ if(!plano.total){try{say('Cadastro não encontrado por esta chave. Nada foi excluído.')}catch(e){}return{ok:false,motivo:'nao-encontrado',plano:plano}}
+ var quem=(plano.nome||'paciente')+(plano.telFinal?', WhatsApp final '+plano.telFinal:', sem WhatsApp registrado');
+ var partes=Object.keys(plano.colecoes).filter(function(c){return plano.colecoes[c].tirar}).map(function(c){return plano.colecoes[c].tirar+' '+plano.colecoes[c].rotulo});
+ var texto='Cadastro de '+quem+': '+plano.total+' item(ns) — '+partes.join(', ')+'. Isso apaga o histórico deste paciente neste aparelho.';
+ if(plano.homonimos)texto+=' Há homônimo(s) com o mesmo nome e outro WhatsApp: o cadastro dele(s) NÃO será tocado; a exclusão é só pela chave nome+WhatsApp.';
+ if(!plano.telFinal&&plano.homonimos)texto+=' Atenção: estes itens não têm WhatsApp, então não dá para saber de qual homônimo são.';
+ if(plano.ambiguosPreservados)texto+=' '+plano.ambiguosPreservados+' item(ns) com este nome e sem WhatsApp serão preservados, sem adivinhar de quem são.';
+ texto+=' Áudio/vídeo guardado só no aparelho e cópias de segurança anteriores não são apagados por esta ação.';
+ var okConf=true;
+ if(typeof confirma==='function')okConf=await confirma('Excluir o cadastro?',texto,'Excluir cadastro');
+ if(!okConf){try{say('Exclusão cancelada. Nada foi excluído.')}catch(e){}return{ok:false,motivo:'cancelado',plano:plano}}
+ plano.regNuvem.forEach(function(r){try{nuvemDel(r.t,r.s)}catch(e){}});
+ COLECOES170.concat(FILAS170.map(function(ch){return[ch]})).forEach(function(c){
+  if(!plano.colecoes[c[0]]||!plano.colecoes[c[0]].tirar)return;
+  var L=LS.g(c[0],[]);if(!Array.isArray(L))return;
+  var inner=function(x){return FILAS170.indexOf(c[0])>=0?(x&&(x.o||x.resp||x)):x};
+  LS.s(c[0],L.filter(function(x){return !plano._pertence(inner(x))}));
+ });
+ var grav=LS.g('rp-grav149',null);
+ if(grav&&typeof grav==='object'&&((plano.colecoes['rp-grav149.sessoes']||{}).tirar||(plano.colecoes['rp-grav149.fila']||{}).tirar)){
+  ['sessoes','fila'].forEach(function(campo){if(Array.isArray(grav[campo]))grav[campo]=grav[campo].filter(function(x){return !plano._pertence(x)})});
+  LS.s('rp-grav149',grav);
+ }
+ var dsm=LS.g('rp-v118-dsm',null);
+ if(dsm&&typeof dsm==='object'&&!Array.isArray(dsm)&&(plano.colecoes['rp-v118-dsm']||{}).tirar){
+  var nomeNorm=k.slice(0,k.lastIndexOf('|'));
+  Object.keys(dsm).forEach(function(ch){if(ch===k||(plano.incluirSemTel&&ch===nomeNorm))delete dsm[ch]});
+  LS.s('rp-v118-dsm',dsm);
+ }
+ try{logDel('cadastro')}catch(e){}
+ try{lista()}catch(e){}
+ var msg='Cadastro de '+quem+' excluído: '+plano.total+' item(ns).'+(plano.homonimos?' Homônimo com outro WhatsApp preservado.':'')+(plano.ambiguosPreservados?' '+plano.ambiguosPreservados+' item(ns) sem WhatsApp preservado(s).':'');
+ try{aviso(msg)}catch(e){try{say(msg)}catch(x){}}
+ try{focoPaciente(null)}catch(e){}
+ return{ok:true,plano:plano};
+}
+window.__v170.planoExclusao=planoExclusao170;
+window.__v170.excluirPorChave=excluirCadastro170;
+if(typeof excluirCadastroPorChave==='function')excluirCadastroPorChave=excluirCadastro170;
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('[data-xpk]'):null;if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ excluirCadastro170(b.getAttribute('data-xpk'));
+},true);
+
+/* ===== v170b: restauração cifrada ligada na interface (prévia + confirmação) ===== */
+async function fluxoCifrado170(textoArquivo,senha,confirmar){
+ var obj;
+ try{obj=JSON.parse(String(textoArquivo||''))}catch(e){return{ok:false,motivo:'arquivo-invalido'}}
+ if(!obj||typeof obj!=='object'||String(obj.formato||'').indexOf('psicoescala-backup-senha')!==0)
+  return{ok:false,motivo:'nao-cifrado'};
+ if(!senha)return{ok:false,motivo:'sem-senha'};
+ try{return await window.__v170.restaurarCifrado(obj,senha,confirmar)}
+ catch(e){return{ok:false,motivo:'senha-ou-arquivo'}}
+}
+window.__v170.fluxoCifrado=fluxoCifrado170;
+function statusCif170(m){var st=document.getElementById('v170-cif-st');if(st)st.textContent=m;try{say(m)}catch(e){}}
+function injetarCifrado170(){
+ if(typeof document==='undefined'||!document.getElementById)return;
+ /* rótulo do botão de excluir distingue homônimo pelo WhatsApp final */
+ try{document.querySelectorAll('[data-xpk]').forEach(function(b){
+  if(b.getAttribute('data-v170rot'))return;b.setAttribute('data-v170rot','1');
+  var k=b.getAttribute('data-xpk')||'',tel=k.slice(k.lastIndexOf('|')+1);
+  var extra=tel?' (WhatsApp final '+tel.slice(-4)+')':' (sem WhatsApp registrado)';
+  b.textContent=b.textContent.trim()+extra;
+  b.setAttribute('aria-label',b.textContent.trim());
+ })}catch(e){}
+ var brs=document.getElementById('brs');
+ if(!brs||document.getElementById('v170-cif-sec'))return;
+ var sec=document.createElement('section');
+ sec.id='v170-cif-sec';sec.setAttribute('aria-labelledby','v170-cif-h');
+ sec.innerHTML='<h4 id="v170-cif-h" tabindex="-1">Restaurar backup com senha</h4>'
+  +'<p>Para o arquivo de backup criptografado com senha. Primeiro você vê uma prévia do que há dentro; nada muda até você confirmar a restauração. Restaurar substitui, neste aparelho, as seções presentes no backup. A senha ou o código de recuperação não ficam guardados.</p>'
+  +'<form id="v170-cif-form">'
+  +'<label for="v170-cif-arq">Arquivo do backup com senha</label>'
+  +'<input id="v170-cif-arq" type="file" accept=".json,application/json,text/plain">'
+  +'<label for="v170-cif-txt">Ou cole aqui o conteúdo do arquivo cifrado</label>'
+  +'<textarea id="v170-cif-txt" rows="4"></textarea>'
+  +'<label for="v170-cif-senha">Senha ou código de recuperação desse backup</label>'
+  +'<input id="v170-cif-senha" type="password" autocomplete="current-password" aria-required="true">'
+  +'<button type="submit" id="v170-cif-abrir">Abrir e ver prévia do backup com senha</button>'
+  +'</form>'
+  +'<div id="v170-cif-previa"></div>'
+  +'<p id="v170-cif-st" role="status" aria-live="polite"></p>';
+ var bm=document.getElementById('bm');
+ if(bm&&bm.parentNode)bm.parentNode.insertBefore(sec,bm.nextSibling);
+ else if(brs.parentNode)brs.parentNode.insertBefore(sec,brs.nextSibling);
+ var ocupado=false;
+ document.getElementById('v170-cif-form').addEventListener('submit',async function(ev){
+  ev.preventDefault();if(ocupado)return;
+  var arq=document.getElementById('v170-cif-arq'),txt=document.getElementById('v170-cif-txt'),
+      sen=document.getElementById('v170-cif-senha'),btn=document.getElementById('v170-cif-abrir'),
+      previaBox=document.getElementById('v170-cif-previa');
+  var conteudo=txt.value.trim();
+  if(arq.files&&arq.files[0]){try{conteudo=await arq.files[0].text()}catch(e){statusCif170('Não consegui ler o arquivo escolhido. Nada foi alterado.');arq.focus();return}}
+  if(!conteudo){statusCif170('Escolha o arquivo do backup com senha ou cole o conteúdo dele. Nada foi alterado.');arq.focus();return}
+  if(!sen.value){statusCif170('Digite a senha ou o código de recuperação desse backup. Nada foi alterado.');sen.focus();return}
+  ocupado=true;btn.setAttribute('aria-disabled','true');btn.textContent='Abrindo backup com senha…';
+  previaBox.innerHTML='';
+  var confirmar=function(previa){
+   return new Promise(function(resolve){
+    var quando=previa.gerado?new Date(previa.gerado).toLocaleString('pt-BR'):'data não registrada';
+    previaBox.innerHTML='<h5 id="v170-cif-previa-h" tabindex="-1">Prévia do backup com senha</h5>'
+     +'<p>Gerado em '+esc(quando)+'. Contém '+previa.registros+' registro(s) de escala e '+previa.chaves+' seção(ões) de dados. '
+     +(previa.integridade?'Integridade conferida: o conteúdo não foi alterado.':'Backup antigo, sem conferência de integridade: confira a origem antes de restaurar.')
+     +' Restaurar substitui as seções presentes neste aparelho; seção vazia no backup apaga a daqui. Ainda nada foi alterado.</p>'
+     +'<button type="button" id="v170-cif-sim">Restaurar agora, substituindo os dados deste aparelho</button> '
+     +'<button type="button" class="sec" id="v170-cif-nao">Cancelar, não restaurar</button>';
+    document.getElementById('v170-cif-previa-h').focus();
+    try{say('Prévia do backup com senha aberta. '+previa.registros+' registro(s), '+previa.chaves+' seção(ões). Nada foi alterado ainda.')}catch(e){}
+    document.getElementById('v170-cif-sim').addEventListener('click',function(){previaBox.innerHTML='';resolve(true)});
+    document.getElementById('v170-cif-nao').addEventListener('click',function(){previaBox.innerHTML='';resolve(false)});
+   });
+  };
+  var r=await fluxoCifrado170(conteudo,sen.value,confirmar);
+  ocupado=false;btn.removeAttribute('aria-disabled');btn.textContent='Abrir e ver prévia do backup com senha';
+  if(r.ok){
+   sen.value='';txt.value='';arq.value='';
+   statusCif170('Backup com senha restaurado: '+((r.previa&&r.previa.registros)||0)+' registro(s), '+((r.previa&&r.previa.chaves)||0)+' seção(ões). '+(r.legado?'Era backup antigo, sem conferência de integridade.':'Integridade conferida.'));
+   try{lista()}catch(e){}
+   document.getElementById('v170-cif-h').focus();
+  }else if(r.motivo==='cancelado na prévia'){
+   sen.value='';statusCif170('Restauração cancelada na prévia. Nada foi alterado.');btn.focus();
+  }else if(r.motivo==='nao-cifrado'){
+   statusCif170('Este conteúdo não é um backup com senha. Se for backup comum ou com integridade, use Restaurar backup, acima. Nada foi alterado.');txt.focus();
+  }else if(r.motivo==='arquivo-invalido'){
+   statusCif170('Arquivo inválido: não é o conteúdo de um backup. Nada foi alterado.');arq.focus();
+  }else{
+   statusCif170('Senha ou código incorreto, ou arquivo danificado. Nada foi alterado. Confira e tente de novo.');sen.focus();try{sen.select()}catch(e){}
+  }
+ });
+}
+window.__v170.injetarCifrado=injetarCifrado170;
+try{injetarCifrado170()}catch(e){}
+try{
+ if(typeof MutationObserver!=='undefined'&&document.body){
+  new MutationObserver(function(){try{injetarCifrado170()}catch(e){}}).observe(document.body,{childList:true,subtree:true});
+ }
+}catch(e){}
+/* colar no restaurar comum: envelope confere e aplica; cifrado vai para o formulário certo */
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('#brs'):null;if(!b)return;
+ var campo=document.getElementById('br');if(!campo)return;
+ var j;try{j=JSON.parse(campo.value)}catch(x){return}
+ if(j&&String(j.formato||'').indexOf('psicoescala-backup-senha')===0){
+  e.preventDefault();e.stopImmediatePropagation();
+  injetarCifrado170();
+  var txt=document.getElementById('v170-cif-txt'),sen=document.getElementById('v170-cif-senha');
+  if(txt)txt.value=campo.value;
+  statusCif170('Este é um backup com senha. Digite a senha ou o código de recuperação e abra a prévia. Nada foi alterado ainda.');
+  if(sen)sen.focus();
+  return;
+ }
+ if(j&&j.formato==='psicoescala-backup-v170'){
+  e.preventDefault();e.stopImmediatePropagation();
+  (async function(){
+   var c=await conferirEnvelope170(j);
+   if(!c.ok){try{bmsg('Backup recusado: '+c.motivo+'. Nada foi alterado.')}catch(x){}return}
+   var n=Array.isArray(j.registros)?j.registros.length:0;
+   var okConf=true;
+   if(typeof confirma==='function')okConf=await confirma('Restaurar este backup?','Integridade conferida. Ele contém '+n+' registro(s) e substitui os dados deste aparelho nas seções presentes nele; seção vazia no backup apaga a daqui.','Restaurar backup');
+   if(!okConf){try{bmsg('Restauração cancelada. Nada foi alterado.')}catch(x){}return}
+   var r=await window.__v170.aplicarConferido(j);
+   try{bmsg(r.ok?'Backup restaurado com integridade conferida: '+n+' registro(s).':'O backup está inválido ou incompleto. Nada foi alterado.')}catch(x){}
+   if(r.ok)try{lista()}catch(x){}
+  })();
+ }
+},true);
+
+})();
+
 </script>
 </body>
 </html>
