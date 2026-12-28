@@ -482,7 +482,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v167: 26 escalas completas com prova, 91 escalas B/C/D só como ficha de catálogo sem itens, 34 fichas de referência e materiais B/C/D sem conteúdo integral. Gestão e trava de teste preservadas.';
+const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v169: 26 escalas completas com prova, 91 escalas B/C/D só como ficha de catálogo sem itens, 34 fichas de referência e materiais B/C/D sem conteúdo integral. Gestão e trava de teste preservadas.';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -494,7 +494,7 @@ const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','C
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
 window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v167 — 27/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v169 — 27/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
@@ -8510,7 +8510,7 @@ ${CATS.slice(1).map(c=>`<label class='opt'><input type='checkbox' data-area='${e
 </fieldset>
 <button type='button' id='cfgx-save'>Salvar configurações ampliadas</button><div id='cfgx-st' role='status' aria-live='polite'></div></section>`}
 function enhance(){try{
-const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v167 — 27/12/2026.';
+const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v169 — 27/12/2026.';
 const tl=document.querySelector('[role=tablist]'),main=document.querySelector('main');if(!tl||!main||$('#pn-sim'))return;
 const tSim=mkTab('tab-sim','Simulações');tSim.setAttribute('aria-controls','pn-sim');
 const tQ=mkTab('tab-qst','Questionários');tQ.setAttribute('aria-controls','pn-qst');
@@ -9797,7 +9797,8 @@ const _panelGate=panel;panel=function(){if(LS.g('rp-login-obr',0)&&!authValido()
    ao abrir o painel logado, confere e salva se algo mudou; e há os botões manuais
    em Configurações → Backup. Se os dados não mudaram (mesma assinatura), não envia. */
 const BK_KEYS=['rp-reg','rp-custom','rp-mat','rp-quest','rp-qresp','rp-orfaos','rp-matresp','rp-matcat','rp-ctrdrafts','rp-assinados','rp-emitidos','rp-prof','rp-cfg','rp-cfg2','rp-ui','rp-areas-off','rp-hid','rp-login-obr','rp-favoritos','rp-su-plano','rp-su-check','rp-pagamentos','rp-fichasprof','rp-documentos','rp-agenda','rp-doc59','rp-prof59','rp-grav149'];
-function montarBackup(){const dados={};BK_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v===null)dados[k]=null;else{try{dados[k]=JSON.parse(v)}catch(e){}}});
+function semFict168(v){if(Array.isArray(v))return v.filter(x=>!(x&&typeof x==='object'&&(x.ficticio164===true||x.id==='ficticio164'||x.pacienteId==='ficticio164'))).map(semFict168);if(v&&typeof v==='object'){const o={};Object.keys(v).forEach(k=>{if(k!=='ficticio164')o[k]=semFict168(v[k])});return o}return v}
+function montarBackup(){const dados={};BK_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v===null)dados[k]=null;else{try{dados[k]=semFict168(JSON.parse(v))}catch(e){}}});
 const L=Array.isArray(dados['rp-reg'])?dados['rp-reg']:[];
 return {versao:2,gerado:new Date().toISOString(),registros:L,escalas_cadastradas:dados['rp-custom']||{},materiais:Array.isArray(dados['rp-mat'])?dados['rp-mat']:[],dados}}
 function validarBackup(j){/* P2-C4: valida o snapshot ANTES de restaurar — estrutura mínima por chave. Se qualquer chave presente tiver tipo ou forma inválida, a restauração é abortada inteira, sem aplicar nada parcial. Chaves desconhecidas são ignoradas (aplicarBackup também as ignora); null/undefined numa chave significa remover a chave, como antes. */const d=(j&&j.dados&&typeof j.dados==='object'&&!Array.isArray(j.dados))?j.dados:null;if(!d)return false;const ehObj=v=>v&&typeof v==='object'&&!Array.isArray(v);const ehArrObj=(v,extra)=>Array.isArray(v)&&v.every(x=>x&&typeof x==='object'&&(!extra||extra(x)));const ehArrStr=v=>Array.isArray(v)&&v.every(x=>typeof x==='string');const regras={'rp-reg':v=>ehArrObj(v,x=>typeof x.t==='string'&&typeof x.s==='string'),'rp-custom':ehObj,'rp-mat':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-quest':v=>ehArrObj(v,x=>typeof x.id==='string'||typeof x.titulo==='string'),'rp-qresp':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-matresp':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-matcat':ehObj,'rp-ctrdrafts':v=>ehArrObj(v,x=>typeof x.tipo==='string'),'rp-assinados':v=>ehArrObj(v,x=>typeof x.t==='string'),'rp-emitidos':ehArrStr,'rp-prof':ehObj,'rp-cfg':ehObj,'rp-cfg2':ehObj,'rp-ui':ehObj,'rp-areas-off':ehArrStr,'rp-hid':ehArrStr,'rp-login-obr':v=>typeof v==='number','rp-favoritos':v=>Array.isArray(v),'rp-su-plano':ehObj,'rp-su-check':v=>Array.isArray(v)&&v.every(x=>typeof x==='number'),'rp-orfaos':v=>ehArrObj(v),'rp-pagamentos':v=>ehArrObj(v,x=>typeof x.nome==='string'||typeof x.paciente==='string'),'rp-fichasprof':v=>ehArrObj(v,x=>typeof x.paciente==='string'),'rp-documentos':v=>ehArrObj(v,x=>typeof x.paciente==='string'),'rp-testagem101':v=>ehArrObj(v,x=>typeof x.teste==='string'),'rp-agenda':v=>ehArrObj(v,x=>typeof x.paciente==='string'),'rp-doc59':ehObj,'rp-prof59':ehObj,'rp-grav149':ehObj};for(const k of Object.keys(d)){const checa=regras[k];if(!checa)continue;const v=d[k];if(v===null||v===undefined)continue;if(!checa(v))return false}return true}
@@ -34138,7 +34139,7 @@ function protegerDuplo119(e){
   dizer119('Toque repetido ignorado para não duplicar o registro.',true);return;
  }
  recentes119[chave]=agora;
- var eraDisabled=el.disabled;var focado119=(document.activeElement===el);if(focado119){el.setAttribute('data-v164-bloqueado','1');el.setAttribute('data-v164-ate',String(Date.now()+1200))}else{el.disabled=true}el.setAttribute('aria-disabled','true');
+ var eraDisabled=el.disabled;var focado119=(document.activeElement===el);if(focado119){el.setAttribute('data-v164-bloqueado','1');el.setAttribute('data-v164-marca',String(Date.now()));el.setAttribute('data-v164-ate',String(Date.now()+1200))}else{el.disabled=true}el.setAttribute('aria-disabled','true');
  setTimeout(function(){if(document.contains(el)&&!eraDisabled){el.disabled=false;el.removeAttribute('aria-disabled');el.removeAttribute('data-v164-bloqueado');el.removeAttribute('data-v164-ate')}},1200);
 }
 document.addEventListener('click',protegerDuplo119,true);
@@ -37167,7 +37168,7 @@ function decorar132(){
   if(sec&&!document.getElementById('v132-versao')){
     var marcador=document.createElement('p');marcador.id='v132-versao';
     marcador.setAttribute('role','status');
-    marcador.innerHTML='<strong>Versão v163</strong> — rotina clínica e administrativa (Fase 4). Se você não ouvir v163, recarregue a página.';
+    var _v132=(String(typeof VERSAO_SITE!=='undefined'?VERSAO_SITE:'').match(/v\d+/)||['v169'])[0];marcador.innerHTML='<strong>Versão '+_v132+'</strong> — se você não ouvir '+_v132+', recarregue a página.';
     var resumo=document.getElementById('lic62-resumo');
     if(resumo&&resumo.parentNode===sec)sec.insertBefore(marcador,resumo);
     else sec.insertBefore(marcador,sec.firstChild);
@@ -37453,7 +37454,7 @@ function decorar133(){
   var sec=secao133();if(!sec)return;
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v133/.test(versao.textContent))
-    versao.textContent='Versão v163 — rotina clínica e administrativa (Fase 4). Se você não ouvir v163, recarregue a página.';
+    versao.textContent='Versão v169. Se você não ouvir v169, recarregue a página.';
   if(abertoId){
     /* lista reconstruída por ação: traz cartão novo para o detalhe */
     moverCartao133();
@@ -37783,7 +37784,7 @@ window.addEventListener('popstate',function(e){
 function decorar134(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v134/.test(versao.textContent))
-    versao.textContent='Versão v163 — rotina clínica e administrativa (Fase 4). Se você não ouvir v163, recarregue a página.';
+    versao.textContent='Versão v169. Se você não ouvir v169, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD=false;
@@ -38164,6 +38165,31 @@ function atualizarTela139(reg,nome){
 }
 var GERUNDIO139={liberar:'Liberando teste de 7 dias para ',prorrogar:'Prorrogando 7 dias de ',
   ativar:'Ativando plano mensal de 30 dias por R$ 74,90 de ',anual:'Ativando plano anual de 365 dias em 12 parcelas de R$ 60,00 de ',parcela:'Registrando parcela paga de ',cancelar:'Cancelando acesso de '};
+
+/* v169: intencao de pagamento persistida ANTES do envio. Retry, reload
+   ou timeout reutilizam a mesma chave ate resposta definitiva;
+   ja_registrado e sucesso (nao duplica parcela/mensal). */
+function chavePix169(id,tipo){
+  var pend=null;
+  try{pend=JSON.parse(localStorage.getItem('rp-pix169-pendente')||'null')}catch(e){}
+  if(pend&&String(pend.licenca_id)===String(id)&&pend.tipo===tipo&&pend.chave)
+    return pend.chave;
+  var uuid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():
+    'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+      var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+  var chave='pix169:'+uuid;
+  try{localStorage.setItem('rp-pix169-pendente',JSON.stringify(
+    {licenca_id:String(id),tipo:tipo,chave:chave,
+     criado_em:new Date().toISOString()}))}catch(e){}
+  return chave;
+}
+function limparPix169(id,tipo){
+  try{
+    var p=JSON.parse(localStorage.getItem('rp-pix169-pendente')||'null');
+    if(p&&String(p.licenca_id)===String(id)&&p.tipo===tipo)
+      localStorage.removeItem('rp-pix169-pendente');
+  }catch(e){}
+}
 async function acao139(btn){
   var acao=btn.getAttribute('data-lic62-acao'),id=btn.getAttribute('data-lic62-id');
   var nome=btn.getAttribute('data-lic62-nome')||'colega';
@@ -38246,9 +38272,59 @@ async function acao139(btn){
   var avisoDemora=setTimeout(function(){
     if(emVoo139[id])status139('Ainda aguardando a nuvem confirmar para '+nome+'. Não toque de novo; anúncio o resultado aqui.',false);
   },4000);
+  var tipoPix169=acao==='ativar'?'mensal':acao==='anual'?'anual':
+    acao==='parcela'?'parcela':null;
+  var situacaoAntes169=reg.situacao;
   try{
+    if(typeof ensureAuth==='function'){try{await ensureAuth()}catch(e){}}
     var nuvem=headers139();
     if(!nuvem.ok)throw new Error('sem-login');
+    var registrado169=false;
+    if(tipoPix169){
+      var chave169=chavePix169(id,tipoPix169);
+      var rp169=await fetchComTimeout(nuvem.url+'/rest/v1/rpc/registrar_pagamento168',
+        {method:'POST',headers:nuvem.headers,body:JSON.stringify(
+          {p_licenca_id:id,p_chave:chave169,p_tipo:tipoPix169})},15000);
+      if(rp169.status===404){
+        /* SQL ainda nao executado: nada foi registrado pela RPC, o
+           registro antigo e seguro, mas sem protecao contra duplicidade. */
+        feito+=' Atenção: o servidor ainda não tem o registro de pagamento '
+          +'protegido contra duplicidade; entrou pelo registro antigo. '
+          +'Não toque de novo neste botão para o mesmo pagamento.';
+      }else{
+        if(!rp169.ok)throw {pix169:'http-'+rp169.status};
+        var dp169=null;try{dp169=await rp169.json()}catch(e){}
+        var linha169=Array.isArray(dp169)?dp169[0]:dp169;
+        if(!linha169||!linha169.resultado)throw {pix169:'sem-resultado'};
+        if(linha169.resultado==='registrado'||linha169.resultado==='ja_registrado'){
+          limparPix169(id,tipoPix169);registrado169=true;
+          ['situacao','plano','vence_em','plano_parcelas_pagas'].forEach(
+            function(k){if(linha169[k]!=null)reg[k]=linha169[k]});
+          feito=(linha169.resultado==='ja_registrado'
+            ?'Este pagamento de '+nome+' já estava registrado; não dupliquei. '
+            :'Pagamento Pix confirmado manualmente e registrado. ')
+            +(tipoPix169==='parcela'
+              ?'Parcela '+reg.plano_parcelas_pagas+' de 12 de '+nome
+                +' registrada como paga. Sem cobrança automática.'
+              :'Plano '+(tipoPix169==='mensal'
+                  ?'mensal de 30 dias por R$ 74,90'
+                  :'anual de 365 dias em 12 parcelas de R$ 60,00')
+                +' de '+nome+' ativo até '+data139(reg.vence_em)
+                +'. Sem cobrança automática.');
+          if(situacaoAntes169==='cancelado'&&reg.situacao==='ativo')
+            feito+=' O acesso estava cancelado e foi reativado por este pagamento.';
+          if(tipoPix169==='parcela'&&reg.situacao==='cancelado')
+            feito+=' Atenção: o acesso continua cancelado; a parcela foi '
+              +'registrada, mas não reativou o acesso.';
+        }else{
+          if(['invalido','nao_encontrado','sem_parcela','conflito_chave']
+              .indexOf(linha169.resultado)>=0)
+            limparPix169(id,tipoPix169);
+          throw {pix169:linha169.resultado};
+        }
+      }
+    }
+    if(!registrado169){
     var r=await fetchComTimeout(nuvem.url+'/rest/v1/licencas?id=eq.'+encodeURIComponent(id),
       {method:'PATCH',headers:nuvem.headers,body:JSON.stringify(campos)},15000);
     if(!r.ok)throw new Error('atualizar-'+r.status);
@@ -38256,6 +38332,7 @@ async function acao139(btn){
     var novo=Array.isArray(d)?d[0]:d;
     if(novo&&novo.situacao)Object.assign(reg,novo);
     else Object.assign(reg,campos);
+    }
     if(window.__v165&&__v165.semSql()&&campos.plano){
       feito+=' Atenção: no servidor entrou o vencimento; plano e parcelas ficaram registrados neste aparelho. Para gravar plano e parcelas no servidor, execute o SQL v165 preparado.';
     }
@@ -38269,7 +38346,28 @@ async function acao139(btn){
     atualizarTela139(reg,nome);
     status139(feito,false);
   }catch(e){
-    status139('Não consegui concluir para '+nome+' agora. Confira sua internet e o login de administrador e toque de novo no mesmo botão. Nada foi alterado.',true);
+    var msg169=null;
+    if(e&&e.pix169==='sem_permissao')
+      msg169='O servidor recusou o registro do pagamento de '+nome
+        +': login de administrador não confirmado. Nada foi registrado; '
+        +'confira o login e toque de novo no mesmo botão, sem duplicar.';
+    else if(e&&e.pix169==='sem_parcela')
+      msg169=nome+' não tem parcela anual em aberto para registrar. '
+        +'Nada foi registrado.';
+    else if(e&&e.pix169==='conflito_chave')
+      msg169='A chave deste pagamento já pertencia a outro registro; '
+        +'nada foi duplicado. Confira a lista e, se o pagamento de '+nome
+        +' for novo, toque de novo para gerar uma nova intenção.';
+    else if(e&&e.pix169)
+      msg169='Não consegui confirmar o registro do pagamento de '+nome
+        +' agora ('+e.pix169+'). Toque de novo no mesmo botão para '
+        +'conferir: a mesma intenção é reutilizada e não duplica.';
+    else if(tipoPix169)
+      msg169='Não consegui confirmar o registro do pagamento de '+nome
+        +' agora. Ele pode ter entrado no servidor. Toque de novo no '
+        +'mesmo botão para conferir: a mesma intenção é reutilizada e '
+        +'não duplica.';
+    status139(msg169||('Não consegui concluir para '+nome+' agora. Confira sua internet e o login de administrador e toque de novo no mesmo botão. Nada foi alterado.'),true);
   }finally{
     clearTimeout(avisoDemora);delete emVoo139[id];
     if(document.contains(btn)){
@@ -38823,7 +38921,7 @@ try{
 function decorar141(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v141/.test(versao.textContent))
-    versao.textContent='Versão v163 — rotina clínica e administrativa (Fase 4). Se você não ouvir v163, recarregue a página.';
+    versao.textContent='Versão v169. Se você não ouvir v169, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD141=false;
@@ -40282,12 +40380,12 @@ window.__v144extra={canon:canon144,codigoUrl:codigoUrl144,aplicarConvite:aplicar
 function say146(m){try{if(typeof say==='function')say(m,true)}catch(e){}}
 function cabecalho146(){
   var hdr=document.querySelector('header p');
-  var certo='Escalas, prontuário e acompanhamento. Versão v167 — 27/12/2026.';
+  var certo='Escalas, prontuário e acompanhamento. Versão v169 — 27/12/2026.';
   if(hdr&&hdr.textContent!==certo)hdr.textContent=certo;
   document.querySelectorAll('#pn4 p, #pn4 h3').forEach(function(el){
     var t=el.textContent||'';
     if(/^Versão v(133|145|148) —/.test(t))
-      el.textContent='Versão v163 — rotina clínica e administrativa (Fase 4). Se você não ouvir v163, recarregue a página.';
+      el.textContent='Versão v169. Se você não ouvir v169, recarregue a página.';
   });
 }
 function status146(m){
@@ -42431,7 +42529,7 @@ var CHAVES_APAGAR160={'rp-auth':1,'rp-cloud':1,'rp-ia':1,'rp-groq149':1,
  'rp-v162-antes-restaurar':1,'rp-v118-snapshot-antes-restaurar':1,
  'rp-v144-diario-restauracao':1,'rp-v162-retomar':1,
  'rp-identidade160':1,'rp-retomada160':1,'rp-dono-id144':1,
- 'rp-backup-versoes143':1};
+ 'rp-backup-versoes143':1,'rp-pix169-pendente':1};
 function sanitizarValor160(k,bruto){
   /* convites e estado de backup sao da pessoa: arquivam no cofre dela
      (fora de backup/exportacao pela lista de exclusao), sem herdar. */
@@ -42628,7 +42726,7 @@ async function ativar160(codigo){
 function salvarLicenca160(codigo,reg){
   LS.s('rp-licenca62',{
     codigo:codigo,
-    nome:reg.nome||'',
+    nome:reg.nome||(function(){var c0=cacheLicenca160();return c0&&canon160(c0.codigo||'')===canon160(codigo)?(c0.nome||''):''})(),
     situacao:reg.situacao,
     vence_em:reg.vence_em,
     ativado_em:reg.ativado_em||null,
@@ -43067,6 +43165,105 @@ panel=function(){
 };
 
 /* ---------- decoração acessível: um foco, um anúncio ---------- */
+
+/* ===== v169: vinculo licenca<->login + minha licenca (RPCs 168) =====
+   Hook em decorarEstados160 (cache+login nao-admin, sem termo pendente):
+   1x por abertura por login+codigo, sem polling. Admin nunca vincula
+   (senao o dono amarra a licenca do colega ao proprio login). 404/rede
+   (SQL ainda nao executado) = fluxo antigo silencioso, tenta na proxima
+   abertura. Recusa definitiva = tela de bloqueio acessivel, dados
+   locais preservados. minha_licenca = refresh/sonda (opcao A): restaura
+   nome/plano no cache e avisa aparelho novo; sem codigo neste aparelho
+   continua precisando digitar o codigo uma vez. */
+var vinculo169Tentado={},minha169Sondado=false,bloqueio169=false;
+function headersAuth169(a){
+  var h=headers160();
+  if(a&&a.access_token)h.Authorization='Bearer '+a.access_token;
+  return h;
+}
+async function rpcAuth169(nome,corpo){
+  var a=auth160();
+  if(typeof ensureAuth==='function'){try{a=await ensureAuth()||a}catch(e){}}
+  if(!a||!a.access_token)return{status:0,ok:false,linha:null};
+  var c=CL();if(!c.url||!c.key)return{status:0,ok:false,linha:null};
+  var r=await fetchComTimeout(String(c.url).replace(/\/$/,'')+'/rest/v1/rpc/'+nome,
+    {method:'POST',headers:headersAuth169(a),body:JSON.stringify(corpo||{})},15000);
+  var d=null;try{d=await r.json()}catch(e){}
+  return{status:r.status,ok:r.ok,linha:Array.isArray(d)?(d[0]||null):d};
+}
+function mesclarMinha169(linha){
+  if(!linha||!linha.situacao)return;
+  var cache=cacheLicenca160();
+  if(!cache||!canon160(cache.codigo||''))return;
+  var novo=Object.assign({},cache);
+  ['nome','situacao','vence_em','ativado_em','convite_vence_em','plano',
+   'plano_preco','plano_parcelas','plano_parcela_valor',
+   'plano_parcelas_pagas','plano_inicio','plano_parcelas_detalhe']
+  .forEach(function(k){if(linha[k]!=null&&linha[k]!=='')novo[k]=linha[k]});
+  if(typeof linha.ativacao_pendente==='boolean')
+    novo.ativacao_pendente=linha.ativacao_pendente;
+  novo.cobranca_automatica=false;
+  novo.verificado_em=new Date().toISOString();
+  try{LS.s('rp-licenca62',novo)}catch(e){}
+}
+async function conferirVinculo169(codigo){
+  var a=auth160();
+  if(!a||!a.access_token||!emailAuth160(a)||ehAdmin160(a)||!codigo||bloqueio169)return;
+  var chave=(a.user_id||emailAuth160(a))+':'+hashCodigo160(codigo);
+  if(vinculo169Tentado[chave])return;
+  vinculo169Tentado[chave]=1;
+  var resp;
+  try{resp=await rpcAuth169('vincular_licenca168',{p_codigo:codigo})}
+  catch(e){return}
+  if(!resp.ok||!resp.linha||!resp.linha.resultado)return;
+  var res=resp.linha.resultado;
+  if(res==='vinculada_agora'||res==='ja_vinculada'){
+    mesclarMinha169(resp.linha);
+    if(res==='vinculada_agora'&&typeof say==='function')
+      say('Seu login foi vinculado à sua licença. Neste aparelho, seu acesso fica ligado a este login.',false);
+    try{
+      var m=await rpcAuth169('minha_licenca168',{});
+      if(m.ok&&m.linha)mesclarMinha169(m.linha);
+    }catch(e){}
+    return;
+  }
+  if(res==='vinculada_outro_login'||res==='login_ja_tem_licenca'){
+    bloqueio169=true;
+    telaIsolamento160('Licença vinculada a outro login',
+      (res==='vinculada_outro_login'
+        ?'Este código já está vinculado a outro login. '
+        :'Este login já está vinculado a outra licença. ')
+      +'Para não misturar acessos, o painel não abriu com esta combinação. '
+      +'Seus dados guardados neste aparelho não foram apagados. '
+      +'Entre com o login certo, use outro código ou fale com o responsável '
+      +'pelo PsicoEscala para desvincular.',
+      [{rotulo:'Sair deste login e manter os dados deste aparelho',acao:function(){
+          bloqueio169=false;
+          try{localStorage.removeItem('rp-auth')}catch(e){}
+          panel();
+        }},
+       {rotulo:'Usar outro código de acesso',acao:function(){
+          bloqueio169=false;
+          if(window.__v160PedirTroca)__v160PedirTroca();else panel();
+        }}]);
+  }
+  /* cancelado/nao_encontrado/sem_login/email_nao_confirmado: silencioso;
+     o fluxo atual (leitura/ativacao) decide, sem anuncio repetido. */
+}
+function sondarMinha169(logadoSemCache){
+  if(!logadoSemCache||minha169Sondado)return;
+  minha169Sondado=true;
+  rpcAuth169('minha_licenca168',{}).then(function(m){
+    if(!m.ok||!m.linha||!m.linha.situacao)return;
+    var main=document.getElementById('lic62-ativacao');
+    if(!main||document.getElementById('v169-minha'))return;
+    var p=document.createElement('p');p.id='v169-minha';
+    p.textContent='Este login já tem uma licença vinculada. Neste aparelho, '
+      +'digite o código uma vez para retomar o acesso; o prazo não recomeça.';
+    var resumo=document.getElementById('v160-resumo');
+    if(resumo&&resumo.parentNode)resumo.after(p);else main.appendChild(p);
+  }).catch(function(){});
+}
 function decorarAtivacao160(){
   var main=document.getElementById('lic62-ativacao');
   if(!main)return;
@@ -43084,6 +43281,7 @@ function decorarAtivacao160(){
   var a=auth160();
   var logadoSemCache=!!(a&&a.access_token&&emailAuth160(a)&&!ehAdmin160(a)&&
     !(cache&&canon160(cache.codigo||'')));
+  sondarMinha169(logadoSemCache);
   var retomada=lerRetomada160();
   var ehRetomada=retomadaDaUrl160()||logadoSemCache;
   var h2=document.getElementById('lic62-h2');
@@ -43276,6 +43474,7 @@ function decorarEstados160(){
   var a=auth160();
   if(a&&a.access_token&&emailAuth160(a)&&!ehAdmin160(a)){
     vincularIdentidade160();
+    conferirVinculo169(codigo);
     estado160('login_criado','',codigo);
     if(document.querySelector('main nav,nav[aria-label]')||
        document.getElementById('pn-inicio')){
@@ -43290,9 +43489,9 @@ function decorar160(){
     decorarLogin160();
     decorarEstados160();
     var marcador=document.getElementById('v132-versao');
-    if(marcador&&marcador.textContent.indexOf('v163')<0){
-      marcador.innerHTML='<strong>Versão v163</strong> — rotina clínica e administrativa (Fase 4). '+
-        'Se você não ouvir v163, recarregue a página.';
+    if(marcador&&marcador.textContent.indexOf('v169')<0){
+      marcador.innerHTML='<strong>Versão v169</strong> — vínculo da licença ao login e pagamento Pix sem duplicar. '+
+        'Se você não ouvir v169, recarregue a página.';
     }
   }catch(e){}
 }
@@ -45234,7 +45433,8 @@ function agendarGuarda164(el){
  if(guardas164)guardas164.set(el,t)}
 document.addEventListener('click',function(e){
  var b=e.target&&e.target.closest?e.target.closest('[aria-disabled="true"]'):null;
- if(b&&b.hasAttribute('data-v164-bloqueado')){
+ if(b&&b.hasAttribute('data-v164-bloqueado')&&
+    Date.now()-(+b.getAttribute('data-v164-marca')||0)>50){
    e.preventDefault();e.stopImmediatePropagation();
    dizer('Esta ação está indisponível no momento. Aguarde e tente de novo.')}
 },true);
@@ -45249,7 +45449,7 @@ function protegerFoco164(){
  var a=document.activeElement;
  if(a&&a.disabled&&a.hasAttribute){
    a.disabled=false;a.setAttribute('aria-disabled','true');
-   a.setAttribute('data-v164-bloqueado','1');agendarGuarda164(a)}
+   a.setAttribute('data-v164-bloqueado','1');a.setAttribute('data-v164-marca',String(Date.now()));agendarGuarda164(a)}
  else if(a&&a.hasAttribute&&a.hasAttribute('data-v164-bloqueado')){
    agendarGuarda164(a)}}
 /* --- inatividade: focusin conta atividade, aviso antes, restaurar foco --- */
@@ -45369,7 +45569,7 @@ var PROBLEMAS164=[
  ['suporte ajuda contato horário','Use o cartão de suporte abaixo: canal único por WhatsApp do convite, de segunda a sexta, das 9h às 18h.'],
  ['pagamento plano mensal anual parcela vencimento tolerância','Teste gratuito de 7 dias a partir da ativação. Depois, mensal de 30 dias por R$ 74,90 ou anual de 365 dias em 12 parcelas de R$ 60,00, sem cobrança automática e sem taxa de implantação. Pagamento manual por Pix: peça a chave Pix ao responsável pelo PsicoEscala pelo WhatsApp, pague e envie o comprovante; o responsável pelo PsicoEscala confirma o pagamento manualmente e ativa ou renova a licença. Plano pago vencido tem 5 dias de tolerância; depois, modo de leitura com consulta e exportação por 90 dias após o vencimento.']];
 function versaoReal164(){
- try{if(typeof VERSAO_SITE!=='undefined')return String(VERSAO_SITE).split(' ')[0]}catch(e){}
+ try{if(typeof VERSAO_SITE!=='undefined')var _m=String(VERSAO_SITE).match(/v\d+/);return _m?_m[0]:String(VERSAO_SITE).split(' ')[0]}catch(e){}
  var m=document.body&&document.body.textContent.match(/Versão (v\d+)/);return m?m[1]:V164}
 /* diagnostico sem hash cru: so o nome da rota, nunca codigo/token */
 function etapa164(){
@@ -45393,7 +45593,7 @@ function ehFict164(r){
  return !!r&&(r.ficticio164===true||r.id===ID_FICT164||
    (r.n===NOME_FICT164&&r.t==='teste'))}
 function criarFict164(){
- var reg=lsG('rp-reg',[])||[];
+ var reg=lsG('rp-reg',[])||[];if(!Array.isArray(reg)){dizer('Não foi possível criar o paciente fictício: a lista de pacientes está em formato inesperado. Nada foi alterado.');return false}
  if(reg.some(ehFict164)){
    dizer('O paciente fictício de teste já existe em Pacientes e Prontuário.');return false}
  reg.push({id:ID_FICT164,ficticio164:true,n:NOME_FICT164,a:30,w:'',s:'phq9',
@@ -45403,12 +45603,13 @@ function criarFict164(){
 /* mapa intocavel: comprador do MAPA nao e paciente; a cascata do
    ficticio nunca apaga rp-mapa-* (backend/fase3/mensagens), mesmo
    se um item la tiver nome igual ao do ficticio */
-var CHAVES_INTOCAVEIS164=/backup|cofre|termo|licenca|auth|cloud|pin|onboarding|suporte|identidade|convite|retomada|emitidos|mapa|ui$|cfg/;
+var CHAVES_INTOCAVEIS164=/backup|cofre|termo|licenca|auth|cloud|pin|onboarding|suporte|identidade|convite|retomada|emitidos|mapa|snapshot|antes-restaurar|diario-restauracao|ui$|cfg/;
 function referenciaFict164(item){
  if(!item||typeof item!=='object')return false;
  if(item.ficticio164===true||item.pacienteId===ID_FICT164||item.id===ID_FICT164)
    return true;
- return [item.n,item.nome,item.paciente,item.pacienteNome].indexOf(NOME_FICT164)>=0}
+ if(item.o&&typeof item.o==='object'&&referenciaFict164(item.o))return true;
+ return item.t==='teste'&&[item.n,item.nome,item.paciente,item.pacienteNome].indexOf(NOME_FICT164)>=0}
 function limparCascata164(valor){
  /* devolve [novoValor, removidos] filtrando arrays de itens do ficticio */
  if(Array.isArray(valor)){
@@ -45420,11 +45621,12 @@ function limparCascata164(valor){
  if(valor&&typeof valor==='object'){
    var total=0,copia={};
    Object.keys(valor).forEach(function(k){
+     if(k===ID_FICT164){total++;return}
      var sub=limparCascata164(valor[k]);total+=sub[1];copia[k]=sub[0]});
    return [copia,total]}
  return [valor,0]}
 function apagarFict164(){
- var reg=lsG('rp-reg',[])||[];
+ var reg=lsG('rp-reg',[])||[];if(!Array.isArray(reg)){dizer('Não foi possível apagar o paciente fictício: a lista de pacientes está em formato inesperado. Nada foi alterado.');return 0}
  if(!reg.some(ehFict164)){
    dizer('Não havia paciente fictício de teste para apagar. Nenhum dado foi tocado.');
    return 0}
