@@ -482,7 +482,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v174: 28 escalas completas e 126 fichas de catálogo sem itens (escalas de licença restrita ou a confirmar só como ficha, sem itens, opções ou aplicação), e materiais de licença restrita sem conteúdo integral. Gestão e trava de teste preservadas.';
+const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v175: 28 escalas completas e 126 fichas de catálogo sem itens (escalas de licença restrita ou a confirmar só como ficha, sem itens, opções ou aplicação), e materiais de licença restrita sem conteúdo integral. Gestão e trava de teste preservadas.';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -494,7 +494,7 @@ const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','C
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
 window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v174 — 28/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v175 — 28/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
@@ -8510,7 +8510,7 @@ ${CATS.slice(1).map(c=>`<label class='opt'><input type='checkbox' data-area='${e
 </fieldset>
 <button type='button' id='cfgx-save'>Salvar configurações ampliadas</button><div id='cfgx-st' role='status' aria-live='polite'></div></section>`}
 function enhance(){try{
-const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v174 — 28/12/2026.';
+const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v175 — 28/12/2026.';
 const tl=document.querySelector('[role=tablist]'),main=document.querySelector('main');if(!tl||!main||$('#pn-sim'))return;
 const tSim=mkTab('tab-sim','Simulações');tSim.setAttribute('aria-controls','pn-sim');
 const tQ=mkTab('tab-qst','Questionários');tQ.setAttribute('aria-controls','pn-qst');
@@ -37454,7 +37454,7 @@ function decorar133(){
   var sec=secao133();if(!sec)return;
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v133/.test(versao.textContent))
-    versao.textContent='Versão v174. Se você não ouvir v174, recarregue a página.';
+    versao.textContent='Versão v175. Se você não ouvir v175, recarregue a página.';
   if(abertoId){
     /* lista reconstruída por ação: traz cartão novo para o detalhe */
     moverCartao133();
@@ -37784,7 +37784,7 @@ window.addEventListener('popstate',function(e){
 function decorar134(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v134/.test(versao.textContent))
-    versao.textContent='Versão v174. Se você não ouvir v174, recarregue a página.';
+    versao.textContent='Versão v175. Se você não ouvir v175, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD=false;
@@ -38921,7 +38921,7 @@ try{
 function decorar141(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v141/.test(versao.textContent))
-    versao.textContent='Versão v174. Se você não ouvir v174, recarregue a página.';
+    versao.textContent='Versão v175. Se você não ouvir v175, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD141=false;
@@ -40380,12 +40380,12 @@ window.__v144extra={canon:canon144,codigoUrl:codigoUrl144,aplicarConvite:aplicar
 function say146(m){try{if(typeof say==='function')say(m,true)}catch(e){}}
 function cabecalho146(){
   var hdr=document.querySelector('header p');
-  var certo='Escalas, prontuário e acompanhamento. Versão v174 — 28/12/2026.';
+  var certo='Escalas, prontuário e acompanhamento. Versão v175 — 28/12/2026.';
   if(hdr&&hdr.textContent!==certo)hdr.textContent=certo;
   document.querySelectorAll('#pn4 p, #pn4 h3').forEach(function(el){
     var t=el.textContent||'';
     if(/^Versão v(133|145|148) —/.test(t))
-      el.textContent='Versão v174. Se você não ouvir v174, recarregue a página.';
+      el.textContent='Versão v175. Se você não ouvir v175, recarregue a página.';
   });
 }
 function status146(m){
@@ -43489,9 +43489,9 @@ function decorar160(){
     decorarLogin160();
     decorarEstados160();
     var marcador=document.getElementById('v132-versao');
-    if(marcador&&marcador.textContent.indexOf('v174')<0){
-      marcador.innerHTML='<strong>Versão v174</strong> — EMRI/IRI completa selo B só no dono, colega só ficha; catálogos dono 121+33, colega 28+126. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
-        'Se você não ouvir v174, recarregue a página.';
+    if(marcador&&marcador.textContent.indexOf('v175')<0){
+      marcador.innerHTML='<strong>Versão v175</strong> — correções na saída em ZIP e nos backups. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
+        'Se você não ouvir v175, recarregue a página.';
     }
   }catch(e){}
 }
@@ -44010,13 +44010,43 @@ function campoRemovido162(chave,caminho){
   if(k==='codigo'&&/(licenca|convite)/i.test(caminho||''))return true;
   return false;
 }
+/* v175: paciente ficticio de teste nunca entra em backup/saida.
+   Marcador ficticio164, nome reservado ou chave do ficticio; dentro
+   de rp-mapa-* nao filtra (comprador do MAPA nao e paciente, v164),
+   mas segredo continua saindo de qualquer caminho. */
+function ehFicticio162(x){
+  if(!x||typeof x!=='object'||Array.isArray(x))return false;
+  if(x.ficticio164===true||x.id==='ficticio164'||
+     x.pacienteId==='ficticio164')return true;
+  if(x.o&&typeof x.o==='object'&&ehFicticio162(x.o))return true;
+  if(x.resp&&typeof x.resp==='object'&&ehFicticio162(x.resp))return true;
+  if([x.n,x.nome,x.paciente,x.pacienteNome]
+       .indexOf('Paciente Fictício (teste)')>=0)return true;
+  var chave=String(x.chave||'').normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  return chave==='paciente ficticio (teste)'||
+    chave.indexOf('paciente ficticio (teste)|')===0;
+}
 function sanitizar162(v,caminho,contador){
   caminho=caminho||'';
-  if(Array.isArray(v))return v.map(function(x,i){
+  var noMapa=/^rp-mapa-/.test(caminho);
+  if(Array.isArray(v))return v.filter(function(x){
+    if(!noMapa&&ehFicticio162(x)){if(contador)contador.n++;return false}
+    return true}).map(function(x,i){
     return sanitizar162(x,caminho+'['+i+']',contador)});
   if(v&&typeof v==='object'){
+    if(!noMapa&&(v.ficticio164===true||v.id==='ficticio164'||
+       v.pacienteId==='ficticio164')){
+      if(contador)contador.n++;return {}}
     var o={};
     Object.keys(v).forEach(function(k){
+      if(!noMapa&&k==='ficticio164'){if(contador)contador.n++;return}
+      if(!noMapa){
+        var kn=String(k).normalize('NFD')
+          .replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+        if(kn==='paciente ficticio (teste)'||
+           kn.indexOf('paciente ficticio (teste)|')===0){
+          if(contador)contador.n++;return}}
       if(campoRemovido162(k,caminho)){if(contador)contador.n++;return}
       var filho=v[k];
       if(k==='pix'&&filho&&typeof filho==='object'&&!Array.isArray(filho)){
@@ -44765,7 +44795,9 @@ function montarPainel162(){
   document.getElementById('v162-saida').addEventListener('click',function(){
     try{
       var prof='';try{prof=(JSON.parse(localStorage.getItem('rp-prof')||'{}').nome)||''}catch(e){}
-      var pacote=pacoteSaida162(null,
+      var pacote=(window.__v162&&
+        typeof window.__v162.pacoteSaida==='function'?
+        window.__v162.pacoteSaida:pacoteSaida162)(null,
         {versao:(typeof VERSAO_SITE!=='undefined'?
           'v'+numeroVersao162(VERSAO_SITE):''),profissional:prof},
         localStorage);
@@ -46427,8 +46459,8 @@ if(typeof exportarPaciente119==='function'){
  };
 }
 /* saída completa: declaração verdadeira no manifesto/aviso */
-if(typeof pacoteSaida162==='function'){
- var pacoteOrig170=pacoteSaida162;
+if(false){ /* v175: wrapper v170 nunca ligava (pacoteSaida162 e local da IIFE v162); declaracao no overlay v175 */
+ var pacoteOrig170=null;
  pacoteSaida162=function(backup,meta,storage){
   var p=pacoteOrig170(backup,meta,storage);
   var grav=p.dados&&p.dados['rp-grav149'],sessoes=grav&&Array.isArray(grav.sessoes)?grav.sessoes:[];
@@ -46744,7 +46776,7 @@ document.addEventListener('click',function(e){
 /* v171: ZIP, licença, clínica */
 /* ===== v171 (frente ZIP): saída completa em ZIP com binários =====
    O que entra, quando existe de verdade:
-   - dados.json: mesmo pacote da saída v170 (pacoteSaida162), sanitizado,
+   - dados.json: mesmo pacote da saída (window.__v162.pacoteSaida), sanitizado,
      sem fictício, sem segredos/cofre/logo/assinatura/carimbo, restaurável
      em aparelho limpo pelo "Restaurar backup" (só os dados em texto).
    - gravacoes/paciente-<hash-da-chave>/<data>-<id>.<ext>: áudio/vídeo
@@ -46767,7 +46799,7 @@ document.addEventListener('click',function(e){
    nesta versão: o ZIP é a cópia de saída completa; dados.json restaura
    os dados, os binários ficam guardados e conferíveis pelo manifesto.
    Integração: colar DEPOIS do overlay170.js, dentro do mesmo <script>
-   final (usa pacoteSaida162 já envolvido pela v170, CL, ensureAuth,
+   final (usa window.__v162.pacoteSaida já envolvido pelo overlay v175, CL, ensureAuth,
    say, LS e localStorage do escopo). Não substitui a saída JSON v162/
    v170: acrescenta botão próprio ao lado de #v162-saida. */
 (function(){
@@ -47495,8 +47527,11 @@ function depsPadrao171(){
    var versao='';
    try{versao=(typeof VERSAO_SITE!=='undefined')?String(VERSAO_SITE):''}
    catch(e){}
-   return pacoteSaida162(null,{versao:versao,profissional:prof},
-    localStorage);
+   if(typeof window==='undefined'||!window.__v162||
+      typeof window.__v162.pacoteSaida!=='function')
+    throw new Error('saida-completa-indisponivel');
+   return window.__v162.pacoteSaida(null,
+    {versao:versao,profissional:prof},localStorage);
   },
   storage:(typeof localStorage!=='undefined')?localStorage:null,
   filtrarColega:(typeof __v161FiltrarDados==='function')?
@@ -50350,6 +50385,152 @@ try{
  }
 }catch(e){}
 })();
+
+/* ===== v175: ZIP pela API v162 + ficticio fora de todos os backups =====
+   1) A interface do ZIP (v171) chamava pacoteSaida162 solto, mas essa
+      funcao e local da IIFE v162: no navegador era ReferenceError e a
+      previa do ZIP nunca abria. O patch v175 aponta depsPadrao171 para
+      window.__v162.pacoteSaida (a API publica), com guarda explicita.
+   2) O paciente ficticio de teste (marcador ficticio164 / nome reservado
+      "Paciente Ficticio (teste)") vazava no backup: a base v168 tirava
+      das BK_KEYS, mas o wrapper v119 sobrescrevia dados com a leitura
+      crua de todas as chaves rp-* (dadosExportaveis119) e os
+      sanitizadores v119/v162 nao conheciam o marcador. Correcao na
+      raiz (sanitizar162, patch v175) + esta defesa em profundidade:
+      montarBackup, __v162.pacoteSaida e __v162.sanitizarPacote saem
+      sempre sem o ficticio, valendo para backup manual, nuvem, senha,
+      envelope v170/v172, saida completa JSON e dados.json do ZIP.
+      Chaves rp-mapa-* sao intocaveis (regra v164): comprador do MAPA
+      nao e paciente e nao sai por nome igual ao do ficticio.
+   3) Declaracao verdadeira da saida (intencao v170, cujo wrapper nunca
+      ligava pelo mesmo motivo do item 1): manifesto.naoInclui/aviso
+      sem trocar tipo/versaoPacote, para a restauracao continuar
+      reconhecendo a saida completa e substituindo sem mistura.
+   Banner de versao neutro (patch v175): sem selo, sem catalogo de
+   outra copia; vale igual nas duas copias. */
+(function(){
+'use strict';
+var NOME_FICT175='Paciente Fictício (teste)';
+function norm175(s){return String(s||'').normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function ehFict175(x){
+  if(!x||typeof x!=='object'||Array.isArray(x))return false;
+  if(x.ficticio164===true||x.id==='ficticio164'||
+     x.pacienteId==='ficticio164')return true;
+  if(x.o&&typeof x.o==='object'&&ehFict175(x.o))return true;
+  if(x.resp&&typeof x.resp==='object'&&ehFict175(x.resp))return true;
+  var nomes=[x.n,x.nome,x.paciente,x.pacienteNome];
+  if(nomes.indexOf(NOME_FICT175)>=0)return true;
+  var chave=norm175(x.chave);
+  return chave==='paciente ficticio (teste)'||
+    chave.indexOf('paciente ficticio (teste)|')===0;
+}
+function semFict175(v,contador){
+  if(Array.isArray(v)){
+    var out=[];
+    v.forEach(function(item){
+      if(ehFict175(item)){if(contador)contador.n++;return}
+      out.push(semFict175(item,contador))});
+    return out;
+  }
+  if(v&&typeof v==='object'){
+    if(v.ficticio164===true||v.id==='ficticio164'||
+       v.pacienteId==='ficticio164'){
+      if(contador)contador.n++;return {}}
+    var o={};
+    Object.keys(v).forEach(function(k){
+      if(k==='ficticio164'){if(contador)contador.n++;return}
+      var kn=norm175(k);
+      if(kn==='paciente ficticio (teste)'||
+         kn.indexOf('paciente ficticio (teste)|')===0){
+        if(contador)contador.n++;return}
+      /* MAPA intocavel: nao filtrar dentro de rp-mapa-* */
+      if(k.indexOf('rp-mapa-')===0){o[k]=v[k];return}
+      o[k]=semFict175(v[k],contador)});
+    return o;
+  }
+  return v;
+}
+function limparPacote175(p){
+  if(!p||typeof p!=='object')return p;
+  var c={n:0};
+  if(p.dados&&typeof p.dados==='object')p.dados=semFict175(p.dados,c);
+  if(Array.isArray(p.registros))p.registros=semFict175(p.registros,c);
+  if(Array.isArray(p.materiais))p.materiais=semFict175(p.materiais,c);
+  if(p.escalas_cadastradas&&typeof p.escalas_cadastradas==='object')
+    p.escalas_cadastradas=semFict175(p.escalas_cadastradas,c);
+  return p;
+}
+/* backup manual/nuvem/senha/envelope: todos passam por montarBackup.
+   Flag __v175 (nunca __v162, para a protecao v162 ainda envolver). */
+try{
+  if(typeof montarBackup==='function'&&!montarBackup.__v175){
+    var montarOrig175=montarBackup;
+    var montar175=function(){return limparPacote175(montarOrig175())};
+    montar175.__v175=true;
+    ['__v119','__v161','__v118'].forEach(function(f){
+      if(montarOrig175[f])montar175[f]=montarOrig175[f]});
+    montarBackup=montar175;
+    if(typeof window!=='undefined')window.montarBackup=montar175;
+  }
+}catch(e){if(window.console)console.warn('v175 montarBackup',e)}
+/* saida completa (JSON e dados.json do ZIP) pela API publica v162 */
+try{
+  if(typeof window!=='undefined'&&window.__v162){
+    var api175=window.__v162;
+    if(typeof api175.pacoteSaida==='function'&&
+       !api175.pacoteSaida.__v175){
+      var pacoteOrig175=api175.pacoteSaida;
+      var pacote175=function(backup,meta,storage){
+        var p=limparPacote175(pacoteOrig175(backup,meta,storage));
+        if(p&&p.dados){
+          if(typeof api175.manifesto==='function')
+            p.manifesto=api175.manifesto(p.dados);
+          var grav=p.dados['rp-grav149'],
+              sessoes=grav&&Array.isArray(grav.sessoes)?grav.sessoes:[];
+          var transc=sessoes.filter(function(s){
+            return s&&(s.transcricao||s.texto)}).length;
+          var anexos=0;
+          try{anexos=(JSON.stringify(p.dados)
+            .match(/Anexo enviado:/g)||[]).length}catch(e){}
+          p.manifesto=p.manifesto||{};
+          p.manifesto.naoInclui={
+            audioVideo:'guardados só neste aparelho, fora deste arquivo',
+            anexosBinarios:anexos,
+            servidor:'dados que vivem só no servidor',
+            segredos:'senhas, chaves, logo, assinatura e carimbo',
+            pacienteFicticio:'paciente fictício de teste nunca entra em backup ou saída'};
+          p.manifesto.transcricoesIncluidas=transc;
+          p.manifesto.sessoesGravacao=sessoes.length;
+          p.aviso='Saída dos dados locais, restaurável em aparelho limpo '+
+            'pela opção Restaurar backup (substitui as seções presentes, '+
+            'sem mistura). NÃO inclui áudio/vídeo guardado só neste '+
+            'aparelho (transcrições e consentimentos incluídos: '+transc+
+            '), nem '+anexos+' anexo(s) binário(s) da nuvem (só a '+
+            'referência vai), nem dados só do servidor, senhas/chaves, '+
+            'logo, assinatura, carimbo ou o paciente fictício de teste. '+
+            'Contém dados clínicos sigilosos: guarde em local seguro.';
+        }
+        return p;
+      };
+      pacote175.__v175=true;
+      api175.pacoteSaida=pacote175;
+    }
+    if(typeof api175.sanitizarPacote==='function'&&
+       !api175.sanitizarPacote.__v175){
+      var sanitizarOrig175=api175.sanitizarPacote;
+      var sanitizar175=function(p){
+        return limparPacote175(sanitizarOrig175(p))};
+      sanitizar175.__v175=true;
+      api175.sanitizarPacote=sanitizar175;
+    }
+  }
+}catch(e){if(window.console)console.warn('v175 pacoteSaida',e)}
+if(typeof window!=='undefined')
+  window.__v175={versao:'v175',semFicticio:semFict175,
+    ehFicticio:ehFict175,limparPacote:limparPacote175};
+})();
+/* ===== v175 fim ===== */
 
 </script>
 </body>
