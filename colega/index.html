@@ -482,7 +482,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v170: 26 escalas completas com prova, 91 escalas B/C/D só como ficha de catálogo sem itens, 34 fichas de referência e materiais B/C/D sem conteúdo integral. Gestão e trava de teste preservadas.';
+const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v171: 26 escalas completas com prova, 91 escalas B/C/D só como ficha de catálogo sem itens, 34 fichas de referência e materiais B/C/D sem conteúdo integral. Gestão e trava de teste preservadas.';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -494,7 +494,7 @@ const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','C
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
 window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v170 — 27/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v171 — 28/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
@@ -8510,7 +8510,7 @@ ${CATS.slice(1).map(c=>`<label class='opt'><input type='checkbox' data-area='${e
 </fieldset>
 <button type='button' id='cfgx-save'>Salvar configurações ampliadas</button><div id='cfgx-st' role='status' aria-live='polite'></div></section>`}
 function enhance(){try{
-const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v170 — 27/12/2026.';
+const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v171 — 28/12/2026.';
 const tl=document.querySelector('[role=tablist]'),main=document.querySelector('main');if(!tl||!main||$('#pn-sim'))return;
 const tSim=mkTab('tab-sim','Simulações');tSim.setAttribute('aria-controls','pn-sim');
 const tQ=mkTab('tab-qst','Questionários');tQ.setAttribute('aria-controls','pn-qst');
@@ -37454,7 +37454,7 @@ function decorar133(){
   var sec=secao133();if(!sec)return;
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v133/.test(versao.textContent))
-    versao.textContent='Versão v170. Se você não ouvir v170, recarregue a página.';
+    versao.textContent='Versão v171. Se você não ouvir v171, recarregue a página.';
   if(abertoId){
     /* lista reconstruída por ação: traz cartão novo para o detalhe */
     moverCartao133();
@@ -37784,7 +37784,7 @@ window.addEventListener('popstate',function(e){
 function decorar134(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v134/.test(versao.textContent))
-    versao.textContent='Versão v170. Se você não ouvir v170, recarregue a página.';
+    versao.textContent='Versão v171. Se você não ouvir v171, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD=false;
@@ -38284,7 +38284,7 @@ async function acao139(btn){
       var chave169=chavePix169(id,tipoPix169);
       var rp169=await fetchComTimeout(nuvem.url+'/rest/v1/rpc/registrar_pagamento168',
         {method:'POST',headers:nuvem.headers,body:JSON.stringify(
-          {p_licenca_id:id,p_chave:chave169,p_tipo:tipoPix169})},15000);
+          {p_licenca_id:id,p_idempotencia:chave169,p_tipo:tipoPix169})},15000);
       if(rp169.status===404){
         /* SQL ainda nao executado: nada foi registrado pela RPC, o
            registro antigo e seguro, mas sem protecao contra duplicidade. */
@@ -38921,7 +38921,7 @@ try{
 function decorar141(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v141/.test(versao.textContent))
-    versao.textContent='Versão v170. Se você não ouvir v170, recarregue a página.';
+    versao.textContent='Versão v171. Se você não ouvir v171, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD141=false;
@@ -40380,12 +40380,12 @@ window.__v144extra={canon:canon144,codigoUrl:codigoUrl144,aplicarConvite:aplicar
 function say146(m){try{if(typeof say==='function')say(m,true)}catch(e){}}
 function cabecalho146(){
   var hdr=document.querySelector('header p');
-  var certo='Escalas, prontuário e acompanhamento. Versão v170 — 27/12/2026.';
+  var certo='Escalas, prontuário e acompanhamento. Versão v171 — 28/12/2026.';
   if(hdr&&hdr.textContent!==certo)hdr.textContent=certo;
   document.querySelectorAll('#pn4 p, #pn4 h3').forEach(function(el){
     var t=el.textContent||'';
     if(/^Versão v(133|145|148) —/.test(t))
-      el.textContent='Versão v170. Se você não ouvir v170, recarregue a página.';
+      el.textContent='Versão v171. Se você não ouvir v171, recarregue a página.';
   });
 }
 function status146(m){
@@ -43489,9 +43489,9 @@ function decorar160(){
     decorarLogin160();
     decorarEstados160();
     var marcador=document.getElementById('v132-versao');
-    if(marcador&&marcador.textContent.indexOf('v169')<0){
-      marcador.innerHTML='<strong>Versão v169</strong> — vínculo da licença ao login e pagamento Pix sem duplicar. '+
-        'Se você não ouvir v169, recarregue a página.';
+    if(marcador&&marcador.textContent.indexOf('v171')<0){
+      marcador.innerHTML='<strong>Versão v171</strong> — ZIP com binários, vínculo visível e desvincular pelo admin. '+
+        'Se você não ouvir v171, recarregue a página.';
     }
   }catch(e){}
 }
@@ -46630,6 +46630,1567 @@ document.addEventListener('click',function(e){
  }
 },true);
 
+})();
+
+
+/* v171: ZIP, licença, clínica */
+/* ===== v171 (frente ZIP): saída completa em ZIP com binários =====
+   O que entra, quando existe de verdade:
+   - dados.json: mesmo pacote da saída v170 (pacoteSaida162), sanitizado,
+     sem fictício, sem segredos/cofre/logo/assinatura/carimbo, restaurável
+     em aparelho limpo pelo "Restaurar backup" (só os dados em texto).
+   - gravacoes/paciente-<hash-da-chave>/<data>-<id>.<ext>: áudio/vídeo
+     finalizado guardado no IndexedDB 'psicoescala-grav149'/'midia',
+     chave = id da sessão (metadados em localStorage 'rp-grav149').
+     Pasta por hash da chave nome+WhatsApp: homônimo nunca mistura e o
+     WhatsApp inteiro não vai no nome da pasta.
+   - anexos/<hash-da-referência>/<nome>: anexo de questionário que vive
+     no Storage da nuvem (referência "Anexo enviado: ..." nos dados),
+     baixado um por um com o login já feito. Sem login/rede/arquivo,
+     NÃO entra: fica declarado no manifesto, sem inventar binário.
+   - LEIA-ME.txt e manifesto.json (tamanhos, CRC32 e SHA-256 de cada
+     arquivo, totais e tudo o que NÃO entrou, com motivo).
+   ZIP "store" (sem compressão) gerado aqui, sem biblioteca externa:
+   cabeçalho local + diretório central + fim, CRC32 próprio, nomes
+   UTF-8. Sem ZIP64: arquivo/total >= 4 GB não cabe (ver limites).
+   O ZIP NÃO tem senha: quem tiver o arquivo lê tudo. Sigilo continua
+   sendo o backup com senha (que não leva binários).
+   Restauração automática de áudio/anexo a partir do ZIP NÃO existe
+   nesta versão: o ZIP é a cópia de saída completa; dados.json restaura
+   os dados, os binários ficam guardados e conferíveis pelo manifesto.
+   Integração: colar DEPOIS do overlay170.js, dentro do mesmo <script>
+   final (usa pacoteSaida162 já envolvido pela v170, CL, ensureAuth,
+   say, LS e localStorage do escopo). Não substitui a saída JSON v162/
+   v170: acrescenta botão próprio ao lado de #v162-saida. */
+(function(){
+'use strict';
+
+/* ---------- constantes de segurança (espelho v162 + v170) ---------- */
+var EXCLUIR171=['rp-pix169-pendente','rp-auth','rp-cloud','rp-ia','rp-groq149',
+ 'rp-groq-uso153','rp-sala154','rp-pin','rp-licenca62','rp-convite143',
+ 'rp-convites76','rp-mapa-backend','rp-unlock','rp-emitidos',
+ 'rp-cofre160','rp-v162-antes-restaurar','rp-v118-snapshot-antes-restaurar',
+ 'rp-v144-diario-restauracao','rp-v162-retomar','rp-v162-etag',
+ 'rp-v162-ultima-conferencia','rp-convite-estado160','rp-identidade160',
+ 'rp-retomada160','rp-dono-id144','rp-backup-versoes143','rp-bk',
+ 'rp-bknuvem','rp-bknuvem-hash'];
+var NOME_FICT171='Paciente Fictício (teste)';
+var LIMITE_ZIP171=0xFFFFFF00; /* sem ZIP64: teto prático < 4 GiB */
+var LIMITE_ANEXO171=25*1024*1024; /* upload aceita 10 MB; folga p/ legado */
+
+/* ---------- CRC32 (IEEE, tabela gerada) ---------- */
+var CRC_TAB171=null;
+function crc32_171(bytes){
+ if(!CRC_TAB171){CRC_TAB171=new Uint32Array(256);
+  for(var n=0;n<256;n++){var c=n;
+   for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);
+   CRC_TAB171[n]=c>>>0}}
+ var crc=0xFFFFFFFF;
+ for(var i=0;i<bytes.length;i++)
+  crc=CRC_TAB171[(crc^bytes[i])&0xFF]^(crc>>>8);
+ return (crc^0xFFFFFFFF)>>>0;
+}
+function hex32_171(n){return ('0000000'+(n>>>0).toString(16)).slice(-8)}
+async function sha256Hex171(bytes){
+ try{
+  if(typeof crypto==='undefined'||!crypto.subtle)return null;
+  var b=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(b)).map(function(x){
+   return x.toString(16).padStart(2,'0')}).join('');
+ }catch(e){return null}
+}
+async function hashCurto171(txt){
+ var bytes=new TextEncoder().encode(String(txt||''));
+ var h=await sha256Hex171(bytes);
+ return h?h.slice(0,12):('crc'+hex32_171(crc32_171(bytes)));
+}
+
+/* ---------- ZIP store puro ---------- */
+function dosDataHora171(d){
+ d=(d instanceof Date&&!isNaN(d))?d:new Date();
+ var ano=Math.min(2107,Math.max(1980,d.getUTCFullYear()));
+ return{data:(((ano-1980)<<9)|((d.getUTCMonth()+1)<<5)|d.getUTCDate())&0xFFFF,
+  hora:((d.getUTCHours()<<11)|(d.getUTCMinutes()<<5)|
+   Math.floor(d.getUTCSeconds()/2))&0xFFFF};
+}
+function caminhoValido171(c){
+ return typeof c==='string'&&c.length>0&&c[0]!=='/'&&c.indexOf('\\')<0&&
+  c.split('/').every(function(p){return p&&p!=='.'&&p!=='..'})&&
+  new TextEncoder().encode(c).length<65535;
+}
+/* entradas: [{caminho, bytes:Uint8Array, data?:Date}]
+   devolve {partes:[Uint8Array], tamanho, meta:[{caminho,tamanho,crc32}]} */
+function zipStore171(entradas,agora){
+ if(!Array.isArray(entradas)||!entradas.length)
+  throw new Error('zip-vazio');
+ if(entradas.length>=65535)throw new Error('zip-muitos-arquivos');
+ var vistos={},partes=[],meta=[],offset=0;
+ entradas.forEach(function(e){
+  if(!caminhoValido171(e.caminho))throw new Error('zip-caminho-invalido');
+  if(vistos[e.caminho])throw new Error('zip-caminho-duplicado');
+  vistos[e.caminho]=1;
+  if(!ArrayBuffer.isView(e.bytes)||e.bytes.BYTES_PER_ELEMENT!==1)
+   throw new Error('zip-sem-bytes');
+  if(e.bytes.length>=0xFFFFFFFF)throw new Error('zip-arquivo-grande');
+  var nome=new TextEncoder().encode(e.caminho);
+  var crc=crc32_171(e.bytes),dh=dosDataHora171(e.data||agora);
+  var cab=new DataView(new ArrayBuffer(30));
+  cab.setUint32(0,0x04034b50,true);cab.setUint16(4,20,true);
+  cab.setUint16(6,0x0800,true); /* bit 11: nome UTF-8 */
+  cab.setUint16(8,0,true); /* método 0 = store */
+  cab.setUint16(10,dh.hora,true);cab.setUint16(12,dh.data,true);
+  cab.setUint32(14,crc,true);
+  cab.setUint32(18,e.bytes.length,true);
+  cab.setUint32(22,e.bytes.length,true);
+  cab.setUint16(26,nome.length,true);cab.setUint16(28,0,true);
+  partes.push(new Uint8Array(cab.buffer),nome,e.bytes);
+  meta.push({caminho:e.caminho,tamanho:e.bytes.length,crc32:hex32_171(crc),
+   offset:offset,nomeBytes:nome,dh:dh});
+  offset+=30+nome.length+e.bytes.length;
+  if(offset>=0xFFFFFFFF)throw new Error('zip-total-grande');
+ });
+ var inicioCentral=offset;
+ meta.forEach(function(m){
+  var c=new DataView(new ArrayBuffer(46));
+  c.setUint32(0,0x02014b50,true);
+  c.setUint16(4,(3<<8)|20,true); /* feito em Unix, versão 2.0 */
+  c.setUint16(6,20,true);c.setUint16(8,0x0800,true);
+  c.setUint16(10,0,true);c.setUint16(12,m.dh.hora,true);
+  c.setUint16(14,m.dh.data,true);
+  c.setUint32(16,parseInt(m.crc32,16),true);
+  c.setUint32(20,m.tamanho,true);c.setUint32(24,m.tamanho,true);
+  c.setUint16(28,m.nomeBytes.length,true);
+  /* extra/comentário/disco/atributos internos = 0 */
+  c.setUint32(38,(0o100644<<16)>>>0,true); /* arquivo comum 644 */
+  c.setUint32(42,m.offset,true);
+  partes.push(new Uint8Array(c.buffer),m.nomeBytes);
+  offset+=46+m.nomeBytes.length;
+ });
+ var fim=new DataView(new ArrayBuffer(22));
+ fim.setUint32(0,0x06054b50,true);
+ fim.setUint16(8,meta.length,true);fim.setUint16(10,meta.length,true);
+ fim.setUint32(12,offset-inicioCentral,true);
+ fim.setUint32(16,inicioCentral,true);fim.setUint16(20,0,true);
+ partes.push(new Uint8Array(fim.buffer));offset+=22;
+ return{partes:partes,tamanho:offset,
+  meta:meta.map(function(m){return{caminho:m.caminho,tamanho:m.tamanho,
+   crc32:m.crc32}})};
+}
+
+/* ---------- nomes e extensões ---------- */
+function nomeSeguro171(nome,fallback){
+ var s=String(nome||'').split(/[\\/]/).pop()
+  .replace(/[\u0000-\u001f\u007f:*?"<>|]/g,'_')
+  .replace(/^\.+/, '').trim();
+ if(!s||s==='.'||s==='..')s=fallback||'arquivo';
+ if(s.length>120)s=s.slice(0,120);
+ return s;
+}
+var EXT_MIME171={'audio/webm':'webm','audio/ogg':'ogg','audio/mp4':'m4a',
+ 'audio/mpeg':'mp3','audio/wav':'wav','audio/x-wav':'wav','audio/aac':'aac',
+ 'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov',
+ 'image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/webp':'webp',
+ 'application/pdf':'pdf'};
+function extensao171(tipo,nomeArquivo){
+ var t=String(tipo||'').split(';')[0].trim().toLowerCase();
+ if(EXT_MIME171[t])return EXT_MIME171[t];
+ var m=String(nomeArquivo||'').match(/\.([A-Za-z0-9]{1,8})$/);
+ return m?m[1].toLowerCase():'bin';
+}
+
+/* ---------- limpeza: fictício e segredos (defesa em profundidade) ---------- */
+function ehFict171(x){
+ if(!x||typeof x!=='object')return false;
+ if(x.ficticio164===true||x.id==='ficticio164'||x.pacienteId==='ficticio164')
+  return true;
+ if(x.o&&typeof x.o==='object'&&ehFict171(x.o))return true;
+ if(x.resp&&typeof x.resp==='object'&&ehFict171(x.resp))return true;
+ var nomes=[x.n,x.nome,x.paciente,x.pacienteNome];
+ if(nomes.indexOf(NOME_FICT171)>=0)return true;
+ var chave=String(x.chave||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ return chave.indexOf('paciente ficticio (teste)|')===0;
+}
+function semFicticio171(v,contador){
+ if(Array.isArray(v)){
+  var out=[];
+  v.forEach(function(item){
+   if(ehFict171(item)){if(contador)contador.n++;return}
+   out.push(semFicticio171(item,contador))});
+  return out;
+ }
+ if(v&&typeof v==='object'){
+  var o={};
+  Object.keys(v).forEach(function(k){
+   if(k==='ficticio164')return;
+   var kn=k.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   if(kn.indexOf('paciente ficticio')>=0){if(contador)contador.n++;return}
+   o[k]=semFicticio171(v[k],contador)});
+  return o;
+ }
+ return v;
+}
+function campoSegredo171(chave,caminho){
+ var k=String(chave||'');
+ if(/^(assinaturaImg|carimboImg|logo|logoW|logoH|assinaturaW|assinaturaH|carimboW|carimboH)$/.test(k))return true;
+ if(/^(access_token|refresh_token|id_token|token|tokens|api[_-]?key|apikey|secret|senha|password|pin|authorization|groq[_-]?key|gemini[_-]?key|linkonline|linkfixo)$/i.test(k))return true;
+ if(k==='chave'&&/pix/i.test(caminho||''))return true;
+ if(k==='payload'&&/pix/i.test(caminho||''))return true;
+ if(k==='t'&&/(rp-(reg|qresp|matresp|assinados|orfaos)|registros|questionarios|materiais)/.test(caminho||''))return true;
+ if((k==='key'||k==='pro')&&/(cfg|cloud|ia|groq|auth|mapa|backend)/i.test(caminho||''))return true;
+ if(k==='codigo'&&/(licenca|convite)/i.test(caminho||''))return true;
+ return false;
+}
+function stripSegredos171(v,caminho,contador){
+ caminho=caminho||'';
+ if(Array.isArray(v))return v.map(function(x,i){
+  return stripSegredos171(x,caminho+'['+i+']',contador)});
+ if(v&&typeof v==='object'){
+  var o={};
+  Object.keys(v).forEach(function(k){
+   if(campoSegredo171(k,caminho)){if(contador)contador.n++;return}
+   var filho=v[k];
+   if(typeof filho==='string'&&/^000201\d{2}/.test(filho)&&
+      /(payload|pix|copia)/i.test(k)){if(contador)contador.n++;return}
+   if(typeof filho==='string'&&filho.indexOf('data:image/')===0&&
+      /(assinatura|carimbo|logo)/i.test(k)){if(contador)contador.n++;return}
+   o[k]=stripSegredos171(filho,caminho?caminho+'.'+k:k,contador)});
+  return o;
+ }
+ return v;
+}
+/* valores de segredo guardados no aparelho, p/ varrer texto livre.
+   Só chaves excluídas e só campos de segredo: nunca a chave
+   nome+WhatsApp do paciente, que é dado legítimo da saída. */
+function coletarSegredos171(storage){
+ var vals=[];
+ function colher(v){
+  if(!v||typeof v!=='object')return;
+  Object.keys(v).forEach(function(k){
+   var filho=v[k];
+   if(typeof filho==='string'&&filho.length>=12&&
+      (/^(key|pro|codigo|chave)$/i.test(k)||/token|secret|senha|password|api[_-]?key|apikey|authorization/i.test(k)))
+    vals.push(filho);
+   else if(filho&&typeof filho==='object')colher(filho)})}
+ try{
+  EXCLUIR171.forEach(function(k){
+   var bruto=storage&&storage.getItem(k);if(!bruto)return;
+   try{colher(JSON.parse(bruto))}catch(e){}});
+ }catch(e){}
+ return vals.sort(function(a,b){return b.length-a.length});
+}
+function varrerTexto171(texto,segredos){
+ var t=String(texto),n=0;
+ (segredos||[]).forEach(function(v){
+  if(v&&t.indexOf(v)>=0){n++;t=t.split(v).join('[removido por segurança]')}});
+ t=t.replace(/PSI-[A-Z0-9]{4}(?:-[A-Z0-9]{4}){2,}/g,
+  '[código de licença removido]');
+ return{texto:t,removidos:n};
+}
+
+/* ---------- anexos referenciados nos dados ---------- */
+/* Varre os dados já limpos. Referência da nuvem: "Anexo enviado: tok/..."
+   dentro de itens[].r. O caminho da nuvem contém o token da resposta:
+   ele fica só em dados.json (como já ia na saída v170); no manifesto e
+   no nome da pasta vai só o hash da referência. */
+function coletarAnexos171(dados){
+ var porCaminho={},ordem=[],whats=0,pendentes=0;
+ function contextoDe(x,pai){
+  if(!x||typeof x!=='object')return pai;
+  var nome=x.n||x.nome||x.paciente||x.pacienteNome||'';
+  var w=x.w||x.whatsapp||x.telefone||'';
+  if(nome||x.chave)return{pacienteNome:String(nome||''),
+   whatsappFinal:String(w||'').replace(/\D/g,'').slice(-4),
+   chave:x.chave?String(x.chave):''};
+  return pai;
+ }
+ function anda(v,ctx){
+  if(typeof v==='string'){
+   if(v.indexOf('Anexo enviado: ')===0){
+    var caminho=v.slice('Anexo enviado: '.length).trim();
+    if(caminho){
+     if(!porCaminho[caminho]){
+      porCaminho[caminho]={caminhoNuvem:caminho,
+       nomeArquivo:nomeSeguro171(caminho.split('/').pop(),'anexo'),
+       pacienteNome:ctx?ctx.pacienteNome:'',
+       whatsappFinal:ctx?ctx.whatsappFinal:'',
+       chave:ctx?ctx.chave:'',referencias:0};
+      ordem.push(porCaminho[caminho])}
+     porCaminho[caminho].referencias++;
+    }
+   }else if(v.indexOf('Anexo a ser enviado pelo WhatsApp')===0)whats++;
+   return;
+  }
+  if(Array.isArray(v)){v.forEach(function(x){anda(x,ctx)});return}
+  if(v&&typeof v==='object'){
+   var c2=contextoDe(v,ctx);
+   Object.keys(v).forEach(function(k){
+    if(k==='anexoPendente'&&Array.isArray(v[k]))pendentes+=v[k].length;
+    anda(v[k],c2)})}
+ }
+ anda(dados,null);
+ return{anexos:ordem,whatsappSemArquivo:whats,
+  pendentesSemArquivo:pendentes};
+}
+
+/* ---------- fontes de binário no navegador (deps substituíveis) ---------- */
+function idbAbrir171(){
+ return new Promise(function(res,rej){
+  if(typeof indexedDB==='undefined'){rej(new Error('sem-indexeddb'));return}
+  function abrir(){
+   /* sem versão: abre a que existir. Se o banco ainda não existir e
+      este open criar, cria igual ao da gravação (loja 'midia'), para
+      nunca deixar um banco vazio que quebre o idb149 depois. */
+   var rq=indexedDB.open('psicoescala-grav149');
+   rq.onupgradeneeded=function(){
+    if(!rq.result.objectStoreNames.contains('midia'))
+     rq.result.createObjectStore('midia')};
+   rq.onsuccess=function(){res(rq.result)};
+   rq.onerror=function(){rej(rq.error||new Error('indexeddb'))};
+   rq.onblocked=function(){rej(new Error('indexeddb-bloqueado'))};
+  }
+  if(indexedDB.databases){
+   indexedDB.databases().then(function(lista){
+    var existe=(lista||[]).some(function(d){
+     return d.name==='psicoescala-grav149'});
+    if(!existe){res(null);return}
+    abrir();
+   }).catch(abrir);
+  }else abrir();
+ });
+}
+async function lerMidiaPadrao171(id){
+ var db=await idbAbrir171();
+ if(!db)return null;
+ try{
+  if(!db.objectStoreNames.contains('midia'))return null;
+  return await new Promise(function(res,rej){
+   var rq=db.transaction('midia','readonly').objectStore('midia').get(id);
+   rq.onsuccess=function(){res(rq.result||null)};
+   rq.onerror=function(){rej(rq.error||new Error('indexeddb-leitura'))};
+  });
+ }finally{try{db.close()}catch(e){}}
+}
+async function chavesMidiaPadrao171(){
+ var db=await idbAbrir171();
+ if(!db)return[];
+ try{
+  if(!db.objectStoreNames.contains('midia'))return[];
+  var loja=db.transaction('midia','readonly').objectStore('midia');
+  if(!loja.getAllKeys)return null; /* não deu para listar: declarar */
+  return await new Promise(function(res,rej){
+   var rq=loja.getAllKeys();
+   rq.onsuccess=function(){res(rq.result||[])};
+   rq.onerror=function(){rej(rq.error||new Error('indexeddb-chaves'))};
+  });
+ }finally{try{db.close()}catch(e){}}
+}
+/* Baixa 1 anexo da nuvem com o login já feito. Nunca devolve token.
+   Falha vira {ok:false,motivo} categorizado, sem detalhe sensível. */
+async function baixarAnexoPadrao171(caminhoNuvem,limiteBytes){
+ var c=null,a=null;
+ try{c=(typeof CL==='function')?CL():null}catch(e){}
+ if(!c||!c.url||!c.key)return{ok:false,motivo:'nuvem-não-configurada'};
+ try{a=(typeof ensureAuth==='function')?await ensureAuth():null}catch(e){}
+ if(!a||!a.access_token)return{ok:false,motivo:'sem-login'};
+ var url=String(c.url).replace(/\/$/,'')+
+  '/storage/v1/object/anexos/'+
+  String(caminhoNuvem).split('/').map(encodeURIComponent).join('/');
+ var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},60000):null;
+ try{
+  var r=await fetch(url,{headers:{apikey:c.key,
+   Authorization:'Bearer '+a.access_token},
+   signal:ctrl?ctrl.signal:undefined});
+  if(!r.ok)return{ok:false,motivo:r.status===404?'não-encontrado-na-nuvem':
+   (r.status===401||r.status===403)?'sem-permissão':'erro-da-nuvem-'+r.status};
+  var declarado=Number(r.headers&&r.headers.get&&
+   r.headers.get('content-length')||0);
+  if(declarado>limiteBytes)return{ok:false,motivo:'acima-do-limite'};
+  var blob=await r.blob();
+  if(blob.size>limiteBytes)return{ok:false,motivo:'acima-do-limite'};
+  return{ok:true,blob:blob,tipo:blob.type||''};
+ }catch(e){
+  return{ok:false,motivo:(e&&e.name==='AbortError')?'tempo-esgotado':'rede'};
+ }finally{if(timer)clearTimeout(timer)}
+}
+async function bytesDe171(x){
+ if(!x)return null;
+ if(ArrayBuffer.isView(x)&&x.BYTES_PER_ELEMENT===1)
+  return new Uint8Array(x.buffer,x.byteOffset,x.byteLength);
+ if(typeof ArrayBuffer!=='undefined'&&x instanceof ArrayBuffer)
+  return new Uint8Array(x);
+ if(x&&typeof x.arrayBuffer==='function')
+  return new Uint8Array(await x.arrayBuffer());
+ if(x&&typeof x.size==='number'&&typeof FileReader!=='undefined'){
+  return new Uint8Array(await new Promise(function(res,rej){
+   var fr=new FileReader();
+   fr.onload=function(){res(fr.result)};
+   fr.onerror=function(){rej(fr.error||new Error('leitura'))};
+   fr.readAsArrayBuffer(x)}));
+ }
+ return null;
+}
+function tipoDe171(x,fallback){
+ return (x&&typeof x.type==='string'&&x.type)?x.type:(fallback||'');
+}
+
+/* ---------- prévia leve (sem ler binários) ---------- */
+function prepararDados171(deps){
+ var pacote=deps.pacoteSaida();
+ if(!pacote||!pacote.dados||typeof pacote.dados!=='object')
+  throw new Error('pacote-sem-dados');
+ pacote=JSON.parse(JSON.stringify(pacote));
+ var dados=pacote.dados;
+ /* colega: escalas só-ficha fora, mesma regra do backup v161 */
+ if(typeof deps.filtrarColega==='function'){
+  var filtrado=deps.filtrarColega(dados);
+  if(filtrado&&typeof filtrado==='object')dados=filtrado;
+ }
+ var excluir={};
+ EXCLUIR171.forEach(function(k){excluir[k]=1});
+ (deps.excluirExtra||[]).forEach(function(k){excluir[k]=1});
+ Object.keys(dados).forEach(function(k){
+  if(excluir[k]||k.indexOf('rp-')!==0)delete dados[k]});
+ var contFict={n:0},contSeg={n:0};
+ dados=semFicticio171(dados,contFict);
+ Object.keys(dados).forEach(function(k){
+  dados[k]=stripSegredos171(dados[k],k,contSeg)});
+ return{pacote:pacote,dados:dados,ficticioRemovidos:contFict.n,
+  camposSegredoRemovidos:contSeg.n};
+}
+function sessoesDe171(dados){
+ var g=dados&&dados['rp-grav149'];
+ return (g&&Array.isArray(g.sessoes))?g.sessoes:[];
+}
+function previa171(deps){
+ var prep=prepararDados171(deps);
+ var sessoes=sessoesDe171(prep.dados);
+ var idsPrev={},candidatas=sessoes.filter(function(s){
+  if(!s||!s.id||!s.chave||s.midiaDescartadaEm)return false;
+  if(idsPrev[s.id])return false;idsPrev[s.id]=1;return true});
+ var col=coletarAnexos171(prep.dados);
+ return{
+  secoes:Object.keys(prep.dados).length,
+  sessoes:sessoes.length,
+  gravacoesCandidatas:candidatas.length,
+  gravacoesDescartadas:sessoes.filter(function(s){
+   return s&&s.midiaDescartadaEm}).length,
+  gravacoesSemChave:sessoes.filter(function(s){
+   return s&&!s.chave&&!s.midiaDescartadaEm}).length,
+  tamanhoGravacoesEstimado:candidatas.reduce(function(t,s){
+   return t+(Number(s.tamanho)||0)},0),
+  anexosNuvem:col.anexos.length,
+  anexosWhatsApp:col.whatsappSemArquivo,
+  anexosPendentes:col.pendentesSemArquivo,
+  ficticioRemovidos:prep.ficticioRemovidos};
+}
+
+/* ---------- geração completa ---------- */
+/* opcoes: {agora?:Date, limiteTotalBytes?, limiteArquivoBytes?,
+            limiteAnexoBytes?, onProgresso?(p), cancelado?():bool}
+   deps:   {pacoteSaida(), storage?, filtrarColega?, excluirExtra?,
+            manifestoDados?(dados), lerMidia(id), chavesMidia(),
+            baixarAnexo(caminho,limite)}
+   Resolve {partes,tamanhoZip,nomeArquivo,manifesto,manifestoSha256,
+            resumo} ou rejeita {codigo:'cancelado'|...}. Nada é baixado
+   aqui: quem chama entrega o Blob (UI) ou grava (teste). */
+async function gerarSaidaZip171(opcoes,deps){
+ opcoes=opcoes||{};deps=deps||{};
+ var agora=opcoes.agora||new Date();
+ var limiteTotal=opcoes.limiteTotalBytes||LIMITE_ZIP171;
+ var limiteArquivo=opcoes.limiteArquivoBytes||LIMITE_ZIP171;
+ var limiteAnexo=opcoes.limiteAnexoBytes||LIMITE_ANEXO171;
+ function progresso(etapa,atual,total,texto){
+  if(typeof opcoes.onProgresso==='function')
+   try{opcoes.onProgresso({etapa:etapa,atual:atual,total:total,
+    texto:texto})}catch(e){}
+ }
+ function checarCancelado(){
+  if(typeof opcoes.cancelado==='function'&&opcoes.cancelado()){
+   var e=new Error('cancelado');e.codigo='cancelado';throw e}
+ }
+ progresso('dados',0,1,'Preparando os dados da saída…');
+ var prep=prepararDados171(deps),dados=prep.dados;
+ var naoIncluidos={
+  segredosECofre:'senhas, login, tokens, chaves de IA/nuvem, código de licença, chave/payload Pix e cofre de outra pessoa nunca entram',
+  logoAssinaturaCarimbo:'não entram; em aparelho novo, refazer nas Configurações',
+  dadosSoDoServidor:'o que vive só no servidor e não foi baixado para este aparelho não entra (anexos da nuvem entram só quando o download funciona, um por um)',
+  ficticioRemovidos:prep.ficticioRemovidos,
+  camposSegredoRemovidos:prep.camposSegredoRemovidos,
+  gravacoesDescartadas:0,gravacoesSemChave:[],gravacoesNaoEncontradas:[],
+  gravacoesDuplicadas:0,pedacosDeRascunho:0,midiasOrfas:0,
+  anexosNaoBaixados:[],anexosWhatsAppSemArquivo:0,
+  anexosPendentesSemArquivo:0,binariosAcimaDoLimite:[]};
+ var binarios=[]; /* {caminho,bytes,meta} */
+ var caminhosUsados={};
+ function caminhoUnico(c){
+  if(!caminhosUsados[c]){caminhosUsados[c]=1;return c}
+  var i=c.lastIndexOf('.'),base=i>0?c.slice(0,i):c,ext=i>0?c.slice(i):'',n=2;
+  while(caminhosUsados[base+'-'+n+ext])n++;
+  var novo=base+'-'+n+ext;caminhosUsados[novo]=1;return novo;
+ }
+
+ /* gravações finalizadas do IndexedDB, por chave do paciente */
+ var sessoes=sessoesDe171(dados),idsVistos={};
+ var candidatas=[];
+ sessoes.forEach(function(s){
+  if(!s||!s.id)return;
+  if(s.midiaDescartadaEm){naoIncluidos.gravacoesDescartadas++;return}
+  if(!s.chave){naoIncluidos.gravacoesSemChave.push({
+   nome:s.nome||'',criadoEm:s.criadoEm||'',
+   motivo:'sessão sem chave nome+WhatsApp: áudio não incluído para não misturar homônimo'});
+   return}
+  if(idsVistos[s.id]){naoIncluidos.gravacoesDuplicadas++;return}
+  idsVistos[s.id]=1;candidatas.push(s);
+ });
+ var col=coletarAnexos171(dados);
+ naoIncluidos.anexosWhatsAppSemArquivo=col.whatsappSemArquivo;
+ naoIncluidos.anexosPendentesSemArquivo=col.pendentesSemArquivo;
+ var totalPassos=candidatas.length+col.anexos.length,passo=0;
+
+ for(var i=0;i<candidatas.length;i++){
+  checarCancelado();
+  var s=candidatas[i];passo++;
+  progresso('gravacoes',passo,totalPassos,
+   'Lendo gravação '+(i+1)+' de '+candidatas.length+'…');
+  var bruto=null;
+  try{bruto=await deps.lerMidia(s.id)}catch(e){bruto=null}
+  var bytes=bruto?await bytesDe171(bruto).catch(function(){return null}):null;
+  if(!bytes||!bytes.length){
+   naoIncluidos.gravacoesNaoEncontradas.push({nome:s.nome||'',
+    whatsappFinal:String(s.chave).split('|').pop().slice(-4),
+    criadoEm:s.criadoEm||'',
+    motivo:'metadado existe, mas o áudio/vídeo não está neste aparelho'});
+   continue;
+  }
+  if(bytes.length>limiteArquivo){
+   naoIncluidos.binariosAcimaDoLimite.push({origem:'gravacao',
+    nome:s.nome||'',criadoEm:s.criadoEm||'',tamanho:bytes.length,
+    motivo:'acima do limite do ZIP sem ZIP64'});continue;
+  }
+  var tipo=tipoDe171(bruto,s.tipo||'');
+  var pasta='paciente-'+await hashCurto171(s.chave);
+  var dia=String(s.criadoEm||'').slice(0,10)||'sem-data';
+  var nomeArq=nomeSeguro171(dia+'-'+String(s.id),'sessao')+
+   '.'+extensao171(tipo,s.nomeArquivo||'');
+  binarios.push({caminho:caminhoUnico('gravacoes/'+pasta+'/'+nomeArq),
+   bytes:bytes,
+   meta:{origem:'gravacao',pacienteNome:s.nome||'',
+    whatsappFinal:String(s.chave).split('|').pop().slice(-4),
+    sessaoId:String(s.id),criadoEm:s.criadoEm||'',
+    duracaoSeg:Number(s.duracaoSeg)||0,tipo:tipo||'desconhecido',
+    nomeOriginal:s.nomeArquivo||''}});
+ }
+ /* pedaços de rascunho e mídias órfãs: contar e declarar, não incluir
+    (sem sessão finalizada não há como atribuir sem adivinhar). */
+ try{
+  var chaves=await deps.chavesMidia();
+  if(chaves===null||chaves===undefined)
+   naoIncluidos.midiasOrfas='não foi possível listar neste aparelho';
+  else{
+   var idsSessao={};
+   sessoes.forEach(function(s){if(s&&s.id)idsSessao[String(s.id)]=1});
+   chaves.forEach(function(k){
+    k=String(k);
+    if(/::p\d+$/.test(k))naoIncluidos.pedacosDeRascunho++;
+    else if(!idsSessao[k])naoIncluidos.midiasOrfas++;
+   });
+  }
+ }catch(e){naoIncluidos.midiasOrfas='não foi possível listar neste aparelho'}
+
+ /* anexos da nuvem, um por um, com o login já feito */
+ for(var j=0;j<col.anexos.length;j++){
+  checarCancelado();
+  var an=col.anexos[j];passo++;
+  progresso('anexos',passo,totalPassos,
+   'Baixando anexo '+(j+1)+' de '+col.anexos.length+'…');
+  var r=null;
+  try{r=await deps.baixarAnexo(an.caminhoNuvem,limiteAnexo)}
+  catch(e){r={ok:false,motivo:'rede'}}
+  if(!r||!r.ok){
+   naoIncluidos.anexosNaoBaixados.push({nomeArquivo:an.nomeArquivo,
+    pacienteNome:an.pacienteNome,whatsappFinal:an.whatsappFinal,
+    referencias:an.referencias,
+    motivo:(r&&r.motivo)||'não-baixado'});
+   continue;
+  }
+  var ab=await bytesDe171(r.blob||r.bytes).catch(function(){return null});
+  if(!ab||!ab.length){
+   naoIncluidos.anexosNaoBaixados.push({nomeArquivo:an.nomeArquivo,
+    pacienteNome:an.pacienteNome,whatsappFinal:an.whatsappFinal,
+    referencias:an.referencias,motivo:'arquivo-vazio'});
+   continue;
+  }
+  if(ab.length>limiteArquivo){
+   naoIncluidos.binariosAcimaDoLimite.push({origem:'anexo',
+    nomeArquivo:an.nomeArquivo,tamanho:ab.length,
+    motivo:'acima do limite do ZIP sem ZIP64'});continue;
+  }
+  var nomeAn=an.nomeArquivo;
+  if(!/\.[A-Za-z0-9]{1,8}$/.test(nomeAn))
+   nomeAn+='.'+extensao171(r.tipo||tipoDe171(r.blob,''),'');
+  binarios.push({
+   caminho:caminhoUnico('anexos/'+await hashCurto171(an.caminhoNuvem)+
+    '/'+nomeSeguro171(nomeAn,'anexo')),
+   bytes:ab,
+   meta:{origem:'anexo-nuvem',pacienteNome:an.pacienteNome,
+    whatsappFinal:an.whatsappFinal,nomeOriginal:an.nomeArquivo,
+    referencias:an.referencias,
+    tipo:r.tipo||tipoDe171(r.blob,'')||'desconhecido'}});
+ }
+ checarCancelado();
+
+ /* teto do ZIP sem ZIP64: tira o maior binário, declarado, em vez de
+    não entregar saída nenhuma. */
+ function tamanhoBinarios(){return binarios.reduce(function(t,b){
+  return t+b.bytes.length+200},0)}
+ while(binarios.length&&tamanhoBinarios()>limiteTotal){
+  var maior=0;
+  binarios.forEach(function(b,idx){
+   if(b.bytes.length>binarios[maior].bytes.length)maior=idx});
+  var fora=binarios.splice(maior,1)[0];
+  naoIncluidos.binariosAcimaDoLimite.push({origem:fora.meta.origem,
+   nome:fora.meta.pacienteNome||'',nomeArquivo:fora.meta.nomeOriginal||'',
+   tamanho:fora.bytes.length,
+   motivo:'total acima do limite do ZIP sem ZIP64; baixe este arquivo separadamente'});
+ }
+
+ /* dados.json: pacote v170 com manifesto coerente e aviso verdadeiro */
+ var pacoteFinal=prep.pacote;
+ pacoteFinal.dados=dados;
+ pacoteFinal.tipo='psicoescala-saida-dados-locais';
+ pacoteFinal.versaoPacote=171;
+ var manDados=null;
+ if(typeof deps.manifestoDados==='function'){
+  try{manDados=deps.manifestoDados(dados)}catch(e){manDados=null}}
+ if(!manDados||typeof manDados!=='object')manDados=pacoteFinal.manifesto||{};
+ manDados.listaChaves=Object.keys(dados).sort();
+ manDados.chaves=manDados.listaChaves.length;
+ var nGrav=binarios.filter(function(b){
+  return b.meta.origem==='gravacao'}).length;
+ var nAnexo=binarios.length-nGrav;
+ manDados.naoInclui={
+  audioVideo:nGrav+' gravação(ões) finalizada(s) deste aparelho vão na pasta gravacoes/ deste ZIP; descartada, sem chave, rascunho ou não encontrada fica declarada no manifesto.json',
+  anexosBinarios:nAnexo+' anexo(s) da nuvem baixado(s) vão na pasta anexos/ deste ZIP; o que não baixou fica declarado no manifesto.json',
+  servidor:'dados que vivem só no servidor e não foram baixados',
+  segredos:'senhas, chaves, logo, assinatura e carimbo'};
+ pacoteFinal.manifesto=manDados;
+ pacoteFinal.saidaZip171={formato:'psicoescala-saida-zip-v171',
+  manifestoArquivo:'manifesto.json',gravacoesIncluidas:nGrav,
+  anexosIncluidos:nAnexo,
+  aviso:'Os binários deste ZIP não restauram sozinhos: dados.json restaura os dados; áudios e anexos ficam guardados e conferíveis pelo manifesto.json.'};
+ pacoteFinal.aviso='Saída dos dados locais em JSON (dentro do ZIP v171), restaurável em aparelho limpo. '+
+  nGrav+' gravação(ões) e '+nAnexo+' anexo(s) binário(s) vão nas pastas deste ZIP; o que não entrou está declarado no manifesto.json. '+
+  'Sem senhas/chaves, logo, assinatura ou carimbo, e sem dados só do servidor. Contém dados clínicos sigilosos: guarde em local seguro.';
+ var dadosTxt=JSON.stringify(pacoteFinal,null,2);
+ var varredura=varrerTexto171(dadosTxt,
+  deps.storage?coletarSegredos171(deps.storage):[]);
+ var varreduraOk=true;
+ try{JSON.parse(varredura.texto);dadosTxt=varredura.texto}
+ catch(e){varreduraOk=false} /* mantém original; declarado abaixo */
+ var dadosBytes=new TextEncoder().encode(dadosTxt);
+
+ var leiaMe=[
+  'PsicoEscala — saída completa em ZIP (v171)',
+  'Gerado em '+agora.toISOString(),
+  '',
+  'O que tem neste arquivo:',
+  '- dados.json: todos os dados locais (pacientes, escalas, agenda,',
+  '  financeiro, documentos, transcrições e consentimentos), sem',
+  '  senhas, chaves, logo, assinatura ou carimbo. É este arquivo que',
+  '  restaura os dados em aparelho limpo, pela opção Restaurar backup.',
+  '- gravacoes/: '+nGrav+' áudio(s)/vídeo(s) de sessão finalizada que',
+  '  estavam guardados neste aparelho, em pasta por paciente',
+  '  (hash da chave nome+WhatsApp; homônimos não se misturam).',
+  '- anexos/: '+nAnexo+' anexo(s) de questionário baixado(s) da nuvem.',
+  '- manifesto.json: lista de cada arquivo com tamanho, CRC32 e',
+  '  SHA-256, os totais e tudo o que NÃO entrou, com o motivo.',
+  '',
+  'Limites honestos:',
+  '- Este ZIP NÃO tem senha: quem tiver o arquivo lê tudo, inclusive',
+  '  dados clínicos sigilosos. Guarde em local seguro.',
+  '- Áudio/anexo não restaura sozinho para dentro da plataforma nesta',
+  '  versão: fica guardado aqui e conferível pelo manifesto.',
+  '- Gravação descartada, interrompida (rascunho), sem chave do',
+  '  paciente ou que não está mais neste aparelho não entra.',
+  '- Anexo que vive só na nuvem entra só se o download funcionar',
+  '  (login feito e internet); anexo enviado pelo WhatsApp não entra.',
+  '- Sem ZIP64: total acima de 4 GB não cabe; o maior arquivo fica de',
+  '  fora, declarado no manifesto, para baixar separadamente.',
+  ''].join('\n');
+ var leiaBytes=new TextEncoder().encode(leiaMe);
+
+ /* manifesto: hashes de tudo, menos dele mesmo (auto-referência);
+    o CRC32 dele está no diretório central do ZIP e o SHA-256 dele é
+    devolvido a quem chamou, para anunciar/registrar. */
+ progresso('manifesto',totalPassos,totalPassos,'Montando o manifesto…');
+ var entradas=[{caminho:'LEIA-ME.txt',bytes:leiaBytes,
+   meta:{origem:'leia-me'}},
+  {caminho:'dados.json',bytes:dadosBytes,meta:{origem:'dados'}}]
+  .concat(binarios);
+ var arquivos=[];
+ for(var m=0;m<entradas.length;m++){
+  var e2=entradas[m];
+  arquivos.push(Object.assign({caminho:e2.caminho,
+   tamanho:e2.bytes.length,crc32:hex32_171(crc32_171(e2.bytes)),
+   sha256:await sha256Hex171(e2.bytes)},e2.meta));
+ }
+ var manifesto={
+  formato:'psicoescala-saida-zip-v171',versaoPacote:171,
+  criadoEm:agora.toISOString(),
+  profissional:pacoteFinal.profissional||'',
+  aviso:'ZIP sem senha, com dados clínicos sigilosos: guarde em local seguro. Para sigilo com senha, use o backup com senha (sem binários).',
+  restauracao:{dados:'restaurar dados.json pela opção Restaurar backup em aparelho limpo (substitui as seções presentes)',
+   binarios:'áudios e anexos não restauram automaticamente nesta versão; ficam guardados neste ZIP e conferíveis pelos hashes abaixo'},
+  limites:['ZIP store sem compressão e sem ZIP64: cada arquivo e o total precisam ficar abaixo de 4 GB',
+   'anexo da nuvem acima de '+Math.round(limiteAnexo/1048576)+' MB não entra',
+   'a geração monta o ZIP na memória do aparelho: saída muito grande pode falhar no celular; nesse caso baixe os áudios um por um',
+   'as referências de anexo dentro de dados.json mantêm o caminho da nuvem (com o token da resposta) para permitir baixar o anexo depois; por isso o ZIP é sigiloso como um todo',
+   'SHA-256 pode vir null se o aparelho não tiver WebCrypto; o CRC32 sempre vai'],
+  varreduraTextoLivre:varreduraOk?
+   {removidos:varredura.removidos}:
+   {removidos:0,aviso:'a varredura de segredos em texto livre não pôde ser aplicada sem quebrar o JSON; confira dados.json antes de compartilhar'},
+  totais:{arquivos:arquivos.length+1,secoesDados:manDados.chaves,
+   gravacoesIncluidas:nGrav,anexosIncluidos:nAnexo,
+   bytesBinarios:binarios.reduce(function(t,b){
+    return t+b.bytes.length},0),
+   sessoesGravacao:sessoes.length},
+  naoIncluidos:naoIncluidos,
+  arquivos:arquivos,
+  manifestoNota:'Este manifesto lista todos os arquivos menos ele mesmo; o CRC32 dele está no diretório central do ZIP.'};
+ var manifestoBytes=new TextEncoder().encode(
+  JSON.stringify(manifesto,null,2));
+ entradas.push({caminho:'manifesto.json',bytes:manifestoBytes,
+  meta:{origem:'manifesto'}});
+ checarCancelado();
+ progresso('zip',totalPassos,totalPassos,'Fechando o arquivo ZIP…');
+ var zip=zipStore171(entradas.map(function(e3){
+  return{caminho:e3.caminho,bytes:e3.bytes,data:agora}}),agora);
+ var nomeArquivo='psicoescala-saida-completa-'+
+  agora.toISOString().slice(0,10)+'.zip';
+ return{partes:zip.partes,tamanhoZip:zip.tamanho,nomeArquivo:nomeArquivo,
+  manifesto:manifesto,
+  manifestoSha256:await sha256Hex171(manifestoBytes),
+  resumo:{gravacoes:nGrav,anexos:nAnexo,secoes:manDados.chaves,
+   anexosNaoBaixados:naoIncluidos.anexosNaoBaixados.length,
+   gravacoesNaoEncontradas:naoIncluidos.gravacoesNaoEncontradas.length,
+   tamanhoZip:zip.tamanho}};
+}
+
+/* ---------- interface acessível ---------- */
+function depsPadrao171(){
+ return{
+  pacoteSaida:function(){
+   var prof='';
+   try{prof=(JSON.parse(localStorage.getItem('rp-prof')||'{}').nome)||''}
+   catch(e){}
+   var versao='';
+   try{versao=(typeof VERSAO_SITE!=='undefined')?String(VERSAO_SITE):''}
+   catch(e){}
+   return pacoteSaida162(null,{versao:versao,profissional:prof},
+    localStorage);
+  },
+  storage:(typeof localStorage!=='undefined')?localStorage:null,
+  filtrarColega:(typeof __v161FiltrarDados==='function')?
+   function(d){return __v161FiltrarDados(d)}:null,
+  excluirExtra:(typeof window!=='undefined'&&window.__v162&&
+   Array.isArray(window.__v162.EXCLUIR))?window.__v162.EXCLUIR:[],
+  manifestoDados:(typeof window!=='undefined'&&window.__v162&&
+   typeof window.__v162.manifesto==='function')?
+   function(d){return window.__v162.manifesto(d)}:null,
+  lerMidia:lerMidiaPadrao171,
+  chavesMidia:chavesMidiaPadrao171,
+  baixarAnexo:baixarAnexoPadrao171};
+}
+function fmtBytes171(n){
+ n=Number(n)||0;
+ if(n<1024)return n+' bytes';
+ if(n<1048576)return Math.round(n/102.4)/10+' KB';
+ return Math.round(n/104857.6)/10+' MB';
+}
+function el171(tag,texto){
+ var e=document.createElement(tag);
+ if(texto)e.textContent=texto;
+ return e;
+}
+function injetarZip171(){
+ if(typeof document==='undefined'||!document.getElementById)return;
+ var btnSaida=document.getElementById('v162-saida');
+ if(!btnSaida||document.getElementById('v171-zip-btn'))return;
+ var ancora=btnSaida.parentNode||btnSaida;
+ var caixa=el171('div');caixa.id='v171-zip-caixa';
+ var pBtn=el171('p');
+ var btn=el171('button',
+  'Exportar saída completa em ZIP (dados, áudios e anexos)');
+ btn.type='button';btn.className='sec';btn.id='v171-zip-btn';
+ btn.setAttribute('aria-describedby','v171-zip-ajuda');
+ pBtn.appendChild(btn);
+ var ajuda=el171('p','Um arquivo ZIP só, com os dados (restauráveis), '+
+  'os áudios/vídeos de sessão guardados neste aparelho e os anexos da '+
+  'nuvem que der para baixar, mais um manifesto com a conferência de '+
+  'cada arquivo e o que não entrou. O ZIP não tem senha: guarde em '+
+  'local seguro.');
+ ajuda.id='v171-zip-ajuda';
+ var box=el171('div');box.id='v171-zip-box';
+ var status=el171('p');status.id='v171-zip-st';
+ status.setAttribute('role','status');
+ status.setAttribute('aria-live','polite');
+ caixa.appendChild(pBtn);caixa.appendChild(ajuda);
+ caixa.appendChild(box);caixa.appendChild(status);
+ if(ancora.parentNode)ancora.parentNode.insertBefore(caixa,ancora.nextSibling);
+ else document.body.appendChild(caixa);
+
+ var ocupado=false,cancelarPedido=false,ultimoAnuncio='';
+ function anunciar(msg,forcar){
+  status.textContent=msg;
+  if(typeof say==='function'&&(forcar||msg!==ultimoAnuncio)){
+   ultimoAnuncio=msg;try{say(msg)}catch(e){}}
+ }
+ function limparBox(){while(box.firstChild)box.removeChild(box.firstChild)}
+ btn.addEventListener('click',function(){
+  if(ocupado)return;
+  var prev;
+  try{prev=previa171(depsPadrao171())}
+  catch(e){anunciar('Não foi possível preparar a prévia da saída em '+
+   'ZIP. Nada foi alterado.',true);return}
+  limparBox();
+  var h=el171('h4','Prévia da saída em ZIP');h.tabIndex=-1;
+  h.id='v171-zip-previa-h';
+  var txt=el171('p',
+   prev.secoes+' seção(ões) de dados; '+
+   prev.gravacoesCandidatas+' gravação(ões) finalizada(s) neste '+
+   'aparelho (cerca de '+fmtBytes171(prev.tamanhoGravacoesEstimado)+
+   '); '+prev.anexosNuvem+' anexo(s) da nuvem para tentar baixar '+
+   '(precisa de login feito e internet; o que não baixar fica '+
+   'declarado no manifesto, sem travar a saída). '+
+   (prev.gravacoesDescartadas?prev.gravacoesDescartadas+
+    ' gravação(ões) descartada(s) não entra(m). ':'')+
+   (prev.gravacoesSemChave?prev.gravacoesSemChave+
+    ' gravação(ões) sem chave do paciente não entra(m), para não '+
+    'misturar homônimo. ':'')+
+   (prev.anexosWhatsApp?prev.anexosWhatsApp+' anexo(s) enviado(s) '+
+    'pelo WhatsApp não entra(m). ':'')+
+   'O ZIP não tem senha e contém dados clínicos sigilosos. '+
+   'Os dados restauram em aparelho limpo; áudio e anexo ficam '+
+   'guardados no ZIP, sem restauração automática nesta versão. '+
+   'Nada foi gerado ainda.');
+  var pAcoes=el171('p');
+  var sim=el171('button','Gerar ZIP agora');sim.type='button';
+  sim.id='v171-zip-sim';
+  var nao=el171('button','Cancelar, não gerar');nao.type='button';
+  nao.className='sec';nao.id='v171-zip-nao';
+  pAcoes.appendChild(sim);pAcoes.appendChild(document.createTextNode(' '));
+  pAcoes.appendChild(nao);
+  box.appendChild(h);box.appendChild(txt);box.appendChild(pAcoes);
+  h.focus();
+  anunciar('Prévia da saída em ZIP aberta. '+prev.gravacoesCandidatas+
+   ' gravação(ões) e '+prev.anexosNuvem+' anexo(s) da nuvem. '+
+   'Nada foi gerado ainda.',true);
+  nao.addEventListener('click',function(){
+   limparBox();anunciar('Saída em ZIP cancelada na prévia. '+
+    'Nada foi gerado.',true);btn.focus()});
+  sim.addEventListener('click',async function(){
+   if(ocupado)return;
+   ocupado=true;cancelarPedido=false;
+   btn.setAttribute('aria-disabled','true');
+   limparBox();
+   var h2=el171('h4','Gerando a saída em ZIP');h2.tabIndex=-1;
+   var pCanc=el171('p');
+   var canc=el171('button','Cancelar a geração');canc.type='button';
+   canc.className='sec';canc.id='v171-zip-cancelar';
+   pCanc.appendChild(canc);
+   box.appendChild(h2);box.appendChild(pCanc);
+   canc.focus();
+   canc.addEventListener('click',function(){
+    cancelarPedido=true;
+    anunciar('Cancelando a geração do ZIP…',true)});
+   var ultimoPassoAnunciado=-1;
+   try{
+    var r=await gerarSaidaZip171({
+     cancelado:function(){return cancelarPedido},
+     onProgresso:function(p){
+      status.textContent=p.texto;
+      if(p.total>0&&(p.atual===p.total||
+         p.atual-ultimoPassoAnunciado>=10)){
+       ultimoPassoAnunciado=p.atual;
+       if(typeof say==='function')try{say(p.texto)}catch(e){}}
+     }},depsPadrao171());
+    var blob=new Blob(r.partes,{type:'application/zip'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;a.download=r.nomeArquivo;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){try{URL.revokeObjectURL(url)}catch(e){}},60000);
+    limparBox();
+    var h3=el171('h4','Saída em ZIP gerada');h3.tabIndex=-1;
+    var msg='ZIP baixado: '+fmtBytes171(r.tamanhoZip)+', '+
+     r.resumo.secoes+' seção(ões) de dados, '+r.resumo.gravacoes+
+     ' gravação(ões) e '+r.resumo.anexos+' anexo(s) dentro. '+
+     (r.resumo.anexosNaoBaixados?r.resumo.anexosNaoBaixados+
+      ' anexo(s) não baixou(aram) e está(ão) declarado(s) no '+
+      'manifesto. ':'')+
+     (r.resumo.gravacoesNaoEncontradas?
+      r.resumo.gravacoesNaoEncontradas+' gravação(ões) não estava(m) '+
+      'neste aparelho e está(ão) declarada(s) no manifesto. ':'')+
+     'Guarde em local seguro: o ZIP não tem senha.';
+    var pMsg=el171('p',msg);
+    box.appendChild(h3);box.appendChild(pMsg);
+    if(r.manifestoSha256){
+     box.appendChild(el171('p','Impressão digital SHA-256 do '+
+      'manifesto.json (para conferir depois): '+r.manifestoSha256));
+    }
+    h3.focus();anunciar(msg,true);
+   }catch(e){
+    limparBox();
+    if(e&&e.codigo==='cancelado')
+     anunciar('Geração do ZIP cancelada. Nenhum arquivo foi '+
+      'baixado e nada foi alterado.',true);
+    else
+     anunciar('Não foi possível gerar a saída em ZIP agora. '+
+      'Nenhum arquivo foi baixado e nada foi alterado. A saída em '+
+      'JSON, acima, continua disponível.',true);
+    btn.focus();
+   }finally{
+    ocupado=false;btn.removeAttribute('aria-disabled');
+   }
+  });
+ });
+}
+var api171={crc32:crc32_171,zipStore:zipStore171,
+ nomeSeguro:nomeSeguro171,extensao:extensao171,
+ semFicticio:semFicticio171,stripSegredos:stripSegredos171,
+ coletarAnexos:coletarAnexos171,coletarSegredos:coletarSegredos171,
+ previa:previa171,gerar:gerarSaidaZip171,
+ depsPadrao:depsPadrao171,injetar:injetarZip171,versao:'v171-zip'};
+if(typeof window!=='undefined')window.__v171zip=api171;
+if(typeof module!=='undefined'&&module.exports)module.exports=api171;
+try{injetarZip171()}catch(e){}
+try{
+ if(typeof MutationObserver!=='undefined'&&typeof document!=='undefined'&&
+    document.body){
+  var pend171=false;
+  new MutationObserver(function(){
+   if(pend171)return;pend171=true;
+   setTimeout(function(){pend171=false;
+    try{injetarZip171()}catch(e){}},80);
+  }).observe(document.body,{childList:true,subtree:true});
+ }
+}catch(e){}
+})();
+
+/* ===== v171 (frente licença/admin): vínculo visível no cartão + desvincular =====
+   Pendência registrada na v169: colega que trocou de e-mail só resolvia
+   com SQL manual, e o cartão do admin não mostrava se havia login
+   vinculado. Esta frente, sem tocar nas ações existentes:
+   1. No cartão do convite (detalhe v133) e na lista curta, mostra o
+      vínculo: sem login, ou e-mail mascarado (só começo + domínio,
+      mascarado no servidor), data do vínculo e "final" (últimos 4
+      caracteres do identificador do login) para distinguir homônimos.
+      Nunca mostra e-mail completo, código nem resumo do código, e
+      nada do vínculo é guardado neste aparelho (só memória da tela).
+   2. Botão "Desvincular login de NOME, final XXXX" só quando há
+      vínculo conferido no servidor. Confirmação em dois toques no
+      mesmo botão (padrão cancelar/excluir), com a consequência dita
+      antes: licença, prazo, plano e código não mudam; desvincular
+      NÃO corta o acesso de quem já tem o código guardado (para cortar,
+      Cancelar acesso) nem apaga dados do aparelho do colega; o próximo
+      login confirmado que entrar com o código fica vinculado.
+   3. Só admin: sem window.__v62.admin() nada é buscado, desenhado ou chamado
+      (na cópia do colega esta frente é inerte). O servidor confere de
+      novo dentro das RPCs listar_vinculos171/desvincular_licenca171
+      (SQL v171 separado); a tela não é a trava.
+   4. Sem SQL v171 no servidor (404) ou sem conferência, o cartão diz
+      que não deu para conferir e NÃO oferece desvincular no escuro;
+      oferece "Conferir vínculo" para tentar de novo sem recarregar.
+   5. Desvincular é idempotente no servidor (ja_desvinculada) e confere
+      o final: se o vínculo mudou desde que a tela carregou, recusa
+      (vinculo_mudou) e a lista é reconferida. Erro de rede pode ser
+      conferido tocando de novo, sem duplicar nem mudar prazo.
+   Foco Jieshuo: botão não é desabilitado (aria-disabled + guarda),
+   confirmação mantém foco no mesmo botão, sucesso move o foco para o
+   texto do vínculo já atualizado, status role=status/alert + say. */
+(function(){'use strict';
+var vinculos171=null;          /* id -> info do servidor, só em memória */
+var busca171='nao-buscado';    /* nao-buscado|buscando|ok|sem-sql|erro */
+var buscando171=false,sigBuscada171=null;
+var emVoo171={},pendente171=null; /* pendente: {id,final,expira} */
+function esc171(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+  return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function say171(m){if(typeof say==='function')say(m,true)}
+function admin171(){try{return !!(window.__v62&&window.__v62.admin())}catch(e){return false}}
+function regs171(){try{return (window.__v62&&window.__v62._listaAdmin())||[]}catch(e){return[]}}
+function reg171(id){var achou=null,idx=-1;
+  regs171().forEach(function(r,i){if(String(r.id)===String(id)){achou=r;idx=i}});
+  return achou?{reg:achou,idx:idx}:null}
+function nome171(id){
+  var x=reg171(id);
+  if(x&&window.__v133&&window.__v133.nomeExibicao){
+    try{return window.__v133.nomeExibicao(x.reg,x.idx)}catch(e){}
+  }
+  return (x&&x.reg.nome)||'colega';
+}
+function data171(iso){var d=new Date(iso);if(isNaN(d))return'data não informada';
+  try{return d.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}
+  catch(e){return d.toISOString().slice(0,10)}}
+function focar171(el){if(!el||!document.contains(el))return;
+  try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(e2){}}
+  try{el.scrollIntoView({block:'nearest'})}catch(e){}}
+function status171(texto,alerta){
+  var st=document.getElementById('v133-status');
+  var det=document.getElementById('v133-detalhe');
+  if(!st||!det||det.hidden){
+    st=document.getElementById('v139-status');
+    if(!st){
+      var sec=document.getElementById('lic62-admin');
+      if(!sec){say171(texto);return}
+      st=document.createElement('p');st.id='v139-status';st.tabIndex=-1;
+      st.setAttribute('role','status');st.setAttribute('aria-live','polite');
+      var lista=document.getElementById('v133-lista')||document.getElementById('lic62-lista');
+      if(lista&&lista.parentNode)lista.parentNode.insertBefore(st,lista);
+      else sec.appendChild(st);
+    }
+  }
+  st.hidden=false;st.setAttribute('role',alerta?'alert':'status');
+  st.textContent=texto;say171(texto);
+}
+/* info: null/undefined = não conferido; {vinculado:false};
+   {vinculado:true,email_inicio,email_dominio,vinculado_em,final} */
+function textoVinculo171(info,estadoBusca){
+  if(info&&info.vinculado){
+    var email='e-mail não informado pelo servidor';
+    if(info.email_inicio&&info.email_dominio)
+      email='e-mail começando com '+info.email_inicio+', domínio '+info.email_dominio;
+    else if(info.email_dominio)email='e-mail no domínio '+info.email_dominio;
+    return 'Login vinculado: '+email+', vinculado em '+data171(info.vinculado_em)
+      +', final '+(info.final||'não informado')+'.';
+  }
+  if(info&&info.vinculado===false&&!info.desconhecido)
+    return 'Login vinculado: nenhum. O primeiro login confirmado que entrar '
+      +'com o código fica vinculado a esta licença.';
+  if(estadoBusca==='sem-sql')
+    return 'Login vinculado: ainda não dá para conferir, porque o servidor '
+      +'não tem a conferência de vínculo desta versão. Nada foi alterado.';
+  if(estadoBusca==='erro')
+    return 'Login vinculado: não consegui conferir agora. Confira internet '
+      +'e login de administrador e toque em Conferir vínculo.';
+  return 'Login vinculado: conferindo no servidor. Aguarde o anúncio.';
+}
+function rotuloDesvincular171(nome,info,confirmando){
+  var final=(info&&info.final)||'não informado';
+  return (confirmando?'Confirmar desvincular login de ':'Desvincular login de ')
+    +nome+', final '+final;
+}
+function textoConfirmacao171(nome,info){
+  return 'Toque de novo no mesmo botão para confirmar desvincular o login de '
+    +nome+', final '+((info&&info.final)||'não informado')+'. '
+    +'A licença, o prazo, o plano e o código não mudam, e os dados no '
+    +'aparelho do colega não são apagados. Atenção: desvincular não corta '
+    +'o acesso de quem já tem o código guardado; para cortar o acesso, use '
+    +'Cancelar acesso. Depois de desvincular, o próximo login confirmado '
+    +'que entrar com o código fica vinculado, por exemplo o e-mail novo '
+    +'do colega.';
+}
+function mensagemResultado171(resultado,nome){
+  if(resultado==='desvinculada')
+    return 'Login de '+nome+' desvinculado, confirmado pelo servidor. '
+      +'Licença, prazo e código continuam os mesmos. O próximo login '
+      +'confirmado que entrar com o código fica vinculado.';
+  if(resultado==='ja_desvinculada')
+    return nome+' já estava sem login vinculado; nada foi duplicado nem '
+      +'alterado. Licença, prazo e código continuam os mesmos.';
+  if(resultado==='vinculo_mudou')
+    return 'O vínculo de '+nome+' mudou desde que esta tela carregou, '
+      +'então não desvinculei nada. Reconferi a lista: confira o final '
+      +'atual no cartão antes de tocar de novo.';
+  if(resultado==='sem_permissao')
+    return 'O servidor recusou desvincular o login de '+nome+': login de '
+      +'administrador não confirmado. Nada foi alterado.';
+  if(resultado==='nao_encontrado')
+    return 'Não encontrei a licença de '+nome+' no servidor. Nada foi '
+      +'alterado. Toque em Atualizar lista de colegas e licenças.';
+  return 'Não consegui confirmar desvincular o login de '+nome+' agora. '
+    +'Ele pode ter entrado no servidor. Toque de novo no botão e confirme '
+    +'para conferir: desvincular de novo não duplica nem muda o prazo.';
+}
+function headers171(){
+  var c=(typeof CL==='function')?CL():{};
+  var a=(typeof authValido==='function')?authValido():null;
+  var h={apikey:c.key||'','Content-Type':'application/json'};
+  if(a&&a.access_token)h.Authorization='Bearer '+a.access_token;
+  return{url:String(c.url||'').replace(/\/$/,''),headers:h,
+    ok:!!(c.url&&c.key&&a&&a.access_token)};
+}
+async function rpc171(nomeRpc,corpo){
+  if(typeof ensureAuth==='function'){try{await ensureAuth()}catch(e){}}
+  var nuvem=headers171();
+  if(!nuvem.ok)throw{tipo171:'sem-login'};
+  var pedido={method:'POST',headers:nuvem.headers,body:JSON.stringify(corpo||{})};
+  var r;
+  try{
+    r=(typeof fetchComTimeout==='function')
+      ?await fetchComTimeout(nuvem.url+'/rest/v1/rpc/'+nomeRpc,pedido,15000)
+      :await fetch(nuvem.url+'/rest/v1/rpc/'+nomeRpc,pedido);
+  }catch(e){throw{tipo171:'rede'}}
+  var dados=null;try{dados=await r.json()}catch(e){}
+  return{status:r.status,ok:r.ok,dados:dados};
+}
+function assinaturaRegs171(){
+  return regs171().map(function(r){
+    return String(r.id)+'@'+String(r.atualizado_em||'')}).join(';');
+}
+async function buscarVinculos171(forcar){
+  if(!admin171())return{ok:false,motivo:'sem-admin'};
+  if(buscando171)return{ok:false,motivo:'ja-buscando'};
+  buscando171=true;
+  var sig=assinaturaRegs171();
+  try{
+    var r=await rpc171('listar_vinculos171',{});
+    if(r.status===404){
+      busca171='sem-sql';vinculos171=null;sigBuscada171=sig;
+      decorar171();return{ok:false,motivo:'sem-sql'};
+    }
+    if(!r.ok||!Array.isArray(r.dados))throw{tipo171:'http-'+r.status};
+    var mapa={};
+    r.dados.forEach(function(linha){
+      if(linha&&linha.licenca_id!=null)mapa[String(linha.licenca_id)]={
+        vinculado:linha.vinculado===true,
+        vinculado_em:linha.vinculado_em||null,
+        email_inicio:linha.email_inicio||null,
+        email_dominio:linha.email_dominio||null,
+        final:linha.final||null};
+    });
+    /* licença da tela que o servidor não devolveu = desconhecido,
+       nunca "sem vínculo" por omissão */
+    regs171().forEach(function(reg){
+      if(!mapa[String(reg.id)])mapa[String(reg.id)]={vinculado:false,desconhecido:true};
+    });
+    vinculos171=mapa;busca171='ok';sigBuscada171=sig;
+    decorar171();
+    return{ok:true,total:Object.keys(mapa).length};
+  }catch(e){
+    busca171='erro';sigBuscada171=sig;
+    decorar171();
+    return{ok:false,motivo:(e&&e.tipo171)||'erro'};
+  }finally{buscando171=false}
+}
+function talvezBuscar171(){
+  if(!admin171()||buscando171)return;
+  if(busca171==='nao-buscado'){buscarVinculos171(false);return}
+  /* lista mudou (colega novo, ação em outro cartão): reconfere 1 vez
+     por assinatura; erro/sem-sql não vira laço de tentativas */
+  if(assinaturaRegs171()!==sigBuscada171)buscarVinculos171(false);
+}
+async function desvincular171(id,btn){
+  id=String(id);
+  if(!admin171())return{ok:false,motivo:'sem-admin'};
+  var nome=nome171(id);
+  if(emVoo171[id]){
+    status171('Já estou desvinculando o login de '+nome+'. Aguarde o '
+      +'anúncio do resultado; não toque de novo.',true);
+    return{ok:false,motivo:'em-voo'};
+  }
+  var info=vinculos171?vinculos171[id]:null;
+  if(!info||!info.vinculado||info.desconhecido){
+    status171('Não vou desvincular '+nome+' sem vínculo conferido no '
+      +'servidor. Toque em Conferir vínculo de '+nome+' e aguarde.',true);
+    return{ok:false,motivo:'sem-vinculo-conferido'};
+  }
+  var agora=Date.now();
+  if(!pendente171||pendente171.id!==id||pendente171.final!==info.final
+      ||agora>pendente171.expira){
+    pendente171={id:id,final:info.final,expira:agora+15000};
+    if(btn&&document.contains(btn)){
+      btn.textContent=rotuloDesvincular171(nome,info,true);
+      focar171(btn);
+    }
+    status171(textoConfirmacao171(nome,info),true);
+    setTimeout(function(){
+      if(pendente171&&pendente171.id===id&&Date.now()>pendente171.expira){
+        pendente171=null;decorar171();
+      }
+    },15500);
+    return{ok:false,motivo:'confirmacao',confirmacao:true};
+  }
+  pendente171=null;
+  emVoo171[id]=true;
+  var textoOriginal=btn?btn.textContent:'';
+  if(btn&&document.contains(btn)){
+    btn.setAttribute('aria-busy','true');btn.setAttribute('aria-disabled','true');
+    btn.textContent='Desvinculando login de '+nome+', final '+info.final+'... aguarde';
+  }
+  status171('Desvinculando login de '+nome+', final '+info.final
+    +'. Aguarde nesta tela; anúncio quando o servidor confirmar.',false);
+  var avisoDemora=setTimeout(function(){
+    if(emVoo171[id])status171('Ainda aguardando o servidor confirmar '
+      +'desvincular o login de '+nome+'. Não toque de novo.',false);
+  },4000);
+  try{
+    var r=await rpc171('desvincular_licenca171',
+      {p_licenca_id:id,p_final:info.final});
+    if(r.status===404){
+      status171('O servidor ainda não tem o desvincular desta versão; '
+        +'nada foi alterado para '+nome+'. Execute o SQL v171 preparado '
+        +'e toque de novo.',true);
+      return{ok:false,motivo:'sem-sql'};
+    }
+    if(!r.ok)throw{tipo171:'http-'+r.status};
+    var linha=Array.isArray(r.dados)?r.dados[0]:r.dados;
+    var resultado=linha&&linha.resultado;
+    if(!resultado)throw{tipo171:'sem-resultado'};
+    if(resultado==='desvinculada'||resultado==='ja_desvinculada'){
+      if(vinculos171)vinculos171[id]={vinculado:false,vinculado_em:null,
+        email_inicio:null,email_dominio:null,final:null};
+      delete emVoo171[id];clearTimeout(avisoDemora);
+      decorar171();
+      status171(mensagemResultado171(resultado,nome),false);
+      var alvo=document.querySelector(
+        '#lic62-admin [data-v171-vinculo="'+id.replace(/"/g,'')+'"]');
+      focar171(alvo);
+      return{ok:true,resultado:resultado};
+    }
+    if(resultado==='vinculo_mudou'){
+      delete emVoo171[id];clearTimeout(avisoDemora);
+      await buscarVinculos171(true);
+      status171(mensagemResultado171(resultado,nome),true);
+      var btnNovo=document.querySelector(
+        '#lic62-admin [data-v171-desvincular="'+id.replace(/"/g,'')+'"]');
+      focar171(btnNovo||btn);
+      return{ok:false,motivo:resultado};
+    }
+    status171(mensagemResultado171(resultado,nome),true);
+    return{ok:false,motivo:resultado};
+  }catch(e){
+    var msg=(e&&e.tipo171==='sem-login')
+      ?'O servidor recusou desvincular o login de '+nome+': login de '
+        +'administrador não confirmado. Nada foi alterado; confira o '
+        +'login e toque de novo no mesmo botão.'
+      :mensagemResultado171('rede',nome);
+    status171(msg,true);
+    return{ok:false,motivo:(e&&e.tipo171)||'rede'};
+  }finally{
+    clearTimeout(avisoDemora);delete emVoo171[id];
+    if(btn&&document.contains(btn)&&btn.hasAttribute('data-v171-desvincular')){
+      btn.removeAttribute('aria-busy');btn.removeAttribute('aria-disabled');
+      /* se o sucesso já removeu o botão, ele não está mais no documento;
+         aqui só restaura quem continua na tela (erro/confirmação) */
+      var infoAtual=vinculos171?vinculos171[id]:null;
+      btn.textContent=(infoAtual&&infoAtual.vinculado)
+        ?rotuloDesvincular171(nome,infoAtual,false):textoOriginal;
+      focar171(btn);
+    }
+  }
+}
+function caixa171(id,nome,info){
+  var texto=textoVinculo171(info,busca171);
+  var html='<p data-v171-vinculo="'+esc171(id)+'" tabindex="-1">'
+    +esc171(texto)+'</p>';
+  if(info&&info.vinculado&&!info.desconhecido){
+    var confirmando=!!(pendente171&&pendente171.id===id
+      &&pendente171.final===info.final&&Date.now()<=pendente171.expira);
+    var voando=!!emVoo171[id];
+    html+='<p><button type="button" class="sec" data-v171-desvincular="'
+      +esc171(id)+'" data-v171-final="'+esc171(info.final||'')+'"'
+      +(voando?' aria-busy="true" aria-disabled="true"':'')+'>'
+      +esc171(voando
+        ?'Desvinculando login de '+nome+', final '+info.final+'... aguarde'
+        :rotuloDesvincular171(nome,info,confirmando))
+      +'</button></p>';
+  }else if(!info||info.desconhecido){
+    if(busca171==='sem-sql'||busca171==='erro')
+      html+='<p><button type="button" class="sec" data-v171-conferir="'
+        +esc171(id)+'">Conferir vínculo de '+esc171(nome)+'</button></p>';
+  }
+  return html;
+}
+function decorar171(){
+  if(!admin171())return;
+  var sec=document.getElementById('lic62-admin');
+  if(!sec)return;
+  talvezBuscar171();
+  document.querySelectorAll('#lic62-admin article.card').forEach(function(art){
+    var b=art.querySelector('[data-lic62-id]');
+    if(!b)return;
+    var id=String(b.getAttribute('data-lic62-id'));
+    var nome=nome171(id);
+    var info=vinculos171?vinculos171[id]:null;
+    var html=caixa171(id,nome,info);
+    var caixa=art.querySelector('[data-v171-box]');
+    if(caixa&&caixa.getAttribute('data-v171-html')===html)return;
+    /* confirmação/em voo: o botão focado já foi atualizado pelo fluxo;
+       reconstruir a caixa aqui destruiria o foco do leitor */
+    if(caixa&&(emVoo171[id]||(pendente171&&pendente171.id===id)))return;
+    if(!caixa){
+      caixa=document.createElement('div');
+      caixa.setAttribute('data-v171-box','1');
+      var botoes=null;
+      art.querySelectorAll(':scope > p').forEach(function(p){
+        if(!botoes&&p.querySelector('[data-lic62-acao]'))botoes=p;
+      });
+      if(botoes)art.insertBefore(caixa,botoes);else art.appendChild(caixa);
+    }
+    caixa.setAttribute('data-v171-html',html);
+    caixa.innerHTML=html;
+  });
+  /* lista curta: vínculo no próprio botão do convite, para varrer
+     a lista sem abrir um por um; base guardada p/ não duplicar */
+  document.querySelectorAll('#lic62-admin [data-v133-abrir]').forEach(function(btn){
+    var id=String(btn.getAttribute('data-v133-abrir'));
+    var info=vinculos171?vinculos171[id]:null;
+    var sufixo='';
+    if(info&&info.vinculado)sufixo=' — login vinculado, final '+(info.final||'');
+    else if(info&&info.vinculado===false&&!info.desconhecido)
+      sufixo=' — sem login vinculado';
+    if(!btn.dataset.v171Base)btn.dataset.v171Base=btn.textContent;
+    if(!btn.dataset.v171BaseAria)
+      btn.dataset.v171BaseAria=btn.getAttribute('aria-label')||btn.textContent;
+    var texto=btn.dataset.v171Base+sufixo;
+    var aria=btn.dataset.v171BaseAria+sufixo;
+    if(btn.textContent!==texto)btn.textContent=texto;
+    if(btn.getAttribute('aria-label')!==aria)btn.setAttribute('aria-label',aria);
+  });
+}
+window.addEventListener('click',function(ev){
+  var alvo=ev.target&&ev.target.closest?ev.target.closest(
+    '#lic62-admin [data-v171-desvincular],#lic62-admin [data-v171-conferir],'
+    +'#lic62-admin #lic62-atualizar'):null;
+  if(!alvo)return;
+  if(alvo.id==='lic62-atualizar'){
+    /* não impede a atualização existente; reconfere o vínculo junto */
+    setTimeout(function(){buscarVinculos171(true)},300);
+    return;
+  }
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  if(alvo.hasAttribute('data-v171-conferir')){
+    var idC=alvo.getAttribute('data-v171-conferir');
+    status171('Conferindo vínculo de '+nome171(idC)+' no servidor. Aguarde.',false);
+    buscarVinculos171(true).then(function(r){
+      if(r.ok){
+        var info=vinculos171?vinculos171[String(idC)]:null;
+        status171(textoVinculo171(info,busca171),false);
+        var alvoFoco=document.querySelector(
+          '#lic62-admin [data-v171-vinculo="'+String(idC).replace(/"/g,'')+'"]');
+        focar171(alvoFoco);
+      }else if(r.motivo==='sem-sql'){
+        status171(textoVinculo171(null,'sem-sql'),true);
+      }else{
+        status171(textoVinculo171(null,'erro'),true);
+      }
+    });
+    return;
+  }
+  desvincular171(alvo.getAttribute('data-v171-desvincular'),alvo);
+},true);
+if(window.MutationObserver){
+  var pend171=false;
+  var obs171=new MutationObserver(function(){
+    if(pend171)return;pend171=true;
+    setTimeout(function(){pend171=false;try{decorar171()}catch(e){}},60);
+  });
+  try{obs171.observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+}
+try{decorar171()}catch(e){}
+window.__v171licenca={textoVinculo:textoVinculo171,rotulo:rotuloDesvincular171,
+  confirmacao:textoConfirmacao171,mensagemResultado:mensagemResultado171,
+  buscar:buscarVinculos171,desvincular:desvincular171,decorar:decorar171,
+  _estado:function(){return{busca:busca171,vinculos:vinculos171,
+    pendente:pendente171,emVoo:emVoo171}},
+  _definirParaTeste:function(mapa,estado){
+    vinculos171=mapa;busca171=estado||'ok';sigBuscada171=assinaturaRegs171()}};
+})();
+
+/* ===== v171 (frente clínica) — correções de relatório/devolutiva =====
+   Overlay mínimo, só wrappers de texto/leitura. Não muda escore, faixa,
+   corte, licença nem SNAP-IV. Não publica nada por si: entra no merge v171
+   como o overlay170 entrou (fim do script, mesma página).
+   Corrige, com prova em teste-overlay171-clinica.mjs:
+   1. Devolutiva de aplicação antiga vazava aplicação futura (devolHist).
+   2. Mudança abaixo do índice confiável não vira "tomando mais espaço"
+      nem "piora/melhora importante" por 1 ponto cruzando faixa.
+   3. PHQ-9: item 9 zerado não é citado como "ponto preservado"; item 9
+      positivo põe segurança como passo 1 da devolutiva.
+   4. EDAE-A: devolutiva ganha significado, passos e acolhimento quando
+      o item 21 (vida sem sentido) é endossado.
+   5. CSI-4/RelAS: direção certa (sem "frequência", invertidos nomeados,
+      limítrofe 13/14 explicado), passos de casal com segurança.
+   6. PASS-20P/PASS-6P: some o "undefined" literal da síntese técnica.
+   7. Relatório qualitativo nomeia instrumentos só do profissional
+      (C-SSRS/original) e os alertas deles, fora das séries numéricas.
+   8. devolGenerica direta também respeita original/profissional.
+   9. Resumo profissional sem nome de transtorno como conclusão
+      ("sintomas depressivos em faixa...", não "depressão de gravidade..."). */
+(function(){
+'use strict';
+if(window.__v171clinica)return;window.__v171clinica=true;
+var min171=function(t){t=String(t||'');return t.charAt(0).toLowerCase()+t.slice(1)};
+var rot171=function(id,k,v){try{var r=rqRotulo(id,k,v);return r==null?String(v):r}catch(e){return String(v)}};
+
+/* 1 — histórico da devolutiva só até a data da própria aplicação */
+if(typeof devolHist==='function'){
+  var _hist171=devolHist;
+  devolHist=function(r){
+    var R=_hist171(r);
+    if(!r||!Array.isArray(R))return R;
+    var ate=R.filter(function(x){return !(x.d>r.d)});
+    return ate.length?ate:[r];
+  };
+}
+
+/* 8 — defesa em profundidade: genérica nunca para original/profissional */
+if(typeof devolGenerica==='function'){
+  var _gen171=devolGenerica;
+  devolGenerica=function(id,a,c,lz,R){
+    if(SC[id]&&(SC[id].orig||SC[id].prof))return'';
+    return _gen171(id,a,c,lz,R);
+  };
+}
+
+/* 2b — qualitativo: cruzar faixa por poucos pontos não é "importante" */
+if(typeof rqEvolucao==='function'){
+  var _evo171=rqEvolucao;
+  rqEvolucao=function(t){
+    var ev=_evo171(t);
+    try{
+      if(ev&&ev.grau==='importante'&&t&&t.series&&t.series.length){
+        var crit=t.id==='phq9'?6:t.id==='gad7'?4:3;
+        var maxDl=Math.max.apply(null,t.series.map(function(s){return Math.abs(s.dl||0)}));
+        if(maxDl<crit){
+          ev=Object.assign({},ev,{grau:'leve',
+            resumo:String(ev.resumo)
+              .replace(/— (piora|melhora) importante/g,'— mudança pequena, perto do limite entre faixas; sozinha, não prova $1')
+              .replace(/mudança de (uma faixa|\d+ faixas) — (piora|melhora) importante/g,'mudança de $1 por poucos pontos — perto do limite entre faixas; sozinha, não prova $2')});
+        }
+      }
+    }catch(e){}
+    return ev;
+  };
+}
+
+/* 6 + 9 + RelAS (síntese técnica/educativa com direção certa) */
+if(typeof laudo==='function'){
+  var _laudo171=laudo;
+  laudo=function(id,a,c,r){
+    var lz=_laudo171(id,a,c,r);
+    if(!lz)return lz;
+    try{
+      if(typeof lz.tec==='string')lz.tec=lz.tec.replace(/^undefined/,'').replace(/>undefined</g,'><');
+      if(id==='phq9'&&lz.res)lz.res=lz.res.replace(/^Depressão de gravidade (mínima|leve|moderada|moderadamente grave|grave)/,'Sintomas depressivos em faixa $1');
+      if(id==='gad7'&&lz.res)lz.res=lz.res.replace(/^Ansiedade de gravidade (mínima|leve|moderada|grave)/,'Sintomas de ansiedade em faixa $1');
+      if(id==='gad7'&&typeof lz.edu==='string')lz.edu=lz.edu.replace(/o resultado indica ansiedade (mínima|leve|moderada|grave)/,'o resultado indica sintomas de ansiedade em faixa $1');
+      if(id==='relas'&&a&&a.length===7){
+        var total=a[0]+a[1]+a[2]+(8-a[3])+a[4]+a[5]+(8-a[6]);
+        if(typeof lz.tec==='string'){
+          lz.tec=lz.tec
+            .replace(/Em contraste, o ponto relativamente preservado foi[^.]*\./,'')
+            .replace(/\(Média de [0-9.,]+ por item\.\)/,'(Média de '+(total/7).toFixed(1).replace('.',',')+' por item, já com os itens 4 e 7 invertidos.)');
+          lz.tec+='<p>Direção dos itens (conferência v171): nos itens 4 (desejar não ter se envolvido) e 7 (encontrar problemas), número alto pesa contra a satisfação e entra invertido no total; nos demais, número baixo é que pesa. Ler o padrão nessa direção, sem chamar item baixo de ponto preservado.</p>';
+        }
+        if(typeof lz.edu==='string'){
+          lz.edu=lz.edu.replace(/Nem tudo pesou igual: em contraste,[^.]*\./,'');
+        }
+      }
+    }catch(e){}
+    return lz;
+  };
+}
+
+/* 3 + 4 + 5 + 2a — devolutiva por escala */
+function devolCSI171(a){
+  var total=a.reduce(function(x,y){return x+y},0);
+  var faixa=total<13.5?'insatisfação conjugal notável':'satisfação na faixa esperada';
+  var nomes=['a felicidade geral do relacionamento','o calor e o conforto na relação','o quanto a relação é recompensadora','a satisfação geral com o relacionamento'];
+  var menor=0,maior=0;
+  a.forEach(function(v,k){if(v<a[menor])menor=k;if(v>a[maior])maior=k});
+  var linhas=[];
+  linhas.push('No questionário sobre satisfação com o relacionamento (CSI-4), a sua pontuação foi '+total+' de 21, na faixa de '+faixa+'.');
+  if(total===13||total===14)linhas.push('Esse total fica bem perto do valor de referência (13,5): um ponto a mais ou a menos muda o nome da faixa, mas não muda o relacionamento de um dia para o outro. O que importa é o padrão das respostas e o que vocês estão vivendo.');
+  linhas.push('Isso quer dizer que, hoje, o ponto que menos sustenta a relação é '+nomes[menor]+' (“'+min171(SC.csi4.i[menor])+'” — '+min171(rot171('csi4',menor,a[menor]))+'). '+(maior!==menor?'O ponto relativamente mais presente é '+nomes[maior]+' (“'+min171(SC.csi4.i[maior])+'” — '+min171(rot171('csi4',maior,a[maior]))+'), que pode ser um apoio para o trabalho. ':'')+'É a sua leitura do momento, não uma nota do casal nem um veredito sobre a relação.');
+  linhas.push('Próximos passos para você:\n1. Escolha um momento calmo de 15 minutos nesta semana para conversar sobre '+nomes[menor]+', falando de você (“eu sinto...”, “eu preciso...”), sem acusação e sem tentar resolver tudo de uma vez.\n2. Combine um gesto pequeno e concreto de cuidado nesta semana — pequeno o bastante para acontecer de verdade — e observe o efeito.\n3. Traga para a nossa próxima sessão o que você notou nessa conversa e nesse gesto: o que ajudou e o que ficou difícil. Se em algum momento houver medo, ameaça ou insegurança na relação, me conte individualmente antes de qualquer conversa a dois.');
+  linhas.push(DEVOL_AVISO);
+  return linhas.join('\n\n');
+}
+function devolRelAS171(a){
+  var total=a[0]+a[1]+a[2]+(8-a[3])+a[4]+a[5]+(8-a[6]);
+  var faixa=(rqFaixa('relas',a)||{}).faixa||'';
+  var pesam=[];
+  if(a[3]>=5)pesam.push('“'+min171(SC.relas.i[3])+'” ('+a[3]+' de 7)');
+  if(a[6]>=5)pesam.push('“'+min171(SC.relas.i[6])+'” ('+a[6]+' de 7)');
+  [0,1,2,4,5].forEach(function(k){if(a[k]<=3)pesam.push('“'+min171(SC.relas.i[k])+'” ('+a[k]+' de 7)')});
+  var recurso=[0,1,2,4,5].reduce(function(m,k){return a[k]>a[m]?k:m},0);
+  var linhas=[];
+  linhas.push('No questionário sobre o relacionamento (RelAS), a sua pontuação foi '+total+' de 49'+(faixa?', na faixa de '+faixa:'')+'.');
+  linhas.push('Isso quer dizer que, hoje, '+(pesam.length?'o que mais pesa é '+pesam.slice(0,3).join('; ')+'. ':'nenhum ponto apareceu pesando muito sozinho. ')+'O ponto relativamente mais presente é “'+min171(SC.relas.i[recurso])+'” ('+a[recurso]+' de 7). É a sua leitura do momento, não uma nota do casal nem um veredito sobre a relação.');
+  linhas.push('Próximos passos para você:\n1. Escolha um momento calmo de 15 minutos nesta semana para conversar sobre um desses pontos, falando de você (“eu sinto...”, “eu preciso...”), sem acusação e sem tentar resolver tudo de uma vez.\n2. Combine um gesto pequeno e concreto de cuidado nesta semana — pequeno o bastante para acontecer de verdade — e observe o efeito.\n3. Traga para a nossa próxima sessão o que você notou: o que ajudou e o que ficou difícil. Se em algum momento houver medo, ameaça ou insegurança na relação, me conte individualmente antes de qualquer conversa a dois.');
+  linhas.push(DEVOL_AVISO);
+  return linhas.join('\n\n');
+}
+if(typeof devolEscala==='function'){
+  var _dev171=devolEscala;
+  devolEscala=function(r){
+    var txt=_dev171(r);
+    if(!r||!txt)return txt;
+    try{
+      var a=decR(r.s,r.r);if(!a)return txt;
+      if(r.s==='csi4')return devolCSI171(a);
+      if(r.s==='relas')return devolRelAS171(a);
+      if(r.s==='phq9'){
+        if(a[8]===0){
+          txt=txt.replace(/ Em contraste, “[^”]*(?:se ferir|estar morto)[^”]*” \(nenhuma vez\) ficou no outro extremo[^.]*\./,'');
+        }else if(a[8]>0){
+          txt=txt.replace('procure o seu psicólogo ou uma pessoa de confiança','me procure ou procure uma pessoa de confiança');
+          txt=txt.replace('Próximos passos para você:\n1. ',
+            'Próximos passos para você:\n1. Segurança primeiro: se a vontade de se ferir ficar forte, não fique sozinho/a com isso — me procure ou procure uma pessoa de confiança da sua rede de apoio e, se houver risco de você se machucar, busque ajuda presencial imediata. Combinamos juntos, na sessão, um plano de segurança com pessoas e lugares de apoio.\n2. ')
+            .replace(/\n2\. Mantenha horários/,'\n3. Mantenha horários')
+            .replace(/\n3\. Traga para a nossa próxima sessão/,'\n4. Traga para a nossa próxima sessão');
+        }
+      }
+      if((r.s==='phq9'||r.s==='gad7')&&txt.indexOf('abaixo do índice de mudança confiável')>=0){
+        txt=txt.replace(/ ?(?:O ponto que mais pesou|O que está mais presente)[^.]*\./,'');
+      }
+      if(r.s==='edaea'){
+        var tops=a.map(function(v,k){return{v:v,k:k}}).filter(function(x){return x.v>=2})
+          .sort(function(x,y){return y.v-x.v}).slice(0,3);
+        var extra=[];
+        if(tops.length)extra.push('O que mais pesou nesta semana foi: '+tops.map(function(x){
+          return '“'+min171(SC.edaea.i[x.k])+'” ('+min171(rot171('edaea',x.k,x.v))+')'}).join('; ')+'.');
+        if(a[20]>0)extra.push('Você também indicou sentir que a vida não tinha sentido. Obrigado por ter contado: isso é importante e você não precisa carregar isso sozinho/a. Fale comigo sobre isso e, se a angústia ficar forte, procure um adulto de confiança — responsável, familiar ou alguém da escola em quem você confia — e ajuda presencial imediata se houver risco de você se machucar. Na sessão, a gente pensa juntos em como envolver quem pode te proteger.');
+        extra.push('Próximos passos para você:\n1. Cuide do básico nesta semana: horário para dormir e acordar, refeições e um tempo longe das telas antes de dormir.\n2. Escolha uma coisa pequena que já te fez bem ou te deu sensação de conseguir algo, e marque um dia e uma hora para fazê-la, mesmo sem vontade.\n3. Traga para a nossa próxima sessão o que você notou: o que pesou mais, o que ajudou um pouco e o que ficou difícil — inclusive na escola, em casa e com os amigos.');
+        txt=txt.replace(/\n\nEste resultado é um retrato do momento[^\n]*$/,'')+'\n\n'+extra.join('\n\n')+'\n\n'+DEVOL_AVISO;
+      }
+    }catch(e){}
+    return txt;
+  };
+}
+
+/* 7 — qualitativo nomeia protegidos e alertas (só profissional) */
+if(typeof relatorioQuali==='function'){
+  var _quali171=relatorioQuali;
+  relatorioQuali=function(G){
+    var q=_quali171(G);
+    try{
+      if(!q||!Array.isArray(G))return q;
+      var prot=G.filter(function(x){return SC[x.s]&&(SC[x.s].orig||SC[x.s].prof)});
+      if(!prot.length)return q;
+      if(q.texto&&q.texto.indexOf('fora das séries numéricas acima')>=0)return q;
+      var porId={};
+      prot.forEach(function(x){(porId[x.s]=porId[x.s]||[]).push(x)});
+      var linhas=Object.keys(porId).map(function(id){
+        var R=porId[id],ult=R[R.length-1],alertas=[];
+        try{(calc(id,decR(id,ult.r)).al||[]).forEach(function(al){if(alertas.indexOf(al)<0)alertas.push(al)})}catch(e){}
+        var tipo=SC[id].prof?'instrumento só do profissional':'escala original, só para o profissional';
+        return nomeEsc(id)+' ('+tipo+', '+R.length+(R.length===1?' aplicação':' aplicações')+', última em '+dt(ult)+')'+
+          (alertas.length?'. Alertas da última aplicação: '+alertas.join(' '):'. Sem alerta registrado na última aplicação.')+
+          ' Leitura completa no relatório individual deste instrumento.';
+      });
+      var titulo='Instrumentos só do profissional registrados no período (fora das séries numéricas acima)';
+      var corpo=linhas.join('\n')+'\nEste relatório qualitativo não substitui a leitura individual desses instrumentos nem o protocolo de risco quando houver alerta.';
+      q.texto=(q.texto||'')+'\n\n'+titulo+'\n'+corpo;
+      q.html=(q.html||'')+'<section aria-labelledby="aq-prot171"><h4 id="aq-prot171">'+esc(titulo)+'</h4>'+
+        linhas.map(function(l){return '<p>'+esc(l)+'</p>'}).join('')+
+        '<p>Este relatório qualitativo não substitui a leitura individual desses instrumentos nem o protocolo de risco quando houver alerta.</p></section>';
+    }catch(e){}
+    return q;
+  };
+}
 })();
 
 </script>
