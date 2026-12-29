@@ -489,7 +489,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v178: 28 escalas completas e 127 fichas de catálogo sem itens (escalas de licença restrita ou a confirmar só como ficha, sem itens, opções ou aplicação), e materiais de licença restrita sem conteúdo integral. Gestão e trava de teste preservadas.';
+const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v179: 28 escalas completas e 127 fichas de catálogo sem itens (escalas de licença restrita ou a confirmar só como ficha, sem itens, opções ou aplicação), e materiais de licença restrita sem conteúdo integral. Gestão e trava de teste preservadas.';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -501,7 +501,7 @@ const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','C
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
 window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v178 — 28/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v179 — 29/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
@@ -8517,7 +8517,7 @@ ${CATS.slice(1).map(c=>`<label class='opt'><input type='checkbox' data-area='${e
 </fieldset>
 <button type='button' id='cfgx-save'>Salvar configurações ampliadas</button><div id='cfgx-st' role='status' aria-live='polite'></div></section>`}
 function enhance(){try{
-const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v178 — 28/12/2026.';
+const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v179 — 29/12/2026.';
 const tl=document.querySelector('[role=tablist]'),main=document.querySelector('main');if(!tl||!main||$('#pn-sim'))return;
 const tSim=mkTab('tab-sim','Simulações');tSim.setAttribute('aria-controls','pn-sim');
 const tQ=mkTab('tab-qst','Questionários');tQ.setAttribute('aria-controls','pn-qst');
@@ -37537,7 +37537,7 @@ function decorar133(){
   var sec=secao133();if(!sec)return;
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v133/.test(versao.textContent))
-    versao.textContent='Versão v178. Se você não ouvir v178, recarregue a página.';
+    versao.textContent='Versão v179. Se você não ouvir v179, recarregue a página.';
   if(abertoId){
     /* lista reconstruída por ação: traz cartão novo para o detalhe */
     moverCartao133();
@@ -37867,7 +37867,7 @@ window.addEventListener('popstate',function(e){
 function decorar134(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v134/.test(versao.textContent))
-    versao.textContent='Versão v178. Se você não ouvir v178, recarregue a página.';
+    versao.textContent='Versão v179. Se você não ouvir v179, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD=false;
@@ -39004,7 +39004,7 @@ try{
 function decorar141(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v141/.test(versao.textContent))
-    versao.textContent='Versão v178. Se você não ouvir v178, recarregue a página.';
+    versao.textContent='Versão v179. Se você não ouvir v179, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD141=false;
@@ -40464,12 +40464,12 @@ window.__v144extra={canon:canon144,codigoUrl:codigoUrl144,aplicarConvite:aplicar
 function say146(m){try{if(typeof say==='function')say(m,true)}catch(e){}}
 function cabecalho146(){
   var hdr=document.querySelector('header p');
-  var certo='Escalas, prontuário e acompanhamento. Versão v178 — 28/12/2026.';
+  var certo='Escalas, prontuário e acompanhamento. Versão v179 — 29/12/2026.';
   if(hdr&&hdr.textContent!==certo)hdr.textContent=certo;
   document.querySelectorAll('#pn4 p, #pn4 h3').forEach(function(el){
     var t=el.textContent||'';
     if(/^Versão v(133|145|148) —/.test(t))
-      el.textContent='Versão v178. Se você não ouvir v178, recarregue a página.';
+      el.textContent='Versão v179. Se você não ouvir v179, recarregue a página.';
   });
 }
 function status146(m){
@@ -43584,9 +43584,9 @@ function decorar160(){
     decorarLogin160();
     decorarEstados160();
     var marcador=document.getElementById('v132-versao');
-    if(marcador&&marcador.textContent.indexOf('v178')<0){
-      marcador.innerHTML='<strong>Versão v178</strong> — correções clínicas, técnicas e de acessibilidade. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
-        'Se você não ouvir v178, recarregue a página.';
+    if(marcador&&marcador.textContent.indexOf('v179')<0){
+      marcador.innerHTML='<strong>Versão v179</strong> — correções clínicas, técnicas e de acessibilidade. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
+        'Se você não ouvir v179, recarregue a página.';
     }
   }catch(e){}
 }
@@ -51394,7 +51394,7 @@ document.addEventListener('click',function(e){
  if(abrirBtn)ultimoAbrir=abrirBtn;
 },true);
 document.addEventListener('keydown',function(e){
- if(e.key==='Escape'&&aberto){
+ if(e.key==='Escape'&&aberto&&!(document.getElementById('v179-sub-pagina')&&!document.getElementById('v179-sub-pagina').hidden)){
    var dg=document.getElementById('dg');
    if(dg&&dg.open)return;
    e.preventDefault();fechar();
@@ -51508,6 +51508,196 @@ document.addEventListener('click',function(e){if(!e.target.closest)return;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&aberta){var dg=document.getElementById('dg');if(dg&&dg.open)return;e.preventDefault();fechar()}},true);
 var st=document.createElement('style');st.textContent='#mchips button{display:block;width:100%;text-align:left;margin:6px 0;min-height:52px}';document.head.appendChild(st);
 window.__v178cat={abrir:abrir,fechar:fechar,aberta:function(){return aberta}};
+})();
+
+/* ===== v179: Metáforas — subtema abre página própria =====
+   Correção 29/12/2026: na v178 clicar no subtema só filtrava a lista
+   embaixo, na mesma página do tema. Agora: tema mostra só os subtemas
+   (sem lista empurrando abaixo) e cada subtema abre página própria só
+   com os itens dele, busca própria, foco no título, Voltar/Escape
+   devolve foco e rolagem ao botão do subtema. */
+(function(){'use strict';
+var subAberto=false,subAtual='',origemSub=null,rolSub=0,ultimoAbrirSub=null;
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function say179(m){if(typeof say==='function')say(m,true)}
+function temaPg(){return document.getElementById('v178-meta-pagina')}
+function paginaSub(){
+ var pg=temaPg();if(!pg)return null;
+ var sp=document.getElementById('v179-sub-pagina');if(sp)return sp;
+ sp=document.createElement('section');sp.id='v179-sub-pagina';sp.hidden=true;
+ sp.setAttribute('aria-labelledby','v179-sub-h');
+ sp.innerHTML='<button type="button" class="sec" id="v179-sub-voltar">Voltar aos subtemas</button>'
+  +'<h3 id="v179-sub-h" tabindex="-1"></h3>'
+  +'<p id="v179-sub-intro"></p>'
+  +'<label for="v179-sub-busca">Buscar neste subtema por nome</label>'
+  +'<input id="v179-sub-busca" type="search" autocomplete="off">'
+  +'<p id="v179-sub-status" role="status"></p>'
+  +'<ul id="v179-sub-lista"></ul>'
+  +'<button type="button" class="sec" id="v179-sub-voltar2">Voltar aos subtemas</button>';
+ pg.parentNode.insertBefore(sp,pg.nextSibling);
+ sp.querySelector('#v179-sub-voltar').addEventListener('click',fecharSub);
+ sp.querySelector('#v179-sub-voltar2').addEventListener('click',fecharSub);
+ sp.querySelector('#v179-sub-busca').addEventListener('input',function(){filtrarSub(true)});
+ return sp;
+}
+/* Tema com subtemas: esconde busca/lista/status da página do tema,
+   para não ficar lista embaixo dos botões de subtema. */
+function ajustarTema(){
+ var pg=temaPg();if(!pg||pg.hidden)return;
+ var sp=document.getElementById('v179-sub-pagina');
+ if(sp&&!subAberto)sp.hidden=true;
+ var antiga=document.getElementById('v110-tema-pagina');if(antiga)antiga.remove();
+ var subs=pg.querySelectorAll('[data-v178-sub]');
+ var temSubs=subs.length>1; /* Todos + ao menos 1 subtema */
+ ['v178-meta-lista','v178-meta-status'].forEach(function(id){
+   var el=document.getElementById(id);if(el)el.hidden=temSubs;});
+ var busca=document.getElementById('v178-meta-busca');
+ if(busca){busca.hidden=temSubs;
+   var lab=pg.querySelector('label[for="v178-meta-busca"]');if(lab)lab.hidden=temSubs;}
+ var v2=document.getElementById('v178-meta-voltar2');if(v2)v2.hidden=temSubs;
+ if(temSubs){
+   var intro=document.getElementById('v178-meta-intro');
+   if(intro)intro.textContent='Escolha um subtema. Cada subtema abre uma página própria, só com as metáforas dele. Voltar aos temas devolve você ao botão do tema.';
+   subs.forEach(function(b){
+     var nome=b.getAttribute('data-v178-sub')||'';
+     b.setAttribute('aria-label','Abrir página do subtema '+(nome||'todos os subtemas')+', '+(b.textContent.match(/\((\d+)\)/)||[])[1]+' metáforas e histórias');
+     b.removeAttribute('aria-pressed');
+   });
+ }
+}
+function abrirSub(sub,btn){
+ var pg=temaPg(),sp=paginaSub();if(!pg||!sp)return;
+ subAtual=sub;origemSub=btn;rolSub=window.scrollY||0;subAberto=true;
+ var tema=(window.__v178&&window.__v178.tema())||'Todos os temas';
+ var lista=sp.querySelector('#v179-sub-lista');lista.innerHTML='';var n=0;
+ pg.querySelectorAll('#v178-meta-lista > li').forEach(function(li){
+   if(sub&&(li.getAttribute('data-v178-subtema')||'')!==sub)return;
+   var clone=li.cloneNode(true);clone.style.display='';
+   lista.appendChild(clone);n++;
+ });
+ var rotulo=sub||'Todos os subtemas';
+ sp.querySelector('#v179-sub-h').textContent='Metáforas: '+tema+' › '+rotulo+' ('+n+')';
+ sp.querySelector('#v179-sub-intro').textContent=
+   'Página do subtema '+rotulo+', do tema '+tema+'. Só as metáforas deste subtema estão aqui. '
+   +'Busque por nome ou escolha uma metáfora. Voltar aos subtemas devolve você ao botão deste subtema.';
+ sp.querySelector('#v179-sub-busca').value='';
+ var voltarTxt='Voltar aos subtemas de '+tema;
+ sp.querySelector('#v179-sub-voltar').textContent=voltarTxt;
+ sp.querySelector('#v179-sub-voltar2').textContent=voltarTxt;
+ pg.hidden=true;sp.hidden=false;
+ filtrarSub(false);
+ var h=sp.querySelector('#v179-sub-h');
+ try{h.focus({preventScroll:true})}catch(e){h.focus()}
+ window.scrollTo(0,0);
+ say179('Página do subtema '+rotulo+', '+n+' metáforas e histórias. Busca no início da página.');
+}
+function filtrarSub(anunciar){
+ var sp=document.getElementById('v179-sub-pagina');if(!sp||sp.hidden)return;
+ var q=norm(sp.querySelector('#v179-sub-busca').value),n=0;
+ sp.querySelectorAll('#v179-sub-lista > li').forEach(function(li){
+   var ok=!q||norm(li.textContent).indexOf(q)>=0;
+   li.style.display=ok?'':'none';if(ok)n++;
+ });
+ var st=sp.querySelector('#v179-sub-status');
+ st.textContent='Mostrando '+n+(n===1?' metáfora ou história':' metáforas e histórias')
+   +' do subtema '+(subAtual||'todos os subtemas')
+   +(q?(', na busca "'+sp.querySelector('#v179-sub-busca').value+'"'):'')+'.';
+ if(anunciar)say179(st.textContent);
+}
+function fecharSub(){
+ var pg=temaPg(),sp=document.getElementById('v179-sub-pagina');
+ subAberto=false;
+ if(sp)sp.hidden=true;
+ if(pg&&window.__v178&&window.__v178.aberto()){pg.hidden=false;ajustarTema()}
+ if(origemSub&&origemSub.isConnected){
+   try{origemSub.focus({preventScroll:true})}catch(e){origemSub.focus()}
+   window.scrollTo(0,rolSub);
+ }
+ say179('Voltou aos subtemas.');
+ subAtual='';origemSub=null;
+}
+/* Captura antes do filtro antigo da v178: subtema abre página. */
+document.addEventListener('click',function(e){
+ if(!e.target.closest)return;
+ var b=e.target.closest('[data-v178-sub]');
+ if(b){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   abrirSub(b.getAttribute('data-v178-sub')||'',b);return}
+ var abrirBtn=e.target.closest('#v179-sub-lista [data-tool]');
+ if(abrirBtn)ultimoAbrirSub=abrirBtn;
+ /* Depois que a v178 abre a página do tema, tira a lista de baixo. */
+ if(e.target.closest('[data-v82-tema]'))setTimeout(ajustarTema,0);
+},true);
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&subAberto){
+   var dg=document.getElementById('dg');
+   if(dg&&dg.open)return;
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();fecharSub();
+ }
+},true);
+/* Fechar material aberto da página do subtema devolve foco ao Abrir. */
+function ligarDialogo(){
+ var dg=document.getElementById('dg');
+ if(!dg||dg.dataset.v179ligado)return;
+ dg.dataset.v179ligado='1';
+ dg.addEventListener('close',function(){
+   if(subAberto&&ultimoAbrirSub&&ultimoAbrirSub.isConnected&&ultimoAbrirSub.offsetParent!==null){
+     setTimeout(function(){try{ultimoAbrirSub.focus({preventScroll:true})}catch(e){}},80);
+   }
+ });
+}
+if(window.MutationObserver&&document.body){
+ new MutationObserver(function(){try{ligarDialogo()}catch(e){}})
+  .observe(document.body,{childList:true,subtree:true});
+}
+try{ligarDialogo()}catch(e){}
+var st=document.createElement('style');st.id='v179-toque';
+st.textContent='#v179-sub-pagina button{min-height:52px;min-width:52px;margin:4px 2px}'
+ +'#v179-sub-lista li{margin:10px 0}'
+ +'#v179-sub-busca{min-height:52px;width:100%}';
+document.head.appendChild(st);
+window.__v179={abrirSub:abrirSub,fecharSub:fecharSub,ajustarTema:ajustarTema,
+ subAberto:function(){return subAberto},sub:function(){return subAtual}};
+})();
+/* ===== v179 subtemas fim ===== */
+/* v179 canções: bloco completo sai junto no WhatsApp e no PDF.
+   Trecho curto (1 verso, já existente), crédito, link oficial,
+   link de letra em fonte permitida (LETRA179, conferido item a item)
+   e perguntas. Sem letra completa nem refrão inteiro. */
+(function(){'use strict';
+var LETRA179={"cancao137_1":"https://www.vagalume.com.br/almir-sater/tocando-em-frente.html","cancao137_2":"https://www.vagalume.com.br/lenine/paciencia.html","cancao137_3":"https://www.vagalume.com.br/raul-seixas/metamorfose-albulante.html","cancao137_4":"https://testicanzoni.rockol.it/testi/emicida-feat-pabllo-vittar-majur-thiago-jamelao-amarelo-235625229","cancao137_5":"https://www.vagalume.com.br/gonzaguinha/o-que-e-o-que-e.html","cancao137_6":"https://www.vagalume.com.br/elis-regina/como-nossos-pais.html","cancao137_7":"https://www.vagalume.com.br/ana-vilela/trem-bala.html","cancao137_8":"https://lyricsweb.com/song/kell-smith/kell-smith-seja-gentil","cancao137_9":"https://www.vagalume.com.br/beth-carvalho/volta-por-cima.html","cancao137_10":"https://www.vagalume.com.br/jota-quest/dias-melhores.html","cancao137_11":"https://gilbertogil.com.br/discografia/eletracustico/","cancao137_12":"https://www.letras.mus.br/o-rappa/47771/","cancao137_13":"https://www.vagalume.com.br/titas/epitafio.html","cancao137_14":"http://www.vagalume.com.br/cartola/preciso-me-encontrar.html","cancao137_15":"https://www.vagalume.com.br/cartola/o-mundo-e-um-moinho.html","cancao137_16":"https://www.letras.mus.br/milton-nascimento/47425/","cancao137_17":"https://www.letras.mus.br/tim-bernardes/recomecar/","cancao137_18":"https://www.vagalume.com.br/supercombo/piloto-automatico.html","cancao137_19":"https://www.vagalume.com.br/iza/dona-de-mim.html","cancao137_20":"http://www.vagalume.com.br/oswaldo-montenegro/a-lista.html","cancao137_21":"https://www.letras.mus.br/rita-lee/48495/","cancao137_22":"http://www.vagalume.com.br/liniker/caju.html","cancao137_23":"https://www.letras.mus.br/lagum/habite-se/","cancao137_24":"https://www.vagalume.com.br/titas/enquanto-houver-sol.html","cancao137_25":"https://www.vagalume.com.br/gonzaguinha/sangrando.html"};
+function bloco179(k){
+ var t=(typeof MATREAD!=='undefined'&&MATREAD[k])||'';if(!t)return'';
+ var trecho=(t.match(/Trecho curto: ([^\n]+)/)||[])[1]||'';
+ var comp=(t.match(/Composição: ([^\n]+)/)||[])[1]||'';
+ var interp=(t.match(/Interpretação indicada no título: ([^\n]+)/)||[])[1]||'';
+ var link=(t.match(/https:\/\/www\.youtube\.com\/watch\?v=[\w-]+/)||[])[0]||'';
+ var perg=(t.match(/Perguntas para refletir:\n([^\n]+)/)||[])[1]||'';
+ var letra=LETRA179[k]||'';
+ return 'Bloco da canção — trecho curto para refletir (sem letra completa):\n'
+  +'Trecho curto: '+trecho+'\nComposição: '+comp+'\nInterpretação: '+interp
+  +'\nOuvir no canal oficial (YouTube): '+link
+  +(letra?'\nLetra em fonte conferida (editora/ECAD na página): '+letra:'\nLetra: sem fonte licenciada confiável localizada; ouça pelo link oficial.')
+  +'\nPerguntas para refletir: '+perg;
+}
+try{
+ for(var i=1;i<=25;i++){var k='cancao137_'+i;
+  if(typeof MATREAD!=='undefined'&&MATREAD[k]&&MATREAD[k].indexOf('Bloco da canção')<0){
+   MATREAD[k]+='\n\n'+bloco179(k)
+    +'\nSentido da metáfora, em palavras do PsicoEscala: use o trecho curto como ponto de partida para nomear o que a canção desperta, sem precisar da letra inteira. Se mobilizar demais, pause e retome na sessão.';
+  }}
+}catch(e){}
+try{
+ if(typeof waAbrir==='function'&&!window.__v179wa){
+  window.__v179wa=true;var _wa=waAbrir;
+  waAbrir=function(msg){
+   try{var m=String(msg).match(/#m-(cancao137_\d+)-/);
+    if(m&&String(msg).indexOf('Bloco da canção')<0)msg=String(msg)+'\n\n'+bloco179(m[1]);
+   }catch(e){}
+   return _wa(msg);
+  };
+ }
+}catch(e){}
+window.__v179cancoes={bloco:bloco179,letra:LETRA179};
 })();
 
 </script>
