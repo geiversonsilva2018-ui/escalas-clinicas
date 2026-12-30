@@ -489,7 +489,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v180: 28 escalas completas e 127 fichas de catálogo sem itens (escalas de licença restrita ou a confirmar só como ficha, sem itens, opções ou aplicação), e materiais de licença restrita sem conteúdo integral. Gestão e trava de teste preservadas.';
+const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v181: 28 escalas completas e 127 fichas de catálogo sem itens (escalas de licença restrita ou a confirmar só como ficha, sem itens, opções ou aplicação), e materiais de licença restrita sem conteúdo integral. Gestão e trava de teste preservadas.';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -501,7 +501,7 @@ const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','C
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
 window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v180 — 29/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v181 — 29/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
@@ -3773,7 +3773,7 @@ function fetchComTimeout(url,op,ms){const c=new AbortController();const t=setTim
 let __refreshEmVoo=null;
 async function ensureAuth(){const a=AUTH();if(!a||!a.access_token)return null;if(a.expires_at&&Date.now()<a.expires_at-60000)return a;if(!a.refresh_token){LS.r('rp-auth');return null}if(!__refreshEmVoo){__refreshEmVoo=__fazerRefresh(a).finally(()=>{__refreshEmVoo=null})}return __refreshEmVoo}
 async function __fazerRefresh(a){try{const c=CL();if(!c.url||!c.key)return null;const r=await fetchComTimeout(c.url.replace(/\/$/,'')+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:a.refresh_token})},20000);if(!r.ok){if(r.status===400||r.status===401){LS.r('rp-auth');window.__authRedeFalhou=false}else{window.__authRedeFalhou=true}return null}const d=await r.json();const na={access_token:d.access_token,refresh_token:d.refresh_token||a.refresh_token,expires_at:Date.now()+((d.expires_in||3600)*1000),email:(d.user&&d.user.email)||a.email,user_id:(d.user&&d.user.id)||a.user_id};LS.s('rp-auth',na);window.__authRedeFalhou=false;return na}catch(e){/* P2-C1: erro de rede ao renovar a sessão — NÃO devolve a sessão velha como válida (ela está expirada) e NÃO apaga a sessão guardada (o erro pode ser transitório; a próxima chamada tenta renovar de novo). Quem chamou sabe pela flag __authRedeFalhou e pelo retorno null. */window.__authRedeFalhou=true;return null}}
-async function authLogin(email,senha){const c=CL();if(!c.url||!c.key)throw new Error('Configure primeiro a URL e a chave pública da nuvem, nesta mesma aba.');let r;try{r=await fetchComTimeout(c.url.replace(/\/$/,'')+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify({email:email.trim(),password:senha})},20000)}catch(e){if(e&&e.name==='AbortError')throw new Error('O login demorou demais (tempo esgotado). Confira a internet e tente de novo.');throw e}let d=null;try{d=await r.json()}catch(e){}if(!r.ok||!d||!d.access_token){const msg=(d&&(d.error_description||d.msg||d.message))||'';if(/invalid login credentials/i.test(msg))throw new Error('E-mail ou senha incorretos. Confira se o usuário já foi criado no Supabase (Authentication, Users) com este e-mail e com a confirmação automática marcada.');if(/email not confirmed/i.test(msg))throw new Error('Este usuário ainda não foi confirmado no Supabase. Recrie o usuário marcando a opção de confirmação automática (Auto Confirm User).');throw new Error('Não foi possível entrar (código '+r.status+'). Confira o e-mail, a senha e a internet.')}const na={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+((d.expires_in||3600)*1000),email:(d.user&&d.user.email)||email.trim(),user_id:d.user&&d.user.id};LS.s('rp-auth',na);return na}
+async function authLogin(email,senha){const c=CL();if(!c.url||!c.key)throw new Error('Configure primeiro a URL e a chave pública da nuvem, nesta mesma aba.');let r;try{r=await fetchComTimeout(c.url.replace(/\/$/,'')+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify({email:email.trim(),password:senha})},20000)}catch(e){if(e&&e.name==='AbortError')throw new Error('O login demorou demais (tempo esgotado). Confira a internet e tente de novo.');throw e}let d=null;try{d=await r.json()}catch(e){}if(!r.ok||!d||!d.access_token){const msg=(d&&(d.error_description||d.msg||d.message))||'';if(/invalid login credentials/i.test(msg))throw new Error('E-mail ou senha incorretos. Confira o e-mail e a senha. Se você acabou de criar o login, confirme primeiro o e-mail pelo link que chegou.');if(/email not confirmed/i.test(msg))throw new Error('Seu e-mail ainda não foi confirmado. Abra o link de confirmação que chegou no seu e-mail, inclusive no spam, e depois entre aqui.');throw new Error('Não foi possível entrar (código '+r.status+'). Confira o e-mail, a senha e a internet.')}const na={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+((d.expires_in||3600)*1000),email:(d.user&&d.user.email)||email.trim(),user_id:d.user&&d.user.id};LS.s('rp-auth',na);return na}
 async function authLogout(){const a=AUTH(),c=CL();try{if(a&&a.access_token&&c.url&&c.key)await fetchComTimeout(c.url.replace(/\/$/,'')+'/auth/v1/logout',{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+a.access_token}},10000)}catch(e){}LS.r('rp-auth')}
 /* Leituras do profissional: tenta primeiro com o login (papel authenticated);
    se voltar vazio ou falhar e houver chave do profissional, tenta com ela (papel anon).
@@ -8517,7 +8517,7 @@ ${CATS.slice(1).map(c=>`<label class='opt'><input type='checkbox' data-area='${e
 </fieldset>
 <button type='button' id='cfgx-save'>Salvar configurações ampliadas</button><div id='cfgx-st' role='status' aria-live='polite'></div></section>`}
 function enhance(){try{
-const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v180 — 29/12/2026.';
+const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v181 — 29/12/2026.';
 const tl=document.querySelector('[role=tablist]'),main=document.querySelector('main');if(!tl||!main||$('#pn-sim'))return;
 const tSim=mkTab('tab-sim','Simulações');tSim.setAttribute('aria-controls','pn-sim');
 const tQ=mkTab('tab-qst','Questionários');tQ.setAttribute('aria-controls','pn-qst');
@@ -37537,7 +37537,7 @@ function decorar133(){
   var sec=secao133();if(!sec)return;
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v133/.test(versao.textContent))
-    versao.textContent='Versão v180. Se você não ouvir v180, recarregue a página.';
+    versao.textContent='Versão v181. Se você não ouvir v181, recarregue a página.';
   if(abertoId){
     /* lista reconstruída por ação: traz cartão novo para o detalhe */
     moverCartao133();
@@ -37867,7 +37867,7 @@ window.addEventListener('popstate',function(e){
 function decorar134(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v134/.test(versao.textContent))
-    versao.textContent='Versão v180. Se você não ouvir v180, recarregue a página.';
+    versao.textContent='Versão v181. Se você não ouvir v181, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD=false;
@@ -39004,7 +39004,7 @@ try{
 function decorar141(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v141/.test(versao.textContent))
-    versao.textContent='Versão v180. Se você não ouvir v180, recarregue a página.';
+    versao.textContent='Versão v181. Se você não ouvir v181, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD141=false;
@@ -40464,12 +40464,12 @@ window.__v144extra={canon:canon144,codigoUrl:codigoUrl144,aplicarConvite:aplicar
 function say146(m){try{if(typeof say==='function')say(m,true)}catch(e){}}
 function cabecalho146(){
   var hdr=document.querySelector('header p');
-  var certo='Escalas, prontuário e acompanhamento. Versão v180 — 29/12/2026.';
+  var certo='Escalas, prontuário e acompanhamento. Versão v181 — 29/12/2026.';
   if(hdr&&hdr.textContent!==certo)hdr.textContent=certo;
   document.querySelectorAll('#pn4 p, #pn4 h3').forEach(function(el){
     var t=el.textContent||'';
     if(/^Versão v(133|145|148) —/.test(t))
-      el.textContent='Versão v180. Se você não ouvir v180, recarregue a página.';
+      el.textContent='Versão v181. Se você não ouvir v181, recarregue a página.';
   });
 }
 function status146(m){
@@ -43584,9 +43584,9 @@ function decorar160(){
     decorarLogin160();
     decorarEstados160();
     var marcador=document.getElementById('v132-versao');
-    if(marcador&&marcador.textContent.indexOf('v180')<0){
-      marcador.innerHTML='<strong>Versão v180</strong> — correções clínicas, técnicas e de acessibilidade. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
-        'Se você não ouvir v180, recarregue a página.';
+    if(marcador&&marcador.textContent.indexOf('v181')<0){
+      marcador.innerHTML='<strong>Versão v181</strong> — correções clínicas, técnicas e de acessibilidade. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
+        'Se você não ouvir v181, recarregue a página.';
     }
   }catch(e){}
 }
@@ -51801,6 +51801,213 @@ if(window.MutationObserver&&document.body)new MutationObserver(vigiar).observe(d
 try{corrigirChips()}catch(e){}
 setTimeout(function(){try{corrigirChips()}catch(e){}},300);
 window.__v180={corrigirChips:corrigirChips,abrirMeta:abrirMeta180,fecharMeta:fecharMeta180,formato:FORMATO180,textos:Object.keys(TEXTOS180).length};
+})();
+
+
+/* ===== v181: colega sem beco pós-login + Google preparado + convite foco ===== */
+(function(){
+'use strict';
+var css=document.createElement('style');css.id='v181-css';
+css.textContent='#lic62-form-novo label[for="lic76-whats"],#lic62-form-novo #lic76-whats,#lic62-form-novo #lic76-whats-ajuda{display:block!important}'
+ +'#fluxo65-login button,#lic62-admin button{min-height:52px}'
+ +'#v181-google{width:100%}';
+document.head.appendChild(css);
+function urlCopia(){try{if(typeof __urlDestaCopia167==='function')return __urlDestaCopia167()}catch(e){}
+ return location.origin+location.pathname}
+function pendente(){try{return LS.g('rp-v181-pendente',null)}catch(e){return null}}
+function salvarPendente(email){try{LS.s('rp-v181-pendente',{email:email,em:Date.now()})}catch(e){}}
+function limparPendente(){try{LS.r('rp-v181-pendente')}catch(e){}}
+/* --- retorno OAuth Google: hash com token sem type de e-mail --- */
+var oauthTratado=false;
+async function tratarOAuth181(){
+ if(oauthTratado)return;oauthTratado=true;
+ var hp;try{hp=new URLSearchParams(String(location.hash||'').replace(/^#/,''));
+ }catch(e){return}
+ var tok=hp.get('access_token'),tipo=hp.get('type');
+ if(!tok||tipo==='signup'||tipo==='recovery'||tipo==='magiclink')return;
+ try{
+  var c=CL();
+  var r=await fetch(String(c.url).replace(/\/$/,'')+'/auth/v1/user',
+   {headers:{apikey:c.key,Authorization:'Bearer '+tok}});
+  if(!r.ok)throw new Error('oauth-'+r.status);
+  var u=await r.json();if(!u||!u.id||!u.email)throw new Error('oauth-sem-usuario');
+  LS.s('rp-auth',{access_token:tok,refresh_token:hp.get('refresh_token'),
+   expires_at:Date.now()+((parseInt(hp.get('expires_in'),10)||3600)*1000),
+   email:u.email,user_id:u.id});
+  limparPendente();
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(typeof panel==='function')panel();
+ }catch(e){
+  try{sessionStorage.setItem('v181-auth-erro','Não consegui concluir a entrada com Google. Use e-mail e senha abaixo, ou tente o Google de novo.')}catch(x){}
+ }
+}
+/* --- tela de login do colega --- */
+function decorarLogin181(){
+ var login=document.getElementById('fluxo65-login');if(!login)return;
+ var h2=document.getElementById('fluxo65-h2');
+ if(!document.getElementById('v181-google-box')){
+  var box=document.createElement('div');box.id='v181-google-box';
+  box.innerHTML='<h3>Entrar com Google</h3>'
+   +'<p>Se o seu e-mail é do Google, esta é a forma mais prática: sem criar senha nova.</p>'
+   +'<p><button type="button" id="v181-google">Entrar com Google</button></p>'
+   +'<div id="v181-google-st" role="status" aria-live="polite"></div>';
+  if(h2)h2.after(box);else login.prepend(box);
+  document.addEventListener('click',async function(ev){
+   if(!ev.target.closest||!ev.target.closest('#v181-google'))return;
+   var btn=ev.target.closest('#v181-google'),st=document.getElementById('v181-google-st');
+   if(btn.getAttribute('aria-disabled')==='true')return;
+   btn.setAttribute('aria-disabled','true');btn.setAttribute('aria-busy','true');
+   if(st)st.textContent='Conferindo a entrada com Google. Aguarde.';
+   try{
+    var c=CL();
+    var r=await fetch(String(c.url).replace(/\/$/,'')+'/auth/v1/settings',
+     {headers:{apikey:c.key}});
+    var d=r.ok?await r.json():null;
+    if(d&&d.external&&d.external.google){
+     if(st)st.textContent='Abrindo o Google para você escolher sua conta.';
+     location.href=String(c.url).replace(/\/$/,'')
+      +'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(urlCopia());
+     return;
+    }
+    if(st)st.textContent='A entrada com Google ainda não está ativada pelo responsável pelo PsicoEscala. '
+     +'Não fique preso aqui: crie ou entre com e-mail e senha logo abaixo, que funciona agora.';
+   }catch(e){
+    if(st)st.textContent='Não consegui conferir o Google agora. Use e-mail e senha logo abaixo, ou tente de novo.';
+   }finally{btn.removeAttribute('aria-disabled');btn.removeAttribute('aria-busy')}
+  });
+  try{var erro=sessionStorage.getItem('v181-auth-erro');
+   if(erro){document.getElementById('v181-google-st').textContent=erro;
+    sessionStorage.removeItem('v181-auth-erro')}}catch(e){}
+ }
+ /* pendente guardado: reabre direto na confirmação, sem beco */
+ var conf=document.getElementById('v160-confirmacao');
+ var p=pendente();
+ if(conf&&conf.hidden&&p&&p.email&&!login.dataset.v181Retomou){
+  login.dataset.v181Retomou='1';conf.hidden=false;
+  var em=document.getElementById('fluxo65-email');if(em&&!em.value)em.value=p.email;
+  var er=document.getElementById('v160-reenviar-email');if(er&&!er.value)er.value=p.email;
+ }
+ if(conf&&!conf.hidden)tomarConfirmacao181(login,conf);
+}
+function tomarConfirmacao181(login,conf){
+ if(conf.dataset.v181)return;conf.dataset.v181='1';
+ var emailEl=document.getElementById('v160-reenviar-email')
+  ||document.getElementById('fluxo65-email');
+ var email=emailEl?emailEl.value.trim():'';
+ if(email)salvarPendente(email);
+ /* confirmação vira a tela: forms saem de cena até "já confirmei" */
+ var esconder=[];
+ login.querySelectorAll('h3,form').forEach(function(el){
+  if(el.id==='v181-conf-h')return;
+  if(el.closest('#v181-google-box'))return;
+  if(el.closest('#v160-confirmacao'))return;
+  esconder.push(el)});
+ ['fluxo65-recuperar','fluxo65-outro-codigo'].forEach(function(id){
+  var b=document.getElementById(id);if(b)esconder.push(b.closest('p')||b)});
+ esconder.forEach(function(el){el.hidden=true;el.dataset.v181Oculto='1'});
+ var gbox=document.getElementById('v181-google-box');if(gbox)gbox.hidden=true;
+ var h=document.createElement('h3');h.id='v181-conf-h';h.tabIndex=-1;
+ h.textContent='Login criado: confirme seu e-mail para abrir a plataforma';
+ conf.prepend(h);
+ var principal=document.createElement('p');principal.id='v181-conf-principal';
+ principal.innerHTML='<b>Próximo passo:</b> abra seu e-mail'
+  +(email?' ('+esc(email)+')':'')
+  +', inclusive a caixa de spam, e toque no link de confirmação. '
+  +'Depois volte aqui e toque em Já confirmei meu e-mail: entrar agora.';
+ h.after(principal);
+ var pBtn=document.createElement('p');
+ pBtn.innerHTML='<button type="button" id="v181-ja-confirmei">'
+  +'Já confirmei meu e-mail: entrar agora</button>';
+ conf.appendChild(pBtn);
+ document.getElementById('v181-ja-confirmei').addEventListener('click',function(){
+  esconder.forEach(function(el){el.hidden=false});
+  if(gbox)gbox.hidden=false;
+  conf.hidden=true;delete conf.dataset.v181;
+  var em=document.getElementById('fluxo65-email');
+  if(em&&email)em.value=email;
+  var senha=document.getElementById('fluxo65-senha');
+  if(senha)senha.focus();
+ });
+ h.focus();
+}
+/* --- convite do dono: ordem e foco --- */
+var origemConvite=null;
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('#lic62-admin button, #lic62-admin a'):null;
+ if(b)origemConvite=b;
+},true);
+function decorarConvite181(){
+ var admin=document.getElementById('lic62-admin');if(!admin)return;
+ ['v132-versao','lic62-resumo'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el&&el.getAttribute('role')==='status')el.removeAttribute('role')});
+ var form=document.getElementById('lic62-form-novo');
+ if(form&&!form.dataset.v181){
+  form.dataset.v181='1';
+  var gerar=document.getElementById('lic62-gerar');
+  var ajuda=document.getElementById('v125-ajuda');
+  if(gerar&&ajuda){var p=gerar.closest('p')||gerar;p.after(ajuda)}
+  var h=document.createElement('h3');h.textContent='Enviar convite novo';
+  form.prepend(h);
+ }
+ var msg=document.getElementById('lic62-novo-msg');
+ if(msg&&msg.textContent.trim()&&!msg.dataset.v181){
+  var btns=[].slice.call(msg.querySelectorAll('button,a'));
+  var rank=function(b){var t=b.textContent;
+   if(/WhatsApp direto|Abrir WhatsApp/i.test(t))return 0;
+   if(/Compartilhar/i.test(t))return 1;
+   if(/Copiar mensagem/i.test(t))return 2;
+   if(/Copiar link/i.test(t))return 3;return 4};
+  var ordenados=btns.slice().sort(function(a,b){return rank(a)-rank(b)});
+  if(ordenados.length&&ordenados.some(function(b,i){return b!==btns[i]})){
+   msg.dataset.v181='1';
+   var marcador=document.createComment('v181-resultado');
+   var primeiro=btns[0].closest('p')||btns[0];
+   primeiro.parentNode.insertBefore(marcador,primeiro);
+   ordenados.forEach(function(b){var p=b.closest('p')||b;
+    marcador.parentNode.insertBefore(p,marcador)});
+   marcador.remove();
+  }
+ }
+ var det=document.getElementById('v133-detalhe');
+ if(det&&!det.dataset.v181){
+  var botoes=[].slice.call(det.querySelectorAll('button,a'));
+  var enviar=botoes.filter(function(b){
+   return /Reenviar|Enviar convite|Enviar aviso/i.test(b.textContent)});
+  if(enviar.length){
+   det.dataset.v181='1';
+   var titulo=det.querySelector('h4');
+   enviar.reverse().forEach(function(b){
+    var p=b.closest('p')||b;
+    if(titulo)titulo.after(p);else det.prepend(p)});
+  }
+ }
+ /* foco caiu no corpo após ação: devolve à origem quando ela volta */
+ if(origemConvite&&document.contains(origemConvite)
+   &&(document.activeElement===document.body
+      ||document.activeElement===document.documentElement)
+   &&!origemConvite.disabled){
+  origemConvite.focus();
+ }
+}
+var pend=false;
+function decorar181(){
+ if(pend)return;pend=true;
+ setTimeout(function(){pend=false;
+  try{decorarLogin181()}catch(e){}
+  try{decorarConvite181()}catch(e){}
+ },40);
+}
+if(window.MutationObserver){
+ var obs=new MutationObserver(decorar181);
+ obs.observe(document.documentElement,{childList:true,subtree:true,
+  attributes:true,attributeFilter:['hidden','disabled']});
+}
+tratarOAuth181();
+decorar181();
+window.__v181={decorarLogin:decorarLogin181,decorarConvite:decorarConvite181,
+ googleUrl:function(){var c=CL();return String(c.url).replace(/\/$/,'')
+  +'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(urlCopia())}};
 })();
 
 </script>
