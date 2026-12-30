@@ -489,7 +489,7 @@ function relat(r){if(!SC[r.s])return `<article class="card"><h3 id="rt" tabindex
 return `<article class="card"><h3 id="rt" tabindex="-1">Relatório: ${nomeC(r.s)}</h3><p>Paciente: <b>${esc(r.n)}</b>, ${esc(r.a)} anos. WhatsApp: ${esc(r.w)}.<br>Recebido em: ${new Date(r.d).toLocaleString('pt-BR')}.</p><section aria-label="Sumário executivo"><p><b>${esc(lz.res)}</b></p></section>${c.al.concat(lz.al).map(x=>`<div class="alert" role="alert">${esc(x)}</div>`).join('')}<h3>Síntese técnica (para o psicólogo)</h3>${lz.tec}<h3>Resultados numéricos</h3>${c.h}${base40Html(r.s,a,c)}<h3>O que você respondeu</h3>${respHtml(r.s,a)}<h3>Síntese educativa (para você explicar ao paciente na devolutiva)</h3>${lz.edu}<h3>Referência</h3><p>${esc(REF[r.s]||'')}</p><p><small>${NEWS.includes(r.s)?'A redação em português dos itens deve ser conferida com a versão validada citada. ':''}Resultado de autorrelato para rastreio e acompanhamento. Não constitui diagnóstico nem substitui a avaliação psicológica. A interpretação final cabe ao psicólogo responsável.</small></p>${iaBloco(r)}</article>`}
 
 /* ===== PAINEL ===== */
-const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v182: 28 escalas completas e 127 fichas de catálogo sem itens (escalas de licença restrita ou a confirmar só como ficha, sem itens, opções ou aplicação), e materiais de licença restrita sem conteúdo integral. Gestão e trava de teste preservadas.';
+const VERSAO_SITE='Cópia enxuta do colega (piloto), gerada a partir da v183: 28 escalas completas e 127 fichas de catálogo sem itens (escalas de licença restrita ou a confirmar só como ficha, sem itens, opções ou aplicação), e materiais de licença restrita sem conteúdo integral. Gestão e trava de teste preservadas.';
 /* v31 — foco ao voltar para a aba: quando a página fica oculta (ex.: WhatsApp aberto),
    guarda o elemento focado; ao voltar, devolve o foco a ele, se ainda existir no DOM. */
 let FOCO_ABA=null;/* Frente 3 (v47.1): FOCO_ABA guarda a CHAVE ESTAVEL do foco (id, data-ppabrir, aria-controls) + rolagem — nunca a referencia do no, que morre no rebuild. */
@@ -501,7 +501,7 @@ const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','C
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
 window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v182 — 30/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v183 — 30/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
@@ -8517,7 +8517,7 @@ ${CATS.slice(1).map(c=>`<label class='opt'><input type='checkbox' data-area='${e
 </fieldset>
 <button type='button' id='cfgx-save'>Salvar configurações ampliadas</button><div id='cfgx-st' role='status' aria-live='polite'></div></section>`}
 function enhance(){try{
-const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v182 — 30/12/2026.';
+const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v183 — 30/12/2026.';
 const tl=document.querySelector('[role=tablist]'),main=document.querySelector('main');if(!tl||!main||$('#pn-sim'))return;
 const tSim=mkTab('tab-sim','Simulações');tSim.setAttribute('aria-controls','pn-sim');
 const tQ=mkTab('tab-qst','Questionários');tQ.setAttribute('aria-controls','pn-qst');
@@ -37537,7 +37537,7 @@ function decorar133(){
   var sec=secao133();if(!sec)return;
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v133/.test(versao.textContent))
-    versao.textContent='Versão v182. Se você não ouvir v182, recarregue a página.';
+    versao.textContent='Versão v183. Se você não ouvir v183, recarregue a página.';
   if(abertoId){
     /* lista reconstruída por ação: traz cartão novo para o detalhe */
     moverCartao133();
@@ -37867,7 +37867,7 @@ window.addEventListener('popstate',function(e){
 function decorar134(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v134/.test(versao.textContent))
-    versao.textContent='Versão v182. Se você não ouvir v182, recarregue a página.';
+    versao.textContent='Versão v183. Se você não ouvir v183, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD=false;
@@ -39004,7 +39004,7 @@ try{
 function decorar141(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v141/.test(versao.textContent))
-    versao.textContent='Versão v182. Se você não ouvir v182, recarregue a página.';
+    versao.textContent='Versão v183. Se você não ouvir v183, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD141=false;
@@ -40464,12 +40464,12 @@ window.__v144extra={canon:canon144,codigoUrl:codigoUrl144,aplicarConvite:aplicar
 function say146(m){try{if(typeof say==='function')say(m,true)}catch(e){}}
 function cabecalho146(){
   var hdr=document.querySelector('header p');
-  var certo='Escalas, prontuário e acompanhamento. Versão v182 — 30/12/2026.';
+  var certo='Escalas, prontuário e acompanhamento. Versão v183 — 30/12/2026.';
   if(hdr&&hdr.textContent!==certo)hdr.textContent=certo;
   document.querySelectorAll('#pn4 p, #pn4 h3').forEach(function(el){
     var t=el.textContent||'';
     if(/^Versão v(133|145|148) —/.test(t))
-      el.textContent='Versão v182. Se você não ouvir v182, recarregue a página.';
+      el.textContent='Versão v183. Se você não ouvir v183, recarregue a página.';
   });
 }
 function status146(m){
@@ -43584,9 +43584,9 @@ function decorar160(){
     decorarLogin160();
     decorarEstados160();
     var marcador=document.getElementById('v132-versao');
-    if(marcador&&marcador.textContent.indexOf('v182')<0){
-      marcador.innerHTML='<strong>Versão v182</strong> — correções clínicas, técnicas e de acessibilidade. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
-        'Se você não ouvir v182, recarregue a página.';
+    if(marcador&&marcador.textContent.indexOf('v183')<0){
+      marcador.innerHTML='<strong>Versão v183</strong> — correções clínicas, técnicas e de acessibilidade. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
+        'Se você não ouvir v183, recarregue a página.';
     }
   }catch(e){}
 }
@@ -52078,6 +52078,329 @@ document.addEventListener('input',function(){
 injetar();setTimeout(injetar,300);setTimeout(injetar,1200);
 window.__v182={materiais:MAT182.map(function(m){return m.k}),categoria:CAT182,textoCompleto:textoCompleto};
 })();
+
+/* ===== v183: organização acessível Psicoeducação/Metáforas + canções =====
+   o responsável pelo PsicoEscala 30/12: leitor voltava cima, focava orientações, lista enorme
+   abaixo; tema/subtema curto título+contagem+busca+lista direta; Voltar
+   do celular um nível; canção Abrir profissional, PDF/WhatsApp paciente. */
+(function(){'use strict';
+var CANCOES183=[{"n": 1, "title": "Tocando em Frente — Almir Sater", "comp": "Almir Sater e Renato Teixeira.", "tema": "ritmo de vida, aceitação, experiência e continuidade.", "trecho": "“Ando devagar porque já tive pressa.”", "perg": "Em que área da sua vida a pressa tem custado caro? O que mudaria se você respeitasse um ritmo possível, sem desistir do caminho?", "cuidado": "", "link": "https://www.youtube.com/watch?v=CugYXgJ2SFI"}, {"n": 2, "title": "Paciência — Lenine", "comp": "Lenine e Dudu Falcão.", "tema": "ansiedade, urgência, tolerância ao tempo e regulação emocional.", "trecho": "“A vida é tão rara.”", "perg": "O que você está tentando acelerar à força? Que parte da situação depende de você e que parte precisa de tempo?", "cuidado": "", "link": "https://www.youtube.com/watch?v=ibLf9P_xfyM"}, {"n": 3, "title": "Metamorfose Ambulante — Raul Seixas", "comp": "Raul Seixas.", "tema": "identidade, flexibilidade cognitiva e mudança de opinião.", "trecho": "“Essa metamorfose ambulante.”", "perg": "Que opinião antiga você mantém só por costume? Mudar de ideia significaria fraqueza ou aprendizagem?", "cuidado": "", "link": "https://www.youtube.com/watch?v=0S8SPbQ12go"}, {"n": 5, "title": "AmarElo — Emicida, com Majur e Pabllo Vittar", "comp": "Emicida, com sample de “Sujeito de Sorte”, de Belchior.", "tema": "autoestima, cicatrizes, esperança e reconstrução.", "trecho": "“Permite que eu fale, não as minhas cicatrizes.”", "perg": "Que parte da sua história tem falado por você? O que você gostaria de dizer sobre si além das feridas?", "cuidado": "usar o lyric video oficial, e não o clipe longo, cuja introdução aborda sofrimento mental intenso. Não indicar como material autônomo em crise.", "link": "https://www.youtube.com/watch?v=91bikd4bWOs"}, {"n": 6, "title": "O Que É, O Que É? — Gonzaguinha, na voz de Maria Bethânia", "comp": "Gonzaguinha.", "tema": "sentido da vida, curiosidade, aprendizagem e esperança.", "trecho": "“Beleza de ser um eterno aprendiz.”", "perg": "O que a vida ainda está tentando lhe ensinar? Onde a vergonha de não saber tem impedido você de aprender?", "cuidado": "", "link": "https://www.youtube.com/watch?v=Z8yEyVtiZSQ"}, {"n": 7, "title": "Como Nossos Pais — Elis Regina", "comp": "Belchior.", "tema": "padrões familiares, repetição entre gerações e autonomia.", "trecho": "“Ainda somos os mesmos.”", "perg": "Que comportamento você aprendeu em casa e repete sem perceber? O que você quer conservar da sua família e o que precisa fazer diferente?", "cuidado": "", "link": "https://www.youtube.com/watch?v=gdgj1kYqiFI"}, {"n": 8, "title": "Trem-Bala — Ana Vilela", "comp": "Ana Vilela.", "tema": "transitoriedade, vínculos, presença e prioridades.", "trecho": "“A vida é trem-bala, parceiro.”", "perg": "Quem ou o que merece mais presença na sua vida? Que urgência de hoje talvez não seja tão importante quanto parece?", "cuidado": "pode mobilizar luto e medo da perda.", "link": "https://www.youtube.com/watch?v=sWhy1VcvvgY"}, {"n": 9, "title": "Seja Gentil — Kell Smith", "comp": "Kell Smith e Bruno Alves.", "tema": "autocompaixão, autocrítica e cuidado consigo.", "trecho": "“Seja gentil.”", "perg": "Como você falaria com um amigo que estivesse passando pelo que você passa? Que frase mais gentil e realista você pode praticar consigo?", "cuidado": "", "link": "https://www.youtube.com/watch?v=PtqFDD_wuBA"}, {"n": 10, "title": "Volta Por Cima — Beth Carvalho", "comp": "Paulo Vanzolini.", "tema": "queda, dignidade, resiliência e recomeço.", "trecho": "“Levanta, sacode a poeira.”", "perg": "Qual foi a queda que você ainda tenta esconder? Qual seria o primeiro passo concreto para se levantar, sem fingir que não doeu?", "cuidado": "", "link": "https://www.youtube.com/watch?v=i83sgkoQRPY"}, {"n": 11, "title": "Dias Melhores — Jota Quest", "comp": "Rogério Flausino.", "tema": "esperança, espera passiva e construção do futuro.", "trecho": "“Vivemos esperando dias melhores.”", "perg": "Você está esperando a vida melhorar ou construindo alguma parte dessa melhora? Que ação pequena pode começar antes das condições perfeitas?", "cuidado": "", "link": "https://www.youtube.com/watch?v=9dsUVU7ERK4"}, {"n": 12, "title": "Andar com Fé — Gilberto Gil e amigos", "comp": "Gilberto Gil.", "tema": "confiança, espiritualidade ampla, coragem e persistência.", "trecho": "“A fé não costuma faiá.”", "perg": "Em que você se apoia quando não controla o resultado? Como continuar caminhando sem transformar fé em negação da realidade?", "cuidado": "apresentar “fé” em sentido amplo, sem impor religião ao paciente.", "link": "https://www.youtube.com/watch?v=DK06zbkZ18w"}, {"n": 13, "title": "Pescador de Ilusões — O Rappa", "comp": "Marcelo Yuka, Marcelo Falcão, Lauro Farias, Marcelo Lobato e Xandão.", "tema": "busca de sentido, esperança, medo e persistência.", "trecho": "“Sou pescador de ilusões.”", "perg": "Que sonho você continua procurando, mesmo sem garantia de encontrá-lo? O que essa busca revela sobre seus valores?", "cuidado": "", "link": "https://www.youtube.com/watch?v=9GhWFIgaqL0"}, {"n": 14, "title": "Epitáfio — Titãs", "comp": "Sérgio Britto.", "tema": "controle, acaso, aceitação e presença.", "trecho": "“O acaso vai me proteger.”", "perg": "O que você tenta controlar porque teme o imprevisto? Como seria viver com mais presença, sem abandonar a responsabilidade?", "cuidado": "manter mediação profissional quando mobilizar luto, arrependimento ou finitude.", "link": "https://www.youtube.com/watch?v=7TunQUJdy1E"}, {"n": 15, "title": "Preciso Me Encontrar — Cartola", "comp": "Candeia.", "tema": "autoconhecimento, tristeza, movimento e reencontro consigo.", "trecho": "“Rir pra não chorar.”", "perg": "Quando você usa o riso para esconder o que sente? Que movimento pequeno poderia aproximá-lo de si mesmo?", "cuidado": "", "link": "https://www.youtube.com/watch?v=GkYcFV7qkyk"}, {"n": 16, "title": "O Mundo É um Moinho — Cartola", "comp": "Cartola.", "tema": "escolhas, consequências, ilusões e responsabilidade.", "trecho": "“O mundo é um moinho.”", "perg": "Que escolha atual pode estar desgastando um sonho importante? O que ainda pode ser protegido antes que vire arrependimento?", "cuidado": "tom de advertência; evitar usar como bronca ou moralização.", "link": "https://www.youtube.com/watch?v=F4RK4uNf2vU"}, {"n": 17, "title": "Encontros e Despedidas — Milton Nascimento", "comp": "Milton Nascimento e Fernando Brant.", "tema": "chegadas, partidas, saudade e transições.", "trecho": "“A hora do encontro.”", "perg": "Que despedida ainda ocupa espaço em você? Que encontro novo só poderá acontecer se algo antigo for encerrado?", "cuidado": "", "link": "https://www.youtube.com/watch?v=zhgOxxiiBbI"}, {"n": 18, "title": "Recomeçar — Tim Bernardes", "comp": "Tim Bernardes.", "tema": "fim de ciclo, luto amoroso e reconstrução.", "trecho": "“Eu vou deixar ela ir embora.”", "perg": "O que você ainda segura porque teme o vazio depois? Qual seria o primeiro passo concreto de um recomeço possível?", "cuidado": "", "link": "https://www.youtube.com/watch?v=mfRj60-MpRU"}, {"n": 19, "title": "Piloto Automático — Supercombo", "comp": "Sergio Porto Coelho, Jairo Alves dos Santos e Ivo Pereira Ramos, conforme créditos localizados.", "tema": "automatismo, distanciamento de si e presença.", "trecho": "“O piloto automático.”", "perg": "Em que parte da sua rotina você apenas funciona, sem perceber o que sente? Que pausa poderia devolver escolha ao seu dia?", "cuidado": "", "link": "https://www.youtube.com/watch?v=YW4-V0xQkTg"}, {"n": 20, "title": "Dona de Mim — IZA", "comp": "Arthur Marques, conforme descrição oficial do clipe.", "tema": "autonomia, identidade, autoestima e superação.", "trecho": "“Já me perdi tentando me encontrar.”", "perg": "Em que situação você se perdeu tentando agradar ou caber? Que decisão mostraria que você voltou a se pertencer?", "cuidado": "", "link": "https://www.youtube.com/watch?v=FnGfgb_YNE8"}, {"n": 21, "title": "A Lista — Oswaldo Montenegro", "comp": "Oswaldo Montenegro.", "tema": "memória, amizades, sonhos abandonados e balanço de vida.", "trecho": "“Faça uma lista de grandes amigos.”", "perg": "Quem fez parte da sua história e hoje ficou distante? Que sonho antigo ainda merece ser reconsiderado?", "cuidado": "", "link": "https://www.youtube.com/watch?v=kTuoMok_rJU"}, {"n": 22, "title": "Agora Só Falta Você — Rita Lee", "comp": "Rita Lee e Luiz Sérgio Carlini.", "tema": "mudança, liberdade e saída de padrões.", "trecho": "“Um belo dia resolvi mudar.”", "perg": "Que mudança você já sabe que precisa fazer, mas continua adiando? O que falta para transformar decisão em primeiro passo?", "cuidado": "", "link": "https://www.youtube.com/watch?v=NegHGtPXplk"}, {"n": 23, "title": "Caju — Liniker", "comp": "Liniker, Fejuca, Gustavo Ruiz e Iuri Rio Branco.", "tema": "desejo de ser amado, vulnerabilidade e merecimento afetivo.", "trecho": "“Polir a joia rara.”", "perg": "Que tipo de cuidado você deseja receber, mas tem vergonha de pedir? Como diferenciar desejo de amor de medo de abandono?", "cuidado": "", "link": "https://www.youtube.com/watch?v=9nbYJm9FYa0"}, {"n": 24, "title": "Habite-se — Lagum", "comp": "Francisco de Assis Chaves Jardim Filho, Glauco de Souza Borges, Otávio Cardoso Furtado e Pedro Martins Calais da Costa", "tema": "estranhamento de si, identidade e pertencimento ao próprio corpo e à própria vida.", "trecho": "“Habite-se.”", "perg": "Em que momentos você se sente visitante da própria vida? Que prática simples ajudaria você a voltar para si?", "cuidado": "", "link": "https://www.youtube.com/watch?v=HLi3lhA7vFY"}, {"n": 25, "title": "Enquanto Houver Sol — Titãs", "comp": "Sérgio Britto.", "tema": "esperança realista, crise e continuidade.", "trecho": "“Ainda há de haver saída.”", "perg": "Quando tudo parece fechado, que possibilidade pequena você ainda não examinou? Quem pode ajudar a enxergar uma saída sem negar a dor?", "cuidado": "não apresentar como material autônomo para crise aguda; esperança não substitui avaliação e cuidado profissional.", "link": "https://www.youtube.com/watch?v=oSMvrSdouLU"}, {"n": 26, "title": "Sangrando — Gonzaguinha", "comp": "Gonzaguinha.", "tema": "expressão emocional, vulnerabilidade e autenticidade.", "trecho": "“Coração na boca.”", "perg": "O que você guarda porque teme não ser compreendido? Como expressar uma verdade difícil sem se abandonar nem ferir o outro?", "cuidado": "", "link": "https://www.youtube.com/watch?v=q_Lu6cADlGA"}];
+var LETRA183={"cancao137_1": "https://www.vagalume.com.br/almir-sater/tocando-em-frente.html", "cancao137_2": "https://www.vagalume.com.br/lenine/paciencia.html", "cancao137_3": "https://www.vagalume.com.br/raul-seixas/metamorfose-albulante.html", "cancao137_4": "https://testicanzoni.rockol.it/testi/emicida-feat-pabllo-vittar-majur-thiago-jamelao-amarelo-235625229", "cancao137_5": "https://www.vagalume.com.br/gonzaguinha/o-que-e-o-que-e.html", "cancao137_6": "https://www.vagalume.com.br/elis-regina/como-nossos-pais.html", "cancao137_7": "https://www.vagalume.com.br/ana-vilela/trem-bala.html", "cancao137_8": "https://lyricsweb.com/song/kell-smith/kell-smith-seja-gentil", "cancao137_9": "https://www.vagalume.com.br/beth-carvalho/volta-por-cima.html", "cancao137_10": "https://www.vagalume.com.br/jota-quest/dias-melhores.html", "cancao137_11": "https://gilbertogil.com.br/discografia/eletracustico/", "cancao137_12": "https://www.letras.mus.br/o-rappa/47771/", "cancao137_13": "https://www.vagalume.com.br/titas/epitafio.html", "cancao137_14": "http://www.vagalume.com.br/cartola/preciso-me-encontrar.html", "cancao137_15": "https://www.vagalume.com.br/cartola/o-mundo-e-um-moinho.html", "cancao137_16": "https://www.letras.mus.br/milton-nascimento/47425/", "cancao137_17": "https://www.letras.mus.br/tim-bernardes/recomecar/", "cancao137_18": "https://www.vagalume.com.br/supercombo/piloto-automatico.html", "cancao137_19": "https://www.vagalume.com.br/iza/dona-de-mim.html", "cancao137_20": "http://www.vagalume.com.br/oswaldo-montenegro/a-lista.html", "cancao137_21": "https://www.letras.mus.br/rita-lee/48495/", "cancao137_22": "http://www.vagalume.com.br/liniker/caju.html", "cancao137_23": "https://www.letras.mus.br/lagum/habite-se/", "cancao137_24": "https://www.vagalume.com.br/titas/enquanto-houver-sol.html", "cancao137_25": "https://www.vagalume.com.br/gonzaguinha/sangrando.html"};
+function esc183(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm183(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+/* --- canções: MATREAD vira só paciente; profissional canal próprio --- */
+function paciente183(i){var c=CANCOES183[i],k='cancao137_'+(i+1);
+ return 'Canção para refletir: '+c.title+'\n\nTrecho curto: '+c.trecho
+ +'\nComposição: '+c.comp+'\nInterpretação: '+c.title
+ +'\n\nOuvir no YouTube: '+c.link
+ +'\nLetra (site externo): '+(LETRA183[k]||'sem fonte localizada; ouça pelo link do YouTube.')
+ +'\n\nPerguntas para refletir:\n'+c.perg
+ +'\n\nUse o trecho curto como ponto de partida para nomear o que a canção desperta em você. Se mobilizar demais, pause e retome na sessão.'
+ +'\nPerguntas originais do PsicoEscala. A canção pertence aos respectivos autores e titulares; aqui há só citação curta, crédito e links, sem letra completa e sem áudio hospedado. Não substitui as sessões.'}
+function profissional183(i){var c=CANCOES183[i],k='cancao137_'+(i+1);
+ return 'USO PROFISSIONAL — condução (não vai no PDF nem no WhatsApp do paciente)\n'
+ +'Tema clínico: '+c.tema
+ +'\n\nComo conduzir:\n1. Apresente pelo tema, sem prometer efeito: “Vamos ouvir um trecho e conversar sobre o que ele desperta.”\n'
+ +'2. Ouça com o paciente ou envie antes pelo WhatsApp; pause se mobilizar demais e acolha antes de interpretar.\n'
+ +'3. Comece pelo trecho curto ('+c.trecho+'), depois ligue às perguntas da atividade abaixo, uma de cada vez.\n'
+ +'4. Feche nomeando um gesto pequeno para a semana e registre na evolução o que o paciente trouxe, sem transformar a canção em diagnóstico.\n'
+ +(c.cuidado?'\nCuidado específico: '+c.cuidado+'\n':'\nCuidado: confira se o tema combina com o momento do paciente; em crise aguda, não indique como material autônomo.\n')
+ +'\nAtividade completa: as três perguntas abaixo, nesta ordem.\n'
+ +'\nTrecho curto: '+c.trecho+'\nComposição: '+c.comp+'\nInterpretação: '+c.title
+ +'\nOuvir no YouTube: '+c.link+'\nLetra (site externo): '+(LETRA183[k]||'sem fonte localizada.')}
+try{for(var i183=0;i183<25;i183++){var k183='cancao137_'+(i183+1);
+ if(typeof MATREAD!=='undefined'&&MATREAD[k183])MATREAD[k183]=paciente183(i183);}}catch(e){}
+function idxCancao(k){var m=/^cancao137_(\d+)$/.exec(k||'');return m?+m[1]-1:-1}
+function pdfPaciente183(k){var i=idxCancao(k);if(i<0)return;
+ var txt=paciente183(i)+'\n\nCampos de resposta:\n'+((typeof GEN!=='undefined'&&GEN[k])?GEN[k].f.map(function(f,j){return (j+1)+'. '+f[0]+'\n________________________________________'}).join('\n\n'):'');
+ if(typeof baixarPDF==='function')baixarPDF(k+'-paciente.pdf',txt);
+ else if(typeof printTxt==='function')printTxt(txt)}
+/* PDF das canções: troca atributo p/ não cair no PDF profissional v87 */
+function decorarCancoes183(){
+ document.querySelectorAll('[data-v87-pdf-mat^="cancao137_"]').forEach(function(b){
+  var k=b.getAttribute('data-v87-pdf-mat');b.removeAttribute('data-v87-pdf-mat');
+  b.setAttribute('data-v183-pdf',k);
+  b.setAttribute('aria-label','Imprimir via PDF, versão do paciente: '+((typeof GEN!=='undefined'&&GEN[k])?GEN[k].n:k)+', sem orientações profissionais');});
+ document.querySelectorAll('[data-mlink^="cancao137_"]').forEach(function(b){
+  b.setAttribute('aria-label','Enviar pelo WhatsApp, versão do paciente: '+b.getAttribute('aria-label').replace(/^Enviar pelo WhatsApp:?\s*/,''));});
+}
+/* WhatsApp canção: mensagem paciente + link, sem bloco duplicado */
+try{if(typeof waAbrir==='function'&&!window.__v183wa){window.__v183wa=true;var _wa183=waAbrir;
+ waAbrir=function(msg){try{var m=String(msg).match(/#m-(cancao137_\d+)-[^\s]*/);
+  if(m){var i=idxCancao(m[1]);msg=paciente183(i)+'\n\nResponder pelo link: '+m[0];}}catch(e){}
+  return _wa183(msg)};}}catch(e){}
+/* Abrir canção: profissional completo + links clicáveis + PDF paciente */
+var ultimoAbrir183=null,ultimoKey183='';
+function decorarDialogo183(k){var i=idxCancao(k);if(i<0)return;
+ var d=document.getElementById('dg');if(!d||!d.open)return;
+ var p=d.querySelector('p');if(p&&!p.dataset.v183){p.dataset.v183='1';
+  p.innerHTML=esc183(profissional183(i)).replace(/\n/g,'<br>')
+   .replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
+ var gw=document.getElementById('gw');
+ function atualizarGw(){if(!gw)return;var resp=[].slice.call(d.querySelectorAll('[data-l]'))
+   .filter(function(x){return x.value&&x.value.trim()})
+   .map(function(x){return x.getAttribute('data-l')+': '+x.value}).join('\n');
+  gw.href='https://wa.me/?text='+encodeURIComponent(paciente183(i)+(resp?'\n\nMinhas respostas:\n'+resp:''));}
+ atualizarGw();
+ if(!d.dataset.v183lig){d.dataset.v183lig='1';
+  d.addEventListener('input',function(){if(idxCancao(ultimoKey183)>=0)decorarDialogo183(ultimoKey183)});}
+ var caixa=d.querySelector('.np');
+ if(caixa&&!document.getElementById('v183-pdf-dialogo')){
+  var b=document.createElement('button');b.type='button';b.className='sec';b.id='v183-pdf-dialogo';
+  b.textContent='Imprimir / PDF do paciente';
+  b.setAttribute('aria-label','Imprimir ou salvar em PDF a versão do paciente desta canção, sem orientações profissionais');
+  b.addEventListener('click',function(){pdfPaciente183(ultimoKey183)});
+  caixa.insertBefore(b,caixa.firstChild);}}
+/* --- navegação curta, sem orientação roubando foco --- */
+var nivel183='raiz',origem183=null,rol183=0,catAtual183='',temaAtual183='',subAtual183='';
+/* suprime anúncios de orientação/página: título focado já identifica */
+try{var _say183=say;say=function(m,f){var t=String(m||'');
+ if(/^(Página (da categoria|do tema|do subtema)|Voltou (aos temas|aos subtemas|às categorias)|Mostrando \d|Subtema selecionado|Aba [^ ]+ aberta)/.test(t))return;
+ return _say183(m,f)};}catch(e){}
+function pn183(){return document.getElementById('pn1')}
+function paginas183(){return ['v178-cat-pagina','v178-meta-pagina','v179-sub-pagina']
+ .map(function(id){return document.getElementById(id)}).filter(Boolean)}
+function limparPagina183(pg){if(!pg)return;
+ pg.querySelectorAll('p').forEach(function(p){
+  if(/-intro$/.test(p.id)||/-status$/.test(p.id)){p.hidden=true;p.removeAttribute('role');p.setAttribute('aria-hidden','true')}});
+ var h=pg.querySelector('h3');if(h)h.setAttribute('tabindex','-1');}
+function mostrarSo183(pg){var pn=pn183();if(!pn)return;
+ [].slice.call(pn.children).forEach(function(el){
+  if(el.id==='pn1-h'||el===pg){el.hidden=false;return}
+  if(el.tagName==='DIALOG')return;
+  el.hidden=true;el.style.setProperty('display','none','important');});
+ if(pg){pg.hidden=false;pg.style.removeProperty('display');limparPagina183(pg)}}
+function raiz183(focoEl){
+ nivel183='raiz';catAtual183='';temaAtual183='';subAtual183='';
+ var pn=pn183();if(!pn)return;
+ paginas183().forEach(function(p){p.hidden=true});
+ var dup=0;
+ [].slice.call(pn.children).forEach(function(el){
+  if(el.id==='pn1-h'){el.hidden=false;return}
+  if(el.tagName==='P'){dup++;el.hidden=dup>1;
+   if(dup===1)el.textContent='Escolha uma categoria. Metáforas terapêuticas fica por último.';
+   return}
+  if(el.classList&&el.classList.contains('irpara')){el.hidden=true;return}
+  if(el.id==='m-todos-h'||el.id==='mlist'||el.id==='v82-temas'){el.hidden=true;return}
+  if(el.tagName==='SECTION'&&/Materiais que você enviou|Respostas de materiais/.test(el.textContent.slice(0,60))){
+   el.hidden=true;el.dataset.v183sec='1';return}
+  el.hidden=false;el.style.removeProperty('display');});
+ /* busca raiz: rótulo claro, sem lista de todos abaixo */
+ var mbq=document.getElementById('mbq');
+ if(mbq){var lab=document.querySelector('label[for="mbq"]');
+  if(lab)lab.textContent='Buscar material pelo nome, em todas as categorias';
+  if(mbq.value){mbq.value='';if(typeof matCat==='function')try{matCat()}catch(e){}}}
+ ['mchips','mbq'].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=false;el.style.removeProperty('display')}});var lab2=document.querySelector('label[for="mbq"]');if(lab2){lab2.hidden=false;lab2.style.removeProperty('display')}var mf=document.getElementById('mfiltro');if(mf){mf.hidden=true;mf.removeAttribute('role')}
+ botoesRaiz183();decorarCancoes183();
+ if(focoEl){var alvoF=focoEl.isConnected?focoEl:[].slice.call(document.querySelectorAll('[data-mcat]')).find(function(b){return b.textContent===focoEl.textContent});
+  if(alvoF){focoPendente183=alvoF;focoAte183=Date.now()+5000;try{alvoF.focus({preventScroll:true})}catch(e){}
+  [200,600,1200].forEach(function(ms){setTimeout(function(){if(nivel183==='raiz'&&focoPendente183===alvoF&&document.activeElement!==alvoF&&alvoF.isConnected){try{alvoF.focus({preventScroll:true})}catch(e){}}},ms)});
+  window.scrollTo(0,rol183)}}}
+function botoesRaiz183(){var pn=pn183();if(!pn||document.getElementById('v183-raiz-acoes'))return;
+ var div=document.createElement('div');div.id='v183-raiz-acoes';
+ div.innerHTML='<button type="button" class="sec" data-v183-sec="enviados">Materiais que você enviou</button> '
+ +'<button type="button" class="sec" data-v183-sec="respostas">Respostas de materiais recebidas</button>';
+ var chips=document.getElementById('mchips');
+ if(chips&&chips.parentNode)chips.parentNode.appendChild(div);else pn.appendChild(div);
+ div.addEventListener('click',function(e){var b=e.target.closest('[data-v183-sec]');if(!b)return;
+  abrirSecao183(b.getAttribute('data-v183-sec'),b)});}
+function abrirSecao183(qual,btn){var pn=pn183();if(!pn)return;
+ origem183=btn;rol183=window.scrollY||0;nivel183='secao';
+ var alvo=null;
+ [].slice.call(pn.children).forEach(function(el){
+  var eh=el.tagName==='SECTION'&&((qual==='enviados'&&/Materiais que você enviou/.test(el.textContent.slice(0,60)))
+   ||(qual==='respostas'&&/Respostas de materiais/.test(el.textContent.slice(0,60))));
+  if(eh)alvo=el;el.hidden=!eh&&el.id!=='pn1-h';});
+ if(alvo){alvo.hidden=false;
+  if(!alvo.querySelector('[data-v183-voltar-raiz]')){
+   var b=document.createElement('button');b.type='button';b.className='sec';
+   b.setAttribute('data-v183-voltar-raiz','1');b.textContent='Voltar às categorias de psicoeducação';
+   b.addEventListener('click',function(){voltar183()});alvo.prepend(b);}
+  var h=alvo.querySelector('h3');if(h){h.setAttribute('tabindex','-1');h.focus()}}
+ push183({v183:'secao',qual:qual});window.scrollTo(0,0)}
+function push183(st){try{history.pushState(st,'',location.href)}catch(e){}}
+function voltar183(){
+ var st=history.state;
+ if(st&&st.v183){history.back();return}
+ /* sem estado nosso: fecha um nível na tela */
+ if(nivel183==='sub'&&window.__v179)window.__v179.fecharSub();
+ else if(nivel183==='tema'&&window.__v178)window.__v178.fechar();
+ else if(nivel183==='cat'&&window.__v178cat)window.__v178cat.fechar();
+ setTimeout(function(){raiz183(origem183)},60);}
+window.addEventListener('popstate',function(e){
+ focoPendente183=null;
+ var st=e.state,pn=pn183();
+ if(!pn||pn.hidden)return;
+ if(st&&st.v183==='cat'){var dg0=document.getElementById('dg');if(dg0&&dg0.open)dg0.close();
+  var pg=document.getElementById('v178-cat-pagina');nivel183='cat';
+  if(pg){mostrarSo183(pg);
+   var alvo=ultimoAbrir183&&ultimoAbrir183.isConnected?ultimoAbrir183:pg.querySelector('h3');
+   setTimeout(function(){try{alvo.focus({preventScroll:true})}catch(x){}},120);}return}
+ if(st&&st.v183==='tema'){
+  var pg2=document.getElementById('v178-meta-pagina');nivel183='tema';
+  if(pg2){mostrarSo183(pg2);
+   var alvo2=document.querySelector('[data-v178-sub="'+(subAtual183||'').replace(/"/g,'')+'"]')||pg2.querySelector('h3');
+   setTimeout(function(){try{alvo2.focus({preventScroll:true})}catch(x){}},120);}return}
+ if(st&&st.v183==='sub'){var dg1=document.getElementById('dg');if(dg1&&dg1.open)dg1.close();
+  var pg3=document.getElementById('v179-sub-pagina');nivel183='sub';
+  if(pg3){mostrarSo183(pg3);
+   var alvo3=ultimoAbrir183&&ultimoAbrir183.isConnected?ultimoAbrir183:pg3.querySelector('h3');
+   setTimeout(function(){try{alvo3.focus({preventScroll:true})}catch(x){}},120);}return}
+ /* estado anterior sem v183: um nível acima = raiz psicoeducação,
+    se alguma página nossa estava aberta */
+ if(nivel183!=='raiz'){raiz183(origem183)}},true);
+function abrirTemas183(){
+ nivel183='temas';temaAtual183='';
+ var v82=document.getElementById('v82-temas');
+ mostrarSo183(v82);
+ if(v82){v82.hidden=false;v82.style.setProperty('display','block','important');
+  var intro=v82.querySelector('p');if(intro)intro.hidden=true;
+  var st=v82.querySelector('[role="status"]');if(st){st.hidden=true;st.removeAttribute('role')}
+  var h=v82.querySelector('h3');if(h){h.setAttribute('tabindex','-1');
+   h.textContent='Metáforas terapêuticas: escolha um tema';
+   focoPendente183=h;focoAte183=Date.now()+5000;try{h.focus({preventScroll:true})}catch(e){}}}
+ push183({v183:'temas'});window.scrollTo(0,0);decorarCancoes183();}
+document.addEventListener('click',function(e){
+ if(!e.target.closest)return;
+ var pdf=e.target.closest('[data-v183-pdf]');
+ if(pdf){e.preventDefault();e.stopPropagation();pdfPaciente183(pdf.getAttribute('data-v183-pdf'));return}
+ var voltar=e.target.closest('#v178-cat-voltar,#v178-cat-voltar2,#v178-meta-voltar,#v178-meta-voltar2,#v179-sub-voltar,#v179-sub-voltar2');
+ if(voltar&&history.state&&history.state.v183){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();history.back();return}
+ var chip=e.target.closest('[data-mcat]');
+ if(chip){focoPendente183=null;origem183=chip;rol183=window.scrollY||0;
+  var rot=chip.textContent.replace(/\s*\(\d+\)\s*$/,'').trim();
+  setTimeout(function(){
+   if(rot==='Metáforas terapêuticas'){setTimeout(abrirTemas183,180);return}
+   nivel183='cat';catAtual183=rot;
+   var pg=document.getElementById('v178-cat-pagina');
+   if(pg){mostrarSo183(pg);var h2=pg.querySelector('h3');if(h2)h2.focus()}
+   push183({v183:'cat',cat:rot});decorarCancoes183();},30);return}
+ var tema=e.target.closest('[data-v82-tema]');
+ if(tema){focoPendente183=null;origem183=tema;rol183=window.scrollY||0;
+  setTimeout(function(){nivel183='tema';temaAtual183=tema.getAttribute('data-v82-tema')||'';
+   var pg=document.getElementById('v178-meta-pagina');
+   if(pg){mostrarSo183(pg);var h=pg.querySelector('h3');if(h)h.focus()}
+   push183({v183:'tema',tema:temaAtual183});decorarCancoes183();},30);return}
+ var sub=e.target.closest('[data-v178-sub]');
+ if(sub){focoPendente183=null;setTimeout(function(){nivel183='sub';subAtual183=sub.getAttribute('data-v178-sub')||'';
+   var pg=document.getElementById('v179-sub-pagina');
+   if(pg){mostrarSo183(pg);var h=pg.querySelector('h3');if(h)h.focus()}
+   push183({v183:'sub',sub:subAtual183});decorarCancoes183();},30);return}
+ var abrir=e.target.closest('[data-tool]');
+ if(abrir){focoPendente183=null;ultimoAbrir183=abrir;ultimoKey183=abrir.getAttribute('data-tool')||'';
+  setTimeout(function(){decorarDialogo183(ultimoKey183);
+   var dt=document.getElementById('dt');if(dt)dt.focus()},80);return}
+ var tab=e.target.closest('[role="tab"]');
+ if(tab&&/Psicoeducação/.test(tab.textContent)){
+  setTimeout(function(){if(nivel183==='raiz')raiz183(null)},60);return}
+},true);
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&nivel183!=='raiz'){
+  var dg=document.getElementById('dg');if(dg&&dg.open)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();voltar183();}},true);
+/* busca raiz: resultados diretos, sem anunciar cada tecla */
+document.addEventListener('input',function(e){
+ if(e.target.id!=='mbq')return;
+ var q=e.target.value.trim(),mlist=document.getElementById('mlist');
+ var chips=document.getElementById('mchips');
+ if(q){if(mlist)mlist.hidden=false;if(chips)chips.hidden=true;
+  var h=document.getElementById('m-todos-h');
+  if(h){h.hidden=false;h.textContent='Resultados da busca';}
+  decorarCancoes183();}
+ else{if(mlist)mlist.hidden=true;if(chips)chips.hidden=false;
+  var h2=document.getElementById('m-todos-h');if(h2)h2.hidden=true;}
+},true);
+/* fechar material volta foco ao Abrir de origem */
+function ligarFechar183(){var dg=document.getElementById('dg');
+ if(!dg||dg.dataset.v183fechar)return;dg.dataset.v183fechar='1';
+ dg.addEventListener('close',function(){
+  if(ultimoAbrir183&&ultimoAbrir183.isConnected&&!ultimoAbrir183.closest('[hidden]')){
+   setTimeout(function(){try{ultimoAbrir183.focus({preventScroll:true})}catch(e){}},100);}});}
+if(window.MutationObserver&&document.body){
+ var pend183=false;
+ new MutationObserver(function(){if(pend183)return;pend183=true;
+  setTimeout(function(){pend183=false;try{ligarFechar183();decorarCancoes183()}catch(e){}},120);})
+  .observe(document.body,{childList:true,subtree:true});}
+try{ligarFechar183();decorarCancoes183()}catch(e){}
+var st183=document.createElement('style');st183.id='v183-toque';
+st183.textContent='#pn1 [hidden]{display:none!important}#pn1 button{min-height:52px}#v178-cat-pagina li,#v178-meta-pagina li,#v179-sub-pagina li{margin:8px 0}'
+ +'#v178-cat-busca,#v178-meta-busca,#v179-sub-busca,#mbq{min-height:52px;width:100%}'
+ +'#v82-temas button{display:block;width:100%;text-align:left;margin:6px 0}';
+document.head.appendChild(st183);
+/* vigia de transição: camadas antigas param propagação do clique;
+   detecta página visível, aplica página curta e foco uma vez. */
+var focoPendente183=null,focoAte183=0;
+setInterval(function(){try{var pn=pn183();if(!pn||pn.hidden)return;
+ var cat=document.getElementById('v178-cat-pagina'),meta=document.getElementById('v178-meta-pagina'),
+     sub=document.getElementById('v179-sub-pagina'),v82=document.getElementById('v82-temas');
+ var atual=(sub&&!sub.hidden)?'sub':(meta&&!meta.hidden)?'tema':(cat&&!cat.hidden)?'cat'
+   :(v82&&!v82.hidden&&nivel183!=='tema'&&nivel183!=='sub')?'temas':nivel183;
+ if(atual!==nivel183&&(atual==='temas'||atual==='sub')){
+   nivel183=atual;
+   var pg=atual==='sub'?sub:v82;
+   mostrarSo183(pg);
+   if(atual==='temas'&&v82){var intro=v82.querySelector('p');if(intro)intro.hidden=true;
+     var st=v82.querySelector('[role="status"]');if(st){st.hidden=true;st.removeAttribute('role')}
+     var h=v82.querySelector('h3');if(h){h.setAttribute('tabindex','-1');
+       h.textContent='Metáforas terapêuticas: escolha um tema';focoPendente183=h;focoAte183=Date.now()+3500;}
+     push183({v183:'temas'});}
+   if(atual==='sub'&&sub){subAtual183=(sub.querySelector('h3')||{}).textContent||'';
+     focoPendente183=sub.querySelector('h3');focoAte183=Date.now()+3500;push183({v183:'sub'});}
+ }
+ var mapa={cat:'v178-cat-pagina',tema:'v178-meta-pagina',sub:'v179-sub-pagina',temas:'v82-temas'};
+ if(mapa[nivel183]){var pg2=document.getElementById(mapa[nivel183]);
+  if(pg2){[].slice.call(pn.children).forEach(function(el){
+   if(el.id!=='pn1-h'&&el!==pg2&&el.tagName!=='DIALOG'){el.hidden=true;el.style.setProperty('display','none','important');}});
+   pg2.hidden=false;pg2.style.setProperty('display','block','important');limparPagina183(pg2);if(nivel183==='temas'){var hh=pg2.querySelector('h3');if(hh&&hh.textContent!=='Metáforas terapêuticas: escolha um tema')hh.textContent='Metáforas terapêuticas: escolha um tema';}}}
+ else if(nivel183==='raiz'){['mlist','m-todos-h','v82-temas'].forEach(function(id){
+   var el=document.getElementById(id);var mbq=document.getElementById('mbq');
+   if(el&&!(id==='mlist'&&mbq&&mbq.value.trim()))el.hidden=true;});}
+ if(focoPendente183&&!focoPendente183.isConnected){
+   if(focoPendente183.getAttribute&&focoPendente183.getAttribute('data-mcat')!==null){var novo=[].slice.call(document.querySelectorAll('[data-mcat]')).find(function(b){return b.textContent===focoPendente183.textContent});if(novo)focoPendente183=novo;}
+   else if(nivel183==='temas'){var v82b=document.getElementById('v82-temas');var hb=v82b?v82b.querySelector('h3'):null;if(hb){hb.setAttribute('tabindex','-1');hb.textContent='Metáforas terapêuticas: escolha um tema';focoPendente183=hb;focoAte183=Date.now()+5000;}}}
+ if(nivel183==='temas'&&!focoPendente183){var v82c=document.getElementById('v82-temas');var ae0=document.activeElement;
+   if(v82c&&!v82c.hidden&&(!ae0||ae0===document.body||ae0.id==='pn1-h')){var hc=v82c.querySelector('h3');if(hc){hc.setAttribute('tabindex','-1');try{hc.focus({preventScroll:true})}catch(e){}}}}
+ if(focoPendente183&&focoPendente183.isConnected&&!(document.getElementById('dg')||{}).open){
+   var ae=document.activeElement;
+   if(ae!==focoPendente183&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){
+     try{focoPendente183.focus({preventScroll:true})}catch(e){}
+     if(document.activeElement===focoPendente183&&Date.now()>focoAte183)focoPendente183=null;}
+   else if(ae===focoPendente183&&Date.now()>focoAte183)focoPendente183=null;}
+}catch(e){}},100);
+window.__v183={raiz:raiz183,voltar:voltar183,nivel:function(){return nivel183},
+ paciente:paciente183,profissional:profissional183,pdfPaciente:pdfPaciente183};
+})();
+
+/* v183 plataforma inteira: princípios lista única, título uma vez,
+   voltar um nível, busca nomeada, ações ordem fixa, DOM=fala. */
+(function(){'use strict';
+var st=document.createElement('style');st.id='v183-global';
+st.textContent='[hidden]{display:none!important}main button{min-height:52px}'
+ +':focus-visible{outline:3px solid currentColor;outline-offset:2px}';
+document.head.appendChild(st);
+var openerGlobal183=null;
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('button,a[href]');if(b)openerGlobal183=b;},true);
+function decorarGlobal183(){
+ document.querySelectorAll('[role="tabpanel"]').forEach(function(pn){
+  if(pn.hidden){pn.setAttribute('inert','');pn.setAttribute('aria-hidden','true')}
+  else{pn.removeAttribute('inert');pn.removeAttribute('aria-hidden')}});
+ document.querySelectorAll('input[type="search"]').forEach(function(inp){
+  if(!inp.getAttribute('aria-label')){
+   var lab=inp.id?document.querySelector('label[for="'+inp.id+'"]'):null;
+   inp.setAttribute('aria-label',lab?lab.textContent.trim():'Buscar pelo nome');}});
+ document.querySelectorAll('dialog').forEach(function(dg){
+  if(dg.dataset.v183global)return;dg.dataset.v183global='1';
+  dg.addEventListener('close',function(){
+   if(openerGlobal183&&openerGlobal183.isConnected&&!openerGlobal183.closest('[hidden]')){
+    try{openerGlobal183.focus({preventScroll:true})}catch(e){}}});});
+}
+setInterval(function(){try{decorarGlobal183()}catch(e){}},600);
+try{decorarGlobal183()}catch(e){}
+window.__v183global={decorar:decorarGlobal183};
+})();
+/* ===== v183 fim ===== */
 
 </script>
 </body>
