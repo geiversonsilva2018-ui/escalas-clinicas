@@ -501,7 +501,7 @@ const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','C
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
 window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v184 — 30/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v185 — 30/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
@@ -8517,7 +8517,7 @@ ${CATS.slice(1).map(c=>`<label class='opt'><input type='checkbox' data-area='${e
 </fieldset>
 <button type='button' id='cfgx-save'>Salvar configurações ampliadas</button><div id='cfgx-st' role='status' aria-live='polite'></div></section>`}
 function enhance(){try{
-const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v184 — 30/12/2026.';
+const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v185 — 30/12/2026.';
 const tl=document.querySelector('[role=tablist]'),main=document.querySelector('main');if(!tl||!main||$('#pn-sim'))return;
 const tSim=mkTab('tab-sim','Simulações');tSim.setAttribute('aria-controls','pn-sim');
 const tQ=mkTab('tab-qst','Questionários');tQ.setAttribute('aria-controls','pn-qst');
@@ -37537,7 +37537,7 @@ function decorar133(){
   var sec=secao133();if(!sec)return;
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v133/.test(versao.textContent))
-    versao.textContent='Versão v184. Se você não ouvir v184, recarregue a página.';
+    versao.textContent='Versão v185. Se você não ouvir v185, recarregue a página.';
   if(abertoId){
     /* lista reconstruída por ação: traz cartão novo para o detalhe */
     moverCartao133();
@@ -37867,7 +37867,7 @@ window.addEventListener('popstate',function(e){
 function decorar134(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v134/.test(versao.textContent))
-    versao.textContent='Versão v184. Se você não ouvir v184, recarregue a página.';
+    versao.textContent='Versão v185. Se você não ouvir v185, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD=false;
@@ -39004,7 +39004,7 @@ try{
 function decorar141(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v141/.test(versao.textContent))
-    versao.textContent='Versão v184. Se você não ouvir v184, recarregue a página.';
+    versao.textContent='Versão v185. Se você não ouvir v185, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD141=false;
@@ -40464,12 +40464,12 @@ window.__v144extra={canon:canon144,codigoUrl:codigoUrl144,aplicarConvite:aplicar
 function say146(m){try{if(typeof say==='function')say(m,true)}catch(e){}}
 function cabecalho146(){
   var hdr=document.querySelector('header p');
-  var certo='Escalas, prontuário e acompanhamento. Versão v184 — 30/12/2026.';
+  var certo='Escalas, prontuário e acompanhamento. Versão v185 — 30/12/2026.';
   if(hdr&&hdr.textContent!==certo)hdr.textContent=certo;
   document.querySelectorAll('#pn4 p, #pn4 h3').forEach(function(el){
     var t=el.textContent||'';
     if(/^Versão v(133|145|148) —/.test(t))
-      el.textContent='Versão v184. Se você não ouvir v184, recarregue a página.';
+      el.textContent='Versão v185. Se você não ouvir v185, recarregue a página.';
   });
 }
 function status146(m){
@@ -43584,9 +43584,9 @@ function decorar160(){
     decorarLogin160();
     decorarEstados160();
     var marcador=document.getElementById('v132-versao');
-    if(marcador&&marcador.textContent.indexOf('v184')<0){
-      marcador.innerHTML='<strong>Versão v184</strong> — correções clínicas, técnicas e de acessibilidade. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
-        'Se você não ouvir v184, recarregue a página.';
+    if(marcador&&marcador.textContent.indexOf('v185')<0){
+      marcador.innerHTML='<strong>Versão v185</strong> — correções clínicas, técnicas e de acessibilidade. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
+        'Se você não ouvir v185, recarregue a página.';
     }
   }catch(e){}
 }
@@ -52611,6 +52611,284 @@ window.__v184={profOnly:PROF_ONLY184,novos:NOVOS184.map(function(m){return m.k})
  profissional:profissional184,letra:LETRA184,sanitizar:paciente184};
 })();
 /* ===== v184 fim ===== */
+
+/* v185 Psicoeducação direta: lista previsível, Voltar nomeando destino,
+   metáforas encontráveis, textos sem molde resumido */
+(function(){'use strict';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function nome(k){return (typeof GEN!=='undefined'&&GEN[k])?GEN[k].n:k}
+function cat(k){try{return catDe(k)||''}catch(e){return ''}}
+function keys(){try{return mkeys()}catch(e){return Object.keys(GEN||{})}}
+var PROF_ONLY={'tdahbase':1,'teabase':1};
+/* ---------- textos: fora molde, dentro atividade do tema ---------- */
+var PRATICA={
+'Metáforas terapêuticas':'Use a imagem como lente, não como ordem. Nomeie onde você está na cena, o que a cena pede agora e qual gesto pequeno combina com a direção que você quer. Se a metáfora não encaixar hoje, registre isso também: metáfora boa é a que ajuda a agir, não a que vence discussão.',
+'Ansiedade e Pânico':'Trabalhe com previsão e resultado lado a lado. Antes da prática, anote o medo de 0 a 10 e o que você prevê que vai acontecer. Depois, anote o pico real e como terminou. É essa comparação, repetida, que ensina ao corpo que o alarme exagera.',
+'Depressão e Humor':'Comece pelo menor passo que ainda conta como passo. Registre prazer e domínio de 0 a 10 antes e depois, sem esperar vontade aparecer primeiro: na depressão, a ação costuma vir antes da motivação, não depois.',
+'Casais':'Façam um de cada vez, com tempo combinado e pausa combinada antes de começar. Quem fala usa fato, sentimento e pedido. Quem escuta repete o que entendeu antes de responder. Se a voz subir ou o corpo fechar, pausa de vinte minutos e retorno na hora marcada, sem perseguir nem sumir.',
+'Sono':'Mantenha o horário de acordar como âncora, inclusive no fim de semana, e registre a noite sem tentar controlar cada despertar. Sono melhora por regularidade de semanas, não por esforço numa noite só.',
+'TDAH e funções executivas':'Tire a tarefa da cabeça e coloque no ambiente: lista visível, tempo visível, primeiro passo físico e recompensa imediata ao concluir. Se travou, diminua o passo até caber em dois minutos, sem se punir pelo tamanho.',
+'TEA nível 1 de suporte':'Respeite seu perfil sensorial e social sem se infantilizar. Planeje entrada, pausa e saída dos ambientes exigentes, e registre o custo de mascarar para ajustar a semana seguinte com dados, não com culpa.',
+'Adolescentes':'Escolha uma situação da sua vida real, da escola, de casa ou dos amigos, e teste a habilidade uma vez, do seu jeito. Adulto ajuda a pensar depois; quem executa e avalia é você.',
+'Autoestima e Autoconhecimento':'Separe fato, interpretação e julgamento em colunas. A pergunta não é como se sentir bem à força, e sim o que a evidência mostra quando você se trata com a mesma justiça que usaria com outra pessoa.',
+'Esquemas':'Nomeie o esquema ativado, a necessidade que ficou faltando e a resposta do adulto saudável que você está construindo. Registre o gatilho e a idade que a emoção parece ter: isso separa passado de presente.',
+'Esporte':'Registre foco, prática e notas logo após o treino, enquanto a sensação está fresca. Um foco mental por semana, medido, vale mais que vários focos vagos.',
+'Grupo terapêutico':'Observe sua participação sem se comparar com quem fala mais. Registre um momento em que quis falar, calar, agradar ou fugir, e o que isso mostra do seu padrão fora do grupo.',
+'Luto':'Não há prazo certo nem jeito certo. Registre o dia como ele foi, incluindo os momentos neutros, e planeje as datas difíceis com antecedência e companhia escolhida.',
+'Trauma':'Segurança primeiro: pratique em ambiente seguro, com pausa combinada e recurso de aterramento à mão. Se a ativação passar do que você consegue regular, pare e leve para a sessão; isso é cuidado, não fracasso.',
+'TOC':'O objetivo não é ter certeza, é aprender a conviver com a dúvida sem obedecer ao ritual. Registre gatilho, dúvida, tempo sem ritual e como a urgência caiu.',
+'Substâncias':'Registre gatilho, vontade de 0 a 10, o que fez em vez de usar e o resultado. Recaída ou quase-recaída se analisa sem vergonha: o dado mostra onde o plano precisa de apoio.',
+'Trabalho e Burnout':'Meça energia como mede horas: onde ela entra, onde vaza e qual limite concreto protege a recuperação. Limite sem horário e sem frase pronta costuma não sair do papel.',
+'Cuidador':'Cuidar de você não compete com cuidar do outro: sustenta. Planeje pausa possível e revezamento com nome, dia e hora, registrando a culpa sem obedecer a ela automaticamente.',
+'Família':'Combine quem faz o quê, com frase curta e verificável. Registre o combinado e o que aconteceu, sem transformar o registro em tribunal.',
+'Habilidades Sociais e Assertividade':'Prepare a frase antes, em três partes: fato, sentimento e pedido. Ensaiar em voz alta uma vez aumenta muito a chance de sair na hora real.',
+'Culpa, raiva e vergonha':'Nomeie a emoção e a necessidade por trás dela antes de agir. Culpa pede reparo quando houve dano real; vergonha pede acolhimento e exposição gradual ao olhar do outro; raiva pede limite claro.',
+'Dor Crônica e Fibromialgia':'Dosagem é o centro: atividade em porções planejadas, com pausa antes do pico, registrando dor, sono e humor para enxergar o padrão da semana, não só o dia ruim.',
+'Crise e segurança':'Este material se usa com o profissional e com sua rede de apoio. Preencha em momento calmo, deixe acessível e revise a cada mudança importante da sua vida.',
+'Perinatal':'Sem perfeccionismo: registre sono, apoio recebido e um cuidado pequeno por dia. Pedir ajuda concreta, com tarefa e horário, funciona melhor que esperar alguém perceber.',
+'Alimentação':'Observe padrão, não episódio isolado: fome, emoção, ambiente e o que aconteceu depois. Sem dieta da culpa; o registro serve para entender, não para punir.',
+'Autismo Adulto':'Use seu perfil a seu favor: previsibilidade, comunicação direta e recuperação sensorial planejada são estratégias adultas legítimas.',
+'Autonomia e acessibilidade':'Autonomia se constrói por rota conhecida, recurso testado e plano B. Registre o que funcionou no seu trajeto real e ajuste um ponto por vez.'};
+function pratica(k){return PRATICA[cat(k)]||'Escolha uma situação real e recente, pequena o bastante para testar nesta semana, e registre fato, emoção, pensamento, ação e resultado.'}
+function limparMolde(t){
+ t=String(t||'');
+ /* bloco idêntico v184 */
+ var i=t.indexOf('Atividade completa, passo a passo:');
+ if(i>=0)t=t.slice(0,i);
+ i=t.indexOf('Exemplo: em vez de concluir');if(i>=0)t=t.slice(0,i);
+ t=t.replace(/FICHA\/RESUMO[^\n]*\n?/gi,'').replace(/TEXTO COMPLETO — ORIGINAL PsicoEscala\n?/gi,'');
+ t=t.replace(/ATIVIDADE COMPLETA — TEXTO ORIGINAL[^\n]*\n?/gi,'');
+ t=t.replace(/: responda com um exemplo concreto da sua semana\./g,':');
+ t=t.replace(/^(Como usar: O terapeuta apresenta[^\n]*\n?)/im,'');
+ return t.trim();}
+function camposDe(k){try{return (GEN[k]&&GEN[k].f||[]).map(function(f){return f[0]})}catch(e){return[]}}
+function atividade185(k,t){
+ var n=nome(k).replace(/\s*\((Canções para refletir|Metáforas musicais[^)]*)\)\s*$/,'');
+ var cs=camposDe(k);
+ var passos=cs.length?cs.map(function(c,i){return (i+1)+'. '+c.replace(/^\d+\.\s*/,'')+' — responda pensando em “'+n+'”, com uma situação real desta semana, sem tentar acertar a resposta bonita.'}).join('\n')
+  :'1. Descreva a situação real em que “'+n+'” apareceu.\n2. Anote emoção e intensidade de 0 a 10.\n3. Anote o pensamento ou impulso que veio.\n4. Escolha a ação pequena que você vai testar.\n5. Registre o resultado e o que aprendeu.';
+ return '\n\nAtividade completa — '+n+':\n'
+ +'Para que serve: transformar a leitura em prática observável nesta semana, com registro que você e seu psicólogo conseguem revisar juntos.\n'
+ +pratica(k)+'\n'
+ +'Antes de começar: reserve de dez a vinte minutos, escolha uma situação real e recente e defina o que conta como feito. Se o tema mobilizar sofrimento intenso, risco ou violência, pause a atividade e fale com o profissional que acompanha você ou com sua rede de apoio.\n'
+ +'Passo a passo:\n'+passos+'\n'
+ +'Exemplo de registro bem feito: situação concreta com dia e lugar; emoção nomeada com intensidade; pensamento escrito do jeito que veio; ação pequena realmente tentada; resultado sem nota de prova. Registro vago, como “foi ruim”, não mostra onde intervir; registro concreto mostra.\n'
+ +'Se travar: diminua o passo pela metade, troque escrever por gravar áudio para você mesmo, ou faça só o primeiro item hoje e o restante amanhã. Travar também é dado clínico: anote em que ponto travou.\n'
+ +'Fechamento: o que esta prática mostrou que antes estava misturado? Qual é o próximo passo, com dia e hora, até a próxima sessão?';}
+try{Object.keys(GEN).forEach(function(k){
+ if(typeof MATREAD!=='undefined'&&MATREAD[k]){
+  var t=limparMolde(MATREAD[k]);
+  if(!/Atividade completa —/.test(t))t=t+atividade185(k,t);
+  MATREAD[k]=t;}});}catch(e){}
+/* campos específicos das 22 técnicas */
+var CAMPOS22={
+tcc184_seta_descendente:['Pensamento automático inicial','Se isso fosse verdade, o que significaria? camada 1','Camada 2','Camada 3, crença central','Emoção e intensidade 0 a 10','Crença alternativa mais justa'],
+tcc184_continuum_0_100:['Qualidade que avalio em tudo ou nada','Minha nota inicial 0 a 100','Pessoa de referência nota 20','Pessoa de referência nota 50','Pessoa de referência nota 80','Minha nota revista e evidências'],
+tcc184_caderno_nova_crenca:['Nova crença que quero fortalecer','Evidência de hoje a favor dela','Evidência antiga relida com justiça','Nota de crença 0 a 100'],
+tcc184_duplo_padrao:['Situação e meu julgamento sobre mim','O que eu diria a um amigo querido','Diferença entre os dois padrões','Frase justa para mim'],
+tcc184_metodo_pesquisa:['Crença a testar','Previsão antes do teste','Teste realizado','Resultado observado','Conclusão revista'],
+tcc184_experimento_comportamental:['Previsão temida e probabilidade 0 a 100','Experimento combinado','O que realmente aconteceu','O que aprendi'],
+tcc184_soltar_comportamento_seguranca:['Situação social ou temida','Comportamento de segurança que vou soltar','Previsão','Resultado sem o comportamento'],
+tcc184_atencao_para_fora:['Situação','Para onde direcionei a atenção','Ansiedade antes e depois 0 a 10','O que percebi das pessoas e do ambiente'],
+tcc184_revisao_pos_evento:['Evento revisado','Tempo gasto ruminando','Fatos observáveis','Interpretação mais justa','Próxima ação'],
+tcc184_exposicao_interoceptiva:['Sensação induzida em sessão','Intensidade pico 0 a 10','Tempo até cair','O que aprendi sobre a sensação'],
+tcc184_erp_checagem:['Gatilho e dúvida','Ritual que vou adiar ou não fazer','Tempo sem checar','Urgência pico e final 0 a 10'],
+tcc184_treino_incerteza:['Incerteza escolhida','O que não vou verificar','Desconforto pico e final','O que aconteceu'],
+tcc184_preocupacao_pratica_hipotetica:['Preocupação','Prática ou hipotética','Ação possível hoje, se prática','Frase de soltar, se hipotética'],
+tcc184_ruminacao_concreta:['Tema da ruminação','Como aconteceu, fatos concretos','O que posso fazer agora','Hora de parar e próxima tarefa'],
+tcc184_reescrita_imagem:['Imagem difícil, em poucas linhas','Ponto em que a reescrita entra','Nova versão com proteção e cuidado','Emoção antes e depois'],
+tcc184_imperfeicao_deliberada:['Imperfeição deliberada escolhida','Previsão de julgamento','Resultado real','O que aprendi'],
+tcc184_ansiedade_saude:['Sensação corporal notada','Interpretação temida','Verificações que vou reduzir','Explicação alternativa e conduta combinada'],
+tcc184_reversao_habito:['Hábito e gatilho','Resposta concorrente treinada','Vezes que usei hoje','Resultado'],
+tcc184_planos_se_entao:['Se esta situação acontecer','Então eu farei','Obstáculo provável e plano B','Resultado'],
+tcc184_observacao_desapegada:['Pensamento observado','Frase de distanciamento usada','Tempo observando sem responder','Efeito na urgência'],
+tcc184_previsao_prazer_dominio:['Atividade planejada','Prazer previsto 0 a 10','Prazer real 0 a 10','Domínio previsto e real'],
+tcc184_memoria_especifica:['Pergunta de memória','Lembrança específica com dia e lugar','Detalhes sensoriais','O que ela mostra sobre mim']};
+try{Object.keys(CAMPOS22).forEach(function(k){if(GEN[k])GEN[k].f=CAMPOS22[k].map(function(c){return[c,'texto']})});}catch(e){}
+/* trava bases teóricas na função paciente */
+try{if(window.__v184){var _pac=window.__v184.paciente;
+ window.__v184.paciente=function(k){if(PROF_ONLY[k])return 'Material somente do profissional. Não enviar ao paciente.';return _pac(k)};}}catch(e){}
+/* profissional por família, não molde único */
+try{if(window.__v184){var _prof=window.__v184.profissional;
+ window.__v184.profissional=function(k){
+  var base=_prof(k);
+  if(/tcc184_|^cancao137_/.test(k))return base;
+  var n=nome(k),c=cat(k);
+  return 'USO PROFISSIONAL — '+n+'\nCategoria: '+c+'\n'
+  +'Indicação: quando o tema aparece na formulação e o paciente precisa de prática observável entre sessões, não só conversa sobre o tema.\n'
+  +'Condução: '+pratica(k)+'\n'
+  +'Faça o primeiro item junto, com exemplo real do paciente, e combine dose: dia, horário, duração e critério de feito. Antecipe o obstáculo provável e combine plano B antes de encerrar.\n'
+  +'Pergunta-chave: o que o registro mostra do padrão que mantém o problema, e qual passo pequeno ataca esse padrão nesta semana?\n'
+  +'Cuidado: se mobilizar risco, violência, dissociação ou sofrimento que o paciente não regula sozinho, suspenda a tarefa domiciliar e conduza em sessão. Material de apoio não fecha diagnóstico nem substitui avaliação.\n'
+  +'Registro na evolução: objetivo combinado, dose prescrita, resposta do paciente e ajuste para a semana seguinte.'};}}catch(e){}
+/* ---------- navegação direta ---------- */
+
+/* PDF único e WhatsApp final, sem cadeia antiga */
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-v185-pdf]');if(!b)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ var k=b.getAttribute('data-v185-pdf');
+ if(PROF_ONLY[k])return;
+ var texto=window.__v184?window.__v184.paciente(k):(MATREAD[k]||'');
+ if(typeof baixarPDF==='function')baixarPDF(k.replace(/[^a-z0-9]+/gi,'-')+'-cliente.pdf',texto);
+},true);
+try{var _wa185=waAbrir;waAbrir=function(msg){
+ var m=String(msg).match(/#m-([A-Za-z0-9_]+)-[^\s]*/);
+ if(m&&GEN[m[1]]&&!PROF_ONLY[m[1]]){
+  var texto=(window.__v184?window.__v184.paciente(m[1]):MATREAD[m[1]])+'\n\nResponder pelo link: '+m[0];
+  window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');return}
+ return _wa185(msg)};}catch(e){}
+function decorarDialogo185(){
+ var dg=document.getElementById('dg');if(!dg||!dg.open)return;
+ dg.querySelectorAll('[data-v87-pdf-mat],[data-v183-pdf]').forEach(function(b){
+  var k=b.getAttribute('data-v87-pdf-mat')||b.getAttribute('data-v183-pdf');
+  b.removeAttribute('data-v87-pdf-mat');b.removeAttribute('data-v183-pdf');
+  if(PROF_ONLY[k]){b.remove();return}
+  b.setAttribute('data-v185-pdf',k);
+  b.textContent='Imprimir ou salvar em PDF, versão do cliente';});
+ dg.querySelectorAll('a[href]').forEach(function(a){
+  if(/youtube|youtu\.be/.test(a.href))a.textContent='Ouvir no YouTube, site externo';
+  else if(/letras\./.test(a.href))a.textContent='Letra da canção, site externo';});
+ if(!dg.querySelector('[data-v185-fechar]')){
+  var v=document.createElement('button');v.type='button';v.className='sec';
+  v.setAttribute('data-v185-fechar','1');
+  var dest=pilha.length>1?pilha[pilha.length-1].titulo:'Psicoeducação';
+  v.textContent='Voltar para '+dest;
+  v.addEventListener('click',function(){dg.close()});
+  dg.insertBefore(v,dg.firstChild);}}
+document.addEventListener('click',function(e){
+ if(e.target.closest&&e.target.closest('[data-tool]'))
+  setTimeout(decorarDialogo185,250);},true);
+
+window.__v185={aguardandoPainel:true,limparMolde:limparMolde};
+function nav185(){
+var pn=document.getElementById('pn1');if(!pn)return false;
+if(document.getElementById('v185-psico'))return true;
+var sec=document.createElement('section');sec.id='v185-psico';sec.setAttribute('aria-label','Psicoeducação');
+pn.insertBefore(sec,pn.firstChild);
+function esconderAntigos(){[].slice.call(pn.children).forEach(function(el){
+ if(el!==sec&&el.id!=='dg')el.hidden=true;});}
+esconderAntigos();
+try{new MutationObserver(function(){esconderAntigos()}).observe(pn,{childList:true})}catch(e){}
+var st=document.createElement('style');st.textContent='#pn1>*:not(#v185-psico):not(#dg){display:none!important}'
+ +'#v185-psico button{min-height:56px;width:100%;text-align:left;margin:6px 0}'
+ +'#v185-psico li{list-style:none;margin:8px 0}#v185-psico ul{padding:0}'
+ +'#v185-psico input{min-height:56px;width:100%}#v185-psico h2,#v185-psico h3{margin:12px 0}';
+document.head.appendChild(st);
+function formato(nomeF){try{return (window.__v180&&__v180.formato&&__v180.formato[nomeF])||[]}catch(e){return[]}}
+function porCat(c){return keys().filter(function(k){return cat(k)===c})}
+function cancoes(){return keys().filter(function(k){return /^cancao137_\d+$/.test(k)})}
+function metaforas(){return porCat('Metáforas terapêuticas')}
+function subtema(k){var m=nome(k).match(/\(([^)]+)\)\s*(?:—.*)?$/);return m?m[1]:'Outros temas'}
+function ordenar(ks){return ks.slice().sort(function(a,b){return nome(a).localeCompare(nome(b),'pt-BR')})}
+var pilha=[{tipo:'raiz',titulo:'Psicoeducação'}],empurrados=0;
+function btn(id,label,attrs){return '<li><button type="button" id="'+id+'" '+(attrs||'')+'>'+esc(label)+'</button></li>'}
+function listaMateriais(ks){
+ return '<ul>'+ordenar(ks).map(function(k){
+  var n=nome(k);
+  return '<li><button type="button" data-tool="'+esc(k)+'" aria-label="Abrir material: '+esc(n)+'">'+esc(n)+'</button></li>'}).join('')+'</ul>';}
+function voltarHTML(destino){return '<button type="button" class="sec" data-v185-voltar="1">Voltar para '+esc(destino)+'</button>'}
+function render(focoId){
+ esconderAntigos();
+ var v=pilha[pilha.length-1],anterior=pilha[pilha.length-2];
+ var destino=anterior?anterior.titulo:'Psicoeducação';
+ var h='';
+ if(v.tipo==='raiz'){
+  var cats={};keys().forEach(function(k){var c=cat(k);if(c)cats[c]=(cats[c]||0)+1});
+  h='<h2 id="v185-h" tabindex="-1">Psicoeducação</h2>'
+  +'<label for="v185-busca">Buscar material pelo nome</label>'
+  +'<input id="v185-busca" type="search" autocomplete="off" aria-label="Buscar material pelo nome em Psicoeducação">'
+  +'<button type="button" id="v185-buscar">Buscar</button>'
+  +'<h3>Por formato e acesso direto</h3><ul>'
+  +btn('v185-meta','Metáforas terapêuticas ('+metaforas().length+')','data-v185="meta"')
+  +btn('v185-cancoes','Canções para refletir ('+cancoes().length+')','data-v185="cancoes"')
+  +btn('v185-tcc','TCC — ferramentas e técnicas ('+formato('TCC — ferramentas e técnicas').length+')','data-v185="tcc"')
+  +btn('v185-reg','Registros e Diários ('+formato('Registros e Diários').length+')','data-v185="reg"')
+  +btn('v185-cartas','Cartas Terapêuticas ('+formato('Cartas Terapêuticas').length+')','data-v185="cartas"')
+  +'</ul><h3>Por tema</h3><ul>'
+  +Object.keys(cats).sort(function(a,b){return a.localeCompare(b,'pt-BR')}).map(function(c){
+    return btn('v185-cat-'+norm(c).replace(/[^a-z0-9]+/g,'-'),c+' ('+cats[c]+')','data-v185-cat="'+esc(c)+'"')}).join('')
+  +btn('v185-todas','Todos os materiais ('+keys().length+')','data-v185="todas"')
+  +'</ul>';
+ }else if(v.tipo==='meta'){
+  var subs={};metaforas().forEach(function(k){var s=subtema(k);subs[s]=(subs[s]||0)+1});
+  h=voltarHTML(destino)+'<h3 id="v185-h" tabindex="-1">Metáforas terapêuticas ('+metaforas().length+')</h3>'
+  +'<label for="v185-busca-meta">Buscar metáfora ou canção pelo nome</label>'
+  +'<input id="v185-busca-meta" type="search" autocomplete="off" aria-label="Buscar metáfora ou canção pelo nome">'
+  +'<button type="button" id="v185-buscar-meta">Buscar em Metáforas</button><ul>'
+  +btn('v185-meta-cancoes','Canções para refletir ('+cancoes().length+')','data-v185="cancoes"')
+  +btn('v185-meta-todas','Todas as metáforas em ordem alfabética ('+metaforas().length+')','data-v185="meta-todas"')
+  +'</ul><h4>Temas das metáforas</h4><ul>'
+  +Object.keys(subs).sort(function(a,b){return a.localeCompare(b,'pt-BR')}).map(function(s){
+    return btn('v185-sub-'+norm(s).replace(/[^a-z0-9]+/g,'-'),s+' ('+subs[s]+')','data-v185-sub="'+esc(s)+'"')}).join('')
+  +'</ul>'+voltarHTML(destino);
+ }else{
+  h=voltarHTML(destino)+'<h3 id="v185-h" tabindex="-1">'+esc(v.titulo)+' ('+v.keys.length+(v.keys.length===1?' material':' materiais')+')</h3>'
+  +'<label for="v185-busca-lista">Buscar nesta lista pelo nome</label><input id="v185-busca-lista" type="search" autocomplete="off" aria-label="Buscar nesta lista pelo nome"><button type="button" id="v185-buscar-lista">Buscar nesta lista</button>'
+  +(v.keys.length?listaMateriais(v.keys):'<p>Nenhum material encontrado.</p>')
+  +voltarHTML(destino);
+ }
+ sec.innerHTML=h;
+ var alvo=focoId?document.getElementById(focoId):document.getElementById('v185-h');
+ if(alvo)alvo.focus({preventScroll:true});
+ try{window.scrollTo(0,0)}catch(e){}
+}
+function ir(v,origemId){
+ v.origemId=origemId||'';pilha.push(v);
+ try{history.pushState({v185:pilha.length},'');empurrados++}catch(e){}
+ render();}
+function voltar(){
+ if(pilha.length<=1)return;
+ if(empurrados>0){history.back();return}
+ pilha.pop();render(pilha[pilha.length-1].origemId);}
+window.addEventListener('popstate',function(e){
+ var dg0=document.getElementById('dg');
+ if(dg0&&dg0.open){e.stopImmediatePropagation();dg0.close();return}
+ var alvo=e.state&&e.state.v185;
+ if(alvo&&alvo>=pilha.length)return;
+ if(pilha.length<=1)return;
+ e.stopImmediatePropagation();pn.hidden=false;
+ empurrados=Math.max(0,empurrados-1);
+ var saiu=pilha.pop();
+ render(saiu.origemId||undefined);},true);
+sec.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-v185-voltar')){voltar();return}
+ if(b.id==='v185-buscar-lista'){
+  var inp2=document.getElementById('v185-busca-lista');var q2=norm(inp2?inp2.value:'').trim();
+  if(!q2){if(inp2)inp2.focus();return}
+  var atual=pilha[pilha.length-1];
+  ir({tipo:'lista',titulo:'Resultados em '+atual.titulo+' por '+inp2.value,keys:(atual.keys||[]).filter(function(k){return norm(nome(k)).indexOf(q2)>=0})},b.id);return}
+ if(b.id==='v185-buscar'||b.id==='v185-buscar-meta'){
+  var inp=document.getElementById(b.id==='v185-buscar'?'v185-busca':'v185-busca-meta');
+  var q=norm(inp?inp.value:'').trim();if(!q){if(inp)inp.focus();return}
+  var base=b.id==='v185-buscar-meta'?metaforas():keys();
+  var achados=base.filter(function(k){return norm(nome(k)+' '+cat(k)).indexOf(q)>=0});
+  ir({tipo:'lista',titulo:'Resultados da busca por '+inp.value,keys:achados},b.id);return}
+ var a=b.getAttribute('data-v185');
+ if(a==='meta'){ir({tipo:'meta',titulo:'Metáforas terapêuticas'},b.id);return}
+ if(a==='cancoes'){ir({tipo:'lista',titulo:'Canções para refletir',keys:cancoes()},b.id);return}
+ if(a==='tcc'){ir({tipo:'lista',titulo:'TCC — ferramentas e técnicas',keys:formato('TCC — ferramentas e técnicas')},b.id);return}
+ if(a==='reg'){ir({tipo:'lista',titulo:'Registros e Diários',keys:formato('Registros e Diários')},b.id);return}
+ if(a==='cartas'){ir({tipo:'lista',titulo:'Cartas Terapêuticas',keys:formato('Cartas Terapêuticas')},b.id);return}
+ if(a==='todas'){ir({tipo:'lista',titulo:'Todos os materiais',keys:keys()},b.id);return}
+ if(a==='meta-todas'){ir({tipo:'lista',titulo:'Todas as metáforas em ordem alfabética',keys:metaforas()},b.id);return}
+ var c=b.getAttribute('data-v185-cat');
+ if(c){if(c==='Metáforas terapêuticas'){ir({tipo:'meta',titulo:c},b.id)}else{ir({tipo:'lista',titulo:c,keys:porCat(c)},b.id)}return}
+ var s=b.getAttribute('data-v185-sub');
+ if(s){ir({tipo:'lista',titulo:s,keys:metaforas().filter(function(k){return subtema(k)===s})},b.id);return}
+});
+sec.addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&(e.target.id==='v185-busca'||e.target.id==='v185-busca-meta')){
+  e.preventDefault();
+  document.getElementById(e.target.id==='v185-busca'?'v185-buscar':'v185-buscar-meta').click();}});
+render();
+window.__v185={pilha:function(){return pilha.map(function(v){return v.titulo})},
+ render:render,voltar:voltar,limparMolde:limparMolde};
+return true;}
+if(!nav185()){var tent185=setInterval(function(){if(nav185())clearInterval(tent185)},500)}
+})();
 
 </script>
 </body>
