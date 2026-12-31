@@ -503,7 +503,7 @@ const TABS=['Escalas','Psicoeducação','Pacientes e Prontuário','Ingestão','C
 function panel(){
 /* Correção pós-verificação v43 (regressão 2): route('#app') reconstrói o painel, mas o cache __catH/__catFH da v30 continuava igual ao HTML — cat() pulava a escrita e #cat ficava vazio. Invalidar aqui (antes do rebuild) força UMA escrita; o guarda da v30 segue valendo nos polls de 30 s. */
 window.__catH=null;window.__catFH=null;f3InvalidarGuardas();/* Frente 3 (v47.1): o painel foi reconstruido do zero — as guardas de conteudo das listas valiam para o DOM antigo; sem invalidar, lista()/render*() pulariam a escrita no DOM novo e vazio. */
-app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v185 — 30/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
+app.innerHTML=`<header><h1 tabindex="-1">PsicoEscala</h1><p>Escalas, prontuário e acompanhamento. Versão v186 — 30/12/2026.</p><details><summary>Versão e novidades da plataforma</summary><p>${VERSAO_SITE.split('. v')[0]}.</p></details></header><main><section aria-labelledby='gb-h'><h2 id='gb-h' tabindex='-1'>Busca global</h2>
 <div role='search'><label for='gbq'>Buscar em escalas, materiais, questionários, exercícios e contratos</label><input id='gbq' type='search' autocomplete='off' placeholder='Ex.: ansiedade, sono, anamnese'><button type='button' id='gblimpar' class='sec'>Limpar busca</button></div>
 <div id='gbres' role='status' aria-live='polite'></div>
 <div id='gbout'></div>
@@ -8952,7 +8952,7 @@ ${CATS.slice(1).map(c=>`<label class='opt'><input type='checkbox' data-area='${e
 </fieldset>
 <button type='button' id='cfgx-save'>Salvar configurações ampliadas</button><div id='cfgx-st' role='status' aria-live='polite'></div></section>`}
 function enhance(){try{
-const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v185 — 30/12/2026.';
+const hdr=document.querySelector('header p');if(hdr)hdr.textContent='Escalas, prontuário e acompanhamento. Versão v186 — 30/12/2026.';
 const tl=document.querySelector('[role=tablist]'),main=document.querySelector('main');if(!tl||!main||$('#pn-sim'))return;
 const tSim=mkTab('tab-sim','Simulações');tSim.setAttribute('aria-controls','pn-sim');
 const tQ=mkTab('tab-qst','Questionários');tQ.setAttribute('aria-controls','pn-qst');
@@ -40864,7 +40864,7 @@ function decorar133(){
   var sec=secao133();if(!sec)return;
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v133/.test(versao.textContent))
-    versao.textContent='Versão v185. Se você não ouvir v185, recarregue a página.';
+    versao.textContent='Versão v186. Se você não ouvir v186, recarregue a página.';
   if(abertoId){
     /* lista reconstruída por ação: traz cartão novo para o detalhe */
     moverCartao133();
@@ -41194,7 +41194,7 @@ window.addEventListener('popstate',function(e){
 function decorar134(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v134/.test(versao.textContent))
-    versao.textContent='Versão v185. Se você não ouvir v185, recarregue a página.';
+    versao.textContent='Versão v186. Se você não ouvir v186, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD=false;
@@ -42396,7 +42396,7 @@ try{
 function decorar141(){
   var versao=document.getElementById('v132-versao');
   if(versao&&!/v141/.test(versao.textContent))
-    versao.textContent='Versão v185. Se você não ouvir v185, recarregue a página.';
+    versao.textContent='Versão v186. Se você não ouvir v186, recarregue a página.';
 }
 if(window.MutationObserver){
   var pendD141=false;
@@ -43919,12 +43919,12 @@ window.__v144extra={canon:canon144,codigoUrl:codigoUrl144,aplicarConvite:aplicar
 function say146(m){try{if(typeof say==='function')say(m,true)}catch(e){}}
 function cabecalho146(){
   var hdr=document.querySelector('header p');
-  var certo='Escalas, prontuário e acompanhamento. Versão v185 — 30/12/2026.';
+  var certo='Escalas, prontuário e acompanhamento. Versão v186 — 30/12/2026.';
   if(hdr&&hdr.textContent!==certo)hdr.textContent=certo;
   document.querySelectorAll('#pn4 p, #pn4 h3').forEach(function(el){
     var t=el.textContent||'';
     if(/^Versão v(133|145|148) —/.test(t))
-      el.textContent='Versão v185. Se você não ouvir v185, recarregue a página.';
+      el.textContent='Versão v186. Se você não ouvir v186, recarregue a página.';
   });
 }
 function status146(m){
@@ -47548,8 +47548,8 @@ function decorar160(){
     decorarEstados160();
     var marcador=document.getElementById('v132-versao');
     if(marcador&&marcador.textContent.indexOf('v185')<0){
-      marcador.innerHTML='<strong>Versão v185</strong> — correções clínicas, técnicas e de acessibilidade. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
-        'Se você não ouvir v185, recarregue a página.';
+      marcador.innerHTML='<strong>Versão v186</strong> — correções clínicas, técnicas e de acessibilidade. ZIP restaura binários, PDF com fonte embutida, backup da nuvem com hash conferível. '+
+        'Se você não ouvir v186, recarregue a página.';
     }
   }catch(e){}
 }
@@ -57008,7 +57008,7 @@ function decorarDialogo185(){
  if(!dg.querySelector('[data-v185-fechar]')){
   var v=document.createElement('button');v.type='button';v.className='sec';
   v.setAttribute('data-v185-fechar','1');
-  var dest=pilha.length>1?pilha[pilha.length-1].titulo:'Psicoeducação';
+  var _p186=(window.__v185&&__v185.pilha)?__v185.pilha():[];var dest=_p186.length?_p186[_p186.length-1]:'Psicoeducação';
   v.textContent='Voltar para '+dest;
   v.addEventListener('click',function(){dg.close()});
   dg.insertBefore(v,dg.firstChild);}}
@@ -57035,7 +57035,19 @@ function formato(nomeF){try{return (window.__v180&&__v180.formato&&__v180.format
 function porCat(c){return keys().filter(function(k){return cat(k)===c})}
 function cancoes(){return keys().filter(function(k){return /^cancao137_\d+$/.test(k)})}
 function metaforas(){return porCat('Metáforas terapêuticas')}
-function subtema(k){var m=nome(k).match(/\(([^)]+)\)\s*(?:—.*)?$/);return m?m[1]:'Outros temas'}
+var GRUPO186={
+'Ansiedade':'Ansiedade, medo e incerteza','Ansiedade e tensão':'Ansiedade, medo e incerteza','Medo':'Ansiedade, medo e incerteza','Medo e incerteza':'Ansiedade, medo e incerteza',
+'Emoções':'Emoções, raiva e tristeza','Raiva':'Emoções, raiva e tristeza','Tristeza':'Emoções, raiva e tristeza','Frustração':'Emoções, raiva e tristeza',
+'Pensamentos':'Pensamentos, perfeccionismo e controle','Perfeccionismo':'Pensamentos, perfeccionismo e controle','Controle':'Pensamentos, perfeccionismo e controle','Comparação':'Pensamentos, perfeccionismo e controle',
+'Autoestima':'Autoestima, autocompaixão, culpa e vergonha','Autocompaixão':'Autoestima, autocompaixão, culpa e vergonha','Culpa e reparo':'Autoestima, autocompaixão, culpa e vergonha','Culpa e vergonha':'Autoestima, autocompaixão, culpa e vergonha',
+'Casal':'Relações, casal, família e comunicação','Comunicação':'Relações, casal, família e comunicação','Comunicação e perdão':'Relações, casal, família e comunicação','Confiança':'Relações, casal, família e comunicação','Família':'Relações, casal, família e comunicação','Família e limites':'Relações, casal, família e comunicação','Assertividade':'Relações, casal, família e comunicação','Ajuda e vulnerabilidade':'Relações, casal, família e comunicação','Solidão e companhia':'Relações, casal, família e comunicação',
+'Limites':'Limites, hábitos, evitação e procrastinação','Hábitos':'Limites, hábitos, evitação e procrastinação','Procrastinação':'Limites, hábitos, evitação e procrastinação','Evitação':'Limites, hábitos, evitação e procrastinação',
+'Mudança':'Mudança, valores, flexibilidade e direção','Mudança e direção':'Mudança, valores, flexibilidade e direção','Valores':'Mudança, valores, flexibilidade e direção','Valores e escolhas':'Mudança, valores, flexibilidade e direção','Flexibilidade':'Mudança, valores, flexibilidade e direção','Identidade':'Mudança, valores, flexibilidade e direção',
+'Luto':'Luto, esperança e propósito','Luto e tempo':'Luto, esperança e propósito','Identidade e luto':'Luto, esperança e propósito','Esperança':'Luto, esperança e propósito','Envelhecimento e propósito':'Luto, esperança e propósito',
+'Dor':'Corpo, dor, sono e energia','Dor e corpo':'Corpo, dor, sono e energia','Dor e ritmo':'Corpo, dor, sono e energia','Sono':'Corpo, dor, sono e energia','Sono e energia':'Corpo, dor, sono e energia','Tecnologia e descanso':'Corpo, dor, sono e energia','Trabalho e burnout':'Corpo, dor, sono e energia','Equilíbrio':'Corpo, dor, sono e energia'};
+function subtema(k){var m=nome(k).match(/\(([^)]+)\)\s*(?:—.*)?$/);var s=m?m[1]:'Outros temas';
+ if(/^Metáforas musicais/.test(s))return 'Metáforas musicais: ritmo, pausa e afinação';
+ return GRUPO186[s]||s}
 function ordenar(ks){return ks.slice().sort(function(a,b){return nome(a).localeCompare(nome(b),'pt-BR')})}
 var pilha=[{tipo:'raiz',titulo:'Psicoeducação'}],empurrados=0;
 function btn(id,label,attrs){return '<li><button type="button" id="'+id+'" '+(attrs||'')+'>'+esc(label)+'</button></li>'}
@@ -57050,7 +57062,7 @@ function render(focoId){
  var destino=anterior?anterior.titulo:'Psicoeducação';
  var h='';
  if(v.tipo==='raiz'){
-  var cats={};keys().forEach(function(k){var c=cat(k);if(c)cats[c]=(cats[c]||0)+1});
+  var cats={};keys().forEach(function(k){var c=cat(k);if(c&&c!=='Metáforas terapêuticas')cats[c]=(cats[c]||0)+1});
   h='<h2 id="v185-h" tabindex="-1">Psicoeducação</h2>'
   +'<label for="v185-busca">Buscar material pelo nome</label>'
   +'<input id="v185-busca" type="search" autocomplete="off" aria-label="Buscar material pelo nome em Psicoeducação">'
@@ -57067,14 +57079,14 @@ function render(focoId){
   +btn('v185-todas','Todos os materiais ('+keys().length+')','data-v185="todas"')
   +'</ul>';
  }else if(v.tipo==='meta'){
-  var subs={};metaforas().forEach(function(k){var s=subtema(k);subs[s]=(subs[s]||0)+1});
+  var subs={};metaforas().filter(function(k){return !/^cancao137_\d+$/.test(k)}).forEach(function(k){var s=subtema(k);subs[s]=(subs[s]||0)+1});
   h=voltarHTML(destino)+'<h3 id="v185-h" tabindex="-1">Metáforas terapêuticas ('+metaforas().length+')</h3>'
   +'<label for="v185-busca-meta">Buscar metáfora ou canção pelo nome</label>'
   +'<input id="v185-busca-meta" type="search" autocomplete="off" aria-label="Buscar metáfora ou canção pelo nome">'
   +'<button type="button" id="v185-buscar-meta">Buscar em Metáforas</button><ul>'
   +btn('v185-meta-cancoes','Canções para refletir ('+cancoes().length+')','data-v185="cancoes"')
   +btn('v185-meta-todas','Todas as metáforas em ordem alfabética ('+metaforas().length+')','data-v185="meta-todas"')
-  +'</ul><h4>Temas das metáforas</h4><ul>'
+  +'</ul><h4>Grupos de metáforas semelhantes</h4><ul>'
   +Object.keys(subs).sort(function(a,b){return a.localeCompare(b,'pt-BR')}).map(function(s){
     return btn('v185-sub-'+norm(s).replace(/[^a-z0-9]+/g,'-'),s+' ('+subs[s]+')','data-v185-sub="'+esc(s)+'"')}).join('')
   +'</ul>'+voltarHTML(destino);
@@ -57114,12 +57126,12 @@ sec.addEventListener('click',function(e){
   var inp2=document.getElementById('v185-busca-lista');var q2=norm(inp2?inp2.value:'').trim();
   if(!q2){if(inp2)inp2.focus();return}
   var atual=pilha[pilha.length-1];
-  ir({tipo:'lista',titulo:'Resultados em '+atual.titulo+' por '+inp2.value,keys:(atual.keys||[]).filter(function(k){return norm(nome(k)).indexOf(q2)>=0})},b.id);return}
+  ir({tipo:'lista',titulo:'Resultados em '+atual.titulo+' por '+inp2.value,keys:(atual.keys||[]).filter(function(k){var h=norm(nome(k)+' '+cat(k));return q2.split(/\s+/).every(function(w){return h.indexOf(w)>=0})})},b.id);return}
  if(b.id==='v185-buscar'||b.id==='v185-buscar-meta'){
   var inp=document.getElementById(b.id==='v185-buscar'?'v185-busca':'v185-busca-meta');
   var q=norm(inp?inp.value:'').trim();if(!q){if(inp)inp.focus();return}
   var base=b.id==='v185-buscar-meta'?metaforas():keys();
-  var achados=base.filter(function(k){return norm(nome(k)+' '+cat(k)).indexOf(q)>=0});
+  var achados=base.filter(function(k){var h=norm(nome(k)+' '+cat(k)+' '+subtema(k));return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})});
   ir({tipo:'lista',titulo:'Resultados da busca por '+inp.value,keys:achados},b.id);return}
  var a=b.getAttribute('data-v185');
  if(a==='meta'){ir({tipo:'meta',titulo:'Metáforas terapêuticas'},b.id);return}
@@ -57132,7 +57144,7 @@ sec.addEventListener('click',function(e){
  var c=b.getAttribute('data-v185-cat');
  if(c){if(c==='Metáforas terapêuticas'){ir({tipo:'meta',titulo:c},b.id)}else{ir({tipo:'lista',titulo:c,keys:porCat(c)},b.id)}return}
  var s=b.getAttribute('data-v185-sub');
- if(s){ir({tipo:'lista',titulo:s,keys:metaforas().filter(function(k){return subtema(k)===s})},b.id);return}
+ if(s){ir({tipo:'lista',titulo:s,keys:metaforas().filter(function(k){return !/^cancao137_\d+$/.test(k)&&subtema(k)===s})},b.id);return}
 });
 sec.addEventListener('keydown',function(e){
  if(e.key==='Enter'&&(e.target.id==='v185-busca'||e.target.id==='v185-busca-meta')){
@@ -57145,6 +57157,18 @@ return true;}
 if(!nav185()){var tent185=setInterval(function(){if(nav185())clearInterval(tent185)},500)}
 })();
 
+</script>
+
+<script>/* v186 acessibilidade: Escape volta um nível, Enter busca na lista, foco visível forte */
+(function(){var st=document.createElement('style');
+st.textContent='#v185-psico button:focus-visible,#v185-psico input:focus-visible{outline:4px solid currentColor;outline-offset:3px}'
++'#v185-psico h2:focus,#v185-psico h3:focus{outline:none}';
+document.head.appendChild(st);
+document.addEventListener('keydown',function(e){
+ var sec=document.getElementById('v185-psico');if(!sec||sec.offsetParent===null&&!sec.contains(document.activeElement))return;
+ if(e.key==='Escape'&&window.__v185&&__v185.voltar){var dg=document.getElementById('dg');if(dg&&dg.open)return;e.preventDefault();__v185.voltar()}
+ if(e.key==='Enter'&&e.target&&e.target.id==='v185-busca-lista'){e.preventDefault();var b=document.getElementById('v185-buscar-lista');if(b)b.click()}
+});})();
 </script>
 </body>
 </html>
